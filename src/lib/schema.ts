@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ORGANIZATION_ID, WEBSITE_ID } from '@/config/site';
+import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID } from '@/config/site';
 import type { FAQItem } from '@/types/content.types';
 import type { ToolContent, ToolMeta } from '@/types/tool.types';
 import type { BlogPost } from '@/types/blog.types';
@@ -42,7 +42,7 @@ export const toolPageDescription = (tool: ToolMeta) => tool.metaDescription ?? t
 /** The page itself: what it is about, where it sits in the site and what its main content is. */
 export function webPageSchema(page: {
   path: string; name: string; description: string;
-  type?: 'WebPage' | 'CollectionPage';
+  type?: 'WebPage' | 'CollectionPage' | 'AboutPage';
   dateModified?: string;
   about?: { name: string; sameAs?: string };
   hasBreadcrumb?: boolean;
@@ -150,35 +150,66 @@ export function toolPageJsonLd(
   ];
 }
 
+/** Stable @id of a named person, shared by the Organization's founder and every post they wrote. */
+export const personId = (id: string) => `${SITE_URL}/#${id}`;
+
+/** The later of two ISO dates, so dateModified is never earlier than datePublished. */
+export function laterDate(published: string, updated?: string): string {
+  if (!updated) return published;
+  const u = Date.parse(updated);
+  const p = Date.parse(published);
+  return Number.isNaN(u) || (!Number.isNaN(p) && u < p) ? published : updated;
+}
+
 export function blogPostingSchema(post: BlogPost) {
-  const image = post.heroImage
-    ? (post.heroImage.startsWith('http') ? post.heroImage : SITE_URL + post.heroImage)
-    : SITE_URL + DEFAULT_OG_IMAGE;
   const author = getPerson(post.authorId);
   const category = getBlogCategory(post.category);
+  const url = `${SITE_URL}/blog/${post.slug}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': `${url}#article`,
     headline: post.title,
     description: post.excerpt,
-    image,
+    // The post's own 1200x630 share card (scripts/generate-og-images.mjs writes it for every post).
+    image: SITE_URL + shareImageFor(`/blog/${post.slug}`),
     datePublished: post.publishedAt,
-    dateModified: post.updatedAt ?? post.publishedAt,
+    dateModified: laterDate(post.publishedAt, post.updatedAt),
     // An unattributed post is credited to the Organization, not a fabricated Person named after the site.
     author: author
-      ? { '@type': 'Person', name: author.name, jobTitle: author.role, ...(author.bio ? { description: author.bio } : {}), url: `${SITE_URL}/about` }
-      : { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: SITE_URL + DEFAULT_OG_IMAGE } },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}` },
-    url: `${SITE_URL}/blog/${post.slug}`,
-    articleSection: category?.label,
+      ? { '@type': 'Person', '@id': personId(author.id), name: author.name, jobTitle: author.role, ...(author.bio ? { description: author.bio } : {}), url: `${SITE_URL}/about` }
+      : { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+    ...(category ? { articleSection: category.label } : {}),
     keywords: post.tags.join(', '),
     wordCount: estimateWordCount(post.content),
-    inLanguage: 'en',
+    inLanguage: 'en-IN',
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '[data-speakable]'] },
   };
 }
 
+/** A listing page (the blog index or a category): the page plus the ordered list of posts on it. */
+export function collectionPageSchema(
+  page: { path: string; name: string; description: string },
+  posts: { title: string; slug: string }[],
+) {
+  const url = SITE_URL + page.path;
+  return {
+    ...webPageSchema({ ...page, type: 'CollectionPage', hasBreadcrumb: true }),
+    mainEntity: {
+      '@type': 'ItemList',
+      '@id': `${url}#list`,
+      numberOfItems: posts.length,
+      itemListElement: posts.map((p, i) => ({
+        '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE_URL}/blog/${p.slug}`,
+      })),
+    },
+  };
+}
+
 export function howToSchema(post: BlogPost) {
-  return howToFromSteps(post.title, post.excerpt, post.howToSteps ?? []);
+  return howToFromSteps(post.howToName ?? post.title, post.excerpt, post.howToSteps ?? []);
 }

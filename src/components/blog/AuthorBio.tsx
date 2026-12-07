@@ -12,12 +12,12 @@ export function AuthorBio({ person }: { person: Person }) {
         {initials}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-xs uppercase tracking-wide text-white/40">Written by</p>
+        <p className="text-xs uppercase tracking-wide text-white/60">Written by</p>
         <p className="mt-0.5 font-heading text-lg text-white">{person.name}</p>
         <p className="text-sm text-gold-soft">{person.role}</p>
         {person.nameNote && <p className="mt-1 text-sm text-white/55">{person.nameNote}</p>}
         {person.bio && <p className="mt-2 text-sm leading-relaxed text-white/60">{person.bio}</p>}
-        <Link to={`/blog?author=${person.id}`} className="mt-3 inline-block text-sm text-brand-cyan-soft hover:underline">
+        <Link to="/about" className="mt-3 inline-block text-sm text-brand-cyan-soft hover:underline">
           More articles by {person.name} →
         </Link>
       </div>

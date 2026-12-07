@@ -13,6 +13,8 @@ export type BlogContentBlock =
   | { type: 'callout'; tone: 'info' | 'tip' | 'warning'; title?: string; text: string }
   | { type: 'cta-tool'; toolSlug: string; label?: string }
   | { type: 'internal-link'; postSlug: string; label?: string }
+  /** A card to a fixed reference page of the site (numerology or calendar), which is not a blog post or a tool. */
+  | { type: 'internal-page'; path: string; label: string; description: string }
   | { type: 'diagram'; id: 'loshu-grid' | 'nakshatra-wheel' | 'chakra-column'; caption?: string }
   | { type: 'divider' };
 
@@ -47,4 +49,20 @@ export interface BlogPost {
   /** A single coherent step-by-step procedure this post teaches — feeds howToSchema(). Populate for
    *  exactly one canonical procedure per post; schema.org HowTo models one sequence, not parallel alternatives. */
   howToSteps?: { name: string; text: string }[];
+  /** Name of the HowTo when it differs from the post title (e.g. a post whose steps cover one technique of several). */
+  howToName?: string;
 }
+
+/**
+ * What a list shows of a post: its card, its line under "Related articles", a link card inside
+ * another article. It carries none of the article's text, so a page that only lists posts does not
+ * download a single article. Made from the post by toMeta() (src/lib/blogMeta.ts).
+ */
+export type BlogPostMeta = Pick<BlogPost,
+  'id' | 'slug' | 'title' | 'excerpt' | 'category' | 'tags' | 'authorId' | 'publishedAt' | 'heroImage' | 'isFeatured' | 'isPinned'
+> & {
+  /** Always set here: counted from the article's text when the post does not state it. */
+  readingTimeMin: number;
+  /** Slugs of the posts this one links to with a link card in its text; they are not repeated under "Related articles". */
+  linkedSlugs: string[];
+};

@@ -9,6 +9,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Accordion } from '@/components/ui/Accordion';
 import { SparkleUnderline } from '@/components/motion/SparkleUnderline';
 import { BlogPostCard } from '@/components/blog/BlogPostCard';
+import { ReferenceFamilies } from '@/components/ReferenceFamilies';
 import { liveTools } from '@/content/routes';
 import { HOME_CONTENT } from '@/data/homeContent';
 import { useAllBlogPosts } from '@/hooks/useAllBlogPosts';
@@ -47,7 +48,7 @@ const PATHS = [
 export default function Home() {
   const content = HOME_CONTENT;
   useSEO({
-    key: '/', path: '/', title: 'VediCosmic: free Vedic tools and daily sādhana', description: SITE_DESCRIPTION,
+    key: '/', path: '/', title: 'Free Vedic Astrology, Panchang & Numerology · VediCosmic', description: SITE_DESCRIPTION,
     jsonLd: faqPageSchema(content.faqs),
   });
   const tools = liveTools();
@@ -60,11 +61,9 @@ export default function Home() {
       {/* HERO — static HTML and CSS only, so the headline paints without waiting for JavaScript */}
       <section className="relative flex min-h-[92vh] items-center justify-center overflow-hidden">
         {/* one calm glow, fixed in place and sized to fade out well inside the section */}
-        <motion.div
-          className="pointer-events-none absolute left-1/2 top-[38%] -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
+        <div
+          className="pointer-events-none absolute left-1/2 top-[38%] -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px] animate-glow-swell"
           style={{ background: 'radial-gradient(circle, rgba(230,184,74,0.35), rgba(57,183,240,0.08) 60%, transparent 75%)' }}
-          animate={{ opacity: [0.7, 1, 0.7] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
         />
 
         {/* vignette scrim — keeps the headline crisp regardless of what sits behind it */}
@@ -82,10 +81,10 @@ export default function Home() {
           </div>
         </div>
 
-        <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40"
-          animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }}>
-          <ChevronDown className="h-6 w-6" />
-        </motion.div>
+        {/* The arrow moves inside its centred box, so the movement never undoes the centring. */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40">
+          <ChevronDown className="h-6 w-6 animate-nudge-down" />
+        </div>
       </section>
 
       {/* PILLARS */}
@@ -144,7 +143,7 @@ export default function Home() {
           {STEPS.map((s) => (
             <motion.div key={s.n} variants={fadeUp}>
               <Card className="h-full p-7">
-                <span className="font-display text-5xl text-gold-soft/30">{s.n}</span>
+                <span className="font-display text-5xl text-gold-soft/60">{s.n}</span>
                 <h3 className="mt-3 font-heading text-h4 text-white">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/55">{s.text}</p>
               </Card>
@@ -176,6 +175,13 @@ export default function Home() {
             </motion.div>
           ))}
         </motion.div>
+      </section>
+
+      {/* REFERENCE PAGES: nothing to enter, the tables behind the tools */}
+      <section className="container-vc py-16 sm:py-24">
+        <SectionHeading eyebrow="Look it up" title="Number meanings and 2027 dates"
+          subtitle="Pages to read with nothing to enter: what each number is read as, and the year’s vrat dates." />
+        <ReferenceFamilies className="mt-12" />
       </section>
 
       {/* FROM THE BLOG */}
@@ -212,7 +218,7 @@ export default function Home() {
           <p lang="sa" className="font-sacred text-4xl leading-snug text-gold-pale sm:text-5xl">योगः कर्मसु कौशलम्</p>
           <SparkleUnderline className="mt-6" width={110} />
           <p className="mx-auto mt-6 max-w-xl font-heading text-h4 text-white">"Yoga is skill in action."</p>
-          <p className="mt-2 text-sm text-white/45">— Bhagavad Gita 2.50</p>
+          <p className="mt-2 text-sm text-white/60">— Bhagavad Gita 2.50</p>
         </motion.div>
       </section>
 

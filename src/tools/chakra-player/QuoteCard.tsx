@@ -10,7 +10,7 @@ export function QuoteCard() {
       <span aria-hidden className="pointer-events-none absolute -right-3 -top-5 text-6xl text-white/[0.04]">✦</span>
       <blockquote className="relative border-l-4 border-gold-soft/40 pl-4 italic text-white/70">
         <p className="text-sm leading-relaxed">&ldquo;{quote.text}&rdquo;</p>
-        {quote.attribution && <footer className="mt-2 text-xs not-italic text-white/40">— {quote.attribution}</footer>}
+        {quote.attribution && <footer className="mt-2 text-xs not-italic text-white/60">— {quote.attribution}</footer>}
       </blockquote>
     </div>
   );

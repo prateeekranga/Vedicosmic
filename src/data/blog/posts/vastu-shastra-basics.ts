@@ -24,7 +24,7 @@ export default {
     { type: 'heading', level: 2, text: 'What Is Vastu Shastra?' },
     {
       type: 'paragraph',
-      text: 'The word **Vastu** comes from the Sanskrit root for "dwelling," and **Shastra** means "science" or "systematic teaching." Together, Vastu Shastra refers to the ancient body of texts and design principles concerned with orienting and organizing built space in harmony with the natural forces believed to move through it — chiefly the cardinal directions and the **Panchabhoota**, the five elements: earth (Prithvi), water (Jal), fire (Agni), air (Vayu), and ether or space (Akasha). Unlike modern architecture, which optimizes primarily for structural efficiency, light, and cost, Vastu treats a building as something to be aligned with — a structure that sits inside a larger directional grid, where each zone of the compass is thought to hold a different kind of energetic quality. A home designed with this lens tries to place each room where its function and the traditional character of that direction are said to reinforce each other.',
+      text: 'The word **Vastu** comes from the Sanskrit root for "dwelling," and **Shastra** means "science" or "systematic teaching." Together, Vastu Shastra refers to the ancient body of texts and design principles concerned with orienting and organising built space in harmony with the natural forces believed to move through it — chiefly the cardinal directions and the **Panchabhoota**, the five elements: earth (Prithvi), water (Jal), fire (Agni), air (Vayu), and ether or space (Akasha). Unlike modern architecture, which optimizes primarily for structural efficiency, light, and cost, Vastu treats a building as something to be aligned with — a structure that sits inside a larger directional grid, where each zone of the compass is thought to hold a different kind of energetic quality. A home designed with this lens tries to place each room where its function and the traditional character of that direction are said to reinforce each other.',
     },
     { type: 'heading', level: 2, text: 'The Eight Directions and Their Elements' },
     {
@@ -36,20 +36,20 @@ export default {
       style: 'bullet',
       items: [
         '**Northeast (Ishanya)** — linked to water and spiritual energy; considered the most sacred zone of a home, traditionally reserved for worship and quiet reflection.',
-        '**East (Purva)** — associated with the rising Sun and new beginnings; favored for main living areas and spaces that welcome the first light of day.',
+        '**East (Purva)** — associated with the rising Sun and new beginnings; favoured for main living areas and spaces that welcome the first light of day.',
         '**Southeast (Agneya)** — governed by Agni, the fire element; the traditional placement for the kitchen and anything involving heat or transformation.',
         '**South (Dakshin)** — linked to strength and stability, traditionally guided by ancestral and protective energy.',
         '**Southwest (Nairutya)** — governed by the earth element, associated with weight, grounding, and stability; the classical placement for the master bedroom.',
         '**West (Paschim)** — connected to gains and material stability, often suited to dining areas and children\'s rooms.',
         '**Northwest (Vayavya)** — governed by Vayu, the air element, associated with movement and transience; a traditional fit for guest rooms and storage.',
-        '**North (Uttar)** — linked to wealth and flow, often favored for the main entrance or the direction one faces when handling finances.',
+        '**North (Uttar)** — linked to wealth and flow, often favoured for the main entrance or the direction one faces when handling finances.',
       ],
     },
     {
       type: 'callout',
       tone: 'info',
       title: 'Ether, the fifth element',
-      text: 'Akasha, or ether/space, is not tied to a single direction the way the other four elements are. Instead it is treated as the open, unobstructed quality of the interior — the reason Vastu also cares about keeping the center of a home (the Brahmasthan) relatively open rather than crowded with heavy structures.',
+      text: 'Akasha, or ether/space, is not tied to a single direction the way the other four elements are. Instead it is treated as the open, unobstructed quality of the interior — the reason Vastu also cares about keeping the centre of a home (the Brahmasthan) relatively open rather than crowded with heavy structures.',
     },
     {
       type: 'cta-tool',
@@ -69,14 +69,15 @@ export default {
         '**Master bedroom** — Southwest (Nairutya), the earth zone, valued for grounding, stability, and restful sleep.',
         '**Pooja / prayer room** — Northeast (Ishanya), the water and spiritual-energy zone, treated as the most sacred and serene corner of the home.',
         '**Main entrance** — North or East, both associated with the free inflow of light, wealth, and positive movement into the home.',
-        '**Study or home office** — Northeast or East, favoring the clarity and freshness associated with the rising Sun and open water energy.',
+        '**Study or home office** — Northeast or East, favouring the clarity and freshness associated with the rising Sun and open water energy.',
         '**Guest room** — Northwest (Vayavya), the air zone, fitting for a space meant for temporary stays and movement.',
       ],
     },
     {
       type: 'paragraph',
-      text: 'It helps to see the logic rather than just memorize the placements. A kitchen in the Southeast puts fire-related activity where the fire element is said to be strongest. A pooja room in the Northeast borrows the calm, water-linked energy of that zone for quiet reflection. A master bedroom in the Southwest draws on the heaviest, most grounded element — earth — for a room meant for rest and stability. Even where a placement cannot be followed exactly, understanding the underlying reasoning is often more useful than treating any single rule as absolute.',
+      text: 'It helps to see the logic rather than just memorise the placements. A kitchen in the Southeast puts fire-related activity where the fire element is said to be strongest. A pooja room in the Northeast borrows the calm, water-linked energy of that zone for quiet reflection. A master bedroom in the Southwest draws on the heaviest, most grounded element — earth — for a room meant for rest and stability. Even where a placement cannot be followed exactly, understanding the underlying reasoning is often more useful than treating any single rule as absolute.',
     },
+    { type: 'internal-page', path: '/numerology/kua-number', label: 'Find your Kua number and its directions', description: 'Work out your Kua number and see the directions traditionally linked with it.' },
     {
       type: 'quote',
       text: 'Vastu does not ask you to fight your floor plan — it asks you to notice which corner of it is already doing quiet work, and build with that in mind.',
@@ -100,6 +101,8 @@ export default {
     {
       type: 'divider',
     },
+    { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: "Choosing a day for a housewarming: Panchang and muhurta" },
+    { type: 'internal-link', postSlug: 'seven-chakras-beginners-guide', label: "The same five elements in the body: the 7 chakras explained" },
   ],
   relatedToolSlugs: ['vastu'],
   faqs: [

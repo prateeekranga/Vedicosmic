@@ -8,7 +8,7 @@ import path from 'node:path';
 const DIST = path.resolve('dist');
 const SITE = 'https://vedicosmic.com';
 // Real routes that are deliberately not pre-rendered (noindex or client-only).
-const CLIENT_ONLY = new Set(['/tools/kundali-matching']);
+const CLIENT_ONLY = new Set([]);
 
 const htmlFiles = [];
 (function walk(dir) {

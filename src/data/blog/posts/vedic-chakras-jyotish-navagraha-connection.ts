@@ -22,7 +22,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Two of the most detailed maps in Indian tradition — the chakra system and Jyotish, or Vedic astrology — developed along different paths and for different purposes. The chakra system describes a vertical column of energy centers running through the body; Jyotish maps the sky at the moment of birth onto twelve houses and nine planetary forces, the Navagraha. They aren't the same system, and no single classical text lays out a fixed, universally agreed correspondence between the two. And yet, walk into enough advanced yoga or Jyotish circles and you will hear practitioners speak about chakras and grahas (planets) in the very same breath — pairing a weak Mars in a birth chart with a blocked Root chakra, or a strong Jupiter with an open Third Eye. This guide lays out where that connection comes from, how it is commonly drawn today, and where the boundary between tradition and modern synthesis actually sits.",
+        "Two of the most detailed maps in Indian tradition — the chakra system and Jyotish, or Vedic astrology — developed along different paths and for different purposes. The chakra system describes a vertical column of energy centres running through the body; Jyotish maps the sky at the moment of birth onto twelve houses and nine planetary forces, the Navagraha. They aren't the same system, and no single classical text lays out a fixed, universally agreed correspondence between the two. And yet, walk into enough advanced yoga or Jyotish circles and you will hear practitioners speak about chakras and grahas (planets) in the very same breath — pairing a weak Mars in a birth chart with a blocked Root chakra, or a strong Jupiter with an open Third Eye. This guide lays out where that connection comes from, how it is commonly drawn today, and where the boundary between tradition and modern synthesis actually sits.",
     },
     {
       type: 'image',
@@ -34,7 +34,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Both systems emerge from the same broad Vedic and tantric intellectual world, even though they were formalised through different texts and lineages. Jyotish, rooted in classical astronomical treatises, is fundamentally about timing — reading the sky at birth to understand the unfolding of a life through the nine grahas and their periods (Dashas). The chakra system, developed within Hatha Yoga and tantric literature, is fundamentally about the vertical structure of the subtle body — how life-force (prana) organizes itself from the base of the spine to the crown of the head. What unites them is a shared premise: that a person's inner life can be mapped onto a structured, symbolic system, whether that system is arranged as a sky chart or as a column of energy centers.",
+        "Both systems emerge from the same broad Vedic and tantric intellectual world, even though they were formalised through different texts and lineages. Jyotish, rooted in classical astronomical treatises, is fundamentally about timing — reading the sky at birth to understand the unfolding of a life through the nine grahas and their periods (Dashas). The chakra system, developed within Hatha Yoga and tantric literature, is fundamentally about the vertical structure of the subtle body — how life-force (prana) organises itself from the base of the spine to the crown of the head. What unites them is a shared premise: that a person's inner life can be mapped onto a structured, symbolic system, whether that system is arranged as a sky chart or as a column of energy centres.",
     },
     {
       type: 'internal-link',
@@ -82,12 +82,12 @@ export default {
     {
       type: 'paragraph',
       text:
-        "This is also where the two systems' practices can be combined directly. A person working through a difficult planetary period (a Mars Dasha, for example) might pair a traditional Navagraha remedy — a mantra, a specific color, a simple ritual — with a Root-chakra-focused yoga or breathing practice, on the reasoning that if the same underlying pattern is showing up in both the sky-chart reading and the body-based reading, addressing it from both directions at once may support movement through it more fully.",
+        "This is also where the two systems' practices can be combined directly. A person working through a difficult planetary period (a Mars Dasha, for example) might pair a traditional Navagraha remedy — a mantra, a specific colour, a simple ritual — with a Root-chakra-focused yoga or breathing practice, on the reasoning that if the same underlying pattern is showing up in both the sky-chart reading and the body-based reading, addressing it from both directions at once may support movement through it more fully.",
     },
     {
       type: 'internal-link',
       postSlug: 'all-7-chakras-functions-blockages-healing',
-      label: 'See a healing practice for each of the 7 chakras individually',
+      label: 'See a traditional practice for each of the 7 chakras individually',
     },
     { type: 'cta-tool', toolSlug: 'chakra-assessment', label: 'Take the Free Chakra Assessment' },
     { type: 'heading', level: 2, text: 'Where the Boundary Between Tradition and Synthesis Sits' },

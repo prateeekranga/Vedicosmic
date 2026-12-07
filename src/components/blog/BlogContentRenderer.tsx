@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { Info, Lightbulb, TriangleAlert, ArrowRight } from 'lucide-react';
 import { getTool } from '@/content/routes';
-import { getBlogPost } from '@/data/blog';
+import { getBlogPostMeta } from '@/data/blog/meta';
 import { headingSlugs } from '@/lib/blogUtils';
 import { LoshuGridEmblem } from '@/components/blog/emblems/LoshuGridEmblem';
 import { NakshatraWheelEmblem } from '@/components/blog/emblems/NakshatraWheelEmblem';
@@ -33,7 +33,7 @@ const CALLOUT_STYLE: Record<'info' | 'tip' | 'warning', { box: string; Icon: typ
   warning: { box: 'border-warning/30 bg-warning/8 text-warning', Icon: TriangleAlert },
 };
 
-/** Shared wrapper for cta-tool/internal-link — both block types render this same layout. */
+/** Shared wrapper for cta-tool/internal-link/internal-page — these block types render this same layout. */
 function InlineCta({
   to, icon, eyebrow, title, subtitle, ctaLabel,
 }: { to: string; icon?: ReactNode; eyebrow?: string; title: string; subtitle: string; ctaLabel: string }) {
@@ -85,8 +85,8 @@ function Block({ block, headingId }: { block: BlogContentBlock; headingId: strin
     case 'image':
       return (
         <figure>
-          <img src={block.src} alt={block.alt} loading="lazy" className="w-full rounded-2xl border border-white/10" />
-          {block.caption && <figcaption className="mt-2 text-center text-xs text-white/40">{block.caption}</figcaption>}
+          <img src={block.src} alt={block.alt} width={1200} height={675} loading="lazy" decoding="async" className="h-auto w-full rounded-2xl border border-white/10" />
+          {block.caption && <figcaption className="mt-2 text-center text-xs text-white/60">{block.caption}</figcaption>}
         </figure>
       );
 
@@ -94,7 +94,7 @@ function Block({ block, headingId }: { block: BlogContentBlock; headingId: strin
       return (
         <blockquote className="border-l-4 border-gold-soft/40 pl-5 italic text-white/70">
           <p>{renderInlineBold(block.text)}</p>
-          {block.attribution && <footer className="mt-2 text-sm not-italic text-white/40">— {block.attribution}</footer>}
+          {block.attribution && <footer className="mt-2 text-sm not-italic text-white/60">— {block.attribution}</footer>}
         </blockquote>
       );
 
@@ -124,7 +124,8 @@ function Block({ block, headingId }: { block: BlogContentBlock; headingId: strin
     }
 
     case 'internal-link': {
-      const linked = getBlogPost(block.postSlug);
+      // The card shows the other post's title and summary: its list record, not the article.
+      const linked = getBlogPostMeta(block.postSlug);
       if (!linked) {
         if (import.meta.env.DEV) console.warn(`BlogContentRenderer: unknown postSlug "${block.postSlug}"`);
         return null;
@@ -135,12 +136,18 @@ function Block({ block, headingId }: { block: BlogContentBlock; headingId: strin
       );
     }
 
+    case 'internal-page':
+      return (
+        <InlineCta to={block.path} eyebrow="Reference page"
+          title={block.label} subtitle={block.description} ctaLabel="Open the page" />
+      );
+
     case 'diagram': {
       const Diagram = DIAGRAM_COMPONENTS[block.id];
       return (
         <figure className="rounded-2xl border border-white/10 bg-cosmic-light/40 p-6">
           <Diagram className="mx-auto h-56 w-56" />
-          {block.caption && <figcaption className="mt-3 text-center text-xs text-white/40">{block.caption}</figcaption>}
+          {block.caption && <figcaption className="mt-3 text-center text-xs text-white/60">{block.caption}</figcaption>}
         </figure>
       );
     }

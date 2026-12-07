@@ -16,7 +16,7 @@ import { DateSelect } from '@/components/ui/DateSelect';
 import { TabPanel, Tabs, type TabItem } from '@/components/ui/Tabs';
 import type { GenderChoice } from '@/components/numerology/BirthFields';
 import { ResultActions } from '@/components/numerology/ResultActions';
-import { PrintReport } from '@/components/numerology/PrintReport';
+import { LazyPrintReport } from '@/components/numerology/LazyPrintReport';
 import { SummaryPanel, type TabId } from '@/components/numerology/loshu/SummaryPanel';
 import { GridPanel } from '@/components/numerology/loshu/GridPanel';
 import { AreasPanel } from '@/components/numerology/loshu/AreasPanel';
@@ -181,8 +181,9 @@ export default function LoshuGridTool() {
                 </div>
                 <div className="sm:col-span-2">
                   <Input id="loshu-mobile" label="Mobile number (optional)" type="tel" inputMode="tel" autoComplete="off" value={mobile}
-                    error={mobileBad ? 'Seven to fifteen digits, please.' : undefined}
-                    aria-describedby="loshu-mobile-help" onChange={(e) => setMobile(e.target.value)} />
+                    className={mobileBad ? 'border-error' : undefined} aria-invalid={mobileBad ? true : undefined}
+                    aria-describedby={mobileBad ? 'loshu-mobile-help loshu-mobile-error' : 'loshu-mobile-help'} onChange={(e) => setMobile(e.target.value)} />
+                  {mobileBad && <p id="loshu-mobile-error" role="alert" className="mt-1 text-xs text-error">Seven to fifteen digits, please.</p>}
                   <p id="loshu-mobile-help" className="mt-1.5 text-xs text-white/55">Checked against your date of birth.</p>
                 </div>
               </div>
@@ -219,7 +220,7 @@ export default function LoshuGridTool() {
             </div>
           </div>
           <div className="mt-3 border-t border-white/10 pt-3 sm:mt-4 sm:pt-4">
-            <ResultActions toolSlug="loshu-grid" link={{ dob: toISODate(result.date), gender: result.gender }} onSave={save} saveLabel="Save" compact />
+            <ResultActions key={`${toISODate(result.date)}|${result.gender}|${extras.name}|${extras.mobile}`} toolSlug="loshu-grid" link={{ dob: toISODate(result.date), gender: result.gender }} onSave={save} saveLabel="Save" compact />
           </div>
         </Card>
       )}
@@ -267,7 +268,7 @@ export default function LoshuGridTool() {
         </div>
       )}
 
-      {printable && <PrintReport report={printable} />}
+      {printable && <LazyPrintReport report={printable} />}
     </div>
   );
 }

@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { YANTRAS, type Yantra } from '@/data/yantras';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-
-const PHI = 1.6180339887;
+import { fibonacciArcs, goldenSpiralPoints, platonicWireframes, sriTriangles } from '@/data/yantraGeometry';
 
 function circlesAround(cx: number, cy: number, r: number, n: number) {
   return Array.from({ length: n }, (_, i) => {
@@ -14,6 +13,7 @@ function circlesAround(cx: number, cy: number, r: number, n: number) {
 }
 
 function YantraArt({ y }: { y: Yantra }) {
+  const reduceMotion = useReducedMotion();   // the slow 80 s turn is JavaScript-driven, so the CSS media rule cannot stop it
   const S = 300, c = S / 2;
   const stroke = '#39B7F0', gold = '#FFD700';
   const draw = {
@@ -24,23 +24,34 @@ function YantraArt({ y }: { y: Yantra }) {
   const spinT = { duration: 80, repeat: Infinity, ease: 'linear' as const };
 
   let body: JSX.Element;
+  let frame: JSX.Element | null = null;
   switch (y.kind) {
     case 'sri': {
-      const ups = [70, 105, 130]; const downs = [60, 95, 120];
+      const tris = sriTriangles(80);
+      const petal = (n: number, r0: number, r1: number) => Array.from({ length: n }, (_, i) => {
+        const a = (i / n) * 2 * Math.PI, half = Math.PI / n * 0.8;
+        const p = (r: number, ang: number) => `${c + r * Math.sin(ang)},${c - r * Math.cos(ang)}`;
+        return `M ${p(r0, a - half)} Q ${p(r1 * 1.04, a - half * 0.6)} ${p(r1, a)} Q ${p(r1 * 1.04, a + half * 0.6)} ${p(r0, a + half)}`;
+      }).join(' ');
       body = (
         <g>
-          {ups.map((r, i) => (
-            <motion.polygon key={'u' + i} variants={draw} transition={{ duration: 1.4, delay: i * 0.2 }}
-              points={`${c},${c - r} ${c - r * 0.87},${c + r * 0.5} ${c + r * 0.87},${c + r * 0.5}`}
-              fill="none" stroke={gold} strokeWidth="1.2" />
+          <motion.path d={petal(16, 100, 118)} fill="none" stroke={stroke} strokeWidth="0.9" opacity="0.8" variants={draw} transition={{ duration: 1.6 }} />
+          <motion.path d={petal(8, 82, 100)} fill="none" stroke={gold} strokeWidth="0.9" opacity="0.9" variants={draw} transition={{ duration: 1.6, delay: 0.2 }} />
+          <motion.circle cx={c} cy={c} r="82" fill="none" stroke={stroke} strokeWidth="1" variants={draw} transition={{ duration: 1.4 }} />
+          <motion.circle cx={c} cy={c} r="120" fill="none" stroke={stroke} strokeWidth="0.8" variants={draw} transition={{ duration: 1.4, delay: 0.2 }} />
+          {tris.map((t, i) => (
+            <motion.polygon key={i} variants={draw} transition={{ duration: 1.4, delay: 0.3 + i * 0.12 }}
+              points={t.points.map((q) => `${c + q.x},${c + q.y}`).join(' ')}
+              fill="none" stroke={t.up ? gold : stroke} strokeWidth="1.2" />
           ))}
-          {downs.map((r, i) => (
-            <motion.polygon key={'d' + i} variants={draw} transition={{ duration: 1.4, delay: 0.3 + i * 0.2 }}
-              points={`${c},${c + r} ${c - r * 0.87},${c - r * 0.5} ${c + r * 0.87},${c - r * 0.5}`}
-              fill="none" stroke={stroke} strokeWidth="1.2" />
-          ))}
-          <motion.circle cx={c} cy={c} r="5" fill={gold} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2.5, repeat: Infinity }} />
+          <motion.circle cx={c} cy={c} r="3" fill={gold} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2.5, repeat: Infinity }} />
         </g>
+      );
+      // the square frame with its four gates stays still while the rest turns
+      const h = 140, g = 12, lo = c - h, hi = c + h;
+      frame = (
+        <motion.path variants={draw} transition={{ duration: 1.6 }} fill="none" stroke={gold} strokeWidth="1.2"
+          d={`M ${lo} ${c - g} V ${lo} H ${c - g} M ${c + g} ${lo} H ${hi} V ${c - g} M ${hi} ${c + g} V ${hi} H ${c + g} M ${c - g} ${hi} H ${lo} V ${c + g}`} />
       );
       break;
     }
@@ -72,42 +83,61 @@ function YantraArt({ y }: { y: Yantra }) {
       );
       break;
     }
-    case 'fibonacci': case 'golden': {
-      const path: string[] = []; const x = c - 40, yy = c - 20, dir = 0; let size = 8;
-      for (let i = 0; i < 9; i++) {
-        const next = size * (y.kind === 'golden' ? PHI : (i < 2 ? 1 : 1.6));
-        path.push(`M ${x} ${yy} a ${size} ${size} 0 0 1 ${dir % 2 === 0 ? size : -size} ${dir % 2 === 0 ? size : size}`);
-        size = next;
-      }
-      // Simpler reliable golden spiral via sampled logarithmic curve:
-      const pts: string[] = [];
-      for (let t = 0; t < 6 * Math.PI; t += 0.1) {
-        const r = 2 * Math.exp(0.1 * t * Math.log(PHI) / (Math.PI / 2));
-        pts.push(`${c + r * Math.cos(t)},${c + r * Math.sin(t)}`);
-      }
+    case 'fibonacci': {
+      // quarter-circle arcs through squares whose sides are 1, 1, 2, 3, 5, 8, 13, 21, 34
+      const arcs = fibonacciArcs(9);
+      const xs = arcs.flatMap((a) => [a.square.x0, a.square.x1]), ys = arcs.flatMap((a) => [a.square.y0, a.square.y1]);
+      const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const sc = 270 / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+      const X = (v: number) => c + (v - mx) * sc, Y = (v: number) => c - (v - my) * sc;
       body = (
         <g>
-          <motion.polyline points={pts.join(' ')} fill="none" stroke={gold} strokeWidth="1.5"
-            variants={draw} transition={{ duration: 2.2 }} />
+          {arcs.map((a, i) => (
+            <rect key={'q' + i} x={X(a.square.x0)} y={Y(a.square.y1)} width={a.side * sc} height={a.side * sc}
+              fill="none" stroke={stroke} strokeWidth="0.5" opacity="0.4" />
+          ))}
+          {arcs.map((a, i) => {
+            const cross = (a.from.x - a.centre.x) * (a.to.y - a.centre.y) - (a.from.y - a.centre.y) * (a.to.x - a.centre.x);
+            return (
+              <motion.path key={'a' + i} fill="none" stroke={gold} strokeWidth="1.5" variants={draw} transition={{ duration: 0.5, delay: i * 0.22 }}
+                d={`M ${X(a.from.x)} ${Y(a.from.y)} A ${a.side * sc} ${a.side * sc} 0 0 ${cross > 0 ? 0 : 1} ${X(a.to.x)} ${Y(a.to.y)}`} />
+            );
+          })}
+        </g>
+      );
+      break;
+    }
+    case 'golden': {
+      // the true logarithmic curve r = a·e^(bθ): the radius grows by φ every quarter turn
+      const pts = goldenSpiralPoints();
+      body = (
+        <g>
           {[3, 5, 8, 13, 21, 34].map((f, i) => (
             <circle key={i} cx={c} cy={c} r={f * 1.6} fill="none" stroke={stroke} strokeWidth="0.4" opacity="0.4" />
           ))}
+          <motion.polyline points={pts.map((q) => `${c + q.x},${c + q.y}`).join(' ')} fill="none" stroke={gold} strokeWidth="1.5"
+            variants={draw} transition={{ duration: 2.2 }} />
         </g>
       );
       break;
     }
     case 'platonic': {
-      const hex = circlesAround(c, c, 90, 6);
+      // the five solids as wireframes in one fixed projection; the figure stays still so the labels stay upright
+      const solids = platonicWireframes(38);
+      const spots = [{ x: 55, y: 78 }, { x: 150, y: 78 }, { x: 245, y: 78 }, { x: 102, y: 205 }, { x: 198, y: 205 }];
       body = (
         <g>
-          <motion.polygon points={hex.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke={gold} strokeWidth="1.2"
-            variants={draw} transition={{ duration: 1.4 }} />
-          {hex.map((p, i) => (
-            <motion.line key={i} x1={c} y1={c} x2={p.x} y2={p.y} stroke={stroke} strokeWidth="0.8"
-              variants={draw} transition={{ duration: 1, delay: i * 0.1 }} />
-          ))}
-          <motion.polygon points={hex.filter((_, i) => i % 2 === 0).map((p) => `${p.x},${p.y}`).join(' ')}
-            fill="none" stroke={stroke} strokeWidth="1" variants={draw} transition={{ duration: 1.4, delay: 0.6 }} />
+          {solids.map((w, i) => {
+            const o = spots[i];
+            const d = w.edges.map(([a, b]) => `M ${o.x + w.vertices[a].x} ${o.y + w.vertices[a].y} L ${o.x + w.vertices[b].x} ${o.y + w.vertices[b].y}`).join(' ');
+            return (
+              <g key={w.name}>
+                <motion.path d={d} fill="none" stroke={i % 2 ? stroke : gold} strokeWidth="1.1" strokeLinejoin="round"
+                  variants={draw} transition={{ duration: 1.2, delay: i * 0.25 }} />
+                <text x={o.x} y={o.y + 56} textAnchor="middle" fontSize="10" fill="#fff" opacity="0.6">{w.name}</text>
+              </g>
+            );
+          })}
         </g>
       );
       break;
@@ -116,7 +146,6 @@ function YantraArt({ y }: { y: Yantra }) {
       body = (
         <g>
           {Array.from({ length: 14 }, (_, i) => {
-            const a = (i / 14) * 2 * Math.PI;
             return (
               <motion.ellipse key={i} cx={c} cy={c} rx="110" ry="40"
                 fill="none" stroke={i % 2 ? gold : stroke} strokeWidth="0.7"
@@ -212,7 +241,8 @@ function YantraArt({ y }: { y: Yantra }) {
   return (
     <motion.svg viewBox={`0 0 ${S} ${S}`} className="mx-auto h-auto w-full max-w-[300px]"
       initial="initial" animate="animate">
-      <motion.g animate={spin} transition={spinT} style={{ transformOrigin: 'center' }}>
+      {frame}
+      <motion.g animate={reduceMotion || y.kind === 'platonic' ? undefined : spin} transition={spinT} style={{ transformOrigin: 'center' }}>
         {body}
       </motion.g>
     </motion.svg>
@@ -237,7 +267,12 @@ export default function YantraTool() {
       </div>
       <div className="grid gap-8 lg:grid-cols-2">
         <Card className="flex items-center justify-center p-6">
-          <YantraArt key={y.id} y={y} />
+          <div className="w-full">
+            <YantraArt key={y.id} y={y} />
+            {y.kind === 'sri' && (
+              <p className="mt-3 text-center text-xs text-white/60">Simplified drawing: nine triangles, but not the traditional proportions.</p>
+            )}
+          </div>
         </Card>
         <motion.div key={y.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-5">
           <div>

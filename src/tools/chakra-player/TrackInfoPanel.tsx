@@ -16,23 +16,23 @@ export function TrackInfoPanel() {
       <p className="eyebrow mb-4">Track Information</p>
       <dl className="space-y-2 text-sm">
         <div className="flex justify-between gap-3">
-          <dt className="text-white/45">Tone</dt>
+          <dt className="text-white/60">Tone</dt>
           <dd className="text-right text-white">{active.name} · {active.sanskrit}</dd>
         </div>
         <div className="flex justify-between gap-3">
-          <dt className="text-white/45">Bija</dt>
+          <dt className="text-white/60">Bija</dt>
           <dd className="text-right" style={{ color: active.color }}>{active.bija}</dd>
         </div>
         <div className="flex justify-between gap-3">
-          <dt className="text-white/45">Frequency</dt>
+          <dt className="text-white/60">Frequency</dt>
           <dd className="text-right font-mono text-white">{active.freq} Hz</dd>
         </div>
         <div className="flex justify-between gap-3">
-          <dt className="text-white/45">Source</dt>
+          <dt className="text-white/60">Source</dt>
           <dd className="text-right text-white">Live Synthesis · Web Audio API</dd>
         </div>
       </dl>
-      <p className="mt-3 text-xs leading-relaxed text-white/40">
+      <p className="mt-3 text-xs leading-relaxed text-white/60">
         Nothing here is a recording — every tone is generated fresh in your browser, so there&apos;s no file, format
         or license to speak of.
       </p>
@@ -40,7 +40,7 @@ export function TrackInfoPanel() {
       {player.recordingSupported && (
         <div className="mt-5 border-t border-white/10 pt-5">
           <p className="text-sm font-medium text-white">Record a clip</p>
-          <p className="mt-1 text-xs text-white/45">Capture up to 10 minutes of the current tone as a downloadable file.</p>
+          <p className="mt-1 text-xs text-white/60">Capture up to 10 minutes of the current tone as a downloadable file.</p>
           <div className="mt-3">
             {!player.isRecording ? (
               <Button variant="outline" size="sm" disabled={!player.isPlaying} onClick={player.startRecording}>

@@ -32,7 +32,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "At the center of the Sri Yantra sits the **bindu** — a single point representing the unmanifest origin point of the whole cosmos in this tradition, the seed before creation unfolds. Radiating from and around that point are **nine interlocking triangles**: four point upward, traditionally read as **Shiva triangles** representing the masculine, consciousness principle, and five point downward, read as **Shakti triangles** representing the feminine, creative-energy principle. Their overlap generates 43 smaller triangles in total, arranged in concentric rings.",
+        "At the centre of the Sri Yantra sits the **bindu** — a single point representing the unmanifest origin point of the whole cosmos in this tradition, the seed before creation unfolds. Radiating from and around that point are **nine interlocking triangles**: four point upward, traditionally read as **Shiva triangles** representing the masculine, consciousness principle, and five point downward, read as **Shakti triangles** representing the feminine, creative-energy principle. Their overlap generates 43 smaller triangles in total, arranged in concentric rings.",
     },
     {
       type: 'list',
@@ -40,7 +40,7 @@ export default {
       items: [
         '**Bindu.** The central point — unity, the unmanifest source, where the whole diagram both begins and dissolves.',
         '**Nine triangles.** Four upward (Shiva) and five downward (Shakti), interlocking to form 43 smaller triangles — read traditionally as the union of consciousness and energy that generates the manifest world.',
-        '**Lotus rings.** Two encircling rings of lotus petals (traditionally eight and sixteen petals) surrounding the triangles, associated with expansion and blossoming outward from the center.',
+        '**Lotus rings.** Two encircling rings of lotus petals (traditionally eight and sixteen petals) surrounding the triangles, associated with expansion and blossoming outward from the centre.',
         '**The outer square (bhupura).** A gated, three-lined square frame with openings on each side, traditionally read as the boundary of sacred space and the threshold between the ordinary world and the diagram\'s inner geometry.',
       ],
     },
@@ -67,14 +67,14 @@ export default {
     {
       type: 'paragraph',
       text:
-        "In practice, a yantra is used the way a candle flame or a single object is used in other meditation traditions: as a **fixed visual anchor** (a technique sometimes called trataka, or steady gazing) that gives a wandering mind somewhere concrete to rest. A practitioner sits before a printed, painted, or engraved yantra — sometimes on paper, sometimes on metal or crystal — and lets the eyes settle on the bindu at the center, letting the surrounding triangles fall into peripheral awareness.",
+        "In practice, a yantra is used the way a candle flame or a single object is used in other meditation traditions: as a **fixed visual anchor** (a technique sometimes called trataka, or steady gazing) that gives a wandering mind somewhere concrete to rest. A practitioner sits before a printed, painted, or engraved yantra — sometimes on paper, sometimes on metal or crystal — and lets the eyes settle on the bindu at the centre, letting the surrounding triangles fall into peripheral awareness.",
     },
     {
       type: 'list',
       style: 'bullet',
       items: [
-        '**Visual focus for meditation.** The eyes (and, with practice, the inner eye during eyes-closed visualization) rest on the central point, using the symmetry of the design to quiet a restless mind.',
-        '**Paired with mantra.** Many traditions associate a specific yantra with a specific mantra or seed sound, repeated silently or aloud while the gaze or visualization holds the geometric form — the sound and the shape are treated as two expressions of the same underlying principle.',
+        '**Visual focus for meditation.** The eyes (and, with practice, the inner eye during eyes-closed visualisation) rest on the central point, using the symmetry of the design to quiet a restless mind.',
+        '**Paired with mantra.** Many traditions associate a specific yantra with a specific mantra or seed sound, repeated silently or aloud while the gaze or visualisation holds the geometric form — the sound and the shape are treated as two expressions of the same underlying principle.',
         '**Ritual worship (puja).** In some traditions, the yantra itself is treated as worthy of ritual offerings — light, incense, flowers — as a physical stand-in for the deity or principle it represents.',
         '**A study object.** Some practitioners and scholars engage with yantras primarily as objects of geometric and philosophical study, tracing their construction rules without necessarily using them in ritual practice at all.',
       ],
@@ -89,7 +89,7 @@ export default {
       text:
         "If any of this feels familiar, it should — a yantra and the chakra system are close cousins. Both describe the subtle, symbolic architecture that Tantric and yogic traditions layer onto ordinary experience: chakras map that architecture onto the body, while yantras give it a fixed external form you can sit with. If you haven't already, our companion guide to the seven chakras",
     },
-    { type: 'internal-link', postSlug: 'seven-chakras-beginners-guide', label: "walks through the body's own energy centers" },
+    { type: 'internal-link', postSlug: 'seven-chakras-beginners-guide', label: "walks through the body's own energy centres" },
     {
       type: 'callout',
       tone: 'warning',
@@ -97,6 +97,8 @@ export default {
       text:
         "Yantras carry centuries of traditional meaning within Tantric and Vedic practice, and many people find real value in sitting with one. But their traditionally described effects — on consciousness, energy, or life circumstances — are a matter of spiritual interpretation and personal practice, not scientifically demonstrated outcomes. Approach them as a contemplative tool worth exploring on their own terms, not as a substitute for medical, psychological or financial guidance.",
     },
+    { type: 'cta-tool', toolSlug: 'tratak', label: "Gaze at a yantra with the free Trataka timer" },
+    { type: 'internal-link', postSlug: 'chakra-visualization-meditation-techniques', label: "Another focus for the inner eye: chakra visualisation" },
   ],
   relatedToolSlugs: ['yantra'],
   faqs: [

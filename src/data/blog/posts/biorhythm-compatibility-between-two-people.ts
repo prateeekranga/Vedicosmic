@@ -93,11 +93,6 @@ export default {
       text: 'The chart doesn\'t know how you feel today. Asking each other still does.',
     },
     { type: 'divider' },
-    {
-      type: 'internal-link',
-      postSlug: 'what-are-biorhythms-explained',
-      label: 'Read the full history and science behind biorhythm theory',
-    },
     { type: 'cta-tool', toolSlug: 'biorhythm', label: 'Try the Free Biorhythm Tool' },
   ],
   relatedToolSlugs: ['biorhythm'],

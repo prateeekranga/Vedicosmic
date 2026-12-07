@@ -24,17 +24,18 @@ export default function PanchangTool() {
   const [place, setPlace] = usePreferredPlace();
   const [params, setParams] = useSearchParams();
   const [now, setNow] = useState(() => Date.now());
-  const [dateStr, setDateStr] = useState(() => validDate(params.get('date')) ?? dateInZone(Date.now(), place.zone));
   const [locNote, setLocNote] = useState('');
 
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 30000); return () => window.clearInterval(id); }, []);
 
   const today = dateInZone(now, place.zone);
+  // The address holds the chosen day; with none, the day is today in the chosen place, so it moves on at midnight
+  // and follows a change of place or a link that drops the date.
+  const dateStr = validDate(params.get('date')) ?? today;
   const isToday = dateStr === today;
 
   /** Shows a date and keeps it in the address, so a particular day can be bookmarked or shared. Today has no parameter. */
   const show = (date: string) => {
-    setDateStr(date);
     setParams(date === today ? {} : { date }, { replace: true });
   };
 

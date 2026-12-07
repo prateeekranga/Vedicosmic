@@ -1,5 +1,5 @@
-import { BLOG_POSTS } from '@/data/blog';
-import type { BlogPost } from '@/types/blog.types';
+import { BLOG_POST_META } from '@/data/blog/meta';
+import type { BlogPostMeta } from '@/types/blog.types';
 import { read, write } from './storage';
 
 /**
@@ -7,6 +7,9 @@ import { read, write } from './storage';
  * same localStorage mechanism as the SEO overrides in `siteContent.ts`. Lets the admin
  * panel hide/show, feature, pin and reorder posts without a backend. Posts
  * themselves stay source-controlled; this only layers visibility/ranking on top.
+ *
+ * Works on each post's list record (src/data/blog/meta.ts), never on the articles: every page
+ * that lists posts reads this file.
  */
 export interface BlogPostOverride { hidden?: boolean; isFeatured?: boolean; isPinned?: boolean; order?: number }
 
@@ -20,7 +23,7 @@ export function setBlogOverride(id: string, patch: BlogPostOverride) {
 }
 export function resetBlogOverrides() { write(K.blog, {}); }
 
-function applyOverride(post: BlogPost, o: BlogPostOverride | undefined): BlogPost {
+function applyOverride(post: BlogPostMeta, o: BlogPostOverride | undefined): BlogPostMeta {
   if (!o) return post;
   return {
     ...post,
@@ -30,14 +33,14 @@ function applyOverride(post: BlogPost, o: BlogPostOverride | undefined): BlogPos
 }
 
 /** Default sort = newest first; an admin `order` override takes precedence once set. */
-export function mergedBlogPosts(): BlogPost[] {
+export function mergedBlogPosts(): BlogPostMeta[] {
   const ov = getBlogOverrides();
-  return [...BLOG_POSTS]
+  return [...BLOG_POST_META]
     .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
     .map((p) => applyOverride(p, ov[p.id]));
 }
 
-export function visibleBlogPosts(): BlogPost[] {
+export function visibleBlogPosts(): BlogPostMeta[] {
   const ov = getBlogOverrides();
   const byDate = mergedBlogPosts();
   return byDate

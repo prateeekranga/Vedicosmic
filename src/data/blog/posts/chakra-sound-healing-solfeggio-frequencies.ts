@@ -22,7 +22,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Search \"chakra healing music\" and you will find no shortage of tracks promising to tune each energy center to its own specific frequency, usually drawn from a set called Solfeggio frequencies. The claims are dramatic — that 396 Hz releases fear, that 528 Hz repairs DNA — and worth examining honestly rather than either dismissing outright or accepting at face value.",
+        "Search \"chakra healing music\" and you will find no shortage of tracks promising to tune each energy centre to its own specific frequency, usually drawn from a set called Solfeggio frequencies. The claims are dramatic — that 396 Hz releases fear, that 528 Hz repairs DNA — and worth examining honestly rather than either dismissing outright or accepting at face value.",
     },
     {
       type: 'image',
@@ -34,7 +34,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "The modern Solfeggio scale is a set of six (sometimes nine) specific tones, most commonly cited as 396, 417, 528, 639, 741 and 852 Hz, each assigned a specific claimed effect — 396 Hz for releasing fear and guilt, 528 Hz for transformation and \"DNA repair,\" and so on. Popular chakra-healing content typically maps each of these tones to one of the seven chakras, giving each energy center its own \"tuning\" frequency to meditate with.",
+        "The modern Solfeggio scale is a set of six (sometimes nine) specific tones, most commonly cited as 396, 417, 528, 639, 741 and 852 Hz, each assigned a specific claimed effect — 396 Hz for releasing fear and guilt, 528 Hz for transformation and \"DNA repair,\" and so on. Popular chakra-healing content typically maps each of these tones to one of the seven chakras, giving each energy centre its own \"tuning\" frequency to meditate with.",
     },
     { type: 'heading', level: 2, text: 'The Disputed History' },
     {
@@ -59,12 +59,12 @@ export default {
     {
       type: 'paragraph',
       text:
-        "This means you can enjoy chakra-labeled sound healing tracks for exactly what they reliably deliver — a calming, focus-supporting soundscape for meditation — without needing to believe the more specific numerological claims for the practice to be worthwhile. Many practitioners treat the chakra-frequency pairing as a helpful organizing structure for a meditation session (this track for grounding, that one for the heart) rather than a literal scientific tuning mechanism.",
+        "This means you can enjoy chakra-labeled sound healing tracks for exactly what they reliably deliver — a calming, focus-supporting soundscape for meditation — without needing to believe the more specific numerological claims for the practice to be worthwhile. Many practitioners treat the chakra-frequency pairing as a helpful organising structure for a meditation session (this track for grounding, that one for the heart) rather than a literal scientific tuning mechanism.",
     },
     {
       type: 'internal-link',
       postSlug: 'chakra-visualization-meditation-techniques',
-      label: 'Pairing sound with visualization? See our guide to chakra visualization techniques',
+      label: 'Pairing sound with visualisation? See our guide to chakra visualisation techniques',
     },
     { type: 'cta-tool', toolSlug: 'mantra-timer', label: 'Pace a Chanting or Sound Practice With the Free Mantra Timer' },
     {
@@ -78,6 +78,8 @@ export default {
       text:
         "Sound healing and Solfeggio-labeled meditation tracks are a traditional and modern wellness practice for relaxation and focus. They are not a scientifically verified medical treatment, do not repair DNA or cure disease, and should never replace professional medical or psychological care.",
     },
+    { type: 'cta-tool', toolSlug: 'chakra-frequency-player', label: "Try the free Chakra Frequency Player" },
+    { type: 'internal-link', postSlug: 'chakra-meditation-guided-script-seven-centers', label: "Use the tones with a guided chakra meditation script" },
   ],
   relatedToolSlugs: ['chakra-frequency-player', 'soundbath', 'mantra-timer'],
   faqs: [
@@ -103,7 +105,7 @@ export default {
       id: 'chakra-sound-healing-faq-4',
       header: 'Which Solfeggio frequency is linked to which chakra?',
       body:
-        "Popular pairings vary by source, but a common version links 396 Hz to the Root, 417 Hz to the Sacral, 528 Hz to the Solar Plexus, 639 Hz to the Heart, 741 Hz to the Throat, and 852 Hz to the Third Eye, with 963 Hz sometimes added for the Crown. Treat these pairings as a modern organizing convention rather than a fixed ancient rule.",
+        "Popular pairings vary by source, but a common version links 396 Hz to the Root, 417 Hz to the Sacral, 528 Hz to the Solar Plexus, 639 Hz to the Heart, 741 Hz to the Throat, and 852 Hz to the Third Eye, with 963 Hz sometimes added for the Crown. Treat these pairings as a modern organising convention rather than a fixed ancient rule.",
     },
     {
       id: 'chakra-sound-healing-faq-5',

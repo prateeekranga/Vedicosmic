@@ -28,6 +28,7 @@ export default {
       text:
         "The Hindu lunar month is divided into two fortnights (**pakshas**): Shukla Paksha, the waxing phase as the Moon grows from new to full, and Krishna Paksha, the waning phase as it shrinks back down. Each fortnight has its own eleventh day, so Ekadashi arrives roughly every fourteen to fifteen days — around twenty-four times a year, occasionally more when the lunar calendar inserts an extra month. Each of the twenty-four (or so) Ekadashis across the year even carries its own name and story in the Puranas, though the underlying practice — a day set apart for reflection, restraint and prayer — stays consistent.",
     },
+    { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: "How the tithi decides each Ekadashi date: Panchang 101" },
     { type: 'heading', level: 2, text: 'The Spiritual Meaning of Ekadashi' },
     {
       type: 'paragraph',
@@ -61,6 +62,7 @@ export default {
       text:
         "Which of these a person follows usually comes down to what their family has always done, what their regional or sampradaya (lineage) tradition specifies, their age, and their physical capacity. It is entirely normal — and traditionally accepted — for two devout households to observe Ekadashi quite differently and both be considered sincere in their practice.",
     },
+    { type: 'internal-page', path: '/calendar/ekadashi-2027', label: 'Every Ekadashi date in 2027', description: 'See each Ekadashi of 2027 with its date, month and fortnight.' },
     { type: 'cta-tool', toolSlug: 'vrat-calendar', label: 'Find Upcoming Ekadashi Dates' },
     {
       type: 'callout',
@@ -91,6 +93,8 @@ export default {
       text:
         "If you're observing Ekadashi for the first time, there's no need to start with the strictest version. Many experienced practitioners suggest beginning with a grain-free or phalahar day, paying attention to how your body responds, and letting your practice deepen gradually and safely over time — with sincerity of intention mattering far more than the severity of the fast.",
     },
+    { type: 'cta-tool', toolSlug: 'panchang', label: "See today's tithi in the panchang" },
+    { type: 'internal-link', postSlug: 'start-daily-spiritual-practice-sadhana', label: "Make the day of restraint part of a steady daily practice" },
   ],
   relatedToolSlugs: ['vrat-calendar', 'puja-aarti'],
   faqs: [

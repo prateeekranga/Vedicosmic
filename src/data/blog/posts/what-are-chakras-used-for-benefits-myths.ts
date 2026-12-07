@@ -29,7 +29,7 @@ export default {
       style: 'bullet',
       items: [
         '**Self-reflection.** Noticing which life theme — security, confidence, expression — feels most alive or most stuck right now.',
-        '**A focus for meditation.** Giving attention a specific point in the body and a specific seed sound or color to settle on.',
+        '**A focus for meditation.** Giving attention a specific point in the body and a specific seed sound or colour to settle on.',
         '**Structuring a wellness routine.** Pairing breathwork, yoga postures or journaling with a particular chakra\'s theme.',
         '**A shared vocabulary.** A common language many practitioners and teachers use to talk about subtle-body practice.',
       ],
@@ -75,6 +75,8 @@ export default {
       text:
         'Chakra work is a traditional, symbolic framework for reflection and wellness — it does not diagnose, treat, cure or prevent any physical or mental health condition. If you are dealing with a real symptom or concern, please see a qualified medical doctor or licensed mental health professional.',
     },
+    { type: 'internal-link', postSlug: 'seven-chakras-beginners-guide', label: "Read the full Root-to-Crown breakdown" },
+    { type: 'internal-link', postSlug: 'chakra-sound-healing-solfeggio-frequencies', label: "Checking the claims about chakra sound healing" },
   ],
   relatedToolSlugs: ['chakra-assessment', 'kundalini', 'crystals'],
   faqs: [

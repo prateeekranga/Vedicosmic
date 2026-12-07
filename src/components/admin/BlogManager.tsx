@@ -20,15 +20,16 @@ import { AdminNoticeBanner } from '@/components/admin/AdminNotice';
 import { StatusFilterPills } from '@/components/admin/StatusFilterPills';
 import { BulkActionBar, type BulkAction } from '@/components/admin/BulkActionBar';
 import { BlogPostEditor, type BlogPostDraftInput } from '@/components/admin/BlogPostEditor';
-import type { BlogPost } from '@/types/blog.types';
+import type { BlogPost, BlogPostMeta } from '@/types/blog.types';
 
-function rankedPosts(posts: BlogPost[], ov: Record<string, BlogPostOverride>) {
+// The static posts table works on each post's list record, as the public lists do (src/lib/blogOverrides.ts).
+function rankedPosts(posts: BlogPostMeta[], ov: Record<string, BlogPostOverride>) {
   return posts
     .map((post, i) => ({ post, order: ov[post.id]?.order ?? i }))
     .sort((a, b) => a.order - b.order);
 }
 
-function moveRow(posts: BlogPost[], id: string, dir: -1 | 1) {
+function moveRow(posts: BlogPostMeta[], id: string, dir: -1 | 1) {
   const ov = getBlogOverrides();
   const ranked = rankedPosts(posts, ov);
   const idx = ranked.findIndex((r) => r.post.id === id);
@@ -43,7 +44,7 @@ function moveRow(posts: BlogPost[], id: string, dir: -1 | 1) {
 type DbPost = BlogPost & { hidden: boolean; sortOrder: number };
 type EditorState = { mode: 'new' } | { mode: 'edit'; post: BlogPost } | null;
 
-function matchesSearch(p: BlogPost, query: string): boolean {
+function matchesSearch(p: Pick<BlogPostMeta, 'title' | 'slug' | 'category' | 'tags'>, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   return [p.title, p.slug, p.category, ...p.tags].join(' ').toLowerCase().includes(q);

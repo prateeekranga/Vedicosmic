@@ -20,7 +20,6 @@ export function Starfield({ density = 1 }: { density?: number }) {
     const ctx = context;
 
     let raf = 0;
-    let isVisible = true;
     let stars: Star[] = [];
     let comets: Comet[] = [];
     let nextComet = 2500 + Math.random() * 4000;
@@ -65,9 +64,6 @@ export function Starfield({ density = 1 }: { density?: number }) {
     }
 
     function draw(now: number) {
-      // Skip rendering when off-screen but keep the loop alive
-      if (!isVisible) { raf = requestAnimationFrame(draw); return; }
-
       const dt = Math.min(40, now - last); last = now;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
@@ -106,20 +102,21 @@ export function Starfield({ density = 1 }: { density?: number }) {
       raf = requestAnimationFrame(draw);
     }
 
-    // Pause rendering when the canvas is scrolled off-screen
-    const observer = new IntersectionObserver(
-      (entries) => { isVisible = entries[0].isIntersecting; },
-      { threshold: 0 }
-    );
-    observer.observe(cv);
+    // The canvas is fixed and fills the screen, so it is always in view; what matters is the tab.
+    // The loop stops while the tab is hidden and starts again, with a fresh clock, when it returns.
+    function onVisibility() {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); }
+    }
 
     resize();
-    raf = requestAnimationFrame(draw);
+    if (!document.hidden) raf = requestAnimationFrame(draw);
     window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
-      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [density, reduced]);
 

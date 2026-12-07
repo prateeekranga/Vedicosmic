@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { HUB_LINKS } from '@/content/hubLinks';
 import { Button } from '@/components/ui/Button';
 import { SriYantra } from '@/components/effects/SriYantra';
 import { useSEO } from '@/hooks/useSEO';
@@ -56,6 +57,26 @@ export default function NotFound() {
         <Button to="/">Return home</Button>
         <Button to="/tools" variant="outline">Explore tools</Button>
       </motion.div>
+      <motion.nav
+        aria-label="Where to go next"
+        initial={enter({ opacity: 0, y: 20 })}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.56 }}
+        className="mt-10 w-full max-w-2xl border-t border-white/8 pt-8"
+      >
+        <p className="text-xs font-semibold uppercase tracking-wider text-gold-soft/80">Or start from here</p>
+        <ul className="mt-4 grid grid-cols-1 gap-2 text-left sm:grid-cols-2">
+          <li><Link to="/tools" className="block rounded-xl border border-white/10 px-4 py-3 text-sm text-white/80 transition-colors hover:border-gold-400/40 hover:text-white">All tools</Link></li>
+          <li><Link to="/blog" className="block rounded-xl border border-white/10 px-4 py-3 text-sm text-white/80 transition-colors hover:border-gold-400/40 hover:text-white">Blog</Link></li>
+          {HUB_LINKS.map((h) => (
+            <li key={h.id}>
+              <Link to={h.path} className="block rounded-xl border border-white/10 px-4 py-3 text-sm text-white/80 transition-colors hover:border-gold-400/40 hover:text-white">
+                {h.label} tools
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </motion.nav>
     </div>
   );
 }

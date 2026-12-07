@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { RotateCcw, Smartphone } from 'lucide-react';
 import {
-  LOSHU_LINES, PURPOSE_WORDS, RELATION_POINTS, analyseMobile, normalizeMobile, pairRelation, parseISODate, relationTone,
+  LOSHU_LINES, PURPOSE_WORDS, RELATION_POINTS, analyseMobile, normalizeMobile, normalizeName, pairRelation, parseISODate, relationTone,
   type CalcStep, type CompatibilityLevel, type Digit, type MobilePair, type MobilePerson, type MobilePurpose,
   type MobileResult, type PairImpact, type PairRelation,
 } from '@/engine/numerology';
@@ -26,7 +26,7 @@ import { BirthFields, type GenderChoice } from '@/components/numerology/BirthFie
 import { HowCalculated, NumerologyMethodLine } from '@/components/numerology/HowCalculated';
 import { LoShuGrid } from '@/components/numerology/LoShuGrid';
 import { ResultActions } from '@/components/numerology/ResultActions';
-import { PrintReport } from '@/components/numerology/PrintReport';
+import { LazyPrintReport } from '@/components/numerology/LazyPrintReport';
 import { LEVEL_COLOUR, ReportCard } from '@/components/numerology/mobile/ReportCard';
 import { CompareNumbers, NumberChecklist, RootsGrid, formatNumber } from '@/components/numerology/mobile/Choosing';
 import { MobileRemedies } from '@/components/numerology/mobile/Remedies';
@@ -113,9 +113,13 @@ export default function MobileNumerologyTool() {
     <div className="space-y-10">
       <Card className="p-6 sm:p-8">
         <div className="grid gap-4 md:grid-cols-2">
-          <Input id="mobile-number" label="Mobile number" type="tel" inputMode="tel" autoComplete="off"
-            placeholder="e.g. 98765 43210" value={number} error={error || undefined}
-            aria-describedby="mobile-help" onChange={(e) => setNumber(e.target.value)} />
+          <div>
+            <Input id="mobile-number" label="Mobile number" type="tel" inputMode="tel" autoComplete="off"
+              placeholder="e.g. 98765 43210" value={number} className={error ? 'border-error' : undefined}
+              aria-invalid={error ? true : undefined} aria-describedby={error ? 'mobile-help mobile-number-error' : 'mobile-help'}
+              onChange={(e) => { setNumber(e.target.value); setError(''); }} />
+            {error && <p id="mobile-number-error" role="alert" className="mt-1 text-xs text-error">{error}</p>}
+          </div>
           <div>
             <Select id="mobile-purpose" label="The phone is for" value={purpose} aria-describedby="mobile-purpose-help"
               onChange={(e) => setPurpose(e.target.value as MobilePurpose)}>
@@ -131,6 +135,9 @@ export default function MobileNumerologyTool() {
           <Input id="mobile-name" label="Your name (optional)" autoComplete="off" value={name}
             aria-describedby="mobile-name-help" onChange={(e) => setName(e.target.value)} />
           <p id="mobile-name-help" className="mt-1.5 text-xs leading-relaxed text-white/55">{NAME_HELP}</p>
+          {name.trim() && normalizeName(name).hasNonLatin && (
+            <p role="alert" className="mt-1.5 text-xs text-warning">Letters from other scripts cannot be counted, so only the English letters are used. Type the name in English letters for its full number.</p>
+          )}
         </div>
         <p id="mobile-help" className="mt-4 text-xs leading-relaxed text-white/55">
           A leading +91 or 0 is left out, since every number in the country shares it. Add your date of birth for the Number score, the compatibility level with your Mulank and Bhagyank, your Lo Shu grid with the number, and help choosing a number. Nothing you type is sent to us.
@@ -431,10 +438,10 @@ export default function MobileNumerologyTool() {
           <section className="space-y-4">
             <HowCalculated steps={steps} />
             <NumerologyMethodLine method="The digits are added down to a root; the compatibility level and the fit of the ending follow the traditional friendships between the planets; pairs follow the two-digit combination chart; the Number score adds four parts, each shown with its arithmetic." />
-            <ResultActions toolSlug="mobile-numerology" onSave={save} />
+            <ResultActions key={`${result.digits.join('')}|${fit?.score.total ?? ''}|${result.nameFit?.root ?? ''}`} toolSlug="mobile-numerology" onSave={save} />
           </section>
 
-          {printable && <PrintReport report={printable} />}
+          {printable && <LazyPrintReport report={printable} />}
         </div>
       )}
     </div>

@@ -38,10 +38,11 @@ export default {
       text:
         "Traditional teachers have long held that a modest practice done daily outweighs an occasional marathon session. A short sitting every morning shapes the mind the way flowing water shapes stone — not through force, but through **repetition** over time. An occasional two-hour meditation, however sincere, doesn't build the same steady groove; the mind simply reverts once the session ends, because nothing about the surrounding day has actually changed.",
     },
+    { type: 'internal-link', postSlug: 'urdhvaretas-brahmacharya-yogic-view', label: 'Brahmacharya, the yogic discipline behind sustained practice' },
     {
       type: 'paragraph',
       text:
-        "This lines up with what's generally understood about how habits form in the first place: a behavior tends to become automatic through **frequent repetition in a stable, predictable context**, not through sheer duration or intensity of effort. Five minutes every single day teaches your mind and body that this is simply something you do — the way brushing your teeth is something you do — while fifty minutes once a week keeps the practice feeling like a special event you have to talk yourself into each time. If the goal is a Sadhana that's still part of your life a year from now, showing up daily in a small way will take you further than showing up occasionally in a big one.",
+        "This lines up with what's generally understood about how habits form in the first place: a behaviour tends to become automatic through **frequent repetition in a stable, predictable context**, not through sheer duration or intensity of effort. Five minutes every single day teaches your mind and body that this is simply something you do — the way brushing your teeth is something you do — while fifty minutes once a week keeps the practice feeling like a special event you have to talk yourself into each time. If the goal is a Sadhana that's still part of your life a year from now, showing up daily in a small way will take you further than showing up occasionally in a big one.",
     },
     { type: 'heading', level: 2, text: '5 Ways to Make Your Sadhana Actually Stick' },
     {
@@ -60,6 +61,7 @@ export default {
         "**Treat a missed day as information, not a verdict.** Life will interrupt you — travel, illness, a hard week at work. When it happens, simply resume the next day, without penalty sessions or self-criticism. A Sadhana that survives real life is one you're allowed to return to gently, again and again.",
       ],
     },
+    { type: 'internal-link', postSlug: 'best-time-to-meditate-morning-vs-evening', label: "Choosing a time: morning or evening" },
     { type: 'cta-tool', toolSlug: 'sadhana', label: 'Track Your Sadhana Streak' },
     {
       type: 'callout',
@@ -74,10 +76,12 @@ export default {
       text:
         "A Sadhana can take many forms, and there's no single \"correct\" one. Some people sit in silent meditation. Others repeat a mantra, practice a few rounds of pranayama, read a few lines of a text they find meaningful, or simply light a lamp and sit quietly with their breath for a few minutes. What matters far more than which practice you choose is that you **choose one simple form and repeat it**, rather than reinventing your practice every day. Simplicity, repeated, is what builds depth over time.",
     },
+    { type: 'internal-link', postSlug: 'daily-card-contemplation-ritual', label: 'A five-minute option: draw one card and write a few lines' },
+    { type: 'internal-link', postSlug: 'pranayama-for-beginners', label: "A five-minute place to start: pranayama for beginners" },
     {
       type: 'cta-tool',
       toolSlug: 'mantra-timer',
-      label: 'Count your japa mala — try the free counter',
+      label: 'Count your japa mala with the free counter',
     },
     { type: 'heading', level: 2, text: 'When You Miss a Day (And You Will)' },
     {

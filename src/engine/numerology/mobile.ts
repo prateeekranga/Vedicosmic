@@ -79,6 +79,9 @@ export function normalizeMobile(raw: string): NormalizedMobile {
   let text = raw.replace(/\D/g, '');
   let strippedPrefix: string | null = null;
   if (text.length === 12 && text.startsWith('91')) { text = text.slice(2); strippedPrefix = '+91'; }
+  // "0091 …" (international dialling prefix) and "+91 (0) …" (country code with the trunk zero kept).
+  else if (text.length === 14 && text.startsWith('0091')) { text = text.slice(4); strippedPrefix = '+91'; }
+  else if (text.length === 13 && text.startsWith('910')) { text = text.slice(3); strippedPrefix = '+91'; }
   else if (text.length === 11 && text.startsWith('0')) { text = text.slice(1); strippedPrefix = '0'; }
   const digits = text.split('').map(Number);
   return { digits, strippedPrefix, valid: digits.length >= 7 && digits.length <= 15 && digits.some((d) => d > 0) };

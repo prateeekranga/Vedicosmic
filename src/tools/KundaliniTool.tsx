@@ -6,6 +6,8 @@ import { Card } from '@/components/ui/Card';
 import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useSound } from '@/contexts/SoundContext';
+import { Ambient } from '@/lib/ambient';
+import { useWakeLock } from '@/hooks/useWakeLock';
 import KundaliniBreathGuide from '@/tools/KundaliniBreathGuide';
 import { RealisticSerpent, NadiChannels, CrownRays } from '@/components/effects/RealisticSerpent';
 
@@ -84,11 +86,15 @@ function glideTone(e: Eng, freq: number) {
   e.toneGain.gain.linearRampToValueAtTime(Math.min(0.2, base + 0.07), t + 0.5);
   e.toneGain.gain.linearRampToValueAtTime(base, t + 2.2);
 }
-function stopEngine(e: Eng | null) {
+/** Fades the drone over `secs` seconds, then stops it and closes the audio context. */
+function stopEngine(e: Eng | null, secs = 1.2) {
   if (!e) return;
   try {
-    e.master.gain.linearRampToValueAtTime(0, e.ctx.currentTime + 1.2);
-    window.setTimeout(() => { e.nodes.forEach((o) => { try { o.stop(); } catch { /* */ } }); void e.ctx.close(); }, 1400);
+    const t = e.ctx.currentTime;
+    e.master.gain.cancelScheduledValues(t);
+    e.master.gain.setValueAtTime(e.master.gain.value, t);
+    e.master.gain.linearRampToValueAtTime(0, t + secs);
+    window.setTimeout(() => { e.nodes.forEach((o) => { try { o.stop(); } catch { /* */ } }); void e.ctx.close(); }, secs * 1000 + 200);
   } catch { /* */ }
 }
 function crownBell(e: Eng | null) {
@@ -99,7 +105,7 @@ function crownBell(e: Eng | null) {
     const g = e.ctx.createGain();
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(i ? 0.05 : 0.14, t + 0.05);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
-    o.connect(g); g.connect(e.master); o.start(t); o.stop(t + 4.8);
+    o.connect(g); g.connect(e.ctx.destination); o.start(t); o.stop(t + 4.8);   // straight to the output, so the drone can fade under it
   });
 }
 
@@ -125,9 +131,13 @@ export default function KundaliniTool() {
 
   const engRef = useRef<Eng | null>(null);
   const hideTimer = useRef<number | null>(null);
+  const startedAt = useRef(0);
+  const activeRef = useRef(0);
+  const cueTimer = useRef<number | null>(null);
   const { recordPracticeSession } = useDeviceStore();
   const { notify } = useToast();
   const { beginTratak, endTratak, speak, stopSpeak } = useSound();
+  useWakeLock(phase === 'journey');
 
   const say = useCallback((c: Chakra) => {
     if (!voiceOn) return;
@@ -140,47 +150,56 @@ export default function KundaliniTool() {
   const start = () => {
     beginTratak(false);              // duck the site music
     engRef.current = startEngine(music, CHAKRAS[0].freq);
+    startedAt.current = Date.now(); activeRef.current = 0;
     setElapsed(0); setPhase('journey');
     document.documentElement.requestFullscreen?.().catch(() => {});
-    if (voiceOn) window.setTimeout(() => say(CHAKRAS[0]), 900);
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
+    if (voiceOn) cueTimer.current = window.setTimeout(() => say(CHAKRAS[0]), 900);
   };
   const exitFs = () => { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); };
   const finish = useCallback(() => {
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
     stopEngine(engRef.current); engRef.current = null;
     endTratak(); stopSpeak(); exitFs(); setPhase('setup');
   }, [endTratak, stopSpeak]);
 
-  useEffect(() => () => { stopEngine(engRef.current); endTratak(); stopSpeak(); }, [endTratak, stopSpeak]);
+  // leaving the page mid-journey: silence the drone and voice, drop the timers and give the screen back
+  useEffect(() => () => {
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
+    stopEngine(engRef.current); endTratak(); stopSpeak();
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  }, [endTratak, stopSpeak]);
 
   // keep the site music out of the way on this page (video + journey have their own sound)
   useEffect(() => { beginTratak(false); return () => endTratak(); }, [beginTratak, endTratak]);
 
-  // journey clock
+  // journey clock: elapsed time is read from the clock, never counted in ticks, so a throttled tab catches up
   useEffect(() => {
     if (phase !== 'journey') return;
     const id = window.setInterval(() => {
-      setElapsed((e) => {
-        const next = e + 1;
-        if (next >= total) {
-          window.clearInterval(id);
-          crownBell(engRef.current);
-          if (voiceOn) window.setTimeout(() => speak(
-            voiceLang === 'hi'
-              ? 'सहस्रार। हज़ार पंखुड़ियों वाला कमल खिल गया है। इस प्रकाश में विश्राम कीजिए।'
-              : 'Sahasrara. The thousand-petalled lotus has opened. Rest in this light.',
-            voiceLang), 600);
-          setPhase('done');
-          recordPracticeSession(Math.round(total / 60));
-          return total;
-        }
-        if (next % per === 0) {
-          const idx = Math.min(CHAKRAS.length - 1, Math.floor(next / per));
-          if (engRef.current) glideTone(engRef.current, CHAKRAS[idx].freq);
-          say(CHAKRAS[idx]);
-        }
-        return next;
-      });
-    }, 1000);
+      const el = Math.floor((Date.now() - startedAt.current) / 1000);
+      if (el >= total) {
+        window.clearInterval(id);
+        crownBell(engRef.current);
+        stopEngine(engRef.current, 5); engRef.current = null;   // the drone fades out under the bell
+        if (voiceOn) cueTimer.current = window.setTimeout(() => speak(
+          voiceLang === 'hi'
+            ? 'सहस्रार। हज़ार पंखुड़ियों वाला कमल खिल गया है। इस प्रकाश में विश्राम कीजिए।'
+            : 'Sahasrara. The thousand-petalled lotus has opened. Rest in this light.',
+          voiceLang), 600);
+        setElapsed(total);
+        setPhase('done');
+        recordPracticeSession(Math.round(total / 60));
+        return;
+      }
+      setElapsed(el);
+      const idx = Math.min(CHAKRAS.length - 1, Math.floor(el / per));
+      if (idx !== activeRef.current) {
+        activeRef.current = idx;
+        if (engRef.current) glideTone(engRef.current, CHAKRAS[idx].freq);
+        say(CHAKRAS[idx]);
+      }
+    }, 250);
     return () => window.clearInterval(id);
   }, [phase, per, total, recordPracticeSession, say, speak, voiceOn, voiceLang]);
 
@@ -193,8 +212,12 @@ export default function KundaliniTool() {
       if (hideTimer.current) window.clearTimeout(hideTimer.current);
       hideTimer.current = window.setTimeout(() => setShowControls(false), 2800);
     };
-    window.addEventListener('keydown', onKey); window.addEventListener('mousemove', onMove); onMove();
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('mousemove', onMove); };
+    // a touch screen has no mouse: a tap must bring the End button back
+    window.addEventListener('keydown', onKey); window.addEventListener('mousemove', onMove); window.addEventListener('pointerdown', onMove); onMove();
+    return () => {
+      window.removeEventListener('keydown', onKey); window.removeEventListener('mousemove', onMove); window.removeEventListener('pointerdown', onMove);
+      if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    };
   }, [phase, finish]);
 
   /* ── serpent geometry ── */
@@ -242,7 +265,7 @@ export default function KundaliniTool() {
                 />
               </div>
               <div className="p-5">
-                <p className="text-xs text-white/45">
+                <p className="text-xs text-white/60">
                   Sit comfortably with the spine tall, use headphones, and let the guide lead you. Site music pauses on this page
                   so the video plays clean. (Video streams from YouTube, so it needs an internet connection.)
                 </p>
@@ -277,7 +300,7 @@ export default function KundaliniTool() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button onClick={() => setVoiceOn((v) => !v)}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/50'}`}>
+                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/60'}`}>
                 <Mic className="h-4 w-4" /> Mantra voice {voiceOn ? (voiceLang === 'hi' ? '· हिन्दी' : '· English') : 'off'}
               </button>
               {voiceOn && ([{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }] as const).map((l) => (
@@ -301,7 +324,10 @@ export default function KundaliniTool() {
             <Button size="lg" className="mt-8 w-full sm:w-auto" onClick={start}>
               <Play className="mr-2 h-4 w-4" /> Awaken the Serpent · {fmt(total)}
             </Button>
-            <p className="mt-3 text-xs text-white/40">Opens a distraction-free full screen. Press Esc anytime to return.</p>
+            {voiceOn && voiceLang === 'hi' && !Ambient.hasVoice('hi') && (
+              <p className="mt-3 text-xs text-amber-200/70">This device has no Hindi voice installed, so the spoken mantra may stay silent. The words on screen still guide you.</p>
+            )}
+            <p className="mt-3 text-xs text-white/60">Opens a distraction-free full screen. Press Esc anytime to return.</p>
           </Card>
         )}
       </div>
@@ -326,7 +352,7 @@ export default function KundaliniTool() {
             {chakra.bijaDev}
           </p>
           <p className="mt-1 font-heading text-lg text-white/90">{chakra.sa} · {chakra.en}</p>
-          <p className="text-xs tracking-wide text-white/45">{chakra.bija} · {chakra.freq} Hz · {chakra.element}</p>
+          <p className="text-xs tracking-wide text-white/60">{chakra.bija} · {chakra.freq} Hz · {chakra.element}</p>
         </motion.div>
       </AnimatePresence>
 
@@ -365,7 +391,7 @@ export default function KundaliniTool() {
               {/* halo + core */}
               {isActive && (
                 <motion.circle cx="130" cy={y} r="30" fill="none" stroke={ch.color} strokeWidth="1"
-                  animate={{ r: [26, 40], opacity: [0.5, 0] }} transition={{ duration: 2.4, repeat: Infinity }} />
+                  initial={{ r: 26, opacity: 0.5 }} animate={{ r: [26, 40], opacity: [0.5, 0] }} transition={{ duration: 2.4, repeat: Infinity }} />
               )}
               <circle cx="130" cy={y} r="14" fill={lit ? `${ch.color}2e` : 'rgba(255,255,255,0.03)'}
                 stroke={ch.color} strokeWidth={isActive ? 2 : 1} opacity={lit ? 1 : 0.35}
@@ -428,13 +454,15 @@ export default function KundaliniTool() {
                 The serpent has risen through all seven centres to the thousand-petalled crown.
                 Sit quietly for a few breaths and let the energy settle back down the spine like warm light.
               </p>
-              <p className="mt-3 text-xs text-white/40">Session added to your practice streak on this device.</p>
+              <p className="mt-3 text-xs text-white/60">Session added to your practice streak on this device.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button onClick={() => {
                   stopEngine(engRef.current);
                   engRef.current = startEngine(music, CHAKRAS[0].freq);
+                  startedAt.current = Date.now(); activeRef.current = 0;
                   setElapsed(0); setPhase('journey');
-                  if (voiceOn) window.setTimeout(() => say(CHAKRAS[0]), 800);
+                  if (cueTimer.current) window.clearTimeout(cueTimer.current);
+                  if (voiceOn) cueTimer.current = window.setTimeout(() => say(CHAKRAS[0]), 800);
                 }}>
                   <RotateCcw className="mr-2 h-4 w-4" /> Rise again
                 </Button>

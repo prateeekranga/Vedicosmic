@@ -67,6 +67,7 @@ const content: ToolContent = {
     { slug: 'loshu-grid', why: 'Read the grid in full: planes, yogs, repeats and Kua directions.' },
     { slug: 'life-path', why: 'Add personal year, month and day and the four pinnacles.' },
     { slug: 'chaldean', why: 'Compare two spellings of a name letter by letter.' },
+    { slug: 'biorhythm', why: 'Chart the same birth date as three fixed cycles, a popular theory.' },
   ],
   features: [
     'Six Western core numbers',

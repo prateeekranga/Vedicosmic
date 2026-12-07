@@ -41,7 +41,7 @@ function DeityGallery({ onSelect }: { onSelect: (d: Deity) => void }) {
       <Card className="p-6 sm:p-8">
         <p className="text-sm leading-relaxed text-white/60">
           Choose a deity to begin — ring the temple bell, offer flowers, blow the conch, or perform a full
-          Aarti with a live circling flame, a rhythmic ghanti and the deity's traditional invocation.
+          Aarti with a live circling flame, a rhythmic ghanti and the deity's mantra.
         </p>
       </Card>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -55,7 +55,7 @@ function DeityGallery({ onSelect }: { onSelect: (d: Deity) => void }) {
                   <span className="font-sacred text-4xl" style={{ color: d.color }}>{d.bija}</span>
                 </div>
                 <h3 className="font-heading text-h4 text-white group-hover:text-gold-pale">{d.name}</h3>
-                <p className="text-xs text-white/40">{d.sanskrit}</p>
+                <p className="text-xs text-white/60">{d.sanskrit}</p>
                 <p className="mt-2 text-xs leading-relaxed text-white/55">{d.epithet}</p>
               </Card>
             </button>
@@ -97,7 +97,7 @@ function Diya({ color }: { color: string }) {
 
 function ShrineView({ deity, onBack }: { deity: Deity; onBack: () => void }) {
   const reduced = usePrefersReducedMotion();
-  const { enabled: soundEnabled } = useSound();
+  const { enabled: soundEnabled, toggle: toggleSound } = useSound();
   const { saveReading } = useDeviceStore();
   const { notify } = useToast();
 
@@ -108,15 +108,16 @@ function ShrineView({ deity, onBack }: { deity: Deity; onBack: () => void }) {
   const [circles, setCircles] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [justSaved, setJustSaved] = useState(false);
-  const circleTimer = useRef<ReturnType<typeof setInterval>>();
-  const elapsedTimer = useRef<ReturnType<typeof setInterval>>();
+  const clock = useRef<ReturnType<typeof setInterval>>();
+  const startedAt = useRef(0);
+  // read at unmount time: a closure over the first render would always see "not started" and leave the aarti sounding
+  const aartiRef = useRef(false);
+  aartiRef.current = aartiActive;
   const CIRCLE_SECONDS = 3;
 
   useEffect(() => () => {
-    clearInterval(circleTimer.current);
-    clearInterval(elapsedTimer.current);
-    if (aartiActive) Ambient.endAarti();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    clearInterval(clock.current);
+    if (aartiRef.current) Ambient.endAarti();
   }, []);
 
   function ringBell() {
@@ -139,13 +140,18 @@ function ShrineView({ deity, onBack }: { deity: Deity; onBack: () => void }) {
     setElapsed(0);
     setJustSaved(false);
     if (soundEnabled) Ambient.beginAarti(deity.id);
-    circleTimer.current = setInterval(() => setCircles((c) => c + 1), CIRCLE_SECONDS * 1000);
-    elapsedTimer.current = setInterval(() => setElapsed((s) => s + 1), 1000);
+    // time and circles are read from the clock, so a throttled tab does not run slow
+    startedAt.current = Date.now();
+    clearInterval(clock.current);
+    clock.current = setInterval(() => {
+      const sec = Math.floor((Date.now() - startedAt.current) / 1000);
+      setElapsed(sec);
+      setCircles(Math.floor(sec / CIRCLE_SECONDS));
+    }, 500);
   }
   function concludeAarti() {
     setAartiActive(false);
-    clearInterval(circleTimer.current);
-    clearInterval(elapsedTimer.current);
+    clearInterval(clock.current);
     if (soundEnabled) Ambient.endAarti();
   }
 
@@ -237,7 +243,7 @@ function ShrineView({ deity, onBack }: { deity: Deity; onBack: () => void }) {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="mt-4 max-w-md text-center">
                 <p className="font-sacred text-lg leading-relaxed text-gold-pale">{deity.aarti.devanagari}</p>
-                <p className="mt-1 text-xs italic text-white/50">{deity.aarti.transliteration}</p>
+                <p className="mt-1 text-xs italic text-white/60">{deity.aarti.transliteration}</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -269,8 +275,15 @@ function ShrineView({ deity, onBack }: { deity: Deity; onBack: () => void }) {
             )}
           </div>
 
+          {!soundEnabled && (
+            <p className="mt-4 max-w-md text-center text-xs leading-relaxed text-white/60">
+              Site sound is off, so the bell, flowers, conch and aarti are silent.{' '}
+              <button onClick={toggleSound} className="text-gold-300 underline underline-offset-2 hover:text-gold-pale">Turn sound on</button>
+            </p>
+          )}
+
           {(aartiActive || circles > 0) && (
-            <div className="mt-5 flex items-center gap-4 text-sm text-white/50">
+            <div className="mt-5 flex items-center gap-4 text-sm text-white/60">
               <span>{circles} circle{circles === 1 ? '' : 's'}</span>
               <span className="h-1 w-1 rounded-full bg-white/20" />
               <span>{fmt(elapsed)}</span>
@@ -295,12 +308,12 @@ function ShrineView({ deity, onBack }: { deity: Deity; onBack: () => void }) {
             <p className="mt-3 text-sm leading-relaxed text-white/60">{deity.mantra.meaning}</p>
           </Card>
           <Card className="p-6">
-            <span className="eyebrow">Aarti — opening verse</span>
+            <span className="eyebrow">{deity.verseLabel}</span>
             <p className="mt-3 font-sacred text-lg leading-relaxed text-gold-pale">{deity.aarti.devanagari}</p>
             <p className="mt-2 text-sm italic text-white/70">{deity.aarti.transliteration}</p>
             <p className="mt-3 text-sm leading-relaxed text-white/60">{deity.aarti.translation}</p>
           </Card>
-          <p className="flex items-center gap-1.5 text-xs text-white/35">
+          <p className="flex items-center gap-1.5 text-xs text-white/60">
             <Badge tone="neutral" className="shrink-0">Note</Badge>
             Offered in a spirit of reflection and respect — a devotional practice, not a substitute for guidance
             from your own tradition or teacher.

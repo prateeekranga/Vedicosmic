@@ -3,8 +3,8 @@ import type { BlogPost } from '@/types/blog.types';
 export default {
   id: 'life-path-number-guide-2026',
   slug: 'life-path-number-guide-2026',
-  title: 'Life Path Number Calculator: Full 2026 Guide to Meaning & Master Numbers',
-  seoTitle: 'Life Path Number Guide 2026: Meaning & Master Numbers',
+  title: 'Life Path Number: How to Calculate It and What Each Number Means',
+  seoTitle: 'Life Path Number Meanings 1-9 and How to Calculate Yours',
   excerpt:
     'Learn to calculate your Life Path number by hand from your birth date, what numbers 1-9 mean, and why Master Numbers 11, 22 and 33 stay whole.',
   category: 'numerology',
@@ -17,7 +17,7 @@ export default {
   ],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
-  updatedAt: '2026-11-14',
+  updatedAt: '2026-12-06',
   keyTakeaways: [
     'Your Life Path number comes from reducing your full birth date to a single digit — no birth time or place needed.',
     'Reduce month, day and year separately, then add the three results together and reduce once more.',
@@ -62,6 +62,7 @@ export default {
       type: 'paragraph',
       text: "Here's the full method worked through on 23 November 1990:",
     },
+    { type: 'internal-page', path: '/numerology', label: 'Mulank and Bhagyank meanings for every number', description: 'Open the numerology guide, with a page for each Mulank (day number) and each Bhagyank (whole-date number).' },
     {
       type: 'list',
       style: 'bullet',
@@ -76,7 +77,7 @@ export default {
     {
       type: 'cta-tool',
       toolSlug: 'life-path',
-      label: 'Skip the arithmetic — calculate your Life Path number free',
+      label: 'Skip the arithmetic: calculate your Life Path number free',
     },
     {
       type: 'cta-tool',
@@ -109,35 +110,24 @@ export default {
         '**9 — The Humanitarian.** Compassionate, idealistic and oriented toward the bigger picture; the lesson is finishing personal matters instead of always reaching outward.',
       ],
     },
+    { type: 'internal-page', path: '/numerology/personal-year-2027', label: 'Your Personal Year number for 2027', description: 'Find the Personal Year number for 2027 and read what it is traditionally taken to mean.' },
+    { type: 'internal-link', postSlug: 'numerology-compatibility-life-path', label: "Comparing two Life Path numbers: numerology compatibility" },
     { type: 'heading', level: 2, text: 'Understanding Master Numbers 11, 22 and 33' },
     {
       type: 'paragraph',
       text: "Three sums are treated differently from every other number in this system: 11, 22 and 33. If your month, day, year or final total reduces to one of these, the tradition says to stop — don't reduce 11 to 2, 22 to 4, or 33 to 6. These are called **Master Numbers**, and they are kept whole because they are read as carrying the full, undiluted force of their base number, rather than the settled, single-digit version of it.",
     },
     {
-      type: 'paragraph',
-      text: "The idea is that a Master Number represents a higher potential paired with a harder path to it. An 11 carries all of 2's sensitivity and cooperation, amplified into intuition and inspiration — but also amplified anxiety and self-doubt until that intensity is channelled. A 22 carries 4's discipline scaled up into the capacity to build something at a genuinely large scale — often called the 'Master Builder' — but with a heavier weight of expectation attached. A 33 carries 6's nurturing instinct raised into a rare, teacher-like devotion to others — the 'Master Teacher' — often at the cost of attending to its own needs. Numerologists sometimes still glance at the reduced digit (11→2, 22→4, 33→6) as a quieter undertone beneath the amplified number, but the Master Number itself is what gets reported and worked with.",
-    },
-    {
-      type: 'list',
-      style: 'bullet',
-      items: [
-        '**11 — The Intuitive.** Heightened sensitivity and insight, often described as a natural channel for inspiration; the work is grounding that intensity instead of being overwhelmed by it.',
-        '**22 — The Master Builder.** The practical skill of 4 combined with the vision to think in decades and institutions, not just projects; the work is trusting that scale without being crushed by the responsibility of it.',
-        "**33 — The Master Teacher.** The rarest of the three in most traditions' telling, combining 6's care with a selfless, almost mentoring devotion to others' growth; the work is including yourself in that same care.",
-      ],
-    },
-    {
-      type: 'callout',
-      tone: 'info',
-      title: 'Master Numbers are rare by design',
-      text: 'Because a Master Number can only appear from a specific combination of birth digits, only a small share of birth dates produce one — most people carry a single-digit Life Path, and that is not a lesser or incomplete result. A single-digit number is simply the settled, foundational version of the same system, not a consolation prize.',
+      type: 'internal-link',
+      postSlug: 'how-to-calculate-master-number',
+      label: 'What 11, 22 and 33 each stand for, and the check to run at every stage',
     },
     { type: 'divider' },
     {
       type: 'paragraph',
       text: 'Whether your birth date lands on a single digit or one of the three Master Numbers, a Life Path number describes a theme, not a ceiling or a script. Plenty of people spend a lifetime growing into the fuller expression of their number — and that growth is really the point of calculating it at all.',
     },
+    { type: 'internal-link', postSlug: 'loshu-grid-explained', label: "The Indian method: reading a birth date in the Lo Shu grid" },
   ],
   relatedToolSlugs: ['life-path', 'numerology'],
   faqs: [

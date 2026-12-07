@@ -4,7 +4,7 @@ export default {
   id: 'urdhvaretas-brahmacharya-yogic-view',
   slug: 'urdhvaretas-brahmacharya-yogic-view',
   title: 'Ūrdhvaretas & Brahmacharya: The Yogic View of Sexual Energy and Willpower',
-  seoTitle: 'Ūrdhvaretas & Brahmacharya: The Yogic View of Urge Control',
+  seoTitle: 'Brahmacharya and Urdhvaretas: The Yogic View of Urge Control',
   excerpt:
     'A compassionate look at Brahmacharya and ūrdhvaretas — the yogic view of sexual energy — and how these ideas can gently support urge control.',
   category: 'spiritual-living',
@@ -43,7 +43,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "**Ūrdhvaretas** (from *ūrdhva*, \"upward,\" and *retas*, \"seed\" or vital fluid) is a more specific and more mystical idea within the same broad territory. Classical yogic and tantric texts describe it as a state in which sexual and vital energy is deliberately redirected — \"raised\" — upward through the subtle body, rather than only released or dissipated outward. It draws on the same subtle-body map used in **Kundalini** practice: a central channel (sushumna) running along the spine, through which awakened energy is said to rise toward higher centers of awareness.",
+        "**Ūrdhvaretas** (from *ūrdhva*, \"upward,\" and *retas*, \"seed\" or vital fluid) is a more specific and more mystical idea within the same broad territory. Classical yogic and tantric texts describe it as a state in which sexual and vital energy is deliberately redirected — \"raised\" — upward through the subtle body, rather than only released or dissipated outward. It draws on the same subtle-body map used in **Kundalini** practice: a central channel (sushumna) running along the spine, through which awakened energy is said to rise toward higher centres of awareness.",
     },
     {
       type: 'paragraph',
@@ -61,12 +61,12 @@ export default {
       tone: 'tip',
       title: 'One supportive lens among several — not a replacement for professional help',
       text:
-        "It's important to be direct about this: Brahmacharya and ūrdhvaretas are a **spiritual and self-development framework**, not medical or psychological treatment. They can sit comfortably alongside therapy, addiction counseling, or medical care — they are not a substitute for it. If compulsive sexual behavior or pornography use is causing real distress, conflict, or feels genuinely unmanageable, please consider also speaking with a licensed therapist or counselor who specializes in this area. Reaching out for that kind of support is a sign of self-respect, not a sign that the spiritual path has failed you — the two work well together.",
+        "It's important to be direct about this: Brahmacharya and ūrdhvaretas are a **spiritual and self-development framework**, not medical or psychological treatment. They can sit comfortably alongside therapy, addiction counseling, or medical care — they are not a substitute for it. If compulsive sexual behaviour or pornography use is causing real distress, conflict, or feels genuinely unmanageable, please consider also speaking with a licensed therapist or counselor who specialises in this area. Reaching out for that kind of support is a sign of self-respect, not a sign that the spiritual path has failed you — the two work well together.",
     },
     {
       type: 'cta-tool',
       toolSlug: 'urdhva',
-      label: 'Try Urdhva Shakti — a compassionate companion for breaking free from porn',
+      label: 'Try Urdhva Shakti, a compassionate companion for breaking free from porn',
     },
     { type: 'heading', level: 2, text: 'What a Modern, Non-Shaming Practice Can Look Like' },
     {
@@ -74,17 +74,19 @@ export default {
       text:
         "None of this requires monastic renunciation. A modern practice inspired by these ideas tends to have a few simple, humane components, built around **awareness first, willpower second**.",
     },
+    { type: 'internal-link', postSlug: 'pranayama-for-beginners', label: "Slow breathing for restless moments: pranayama for beginners" },
     {
       type: 'list',
       style: 'bullet',
       items: [
         '**Mindful awareness of triggers.** Before an urge can be redirected, it has to be noticed. Simply naming "this is the restless feeling, this is the trigger" — without judgment — creates a small gap where a different choice becomes possible.',
         '**Breathwork to redirect restless energy.** Slow, steady breathing (the same nervous-system tools used in pranayama) is one of the most immediate ways to meet a surge of restless energy in the body rather than act on it automatically. Even ninety seconds of unhurried breath can be enough to let an urge crest and pass.',
-        '**A visualization of energy moving upward.** Picturing energy rising gently along the spine — the felt image behind ūrdhvaretas — gives the mind somewhere constructive to place attention, instead of leaving it with nowhere to go but the old habit.',
+        '**A visualisation of energy moving upward.** Picturing energy rising gently along the spine — the felt image behind ūrdhvaretas — gives the mind somewhere constructive to place attention, instead of leaving it with nowhere to go but the old habit.',
         '**A support structure, like a streak or accountability practice.** Tracking progress — a streak, a journal, a check-in with a friend or teacher — turns an invisible internal struggle into something visible and shared, which most people find far easier to stay motivated with.',
         "**Patience with setbacks.** A slip is information, not proof of failure. The traditions this practice draws from were built for a whole lifetime of steady effort, not a single unbroken streak — treating a setback as data to learn from, rather than evidence you're beyond help, is itself part of the practice.",
       ],
     },
+    { type: 'internal-link', postSlug: 'start-daily-spiritual-practice-sadhana', label: "Build the habit: a daily sadhana that sticks" },
     { type: 'heading', level: 2, text: 'A Framework, Not a Verdict' },
     {
       type: 'paragraph',
@@ -115,13 +117,13 @@ export default {
       id: 'urdhvaretas-brahmacharya-yogic-view-faq-3',
       header: 'Can this yogic approach actually help with compulsive pornography use?',
       body:
-        "Many people find it genuinely supportive, particularly the shift from treating an urge as an enemy to fight toward treating it as energy to notice, breathe with, and redirect. That said, it works best as one supportive lens among several — alongside things like breathwork, tracking progress, and honest self-reflection — rather than as a stand-alone cure. If the compulsion feels significant or distressing, it's worth also speaking with a licensed therapist or counselor who specializes in this area.",
+        "Many people find it genuinely supportive, particularly the shift from treating an urge as an enemy to fight toward treating it as energy to notice, breathe with, and redirect. That said, it works best as one supportive lens among several — alongside things like breathwork, tracking progress, and honest self-reflection — rather than as a stand-alone cure. If the compulsion feels significant or distressing, it's worth also speaking with a licensed therapist or counselor who specialises in this area.",
     },
     {
       id: 'urdhvaretas-brahmacharya-yogic-view-faq-4',
       header: 'Is this a replacement for therapy or addiction counseling?',
       body:
-        "No, and it isn't meant to be. Brahmacharya and ūrdhvaretas are a spiritual and self-development framework, not medical or psychological treatment. If compulsive sexual behavior or pornography use is causing real distress, affecting your relationships, or feels genuinely unmanageable on your own, please consider speaking with a licensed therapist or counselor alongside any spiritual practice. The two support each other well — seeking that kind of help is a sign of self-respect, never a sign the practice has failed.",
+        "No, and it isn't meant to be. Brahmacharya and ūrdhvaretas are a spiritual and self-development framework, not medical or psychological treatment. If compulsive sexual behaviour or pornography use is causing real distress, affecting your relationships, or feels genuinely unmanageable on your own, please consider speaking with a licensed therapist or counselor alongside any spiritual practice. The two support each other well — seeking that kind of help is a sign of self-respect, never a sign the practice has failed.",
     },
     {
       id: 'urdhvaretas-brahmacharya-yogic-view-faq-5',

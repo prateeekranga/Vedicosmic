@@ -51,7 +51,7 @@ export function Modal({ open, onClose, title, children, maxWidth = 'max-w-md' }:
           >
             <button
               onClick={onClose} aria-label="Close dialog"
-              className="absolute right-4 top-4 text-white/40 transition-colors hover:text-white"
+              className="absolute right-4 top-4 text-white/60 transition-colors hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>

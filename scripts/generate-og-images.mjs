@@ -10,7 +10,8 @@ import { chromium } from 'playwright-core';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(root, 'dist');
 const MAX_BYTES = 300 * 1024;
-const pages = JSON.parse(fs.readFileSync(path.join(root, 'dist-ssr', 'pages.json'), 'utf8'));
+// Pages marked `card: false` use another page's card (the numerology number pages share their hub's).
+const pages = JSON.parse(fs.readFileSync(path.join(root, 'dist-ssr', 'pages.json'), 'utf8')).filter((p) => p.card !== false);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fontSize = (title) => (title.length <= 26 ? 78 : title.length <= 44 ? 66 : title.length <= 70 ? 54 : 46);

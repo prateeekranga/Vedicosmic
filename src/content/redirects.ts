@@ -8,6 +8,10 @@ export const REDIRECTS: { from: string; to: string }[] = [
   { from: '/tools/category', to: '/tools' },
   // The Rahu Kaal and Muhurat Finder became part of the Panchang page (tools round 2, November 2026).
   { from: '/tools/muhurta', to: '/tools/panchang' },
+  // Three near-identical chakra overviews were merged into one guide each (blog round, December 2026).
+  { from: '/blog/chakras-101-complete-guide', to: '/blog/seven-chakras-beginners-guide' },
+  { from: '/blog/what-are-the-7-chakras-simple-definitions', to: '/blog/seven-chakras-beginners-guide' },
+  { from: '/blog/chakra-information-reference-guide', to: '/blog/seven-chakras-chart-colors-symbols-mantras' },
 ];
 
 /** Path prefixes gone for good, answered with 410: the course pages never existed as real courses. */

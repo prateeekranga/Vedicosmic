@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gem, Heart, Sparkles } from 'lucide-react';
+import { Gem, Heart } from 'lucide-react';
 import { CRYSTALS, INTENTIONS, type Crystal } from '@/data/crystals';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -12,7 +12,8 @@ import { useToast } from '@/contexts/ToastContext';
 export default function CrystalsTool() {
   const [filter, setFilter] = useState<string>('All');
   const [selected, setSelected] = useState<Crystal | null>(null);
-  const { data, toggleCrystal } = useDeviceStore();
+  const { data, toggleCrystal, giveConsent } = useDeviceStore();
+  const [asking, setAsking] = useState<Crystal | null>(null);
   const { notify } = useToast();
 
   const filtered = useMemo(
@@ -23,9 +24,33 @@ export default function CrystalsTool() {
   const inKit = (id: string) => data.crystalKit.includes(id);
 
   const toggle = (c: Crystal) => {
+    // adding a stone saves to this device, so ask once first (removing needs no consent)
+    if (!inKit(c.id) && !data.consented) { setAsking(c); return; }
     toggleCrystal(c.id);
     notify(inKit(c.id) ? `${c.name} removed from your kit` : `${c.name} added to your kit`);
   };
+
+  const confirmAsk = () => {
+    if (!asking) return;
+    giveConsent();
+    toggleCrystal(asking.id);
+    notify(`${asking.name} added to your kit`);
+    setAsking(null);
+  };
+
+  const askPanel = asking && (
+    <div role="group" aria-label="Save your crystal kit on this device"
+      className="rounded-xl border border-white/10 bg-cosmic-light/30 p-4 text-left">
+      <p className="text-sm leading-relaxed text-white/70">
+        Add {asking.name} to your kit? The kit is kept in this browser’s storage and is not sent to us. You can see and
+        delete it on the Daily Sādhana page.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button size="sm" onClick={confirmAsk}>Save on this device</Button>
+        <Button size="sm" variant="ghost" onClick={() => setAsking(null)}>Cancel</Button>
+      </div>
+    </div>
+  );
 
   return (
     <div className="space-y-8">
@@ -40,6 +65,8 @@ export default function CrystalsTool() {
           ))}
         </div>
       </div>
+
+      {!selected && askPanel}
 
       <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
@@ -57,15 +84,15 @@ export default function CrystalsTool() {
                   </div>
                   <div className="p-5">
                     <div className="font-heading text-lg text-white">{c.name}</div>
-                    <p className="mt-1 text-xs text-white/50">{c.headline}</p>
+                    <p className="mt-1 text-xs text-white/60">{c.headline}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {c.intentions.slice(0, 3).map((it) => <Badge key={it}>{it}</Badge>)}
                     </div>
                   </div>
                 </button>
-                <div className="px-5 pb-4">
-                  <button onClick={() => toggle(c)}
-                    className={`flex items-center gap-1.5 text-xs transition-colors ${inKit(c.id) ? 'text-bindi' : 'text-white/40 hover:text-white/70'}`}>
+                <div className="px-5 pb-2">
+                  <button onClick={() => toggle(c)} aria-pressed={inKit(c.id)}
+                    className={`flex min-h-[40px] items-center gap-1.5 pr-3 text-xs transition-colors ${inKit(c.id) ? 'text-bindi' : 'text-white/60 hover:text-white/80'}`}>
                     <Heart className={`h-3.5 w-3.5 ${inKit(c.id) ? 'fill-current' : ''}`} />
                     {inKit(c.id) ? 'In your kit' : 'Add to kit'}
                   </button>
@@ -89,15 +116,14 @@ export default function CrystalsTool() {
         </Card>
       )}
 
-      <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.name} maxWidth="max-w-lg">
+      <Modal open={!!selected} onClose={() => { setSelected(null); setAsking(null); }} title={selected?.name} maxWidth="max-w-lg">
         {selected && (
           <div className="space-y-4">
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 rotate-45 rounded-lg"
                 style={{ background: `linear-gradient(135deg, ${selected.color}, ${selected.color}66)`, boxShadow: `0 0 30px ${selected.color}88` }} />
               <div>
-                <h3 className="font-heading text-h3 text-white">{selected.name}</h3>
-                <p className="text-sm text-white/55">{selected.headline}</p>
+                <p className="text-sm text-white/60">{selected.headline}</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -111,10 +137,12 @@ export default function CrystalsTool() {
               <div><span className="eyebrow">Cleansing</span><p className="mt-1 text-sm text-white/70">{selected.cleanse}</p></div>
               <div><span className="eyebrow">Affirmation</span><p className="mt-1 text-sm italic text-gold-pale">“{selected.mantra}”</p></div>
             </div>
-            <Button variant={inKit(selected.id) ? 'outline' : 'cyan'} className="w-full" onClick={() => toggle(selected)}>
-              <Heart className={`h-4 w-4 ${inKit(selected.id) ? 'fill-current' : ''}`} />
-              {inKit(selected.id) ? 'Remove from kit' : 'Add to my kit'}
-            </Button>
+            {asking?.id === selected.id ? askPanel : (
+              <Button variant={inKit(selected.id) ? 'outline' : 'cyan'} className="w-full" onClick={() => toggle(selected)}>
+                <Heart className={`h-4 w-4 ${inKit(selected.id) ? 'fill-current' : ''}`} />
+                {inKit(selected.id) ? 'Remove from kit' : 'Add to my kit'}
+              </Button>
+            )}
           </div>
         )}
       </Modal>

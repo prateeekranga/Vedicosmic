@@ -8,18 +8,28 @@ import { RealisticSerpent } from '@/components/effects/RealisticSerpent';
 /* Animated companion to the guide video: breath (prāṇa) as the link between
    body and soul, and the three-stage breath method toward samādhi. */
 
+/** One breath, in seconds. The text, the orb, the meditator and the rate figure all read from these. */
+const INHALE = 3, HOLD = 2, EXHALE = 3;
+const CYCLE = INHALE + HOLD + EXHALE;
+const PER_MIN = 60 / CYCLE; // 7.5 breaths a minute
+/** Breaths in a stage of `min` minutes. */
+const breathsIn = (min: number) => Math.round(min * PER_MIN);
+const RATE_LABEL = `≈ ${PER_MIN} / min`;
+/** The illustration of quick breathing: one breath in 3.5 seconds, about 17 a minute. */
+const QUICK_CYCLE = 3.5;
+
 const STAGES = [
   {
-    n: 1, title: 'Stabilise the Breath', time: '10 min', breaths: '70–80 breaths', rate: '≈ 7–8 / min',
+    n: 1, title: 'Stabilise the Breath', time: '10 min', breaths: `${breathsIn(10)} breaths`, rate: RATE_LABEL,
     points: [
-      'Inhale deeply, hold as long as feels natural, exhale gently — one cycle of 10–12 seconds.',
+      `Breathe in for ${INHALE}, hold for ${HOLD}, breathe out for ${EXHALE}: one breath of ${CYCLE} seconds.`,
       'Distracting thoughts will tempt the breath to quicken; notice them and stay slow.',
       'The aim of this stage is simply a steady mind amid the noise.',
     ],
     effect: 'Initial breath control · the mind steadies amidst distraction',
   },
   {
-    n: 2, title: 'Breath to the Navel', time: '15 min', breaths: '110–115 breaths', rate: '≈ 7–8 / min',
+    n: 2, title: 'Breath to the Navel', time: '15 min', breaths: `${breathsIn(15)} breaths`, rate: RATE_LABEL,
     points: [
       'Shift the attention to the nābhi — feel each breath reach the navel.',
       'The abdomen swells on the inhale and settles on the exhale; hold briefly before releasing.',
@@ -28,7 +38,7 @@ const STAGES = [
     effect: 'The mind grows calm · breath lengthens by itself',
   },
   {
-    n: 3, title: 'Whole-Body Awareness', time: '20 min', breaths: '≈ 150 breaths', rate: '≈ 7–8 / min',
+    n: 3, title: 'Whole-Body Awareness', time: '20 min', breaths: `${breathsIn(20)} breaths`, rate: RATE_LABEL,
     points: [
       'Let awareness of the breath pervade the entire body.',
       'Spine tall and unbound — no belts, no bend — so prāṇa can rise freely.',
@@ -47,7 +57,7 @@ const CHAKRA_RISE = [
 /* ── stage visuals ── */
 
 function BreathCycleOrb() {
-  const PHASES = [{ l: 'Inhale', s: 4 }, { l: 'Hold', s: 3 }, { l: 'Exhale', s: 4 }];
+  const PHASES = [{ l: 'Inhale', s: INHALE }, { l: 'Hold', s: HOLD }, { l: 'Exhale', s: EXHALE }];
   const [p, setP] = useState(0);
   useEffect(() => {
     const id = window.setTimeout(() => setP((x) => (x + 1) % 3), PHASES[p].s * 1000);
@@ -69,7 +79,7 @@ function BreathCycleOrb() {
 }
 
 function Meditator({ mode }: { mode: 'navel' | 'spine' }) {
-  const T = 7.2;
+  const T = CYCLE;
   return (
     <div className="relative grid h-56 place-items-center" style={{ perspective: '700px' }}>
       {/* 3D halo ring for depth */}
@@ -86,9 +96,9 @@ function Meditator({ mode }: { mode: 'navel' | 'spine' }) {
             {/* breathing belly */}
             <motion.ellipse cx="100" cy="122" fill="rgba(255,215,0,0.16)" stroke="#FFD700" strokeWidth="1.2"
               animate={{ rx: [16, 26, 26, 16], ry: [12, 19, 19, 12], opacity: [0.55, 1, 1, 0.55] }}
-              transition={{ duration: T, times: [0, 0.4, 0.62, 1], repeat: Infinity, ease: 'easeInOut' }} />
+              transition={{ duration: T, times: [0, INHALE / CYCLE, (INHALE + HOLD) / CYCLE, 1], repeat: Infinity, ease: 'easeInOut' }} />
             <motion.circle cx="100" cy="122" r="4" fill="#FFD700"
-              animate={{ opacity: [0.5, 1, 1, 0.5] }} transition={{ duration: T, times: [0, 0.4, 0.62, 1], repeat: Infinity }}
+              animate={{ opacity: [0.5, 1, 1, 0.5] }} transition={{ duration: T, times: [0, INHALE / CYCLE, (INHALE + HOLD) / CYCLE, 1], repeat: Infinity }}
               style={{ filter: 'drop-shadow(0 0 8px #FFD700)' }} />
             {/* breath stream to nostrils */}
             <motion.path d="M100 56 C 100 78 100 96 100 116" fill="none" stroke="#39B7F0" strokeWidth="1.6"
@@ -114,7 +124,7 @@ function Meditator({ mode }: { mode: 'navel' | 'spine' }) {
         )}
       </motion.svg>
       {mode === 'spine' && (
-        <p className="absolute bottom-1 text-[11px] text-white/45">mūlādhāra → ājñā · the upward path of prāṇa</p>
+        <p className="absolute bottom-1 text-[11px] text-white/60">mūlādhāra → ājñā · the upward path of prāṇa</p>
       )}
     </div>
   );
@@ -129,19 +139,19 @@ function PranaLink() {
         style={{ transformStyle: 'preserve-3d' }}>
         <circle cx="60" cy="60" r="30" fill="rgba(239,68,68,0.12)" stroke="#F87171" strokeWidth="1.2" />
         <text x="60" y="57" textAnchor="middle" fontSize="11" fill="#FCA5A5">Body</text>
-        <text x="60" y="71" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.4)">the gross form</text>
+        <text x="60" y="71" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.6)">the gross form</text>
         <circle cx="300" cy="60" r="30" fill="rgba(167,139,250,0.12)" stroke="#A78BFA" strokeWidth="1.2" />
         <text x="300" y="57" textAnchor="middle" fontSize="11" fill="#C4B5FD">Soul</text>
-        <text x="300" y="71" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.4)">energy, unending</text>
+        <text x="300" y="71" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.6)">energy, unending</text>
         <line x1="92" y1="60" x2="268" y2="60" stroke="rgba(255,255,255,0.1)" strokeWidth="6" strokeLinecap="round" />
         {/* flowing breath particles */}
         {[0, 1, 2, 3].map((i) => (
           <motion.circle key={i} cy="60" r="3.4" fill="#39B7F0" style={{ filter: 'drop-shadow(0 0 5px #39B7F0)' }}
-            animate={{ cx: [96, 264], opacity: [0, 1, 1, 0] }}
+            initial={{ cx: 96, opacity: 0 }} animate={{ cx: [96, 264], opacity: [0, 1, 1, 0] }}
             transition={{ duration: 3.2, delay: i * 0.8, repeat: Infinity, ease: 'easeInOut', times: [0, 0.15, 0.85, 1] }} />
         ))}
         <text x="180" y="44" textAnchor="middle" fontSize="10" fill="#7DD3FC">prāṇa · breath</text>
-        <text x="180" y="86" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.4)">the living link — regulate it, and the link holds steady</text>
+        <text x="180" y="86" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.6)">the living link — regulate it, and the link holds steady</text>
       </motion.svg>
     </div>
   );
@@ -151,13 +161,13 @@ function PranaLink() {
 function RateContrast() {
   return (
     <div className="grid grid-cols-2 gap-4">
-      {[{ l: 'Restless mind', r: '15–18 / min', d: 3 }, { l: 'Meditator', r: '7–8 / min', d: 8 }].map((x, i) => (
+      {[{ l: 'Quick breathing', r: `${Math.round(60 / QUICK_CYCLE)} / min`, d: QUICK_CYCLE }, { l: 'Slow breathing', r: `${PER_MIN} / min`, d: CYCLE }].map((x, i) => (
         <div key={x.l} className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-center">
           <motion.span className="mx-auto block h-10 w-10 rounded-full"
             animate={{ scale: [0.65, 1, 0.65] }} transition={{ duration: x.d, repeat: Infinity, ease: 'easeInOut' }}
             style={{ background: i ? 'radial-gradient(circle,#FDE68A,#B8860B)' : 'radial-gradient(circle,#FCA5A5,#7F1D1D)', boxShadow: i ? '0 0 24px -4px #FFD700' : '0 0 18px -6px #F87171' }} />
           <p className="mt-3 text-sm text-white/85">{x.l}</p>
-          <p className="font-mono text-xs text-white/45">{x.r}</p>
+          <p className="font-mono text-xs text-white/60">{x.r}</p>
         </div>
       ))}
     </div>
@@ -222,7 +232,7 @@ export default function KundaliniBreathGuide() {
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           { Icon: ShieldCheck, t: 'Yama & Niyama first', d: 'Breath alone cannot carry you to samādhi — without ethical discipline and a settled mind, the breath will not stay steady.' },
-          { Icon: HeartPulse, t: 'Slow breath, long life', d: 'Nature counts our breaths. Meditators breathe slower and deeper — spending fewer breaths, ageing more gently.' },
+          { Icon: HeartPulse, t: 'Slow breath, steady mind', d: 'In the yogic view, the breath and the mind move together: as the breath slows and deepens, attention is said to settle with it.' },
           { Icon: Eye, t: 'The witness is progress', d: 'Deep peace, and watching the breath as a silent witness, are themselves the signs of advance — samādhi cannot be forced.' },
         ].map(({ Icon, t, d }, i) => (
           <motion.div key={t} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
@@ -230,21 +240,21 @@ export default function KundaliniBreathGuide() {
             <Card className="h-full p-5">
               <Icon className="h-5 w-5 text-gold-soft" />
               <p className="mt-2 text-sm font-medium text-white">{t}</p>
-              <p className="mt-1 text-xs leading-relaxed text-white/55">{d}</p>
+              <p className="mt-1 text-xs leading-relaxed text-white/60">{d}</p>
             </Card>
           </motion.div>
         ))}
       </div>
 
       <Card className="p-5 sm:p-6">
-        <span className="eyebrow">Breath rate tells the story</span>
+        <span className="eyebrow">Breath rate, illustrated</span>
         <div className="mt-3"><RateContrast /></div>
       </Card>
 
-      <p className="flex items-start gap-2 text-xs leading-relaxed text-white/40">
+      <p className="flex items-start gap-2 text-xs leading-relaxed text-white/60">
         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300/70" />
-        Keep the spine tall and the body unbound — tight belts or a bent posture block the rising prāṇa. Only a few in a
-        hundred experience the full ascent at first; every calm sitting is still a step. <Wind className="ml-0.5 inline h-3 w-3" />
+        Keep the spine tall and the body unbound — tight belts or a bent posture block the rising prāṇa. There is no set pace for
+        the ascent; every calm sitting is still a step. <Wind className="ml-0.5 inline h-3 w-3" />
       </p>
     </div>
   );

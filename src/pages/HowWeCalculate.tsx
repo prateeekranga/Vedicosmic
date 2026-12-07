@@ -6,6 +6,8 @@ import vectors from '../../tests/golden/vectors.json';
 import { LUNAR_MONTH_REFERENCE_CASES, NUMEROLOGY_REFERENCE_CASES, PANCHANG_REFERENCE_DAYS } from '@/content/referenceChecks';
 import { METHOD_SECTIONS } from '@/content/methodSections';
 import { NUMEROLOGY_ENGINE } from '@/engine/numerology/version';
+import { webPageSchema } from '@/lib/schema';
+import { jsonForScript } from '@/lib/seoHead';
 
 const link = 'text-brand-cyan-soft underline underline-offset-2 hover:text-white';
 const th = 'py-1.5 pr-3 text-left text-xs font-medium uppercase tracking-wide text-white/60';
@@ -352,15 +354,29 @@ const sections: LegalSection[] = [
   },
 ];
 
+const TITLE = 'How We Calculate Charts, Panchang & Numerology · VediCosmic';
+const INTRO = 'The engine, the conventions and the checks behind every chart, panchang, timing and numerology result on VediCosmic, and the limits you should know about.';
+/** The same day as `updated` below, as an ISO date for the structured data. */
+const UPDATED_ISO = '2026-11-14';
+
+/** WebPage structured data with the page's real last-updated date. */
+export const HOW_WE_CALCULATE_JSON_LD = webPageSchema({
+  path: '/how-we-calculate', name: TITLE, description: INTRO, dateModified: UPDATED_ISO,
+});
+
 export default function HowWeCalculate() {
   return (
-    <LegalLayout
-      eyebrow="Method"
-      title="How we calculate"
-      seoTitle="How We Calculate Charts, Panchang & Numerology · VediCosmic"
-      updated="14 November 2026"
-      intro="The engine, the conventions and the checks behind every chart, panchang, timing and numerology result on VediCosmic, and the limits you should know about."
-      sections={sections}
-    />
+    <>
+      {/* The layout owns the page's head tags, so this page's structured data is written in the body (valid there too). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(HOW_WE_CALCULATE_JSON_LD) }} />
+      <LegalLayout
+        eyebrow="Method"
+        title="How we calculate"
+        seoTitle={TITLE}
+        updated="14 November 2026"
+        intro={INTRO}
+        sections={sections}
+      />
+    </>
   );
 }

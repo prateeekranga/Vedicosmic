@@ -3,19 +3,19 @@ import type { BlogPost } from '@/types/blog.types';
 export default {
   id: 'chakra-meditation-guided-script-seven-centers',
   slug: 'chakra-meditation-guided-script-seven-centers',
-  title: 'Chakra Meditation for Beginners: A Guided Script for All 7 Centers',
+  title: 'Chakra Meditation for Beginners: A Guided Script for All 7 Centres',
   seoTitle: 'Chakra Meditation Script: Guided Practice for 7 Chakras',
   excerpt:
-    'A full, read-along chakra meditation script that guides you through all 7 energy centers, root to crown, in about 15 minutes.',
+    'A full, read-along chakra meditation script that guides you through all 7 energy centres, root to crown, in about 15 minutes.',
   category: 'energy',
   tags: ['chakra meditation', 'guided meditation', 'meditation script', 'chakras', 'meditation for beginners'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-08',
   heroImage: '/images/blog/pexels-9032698.webp',
   keyTakeaways: [
-    'A full chakra meditation moves attention through all 7 centers in order, root to crown, pairing each with a brief phrase and a moment of stillness.',
+    'A full chakra meditation moves attention through all 7 centres in order, root to crown, pairing each with a brief phrase and a moment of stillness.',
     'The script below takes roughly 12-15 minutes and needs nothing but a quiet seat — no props, mala or prior experience required.',
-    'Reading it once to learn the flow, then practicing from memory or a recording, tends to work better than reading it live word-by-word.',
+    'Reading it once to learn the flow, then practising from memory or a recording, tends to work better than reading it live word-by-word.',
     'This is a traditional reflective practice, not a medical or psychological treatment — pair it with, never in place of, professional care where that is genuinely needed.',
   ],
   content: [
@@ -49,7 +49,7 @@ export default {
         '**Root (30-60 seconds).** Bring attention to the base of your spine and the point where your body touches the seat beneath you. Silently say: "I am safe. I am supported." Notice the simple, physical fact of being held by the ground.',
         '**Sacral (30-60 seconds).** Move attention just below your navel. Silently say: "I allow myself to feel." Let your breath soften here without trying to change anything about how you feel.',
         '**Solar Plexus (30-60 seconds).** Move attention above your navel, to your stomach. Silently say: "I trust my own strength." Notice any warmth or steadiness in this part of your body.',
-        '**Heart (30-60 seconds).** Move attention to the center of your chest. Silently say: "I am open to love, starting with my own." Let your shoulders soften slightly as you rest here.',
+        '**Heart (30-60 seconds).** Move attention to the centre of your chest. Silently say: "I am open to love, starting with my own." Let your shoulders soften slightly as you rest here.',
         '**Throat (30-60 seconds).** Move attention to your throat. Silently say: "My truth is worth speaking." Notice any tightness here, without needing to release it forcefully — just noticing is enough.',
         '**Third Eye (30-60 seconds).** Move attention to the point between your eyebrows. Silently say: "I trust what I already know." Let your face and jaw soften.',
         '**Crown (60-90 seconds).** Move attention to the top of your head, then let it expand outward beyond the edges of your body entirely. Silently say: "I am part of something larger." Sit in this open, wide attention for the longest single stretch of the practice.',
@@ -60,16 +60,16 @@ export default {
     {
       type: 'paragraph',
       text:
-        "After the Crown stage, take three slow breaths with your attention resting nowhere in particular — simply present. Gently wiggle your fingers and toes, and open your eyes when you feel ready. There is no need to summarize or judge the experience; a chakra meditation doesn't require a specific outcome to have been worthwhile.",
+        "After the Crown stage, take three slow breaths with your attention resting nowhere in particular — simply present. Gently wiggle your fingers and toes, and open your eyes when you feel ready. There is no need to summarise or judge the experience; a chakra meditation doesn't require a specific outcome to have been worthwhile.",
     },
     {
       type: 'callout',
       tone: 'tip',
-      title: 'Reading it live vs. memorizing the flow',
+      title: 'Reading it live vs. memorising the flow',
       text:
         "The first few times, it's completely fine to keep your eyes open and read this script line by line. Most people find that after three or four sessions, the seven-part structure becomes familiar enough to move through with eyes closed the whole way, which tends to deepen the practice considerably. Recording yourself reading it slowly, then playing it back with eyes closed, is a popular middle step.",
     },
-    { type: 'internal-link', postSlug: 'chakra-visualization-meditation-techniques', label: 'Want to add color and imagery to this script? See our guide to chakra visualization techniques' },
+    { type: 'internal-link', postSlug: 'chakra-visualization-meditation-techniques', label: 'Want to add colour and imagery to this script? See our guide to chakra visualisation techniques' },
     { type: 'cta-tool', toolSlug: 'mantra-timer', label: 'Use the Free Mantra Timer to Pace Each Stage' },
     {
       type: 'quote',
@@ -101,7 +101,7 @@ export default {
       id: 'chakra-meditation-script-faq-3',
       header: 'What if I fall asleep or lose focus partway through?',
       body:
-        "This is extremely common, especially for beginners or when practicing lying down. Simply notice where your attention drifted to, and gently return to whichever chakra you were on, or restart from the Root if you're unsure. There's no penalty for a wandering mind in this practice.",
+        "This is extremely common, especially for beginners or when practising lying down. Simply notice where your attention drifted to, and gently return to whichever chakra you were on, or restart from the Root if you're unsure. There's no penalty for a wandering mind in this practice.",
     },
     {
       id: 'chakra-meditation-script-faq-4',

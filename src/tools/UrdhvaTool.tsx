@@ -8,30 +8,45 @@ import { Badge } from '@/components/ui/Badge';
 import { useSound } from '@/contexts/SoundContext';
 import { useToast } from '@/contexts/ToastContext';
 import { SerpentAscentLoop } from '@/components/effects/RealisticSerpent';
+import { localDateKey } from '@/engine/time';
+import { useWakeLock } from '@/hooks/useWakeLock';
 
 /* ─────────────────────────── persistence ─────────────────────────── */
 
+/** `start` is empty until the visitor presses Start my count: a count that began by itself would reset every time the page was opened on a new day. */
 interface Store { start: string; best: number; vow: string; sealed: string[] }
 const KEY = 'vc.urdhva.v1';
-const todayISO = () => new Date().toISOString().slice(0, 10);
+/** The visitor's own calendar day, so a day starts at their midnight and not at UTC's. */
+const todayISO = () => localDateKey();
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+/** Whatever was saved, made safe to use: an old or damaged record falls back field by field instead of crashing the page. */
+export function normaliseStore(raw: unknown, today: string): Store {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const start = typeof r.start === 'string' && DAY.test(r.start) ? (r.start <= today ? r.start : today) : '';
+  const best = typeof r.best === 'number' && Number.isFinite(r.best) && r.best > 0 ? Math.floor(r.best) : 0;
+  const vow = typeof r.vow === 'string' ? r.vow.slice(0, 140) : '';
+  const sealed = Array.isArray(r.sealed) ? r.sealed.filter((d): d is string => typeof d === 'string' && DAY.test(d)) : [];
+  return { start, best, vow, sealed };
+}
 const load = (): Store => {
-  try { const s = JSON.parse(localStorage.getItem(KEY) || ''); if (s && s.start) return s; } catch { /* */ }
-  return { start: todayISO(), best: 0, vow: '', sealed: [] };
+  try { return normaliseStore(JSON.parse(localStorage.getItem(KEY) || 'null'), todayISO()); } catch { /* */ }
+  return normaliseStore(null, todayISO());
 };
 const save = (s: Store) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* */ } };
-const daysBetween = (a: string, b: string) => Math.max(0, Math.floor((new Date(b).getTime() - new Date(a).getTime()) / 86400000));
+/** Whole calendar days from one YYYY-MM-DD day to another (both read as the same kind of date, so no zone or DST shift). */
+export const daysBetween = (a: string, b: string) => !a || !b ? 0 : Math.max(0, Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000));
 
 /* ─────────────────────────── milestones ─────────────────────────── */
 
 const MILESTONES = [
-  { d: 1, t: 'The first stand', s: 'The hardest step is behind you. The wave rose — and you did not follow it.' },
-  { d: 3, t: 'Fog begins to lift', s: 'The mind starts to quieten. Practitioners often notice the first clarity here.' },
-  { d: 7, t: 'One full week', s: 'Energy and confidence rise. The habit’s grip loosens noticeably.' },
-  { d: 14, t: 'Focus deepens', s: 'Study and reading start to hold your attention again.' },
-  { d: 21, t: 'A new groove', s: 'Three weeks — the classic mark where a new pattern begins to feel natural.' },
-  { d: 30, t: 'Ojas glow', s: 'Tradition says conserved energy now shows as tejas — a visible calm brightness.' },
-  { d: 60, t: 'The witness', s: 'Urges still visit, but you watch them pass like weather. This is real power.' },
-  { d: 90, t: 'Urdhvaretas', s: 'The traditional 90-day mark of transmutation. The energy flows upward by habit.' },
+  { d: 1, t: 'The first stand', s: 'A first day is a start in its own right. Some people notice the urge rise and fade without following it.' },
+  { d: 3, t: 'Three days in', s: 'Practitioners describe the first signs of a quieter mind around here. Yours may come sooner, later or not be noticeable.' },
+  { d: 7, t: 'One full week', s: 'A week is a natural point to look back at what helped, and what made the hard moments harder.' },
+  { d: 14, t: 'Two weeks', s: 'A fortnight of keeping to a plan. Some people find it easier to settle to reading or study.' },
+  { d: 21, t: 'A new groove', s: 'Three weeks is the popular rule of thumb for a new routine. It is a custom, not a measurement.' },
+  { d: 30, t: 'A month', s: 'The tradition speaks of conserved energy becoming ojas and tejas, a calm brightness. Take it as the old teaching, not a promise.' },
+  { d: 60, t: 'The witness', s: 'Yoga speaks of the witness, the part of you that watches urges pass like weather. Some people say they notice it more with practice.' },
+  { d: 90, t: 'Urdhvaretas', s: 'In the tradition, ninety days is a classic span for the practice of turning energy upward. Here it is simply a long, steady stretch.' },
 ];
 
 /* ───────────────────────── SOS guided steps ───────────────────────── */
@@ -44,6 +59,16 @@ const SOS: SosStep[] = [
   { id: 'mantra', secs: 25, title: 'Seal it with mantra', sub: 'Repeat silently: ॐ नमः शिवाय — the destroyer of what binds you.', say: 'Repeat silently. Om Namah Shivaya. Om Namah Shivaya.', sayHi: 'मन में दोहराइए — ॐ नमः शिवाय। ॐ नमः शिवाय।' },
   { id: 'ground', secs: 12, title: 'The wave passes', sub: 'Now stand up. Drink a glass of water. Step out of the room, away from the screen. You won this round.', say: 'The wave passes. Stand up, drink water, and step away from the screen. You won this round.', sayHi: 'लहर बीत गई। उठिए, पानी पीजिए, और स्क्रीन से दूर हो जाइए। यह दौर आपने जीत लिया।' },
 ];
+
+/** The step running `elapsed` seconds into a timed sequence, whole seconds left in it, and whether it is over. */
+export function phaseAtElapsed(steps: readonly { secs: number }[], elapsed: number): { idx: number; left: number; done: boolean } {
+  let end = 0;
+  for (let i = 0; i < steps.length; i++) {
+    end += steps[i].secs;
+    if (elapsed < end) return { idx: i, left: Math.max(1, Math.ceil(end - elapsed)), done: false };
+  }
+  return { idx: Math.max(0, steps.length - 1), left: 0, done: true };
+}
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -74,7 +99,7 @@ function TransmutationDiagram() {
             transition={{ duration: 2.6, delay: i * 0.9, repeat: Infinity, ease: 'easeIn' }} />
         ))}
         <text x="86" y="288" textAnchor="middle" fontSize="10" fill="#FCA5A5">bhoga · spent downward</text>
-        <text x="86" y="299" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.4)">restlessness · fog · guilt</text>
+        <text x="86" y="299" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.6)">restlessness · fog · guilt</text>
 
         {/* upward path (right) — transmutation */}
         <path d="M196 160 C 220 130 214 90 196 52" fill="none" stroke="#FFD700" strokeWidth="2.2" opacity="0.6" />
@@ -89,7 +114,7 @@ function TransmutationDiagram() {
           initial={{ r: 20, opacity: 0.55 }}
           animate={{ r: [20, 34], opacity: [0.55, 0] }} transition={{ duration: 2.4, repeat: Infinity }} />
         <text x="272" y="72" textAnchor="middle" fontSize="10" fill="#FDE68A">yoga · drawn upward</text>
-        <text x="272" y="83" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.45)">ojas · focus · radiance</text>
+        <text x="272" y="83" textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.6)">ojas · focus · radiance</text>
 
         <text x="180" y="228" textAnchor="middle" fontSize="10" fill="rgba(255,255,255,0.6)">one energy · two directions</text>
       </motion.svg>
@@ -111,7 +136,12 @@ export default function UrdhvaTool() {
 
   const { speak, stopSpeak, beginTratak, endTratak } = useSound();
   const { notify } = useToast();
+  const sosStart = useRef(0);
+  const sosIdx = useRef(0);
+  const cueTimer = useRef<number | null>(null);
+  useWakeLock(sos);
 
+  const started = store.start !== '';
   const streak = daysBetween(store.start, todayISO());
   const sealedToday = store.sealed.includes(todayISO());
   const glow = Math.min(1, streak / 90);
@@ -119,10 +149,14 @@ export default function UrdhvaTool() {
 
   const update = useCallback((s: Store) => { setStore(s); save(s); }, []);
 
+  const startCount = () => {
+    update({ ...store, start: todayISO(), sealed: [] });
+    notify('Your count has started today.');
+  };
   const sealDay = () => {
-    if (sealedToday) return;
+    if (sealedToday || !started) return;
     update({ ...store, sealed: [...store.sealed.slice(-120), todayISO()] });
-    notify(`Day ${streak} sealed. The energy stays with you.`);
+    notify(`Day ${streak} sealed.`);
   };
   const slip = () => {
     update({ ...store, start: todayISO(), best: Math.max(store.best, streak), sealed: [] });
@@ -132,31 +166,35 @@ export default function UrdhvaTool() {
 
   /* ── SOS session ── */
   const startSos = () => {
+    sosStart.current = Date.now(); sosIdx.current = 0;
     setSos(true); setStep(0); setStepLeft(SOS[0].secs);
     beginTratak(false);
-    if (voiceOn) window.setTimeout(() => speak(voiceLang === 'hi' ? SOS[0].sayHi : SOS[0].say, voiceLang), 500);
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
+    if (voiceOn) cueTimer.current = window.setTimeout(() => speak(voiceLang === 'hi' ? SOS[0].sayHi : SOS[0].say, voiceLang), 500);
   };
   const endSos = useCallback((completed: boolean) => {
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
     setSos(false); stopSpeak(); endTratak();
     if (completed) notify('The wave passed — and you stood firm.');
   }, [stopSpeak, endTratak, notify]);
-  useEffect(() => () => { stopSpeak(); endTratak(); }, [stopSpeak, endTratak]);
+  useEffect(() => () => {
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
+    stopSpeak(); endTratak();
+  }, [stopSpeak, endTratak]);
 
+  // the guided steps follow the clock, not a tick count, so a throttled tab catches up
   useEffect(() => {
     if (!sos) return;
     const id = window.setInterval(() => {
-      setStepLeft((s) => {
-        if (s > 1) return s - 1;
-        setStep((i) => {
-          const nx = i + 1;
-          if (nx >= SOS.length) { window.clearInterval(id); endSos(true); return i; }
-          if (voiceOn) speak(voiceLang === 'hi' ? SOS[nx].sayHi : SOS[nx].say, voiceLang);
-          setStepLeft(SOS[nx].secs);
-          return nx;
-        });
-        return 0;
-      });
-    }, 1000);
+      const r = phaseAtElapsed(SOS, (Date.now() - sosStart.current) / 1000);
+      if (r.done) { window.clearInterval(id); endSos(true); return; }
+      if (r.idx !== sosIdx.current) {
+        sosIdx.current = r.idx;
+        setStep(r.idx);
+        if (voiceOn) speak(voiceLang === 'hi' ? SOS[r.idx].sayHi : SOS[r.idx].say, voiceLang);
+      }
+      setStepLeft(r.left);
+    }, 250);
     return () => window.clearInterval(id);
   }, [sos, voiceOn, voiceLang, speak, endSos]);
 
@@ -180,9 +218,9 @@ export default function UrdhvaTool() {
       <Card className="p-6 sm:p-8">
         <p className="max-w-2xl text-sm leading-relaxed text-white/65">
           The old yogis had a name for the one whose energy rises: <b className="text-white">ūrdhvaretas</b> (ऊर्ध्वरेतस्).
-          The pull you feel is not something dirty — it is <b className="text-white">prāṇa</b>, the most concentrated power a
-          young body makes. Fed to a screen, it drains downward into fog and guilt. Drawn upward, the same force becomes
-          <b className="text-gold-300"> ojas</b> — the fuel of memory, confidence and calm fire. This is your companion for the turning.
+          The pull you feel is not something dirty. In the yoga tradition it is <b className="text-white">prāṇa</b>, vital energy.
+          The old teaching says that spent on a screen it drains downward, and that drawn upward it becomes
+          <b className="text-gold-300"> ojas</b>, the steady fuel of memory and calm. This is your companion for the turning.
         </p>
       </Card>
 
@@ -200,18 +238,18 @@ export default function UrdhvaTool() {
               <span className="text-lg leading-tight">Urge<br />SOS</span>
             </span>
           </motion.button>
-          <p className="max-w-xs text-xs leading-relaxed text-white/45">
-            A 2½-minute guided rescue: breath · upward redirection · mantra · grounding.
-            Urges are waves — they crest and pass in minutes when you don’t feed them.
+          <p className="max-w-xs text-xs leading-relaxed text-white/60">
+            A 2½-minute guided routine: breath · upward redirection · mantra · grounding.
+            Urge surfing treats an urge as a wave that rises and falls.
           </p>
           <div className="flex gap-2">
             <button onClick={() => setVoiceOn((v) => !v)}
-              className={`rounded-full border px-3 py-1 text-xs transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/45'}`}>
+              className={`rounded-full border px-3 py-1 text-xs transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/60'}`}>
               Voice {voiceOn ? 'on' : 'off'}
             </button>
             {voiceOn && (['en', 'hi'] as const).map((l) => (
               <button key={l} onClick={() => setVoiceLang(l)}
-                className={`rounded-full border px-3 py-1 text-xs transition-all ${voiceLang === l ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/45'}`}>
+                className={`rounded-full border px-3 py-1 text-xs transition-all ${voiceLang === l ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/60'}`}>
                 {l === 'en' ? 'English' : 'हिन्दी'}
               </button>
             ))}
@@ -234,23 +272,29 @@ export default function UrdhvaTool() {
               </div>
             </motion.div>
             <div className="min-w-0">
-              <p className="text-sm text-white/75">The ojas glow grows with every day the energy is kept and turned upward.</p>
-              {next && <p className="mt-2 text-xs text-white/45">Next milestone: <b className="text-gold-300">Day {next.d}</b> · {next.t} ({next.d - streak} to go)</p>}
+              <p className="text-sm text-white/75">{started ? 'The glow grows with each day of your count, up to 90.' : 'Press Start my count when you are ready. The count begins today and stays on this device.'}</p>
+              {started && next && <p className="mt-2 text-xs text-white/60">Next milestone: <b className="text-gold-300">Day {next.d}</b> · {next.t} ({next.d - streak} to go)</p>}
             </div>
           </div>
           <div className="mt-5 flex flex-wrap gap-2.5">
+            {!started ? (
+              <Button size="sm" onClick={startCount}>
+                <Check className="mr-1.5 h-4 w-4" /> Start my count
+              </Button>
+            ) : (
             <Button size="sm" onClick={sealDay} disabled={sealedToday}>
-              <Check className="mr-1.5 h-4 w-4" /> {sealedToday ? 'Today sealed' : `Seal day ${streak}`}
+              <Check className="mr-1.5 h-4 w-4" /> {sealedToday ? 'Today sealed' : 'Seal today'}
             </Button>
-            {!confirmSlip ? (
-              <button onClick={() => setConfirmSlip(true)} className="rounded-xl border border-white/12 px-3.5 py-2 text-sm text-white/50 transition-colors hover:text-white/80">
+            )}
+            {!started ? null : !confirmSlip ? (
+              <button onClick={() => setConfirmSlip(true)} className="rounded-xl border border-white/12 px-3.5 py-2 text-sm text-white/60 transition-colors hover:text-white/80">
                 I slipped
               </button>
             ) : (
               <span className="flex items-center gap-2 text-xs text-white/60">
                 No shame — a slip is data, not identity.
                 <button onClick={slip} className="rounded-lg border border-rose-400/40 px-2.5 py-1.5 text-rose-200"><RotateCcw className="mr-1 inline h-3 w-3" />Renew the vow</button>
-                <button onClick={() => setConfirmSlip(false)} className="text-white/40 hover:text-white/70">cancel</button>
+                <button onClick={() => setConfirmSlip(false)} className="text-white/60 hover:text-white/80">cancel</button>
               </span>
             )}
           </div>
@@ -260,7 +304,7 @@ export default function UrdhvaTool() {
             <div className="flex gap-2">
               <input value={vowDraft} onChange={(e) => setVowDraft(e.target.value)} maxLength={140}
                 placeholder="e.g. I keep my fire for my dreams — my studies, my body, my future."
-                className="w-full rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-sm text-white outline-none placeholder:text-white/25 focus:border-gold-400/50" />
+                className="w-full rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-sm text-white outline-none placeholder:text-white/50 focus:border-gold-400/50" />
               <Button size="sm" variant="outline" onClick={() => { update({ ...store, vow: vowDraft }); notify('Sankalpa saved.'); }}>Save</Button>
             </div>
             {store.vow && <p className="mt-2 text-sm italic text-gold-200/85">“{store.vow}”</p>}
@@ -278,17 +322,16 @@ export default function UrdhvaTool() {
           <Card className="p-5">
             <p className="flex items-center gap-2 text-sm font-medium text-white"><Flame className="h-4 w-4 text-rose-300" /> Why it hooks the mind</p>
             <p className="mt-1.5 text-xs leading-relaxed text-white/55">
-              Adult content is a <i>supernormal stimulus</i> — endless novelty the brain’s reward circuit was never built for.
-              Each hit teaches the mind to crave the next, while dulling the joy of ordinary life: study, sport, friends.
-              Understanding the loop is half of breaking it — the craving is chemistry, not character.
+              Some people describe a loop: an urge, a screen, a short relief, then regret, and the urge comes back. Naming
+              the loop can make it easier to step out of. An urge is a feeling that passes. It is not a verdict on your character.
             </p>
           </Card>
           <Card className="p-5">
             <p className="flex items-center gap-2 text-sm font-medium text-white"><ArrowUp className="h-4 w-4 text-gold-300" /> What transmutation means</p>
             <p className="mt-1.5 text-xs leading-relaxed text-white/55">
-              Yoga doesn’t ask you to suppress the force — suppression bursts. It asks you to <b className="text-white/80">use</b> it:
-              hard exercise, deep breath, one-pointed study, creation. Tradition says conserved vīrya refines into ojas and tejas —
-              the steadiness in the eyes and mind that everyone can sense. The reward circuit rewires the same way it was wired: by repetition.
+              Yoga does not only say hold back. It says to <b className="text-white/80">use</b> the energy:
+              exercise, deep breath, one-pointed study, making things. Tradition says conserved vīrya refines into ojas and tejas,
+              a steadiness of eye and mind. That is the teaching of a tradition, not a medical claim.
             </p>
           </Card>
           <Card className="p-5">
@@ -306,8 +349,8 @@ export default function UrdhvaTool() {
         <span className="eyebrow">Daily sādhana · where the energy goes instead</span>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { to: '/tools/pranayama', Icon: Wind, t: 'Morning Pranayama', d: 'Bhastrika + Nadi Shodhana burn the restlessness clean.' },
-            { to: '/tools/tratak', Icon: Eye, t: 'Trataka Focus', d: 'One-pointed gazing rebuilds the attention porn scattered.' },
+            { to: '/tools/pranayama', Icon: Wind, t: 'Morning Pranayama', d: 'Bhastrika and Nadi Shodhana, the traditional morning breathing.' },
+            { to: '/tools/tratak', Icon: Eye, t: 'Trataka Focus', d: 'One-pointed gazing, a traditional practice for steady attention.' },
             { to: '/tools/kundalini', Icon: Flame, t: 'Kundalini Journey', d: 'Practise drawing the energy up the spine, chakra by chakra.' },
             { to: '/tools/mantra-timer', Icon: HeartHandshake, t: 'Japa at night', d: 'The danger hour is late night — fill it with mantra instead.' },
           ].map(({ to, Icon, t, d }) => (
@@ -316,13 +359,13 @@ export default function UrdhvaTool() {
                 <Link to={to} className="block">
                   <Icon className="h-5 w-5 text-gold-soft" />
                   <p className="mt-2 text-sm font-medium text-white">{t}</p>
-                  <p className="mt-1 text-xs leading-snug text-white/50">{d}</p>
+                  <p className="mt-1 text-xs leading-snug text-white/60">{d}</p>
                 </Link>
               </Card>
             </motion.div>
           ))}
         </div>
-        <p className="mt-3 text-xs text-white/35">Cold showers, hard exercise and a full, social day are the unglamorous half of every transmutation story.</p>
+        <p className="mt-3 text-xs text-white/60">Exercise, a full day and time with friends are the plain half of any such practice.</p>
       </Card>
 
       {/* milestones */}
@@ -335,12 +378,12 @@ export default function UrdhvaTool() {
               <motion.div key={m.d} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}
                 className="relative flex gap-4 pb-5 last:pb-0">
                 {i < MILESTONES.length - 1 && <span className="absolute left-[13px] top-7 h-full w-px bg-white/10" />}
-                <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-semibold ${reached ? 'border-gold-soft/60 bg-gold-bright/15 text-gold-pale' : 'border-white/15 text-white/40'}`}>
+                <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[10px] font-semibold ${reached ? 'border-gold-soft/60 bg-gold-bright/15 text-gold-pale' : 'border-white/15 text-white/60'}`}>
                   {m.d}
                 </span>
                 <div>
                   <p className={`text-sm font-medium ${reached ? 'text-gold-200' : 'text-white/80'}`}>{m.t} {reached && '✓'}</p>
-                  <p className="text-xs leading-relaxed text-white/50">{m.s}</p>
+                  <p className="text-xs leading-relaxed text-white/60">{m.s}</p>
                 </div>
               </motion.div>
             );
@@ -348,7 +391,7 @@ export default function UrdhvaTool() {
         </div>
       </Card>
 
-      <p className="text-xs leading-relaxed text-white/35">
+      <p className="text-xs leading-relaxed text-white/60">
         A gentle truth: if the pull feels compulsive — hours lost, promises to yourself repeatedly broken — that is not weakness,
         it is a pattern that deserves real support. Talking to a counsellor, therapist or a trusted elder alongside this practice
         is strength, not failure. Everything here stays on your device; nothing is uploaded.
@@ -395,19 +438,19 @@ export default function UrdhvaTool() {
                     transition={{ duration: breathing ? breathT : 5, times: breathing ? [0, 0.4, 1] : undefined, repeat: Infinity, ease: 'easeInOut' }}
                     style={{ background: 'radial-gradient(circle at 40% 35%, #ffffffcc, #39B7F0)', boxShadow: '0 0 70px -8px #39B7F0' }} />
                   {cur.id === 'breath' && (
-                    <p className="absolute -bottom-9 text-xs tracking-widest text-white/50">in 4 · out 6</p>
+                    <p className="absolute -bottom-9 text-xs tracking-widest text-white/60">in 4 · out 6</p>
                   )}
                 </>
               )}
             </div>
 
             {/* progress */}
-            <div className="absolute bottom-7 flex items-center gap-3 font-mono text-xs tracking-widest text-white/50">
+            <div className="absolute bottom-7 flex items-center gap-3 font-mono text-xs tracking-widest text-white/60">
               <span>step {Math.min(step + 1, SOS.length)}/{SOS.length}</span>
-              <span className="text-white/25">·</span>
+              <span aria-hidden className="text-white/25">·</span>
               <span>{fmt(totalLeft)}</span>
-              <span className="text-white/25">·</span>
-              <button onClick={() => endSos(true)} className="pointer-events-auto text-white/40 underline-offset-2 hover:text-white/80 hover:underline">I’m okay now</button>
+              <span aria-hidden className="text-white/25">·</span>
+              <button onClick={() => endSos(true)} className="pointer-events-auto text-white/60 underline-offset-2 hover:text-white/80 hover:underline">I’m okay now</button>
             </div>
           </motion.div>
         )}

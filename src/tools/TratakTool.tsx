@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, Play, X, RotateCcw, Wind, Timer, Maximize2, Volume2, Mic } from 'lucide-react';
+import { Play, X, RotateCcw, Wind, Timer, Maximize2, Volume2, Mic } from 'lucide-react';
 import { SriYantra } from '@/components/effects/SriYantra';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -8,13 +8,15 @@ import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useSound } from '@/contexts/SoundContext';
 import { audioConfig } from '@/config/audio';
+import { Ambient } from '@/lib/ambient';
+import { useWakeLock } from '@/hooks/useWakeLock';
 
 type Phase = 'setup' | 'focus' | 'done';
 type ObjectId = 'bindu' | 'flame' | 'om' | 'yantra';
 
 const OBJECTS: { id: ObjectId; name: string; note: string }[] = [
   { id: 'bindu', name: 'Luminous Bindu', note: 'A single glowing point — the purest object of concentration.' },
-  { id: 'flame', name: 'Candle Flame', note: 'The classic diya gaze; the living flame steadies the restless mind.' },
+  { id: 'flame', name: 'Candle Flame', note: 'The classic diya gaze; traditionally used to steady the restless mind.' },
   { id: 'om', name: 'Om · ॐ', note: 'The primordial sound made visible — gaze and let it resonate.' },
   { id: 'yantra', name: 'Sri Yantra', note: 'Sacred geometry that draws the eye gently toward its centre.' },
 ];
@@ -58,56 +60,79 @@ export default function TratakTool() {
   const color = COLORS.find((c) => c.id === colorId) ?? COLORS[1];
   const audioRef = useRef<AudioContext | null>(null);
   const hideTimer = useRef<number | null>(null);
+  const startedAt = useRef(0);
+  const lastCue = useRef(0);
+  const cueTimers = useRef<number[]>([]);
   const { recordPracticeSession } = useDeviceStore();
   const { notify } = useToast();
   const { beginTratak, endTratak, speak, stopSpeak } = useSound();
   const VL = audioConfig.tratak.voice.lines[voiceLang];
+  useWakeLock(phase === 'focus');
 
   const start = () => {
     try {
       audioRef.current = audioRef.current ?? new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
       audioRef.current.resume?.();
     } catch { /* audio optional */ }
+    startedAt.current = Date.now(); lastCue.current = 0;
     setRemaining(total);
     setPhase('focus');
     beginTratak(ambientOn);
-    if (voiceOn) setTimeout(() => speak(VL.start, voiceLang), 600);
+    later(() => speak(VL.start, voiceLang), 600);
     document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  // spoken cues that wait a moment; all are dropped when the session ends or the page is left
+  const later = (fn: () => void, ms: number) => {
+    if (!voiceOn) return;
+    cueTimers.current.push(window.setTimeout(fn, ms));
   };
 
   const exitFs = () => { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); };
-  const finish = useCallback(() => { setPhase('setup'); endTratak(); stopSpeak(); exitFs(); }, [endTratak, stopSpeak]);
+  const finish = useCallback(() => {
+    cueTimers.current.forEach((t) => window.clearTimeout(t)); cueTimers.current = [];
+    setPhase('setup'); endTratak(); stopSpeak(); exitFs();
+  }, [endTratak, stopSpeak]);
 
-  // stop all tratak audio if the tool unmounts
-  useEffect(() => () => { endTratak(); stopSpeak(); }, [endTratak, stopSpeak]);
+  // leaving the page: stop all trataka audio, drop the timers, give the screen back and close the bell's AudioContext
+  useEffect(() => () => {
+    cueTimers.current.forEach((t) => window.clearTimeout(t));
+    endTratak(); stopSpeak();
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    try { void audioRef.current?.close(); } catch { /* */ }
+    audioRef.current = null;
+  }, [endTratak, stopSpeak]);
 
-  // countdown
+  // countdown: the time left is read from the clock, never counted in ticks, so a throttled tab catches up
   useEffect(() => {
     if (phase !== 'focus') return;
     const mid = Math.floor(total / 2);
     const id = window.setInterval(() => {
-      setRemaining((r) => {
-        const next = r - 1;
-        if (r <= 1) {
-          window.clearInterval(id);
-          if (audioRef.current) bell(audioRef.current);
-          if (voiceOn) setTimeout(() => speak(VL.end, voiceLang), 700);
-          setPhase('done');
-          recordPracticeSession(minutes);
-          return 0;
-        }
-        if (next === total - 22 && total > 60 && voiceOn) speak(VL.settle, voiceLang);
-        if (next === mid && voiceOn) speak(VL.mid, voiceLang);
-        if (next === 25 && total > 70 && voiceOn) speak(VL.nearEnd, voiceLang);
-        // gentle periodic reminders on longer sessions, away from the staged cues
-        const elapsed = total - next;
-        if (voiceOn && total > 150 && elapsed > 0 && elapsed % 80 === 0 && next > 45 && Math.abs(next - mid) > 12) {
-          speak(VL.reminders[Math.floor(elapsed / 80 - 1) % VL.reminders.length], voiceLang);
-        }
-        return next;
-      });
-    }, 1000);
+      const elapsed = Math.floor((Date.now() - startedAt.current) / 1000);
+      const left = total - elapsed;
+      if (left <= 0) {
+        window.clearInterval(id);
+        if (audioRef.current) bell(audioRef.current);
+        later(() => speak(VL.end, voiceLang), 700);
+        setRemaining(0);
+        setPhase('done');
+        recordPracticeSession(minutes);
+        return;
+      }
+      setRemaining(left);
+      // cues fire once, on the tick that first reaches them (a tab that was away skips the ones it missed)
+      const prev = lastCue.current;
+      lastCue.current = elapsed;
+      const crossed = (at: number) => prev < at && elapsed >= at;
+      if (!voiceOn) return;
+      if (total > 60 && crossed(22)) speak(VL.settle, voiceLang);
+      else if (crossed(total - mid)) speak(VL.mid, voiceLang);
+      else if (total > 70 && crossed(total - 25)) speak(VL.nearEnd, voiceLang);
+      else if (total > 150 && elapsed > 0 && elapsed % 80 === 0 && prev < elapsed && left > 45 && Math.abs(left - mid) > 12) {
+        speak(VL.reminders[Math.floor(elapsed / 80 - 1) % VL.reminders.length], voiceLang);
+      }
+    }, 250);
     return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, minutes, recordPracticeSession, total, voiceOn, voiceLang, speak, VL]);
 
   // esc to exit, auto-hide controls
@@ -121,8 +146,12 @@ export default function TratakTool() {
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('mousemove', onMove);
+    window.addEventListener('pointerdown', onMove);   // a touch screen has no mouse: a tap brings the End button back
     onMove();
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('mousemove', onMove); };
+    return () => {
+      window.removeEventListener('keydown', onKey); window.removeEventListener('mousemove', onMove); window.removeEventListener('pointerdown', onMove);
+      if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    };
   }, [phase, finish]);
 
   const progress = total ? 1 - remaining / total : 0;
@@ -134,7 +163,7 @@ export default function TratakTool() {
         <Card className="p-6 sm:p-8">
           <p className="text-sm leading-relaxed text-white/65">
             <b className="text-white">Trataka</b> (त्राटक) is the yogic practice of steady, unblinking gaze at a single point.
-            One of the six classical purifications, it gathers a scattered mind into one-pointed focus (dharana) and awakens the
+            One of the six classical purifications, it is used to gather a scattered mind into one-pointed focus (dharana) and is traditionally linked with the
             ajna chakra. Gaze softly without straining; when the eyes water, close them and watch the glowing afterimage drift
             to the centre of your brow.
           </p>
@@ -152,20 +181,21 @@ export default function TratakTool() {
             ))}
           </div>
 
-          {object === 'bindu' && (
-            <div className="mt-6">
-              <p className="eyebrow mb-3">✦ Light colour</p>
-              <div className="flex flex-wrap gap-2.5">
-                {COLORS.map((c) => (
-                  <button key={c.id} onClick={() => setColorId(c.id)}
-                    className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-all ${colorId === c.id ? 'border-white/40 text-white' : 'border-white/10 text-white/55 hover:text-white/80'}`}>
-                    <span className="h-4 w-4 rounded-full" style={{ background: c.glow, boxShadow: `0 0 8px ${c.glow}` }} />
-                    {c.name}
-                  </button>
-                ))}
-              </div>
+          <div className="mt-6">
+            <p className="eyebrow mb-3">✦ Light colour</p>
+            <div className="flex flex-wrap gap-2.5">
+              {COLORS.map((c) => (
+                <button key={c.id} onClick={() => setColorId(c.id)}
+                  className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-all ${colorId === c.id ? 'border-white/40 text-white' : 'border-white/10 text-white/60 hover:text-white/80'}`}>
+                  <span className="h-4 w-4 rounded-full" style={{ background: c.glow, boxShadow: `0 0 8px ${c.glow}` }} />
+                  {c.name}
+                </button>
+              ))}
             </div>
-          )}
+            {object === 'flame' && (
+              <p className="mt-2 text-xs text-white/60">The flame keeps its own colours. This choice tints the progress ring, the breath ring and the glow when the session ends.</p>
+            )}
+          </div>
 
           <div className="mt-6">
             <p className="eyebrow mb-3">✦ Duration</p>
@@ -185,15 +215,15 @@ export default function TratakTool() {
               <Wind className="h-4 w-4" /> Breath pacer {breath ? 'on' : 'off'}
             </button>
             <button onClick={() => setShowTimer((t) => !t)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${showTimer ? 'border-white/30 text-white' : 'border-white/12 text-white/50'}`}>
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${showTimer ? 'border-white/30 text-white' : 'border-white/12 text-white/60'}`}>
               <Timer className="h-4 w-4" /> Timer {showTimer ? 'visible' : 'hidden'}
             </button>
             <button onClick={() => setAmbientOn((a) => !a)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${ambientOn ? 'border-violet-chakra/50 bg-violet-chakra/10 text-white' : 'border-white/12 text-white/50'}`}>
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${ambientOn ? 'border-violet-chakra/50 bg-violet-chakra/10 text-white' : 'border-white/12 text-white/60'}`}>
               <Volume2 className="h-4 w-4" /> Ambient {ambientOn ? 'on' : 'off'}
             </button>
             <button onClick={() => setVoiceOn((v) => !v)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/50'}`}>
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/60'}`}>
               <Mic className="h-4 w-4" /> Guided voice {voiceOn ? (voiceLang === 'hi' ? '· हिन्दी' : '· English') : 'off'}
             </button>
           </div>
@@ -209,14 +239,17 @@ export default function TratakTool() {
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-white/35">Tap a language to hear a short sample. Uses your device’s built-in voices.</p>
+              <p className="mt-2 text-xs text-white/60">Tap a language to hear a short sample. Uses your device’s built-in voices.</p>
+              {voiceLang === 'hi' && !Ambient.hasVoice('hi') && (
+                <p className="mt-1 text-xs text-amber-200/70">This device has no Hindi voice installed, so the Hindi guidance may stay silent. Choose English or turn the voice off.</p>
+              )}
             </div>
           )}
 
           <Button size="lg" className="mt-8 w-full sm:w-auto" onClick={start}>
             <Play className="mr-2 h-4 w-4" /> Begin Trataka · {minutes} min
           </Button>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-white/40">
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-white/60">
             <Maximize2 className="h-3 w-3" /> Opens a distraction-free full screen. Press Esc anytime to return.
           </p>
         </Card>
@@ -279,11 +312,11 @@ export default function TratakTool() {
               <h3 className="mt-2 font-heading text-h4 text-white">Practice complete</h3>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
                 You held your gaze for {minutes} minute{minutes > 1 ? 's' : ''}. Now gently close your eyes and watch the
-                glowing afterimage settle at the centre of your brow — the ajna. Rest there until it fades.
+                glowing afterimage settle at the centre of your brow, the ajna. Rest there until it fades.
               </p>
-              <p className="mt-3 text-xs text-white/40">Session added to your practice streak on this device.</p>
+              <p className="mt-3 text-xs text-white/60">Session added to your practice streak on this device.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Button onClick={() => { setRemaining(total); setPhase('focus'); if (voiceOn) setTimeout(() => speak(VL.start, voiceLang), 500); }}>
+                <Button onClick={() => { startedAt.current = Date.now(); lastCue.current = 0; setRemaining(total); setPhase('focus'); later(() => speak(VL.start, voiceLang), 500); }}>
                   <RotateCcw className="mr-2 h-4 w-4" /> Gaze again
                 </Button>
                 <Button variant="outline" onClick={() => { finish(); notify('May your focus stay steady.'); }}>Finish</Button>

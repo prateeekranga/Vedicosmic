@@ -13,6 +13,14 @@ export interface ResultLinkData { dob: string; gender: Gender | null }
 
 let captured: ResultLinkData | null = null;
 
+/** A real date of birth: a valid calendar date from 1900 up to today (the visitor's local day). */
+export function isUsableDob(dob: string, now: Date = new Date()): boolean {
+  const ymd = parseISODate(dob);
+  if (!ymd || ymd.y < 1900) return false;
+  const today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  return ymd.y * 10000 + ymd.m * 100 + ymd.d <= today;
+}
+
 /** Called once at startup: reads a result fragment, remembers it, and cleans the address bar. */
 export function captureResultLink(): void {
   if (typeof window === 'undefined') return;
@@ -21,7 +29,7 @@ export function captureResultLink(): void {
   if (!hash || hash.startsWith('#/') || !hash.includes('dob=')) return;
   const params = new URLSearchParams(hash.slice(1));
   const dob = params.get('dob') ?? '';
-  if (parseISODate(dob)) {
+  if (isUsableDob(dob)) {
     const g = params.get('g');
     captured = { dob, gender: g === 'm' ? 'male' : g === 'f' ? 'female' : null };
   }

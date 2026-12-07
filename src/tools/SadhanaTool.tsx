@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { Sun, Moon, Wind, Eye, Flame, Sparkles, ArrowRight, Flower2, Check } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { SavedOnDevice } from '@/components/device/SavedOnDevice';
 import { skyAt, sunTimesAt } from '@/engine/panchang';
@@ -114,7 +113,7 @@ export default function SadhanaTool() {
       <div>
         <div className="mb-3 flex items-center justify-between">
           <span className="eyebrow flex items-center gap-2"><Sparkles className="h-4 w-4" /> Today’s sādhana · {FLOWS.reduce((a, f) => a + f.mins, 0)} min</span>
-          <span className="text-xs text-white/45">{completed}/{FLOWS.length} done</span>
+          <span className="text-xs text-white/60">{completed}/{FLOWS.length} done</span>
         </div>
 
         {/* progress path */}
@@ -132,7 +131,7 @@ export default function SadhanaTool() {
                     <f.Icon className="h-5 w-5 text-gold-300" />
                   </span>
                   <button onClick={() => toggleDone(f.key)} aria-label="Mark done"
-                    className={`grid h-7 w-7 place-items-center rounded-full border transition-colors ${done[f.key] ? 'border-gold-soft/60 bg-gold-bright/20 text-gold-pale' : 'border-white/15 text-white/30 hover:text-white/60'}`}>
+                    className={`grid h-7 w-7 place-items-center rounded-full border transition-colors ${done[f.key] ? 'border-gold-soft/60 bg-gold-bright/20 text-gold-pale' : 'border-white/15 text-white/60 hover:text-white/60'}`}>
                     <Check className="h-4 w-4" />
                   </button>
                 </div>
@@ -209,7 +208,7 @@ export default function SadhanaTool() {
         </div>
       </div>
 
-      <p className="text-xs text-white/35">The checklist above resets on each visit. Finishing a Pranayama, Trataka, Kundalini or japa session adds to your practice streak, kept on this device.</p>
+      <p className="text-xs text-white/60">The checklist above resets on each visit. Finishing a Pranayama, Trataka, Kundalini or japa session adds to your practice streak, kept on this device.</p>
 
       <SavedOnDevice />
     </div>

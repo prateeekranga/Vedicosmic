@@ -3,7 +3,7 @@ import type { BlogPost } from '@/types/blog.types';
 export default {
   id: 'chaldean-numerology-explained',
   slug: 'chaldean-numerology-explained',
-  title: 'Chaldean Numerology Explained: The Ancient System Before Pythagoras',
+  title: 'Chaldean Numerology Explained: Letter Chart, Compound and Root Numbers',
   seoTitle: 'Chaldean Numerology: Compound Number & Name Vibration',
   excerpt:
     'Discover Chaldean numerology\'s ancient roots, its sound-based letter chart with no 9, and how to calculate a compound number from any name.',
@@ -18,6 +18,7 @@ export default {
   ],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
+  updatedAt: '2026-12-06',
   keyTakeaways: [
     'Chaldean numerology is traditionally said to predate the more familiar Pythagorean system, with practitioners tracing its roots to ancient Babylon and Mesopotamia.',
     'Its letter-to-number chart runs only 1-8 — no letter is ever assigned to 9, which is treated as sacred and held in reserve rather than given out.',
@@ -27,7 +28,7 @@ export default {
   content: [
     {
       type: 'paragraph',
-      text: "Long before the letter-number chart most people learn today, there was a different system for turning a name into a number — one that claims a lineage stretching back to ancient Babylon. **Chaldean numerology** is that older system, and it is still widely used alongside the more common Pythagorean method to read the vibration carried in a name, a phone number, or a date. The two systems share a goal — reducing letters and digits down to a meaningful single number — but they get there through a completely different chart, and that difference is the whole reason Chaldean numerology has stayed distinct for thousands of years instead of being absorbed into the newer system.",
+      text: "Long before the letter-number chart most people learn today, there was a different system for turning a name into a number — one that claims a lineage stretching back to ancient Babylon. **Chaldean numerology** is that older system, and it is still widely used alongside the more common Pythagorean method to read the vibration carried in a name, a phone number, or a date. The two systems share a goal — reducing letters and digits down to a meaningful single number — but they get there through a completely different chart, and that difference is the whole reason Chaldean numerology has stayed distinct instead of being absorbed into the newer system.",
     },
     {
       type: 'paragraph',
@@ -89,11 +90,12 @@ export default {
       type: 'paragraph',
       text: "Worked in full, **RAHUL** produces a compound number of 17 and a root number of 8. A longer full name is calculated the same way — every letter across every word gets added into one running total before that single reduction step at the end. Numbers, phone numbers and dates can be run through the same chart and the same two-step logic, which is why a single Chaldean calculator can typically handle a name, a phone number or a date of birth without changing its method.",
     },
+    { type: 'internal-page', path: '/numerology/chaldean-compound-numbers', label: 'Meanings of the Chaldean compound numbers', description: 'Read what each compound number is traditionally taken to mean, one page per number.' },
     {
       type: 'callout',
       tone: 'tip',
       title: 'The most common calculation mistake',
-      text: "Don't reduce a two-digit letter value or a running subtotal midway through adding up a long name — add every letter's raw value first, get the full compound number, then reduce once at the very end. Reducing too early is the single most common way people accidentally turn a Chaldean calculation into a Pythagorean-style one without realizing it.",
+      text: "Don't reduce a two-digit letter value or a running subtotal midway through adding up a long name — add every letter's raw value first, get the full compound number, then reduce once at the very end. Reducing too early is the single most common way people accidentally turn a Chaldean calculation into a Pythagorean-style one without realising it.",
     },
     { type: 'heading', level: 2, text: 'The Key Practical Difference From Pythagorean Numerology' },
     {
@@ -110,6 +112,8 @@ export default {
       type: 'paragraph',
       text: "Whether you come to Chaldean numerology through curiosity about its Babylonian roots or simply want a second lens on a name's vibration, treat the compound and root numbers the way the tradition intends — as a mirror for reflection, not a verdict. Two names sharing a root number can belong to entirely different people living entirely different lives, and that's exactly what you'd expect from a symbolic framework rather than a scientific instrument.",
     },
+    { type: 'internal-link', postSlug: 'mobile-number-numerology', label: "Phone numbers use the same method: mobile number numerology" },
+    { type: 'internal-link', postSlug: 'loshu-grid-explained', label: "The Indian approach to a birth date: the Lo Shu grid explained" },
   ],
   relatedToolSlugs: ['chaldean'],
   faqs: [

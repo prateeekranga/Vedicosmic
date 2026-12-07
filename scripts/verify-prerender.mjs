@@ -46,13 +46,9 @@ const descriptions = new Map();
 /**
  * Tools whose page copy (src/content/toolContent/<slug>.ts) is still to be written. A tool not
  * listed here must have its copy; a listed tool that has copy must be removed from the list.
- * The list only ever shrinks.
+ * The list only ever shrinks, and is empty now: every tool page has its copy.
  */
-const COPY_PENDING = new Set([
-  'planet-mandala', 'kundali-matching',
-  'chakra-assessment', 'mantra-timer', 'tratak', 'crystals', 'tarot', 'vastu', 'kundalini', 'pranayama', 'soundbath',
-  'chakra-frequency-player', 'urdhva', 'puja-aarti', 'yantra', 'biorhythm',
-]);
+const COPY_PENDING = new Set([]);
 const MIN_UNIQUE_WORDS = 350;
 const MIN_INBOUND_PAGES = 5;
 
@@ -144,6 +140,79 @@ for (const p of pages) {
     if (target !== '/' && !exists(target)) fail(p.path, `link to missing page ${target}`);
   }
 }
+
+// ---- Preloads: every page names its own code files, and each one exists ----
+// The files every page loads are named in the admin shell too (it is the bare template).
+const shellFile = fileFor('/vc-portal-x7');
+const preloadsIn = (html) => [...html.matchAll(/<link rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+const shared = new Set(fs.existsSync(shellFile) ? preloadsIn(fs.readFileSync(shellFile, 'utf8')) : []);
+if (shared.size === 0) problems.push('admin shell: no shared preloads found, so the per-page preloads cannot be checked');
+for (const [route, html] of htmlByPath) {
+  const own = preloadsIn(html).filter((href) => !shared.has(href));
+  if (own.length === 0) fail(route, 'names none of its own code files to preload (scripts/ssg.mjs)');
+  for (const href of own) if (!fs.existsSync(path.join(DIST, href.replace(/^\//, '')))) fail(route, `preloads a file that does not exist: ${href}`);
+  // A tool page preloads at least three: the page, the tool and the tool's written copy.
+  if (/^\/tools\/(?!category\/)[a-z0-9-]+$/.test(route) && own.length < 3) fail(route, `preloads only ${own.length} of its own files (the page, the tool and its copy are three)`);
+}
+if (fs.existsSync(path.join(DIST, '.vite'))) problems.push('dist/.vite is still there: the build manifest must not be published (scripts/ssg.mjs removes it)');
+
+// ---- Articles: a page that lists posts carries no article, and an article page carries only its own ----
+// A list is made of each post's list record (src/data/blog/meta.ts) and an article is a file of its
+// own (src/data/blog/loader.ts). Checked twice: by name, against the build's own list of files, and
+// by content, with a sentence taken from each article as it is published.
+const builtList = path.join(root, 'dist-ssr', 'client-manifest.json');
+const built = fs.existsSync(builtList) ? JSON.parse(fs.readFileSync(builtList, 'utf8')) : null;
+if (!built) problems.push('dist-ssr/client-manifest.json is missing, so the article files cannot be checked (scripts/ssg.mjs writes it)');
+const articlePages = pages.filter((p) => p.group === 'blog' && /^\/blog\/[a-z0-9-]+$/.test(p.path));
+const articleFile = new Map();
+for (const p of articlePages) {
+  const source = `src/data/blog/posts/${p.path.split('/').pop()}.ts`;
+  const file = built?.[source]?.file;
+  if (file) articleFile.set(p.path, `/${file}`);
+  else if (built) fail(p.path, `the build made no file of its own for this article (${source})`);
+}
+const articleFiles = new Set(articleFile.values());
+for (const [route, html] of htmlByPath) {
+  const named = preloadsIn(html).filter((href) => articleFiles.has(href));
+  const own = articleFile.get(route);
+  if (own && !named.includes(own)) fail(route, `does not preload its own article (${own})`);
+  for (const href of named) if (href !== own) fail(route, `preloads another article: ${href}`);
+}
+// A run of plain letters from the article's text, spelled the same in a script file as on the page.
+// Taken from the body, never from the title or summary: those are in every list on purpose.
+const sentenceOf = (html) => {
+  for (const [, inner] of mainOf(html).matchAll(/<p class="text-body[^"]*">([\s\S]*?)<\/p>/g)) {
+    for (const piece of inner.split(/<[^>]+>|&[#\w]+;/)) {
+      const run = piece.match(/[A-Za-z0-9 ,.]{40,}/)?.[0].trim() ?? '';
+      if (run.length >= 40) return run.slice(0, 60);
+    }
+  }
+  return null;
+};
+const sentences = articlePages.map((p) => [p.path, sentenceOf(htmlByPath.get(p.path) ?? '')]);
+for (const [route, sentence] of sentences) if (!sentence) fail(route, 'has no plain sentence to look for in the script files');
+const scriptsIn = (html) => [...html.matchAll(/<script[^>]+src="(\/assets\/[^"]+\.js)"/g)].map((m) => m[1]);
+const loadedBy = new Map();
+for (const [route, html] of htmlByPath) {
+  for (const href of new Set([...scriptsIn(html), ...preloadsIn(html)])) loadedBy.set(href, [...(loadedBy.get(href) ?? []), route]);
+}
+const holdersOf = new Map();
+for (const [href, routes] of loadedBy) {
+  const file = path.join(DIST, href.replace(/^\//, ''));
+  if (!fs.existsSync(file)) continue; // reported above
+  const text = fs.readFileSync(file, 'utf8');
+  const holds = sentences.filter(([, sentence]) => sentence && text.includes(sentence)).map(([route]) => route);
+  holdersOf.set(href, holds);
+  if (!holds.length) continue;
+  const wrong = routes.filter((route) => !(holds.length === 1 && holds[0] === route));
+  if (wrong.length) problems.push(`${href}: holds the text of ${holds.length} article(s) and is loaded by ${wrong.length} page(s) that should not carry it, such as ${wrong[0]}`);
+}
+// The check above means nothing unless a sentence is really found where it belongs.
+for (const [route, sentence] of sentences) {
+  const own = articleFile.get(route);
+  if (sentence && own && !(holdersOf.get(own) ?? []).includes(route)) fail(route, `its text was not found in its own file ${own}, so the article check cannot be trusted`);
+}
+console.log(`[verify-prerender] articles: ${articlePages.length}, of which ${articleFile.size} are in a file of their own.`);
 
 // ---- Tool pages, hubs and the tools index ----
 const toolSitemap = fs.existsSync(path.join(DIST, 'sitemap-tools.xml')) ? fs.readFileSync(path.join(DIST, 'sitemap-tools.xml'), 'utf8') : '';
@@ -246,7 +315,71 @@ for (const p of toolPages) {
 const pendingLive = toolPages.filter((p) => COPY_PENDING.has(p.path.split('/').pop())).length;
 console.log(`[verify-prerender] tool pages: ${toolPages.length - pendingLive} with their own copy, ${pendingLive} still pending.`);
 
+// ---- Reference pages ----
+// Each carries its own data in its HTML (and beside it, for in-app navigation), shows every section
+// the data lists, has enough to read before JavaScript, and is reachable from other pages' content.
+const MIN_REFERENCE_WORDS = 300;
+const MIN_REFERENCE_INBOUND = 3;
+const refPages = pages.filter((p) => p.group === 'reference');
+const refSitemap = fs.existsSync(path.join(DIST, 'sitemap-reference.xml')) ? fs.readFileSync(path.join(DIST, 'sitemap-reference.xml'), 'utf8') : '';
+for (const p of refPages) {
+  const html = htmlByPath.get(p.path);
+  if (!html) continue;
+  const main = mainOf(html);
+  const raw = html.match(/<div id="vc-ref-data"[^>]*\sdata-page="([^"]*)"/)?.[1];
+  let data = null;
+  try { data = raw ? JSON.parse(decode(raw)) : null; } catch { data = null; }
+  if (!data || data.path !== p.path) { fail(p.path, 'the page does not carry its own data (#vc-ref-data)'); continue; }
+  const saved = path.join(DIST, 'ref-data', `${p.path.slice(1)}.json`);
+  if (!fs.existsSync(saved)) fail(p.path, `no saved data file at /ref-data${p.path}.json`);
+  else if (fs.readFileSync(saved, 'utf8') !== JSON.stringify(data)) fail(p.path, 'the saved data file differs from the data in the page');
+  for (const id of [...data.sections.map((s) => s.id), 'faq', 'source', 'related']) {
+    if (!main.includes(`id="${id}"`)) fail(p.path, `section #${id} is missing from the page`);
+  }
+  const text = visible(main);
+  for (const s of data.sections) if (!text.includes(squash(s.heading))) fail(p.path, `heading "${s.heading}" is not on the page`);
+  if (!text.includes(squash(data.lede))) fail(p.path, 'the opening answer is not on the page');
+  const words = wordCount(text);
+  if (words < MIN_REFERENCE_WORDS) fail(p.path, `only ${words} words in the page before JavaScript (needs ${MIN_REFERENCE_WORDS})`);
+  if (!jsonLdOf(html).some((o) => o['@type'] === 'BreadcrumbList')) fail(p.path, 'no BreadcrumbList');
+  if (!jsonLdOf(html).some((o) => o['@type'] === 'FAQPage')) fail(p.path, 'no FAQPage');
+  if (!refSitemap.includes(`<loc>${SITE + p.path}</loc>`)) fail(p.path, 'not in sitemap-reference.xml');
+  const from = inbound.get(p.path) ?? new Set();
+  if (from.size < MIN_REFERENCE_INBOUND) fail(p.path, `linked from the content of only ${from.size} page(s) (needs ${MIN_REFERENCE_INBOUND})`);
+}
+// A family is only as findable as its index: each one must be linked from outside the family.
+for (const hub of ['/numerology', '/calendar']) {
+  if (!refPages.some((p) => p.path === hub)) continue;
+  const outside = [...(inbound.get(hub) ?? [])].filter((f) => f !== hub && !f.startsWith(`${hub}/`));
+  if (outside.length < 3) fail(hub, `linked from only ${outside.length} page(s) outside its own family (needs 3)`);
+}
+if (refPages.length) console.log(`[verify-prerender] reference pages: ${refPages.length}.`);
+
 if (!fs.existsSync(path.join(DIST, '404.html'))) problems.push('dist/404.html is missing');
+
+// ---- Every published text file is clean text ----
+// React 18's renderer can leave NUL bytes in a page (src/lib/streamText.ts removes them), and a
+// character cut in two decodes as U+FFFD. Neither may reach a visitor, a crawler or a feed reader.
+const TEXT_FILES = new Set(['.html', '.xml', '.txt', '.json', '.webmanifest']);
+const publishedText = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  const full = path.join(dir, entry.name);
+  if (entry.isDirectory()) return publishedText(full);
+  return TEXT_FILES.has(path.extname(entry.name)) ? [full] : [];
+});
+let textFiles = 0;
+for (const file of publishedText(DIST)) {
+  textFiles += 1;
+  const bytes = fs.readFileSync(file);
+  const rel = path.relative(DIST, file).split(path.sep).join('/');
+  const nul = bytes.indexOf(0);
+  if (nul >= 0) {
+    problems.push(`dist/${rel}: contains a NUL byte after "${bytes.subarray(Math.max(0, nul - 40), nul).toString('utf8')}"`);
+    continue;
+  }
+  const cut = bytes.toString('utf8').indexOf('�');
+  if (cut >= 0) problems.push(`dist/${rel}: contains a broken character (U+FFFD) after "${bytes.toString('utf8').slice(Math.max(0, cut - 40), cut)}"`);
+}
+console.log(`[verify-prerender] text files checked for stray bytes: ${textFiles}.`);
 
 for (const msg of problems) console.error(`✗ ${msg}`);
 console.log(`[verify-prerender] ${pages.length} pages checked, ${problems.length} problem(s).`);

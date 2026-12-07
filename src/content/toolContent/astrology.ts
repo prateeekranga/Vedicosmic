@@ -63,7 +63,8 @@ const content: ToolContent = {
   relatedTools: [
     { slug: 'nakshatra', why: 'Explore your birth star and the other 26 nakshatras on a wheel.' },
     { slug: 'panchang', why: 'See the tithi, nakshatra and Rahu Kaal for any day in your city.' },
-    { slug: 'life-path', why: 'Read the same date of birth through numerology.' },
+    { slug: 'kundali-matching', why: 'Match two Moon charts by the 36-point Ashtakoota method.' },
+    { slug: 'planet-mandala', why: 'See the nine grahas on a mandala with their traditional meanings.' },
   ],
   features: [
     'Lagna, Moon sign and Sun sign',

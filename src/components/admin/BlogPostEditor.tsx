@@ -16,7 +16,7 @@ import { parsePastedContent } from '@/lib/parsePastedContent';
 import { analyzeSeo } from '@/lib/seoAnalysis';
 import { analyzeReadability } from '@/lib/readability';
 import { SITE_URL } from '@/config/site';
-import type { BlogPost, BlogContentBlock, BlogCategoryId } from '@/types/blog.types';
+import type { BlogPost, BlogPostMeta, BlogContentBlock, BlogCategoryId } from '@/types/blog.types';
 import type { FAQItem } from '@/types/content.types';
 
 type EditableHowToStep = { id: string; name: string; text: string };
@@ -84,7 +84,8 @@ function linesToArray(text: string): string[] {
 
 interface Props {
   seed: BlogPost | null;
-  allPosts: BlogPost[];
+  /** Every listed post's record, for the link picker and the duplicate-title check. */
+  allPosts: BlogPostMeta[];
   saving: boolean;
   onSave: (input: BlogPostDraftInput) => void;
   onCancel: () => void;

@@ -1,6 +1,13 @@
 import { createContext } from 'react';
 import { SITE_URL, SITE_NAME } from '@/config/site';
 
+/** Robots value of every indexable page: allow full snippets and large image previews. */
+export const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+/** The site's RSS feed (scripts/generate-feed.mjs writes it), advertised in every page's head. */
+export const FEED_PATH = '/feed.xml';
+export const FEED_TITLE = `${SITE_NAME} articles`;
+
 export interface SEOInput {
   /** Override lookup key — only the 9 static routes have a matching admin override. */
   key: string;
@@ -63,7 +70,7 @@ export function buildHead(input: SEOInput, ov: SEOOverride = {}): HeadTags {
       ['name', 'twitter:description', description],
       ['name', 'twitter:image', image],
       ['name', 'twitter:image:alt', imageAlt],
-      ['name', 'robots', input.noindex ? 'noindex, follow' : 'index, follow'],
+      ['name', 'robots', input.noindex ? 'noindex, follow' : INDEX_ROBOTS],
     ],
     jsonLd: input.jsonLd ? (Array.isArray(input.jsonLd) ? input.jsonLd : [input.jsonLd]) : [],
   };
@@ -79,6 +86,7 @@ export function headToHtml(tags: HeadTags): string {
     `<title>${escapeAttr(tags.title)}</title>`,
     ...tags.meta.map(([attr, key, content]) => `<meta ${attr}="${key}" content="${escapeAttr(content)}" />`),
     `<link rel="canonical" href="${escapeAttr(tags.canonical)}" />`,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(FEED_TITLE)}" href="${escapeAttr(SITE_URL + FEED_PATH)}" />`,
     ...tags.jsonLd.map((obj) => `<script type="application/ld+json" data-seo-jsonld="1">${jsonForScript(obj)}</script>`),
   ].join('\n    ');
 }

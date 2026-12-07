@@ -1,6 +1,6 @@
 import { Input, Textarea, Select } from '@/components/ui/Field';
 import { TOOLS } from '@/content/routes';
-import type { BlogContentBlock, BlogPost } from '@/types/blog.types';
+import type { BlogContentBlock, BlogPostMeta } from '@/types/blog.types';
 
 /** Wraps a block with a stable row identity for ArrayEditor — kept separate from the block's own
  *  fields since the `diagram` block type already has its own `id` field (the diagram identifier),
@@ -12,7 +12,7 @@ export interface EditableBlockRow {
 
 const BLOCK_TYPES: BlogContentBlock['type'][] = [
   'heading', 'paragraph', 'list', 'image', 'quote', 'callout',
-  'cta-tool', 'internal-link', 'diagram', 'divider',
+  'cta-tool', 'internal-link', 'internal-page', 'diagram', 'divider',
 ];
 
 const DIAGRAM_IDS: Extract<BlogContentBlock, { type: 'diagram' }>['id'][] = ['loshu-grid', 'nakshatra-wheel', 'chakra-column'];
@@ -27,6 +27,7 @@ function blankBlockOfType(type: BlogContentBlock['type']): BlogContentBlock {
     case 'callout': return { type, tone: 'info', text: '' };
     case 'cta-tool': return { type, toolSlug: TOOLS[0]?.slug ?? '' };
     case 'internal-link': return { type, postSlug: '' };
+    case 'internal-page': return { type, path: '/', label: '', description: '' };
     case 'diagram': return { type, id: 'loshu-grid' };
     case 'divider': return { type };
   }
@@ -41,7 +42,7 @@ export function BlogBlockFieldsEditor({
 }: {
   row: EditableBlockRow;
   update: (patch: Partial<EditableBlockRow>) => void;
-  allPosts: BlogPost[];
+  allPosts: BlogPostMeta[];
 }) {
   const block = row.block;
   const updateBlock = (patch: Partial<BlogContentBlock>) => update({ block: { ...block, ...patch } as BlogContentBlock });
@@ -123,6 +124,14 @@ export function BlogBlockFieldsEditor({
             {allPosts.map((p) => <option key={p.slug} value={p.slug}>{p.title}</option>)}
           </Select>
           <Input label="Label (optional)" value={block.label ?? ''} onChange={(e) => updateBlock({ label: e.target.value })} />
+        </>
+      )}
+
+      {block.type === 'internal-page' && (
+        <>
+          <Input label="Page address (for example /numerology)" value={block.path} onChange={(e) => updateBlock({ path: e.target.value })} />
+          <Input label="Label" value={block.label} onChange={(e) => updateBlock({ label: e.target.value })} />
+          <Input label="Description" value={block.description} onChange={(e) => updateBlock({ description: e.target.value })} />
         </>
       )}
 

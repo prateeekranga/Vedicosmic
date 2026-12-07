@@ -3,14 +3,15 @@ import type { BlogPost } from '@/types/blog.types';
 export default {
   id: 'all-7-chakras-functions-blockages-healing',
   slug: 'all-7-chakras-functions-blockages-healing',
-  title: 'All 7 Chakras Explained: Functions, Blockages & Healing Practices',
-  seoTitle: 'All 7 Chakras: Functions, Blockages & Balancing Each One',
+  title: 'Chakra Blockages: Signs and Traditional Practices for Each of the 7',
+  seoTitle: 'Chakra Blockages: Signs and Practices for All 7 Chakras',
   excerpt:
-    'Walk through all 7 chakras with their function, common signs of blockage, and a traditional healing practice for each — Root through Crown.',
+    'Walk through all 7 chakras with their function, common signs of blockage, and one traditional practice for each, Root through Crown.',
   category: 'energy',
-  tags: ['all chakras', 'chakra healing', 'chakra blockage', 'chakra balancing', 'energy healing', 'chakras'],
+  tags: ['all chakras', 'chakra blockage signs', 'chakra blockage', 'chakra balancing', 'energy healing', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
+  updatedAt: '2026-12-07',
   keyTakeaways: [
     'Each of the 7 chakras governs a distinct life function, from safety and belonging (Root) to unity and wisdom (Crown).',
     'A "blocked" chakra shows up as a recurring pattern — over- or under-expression of its theme — not a single event or diagnosis.',
@@ -21,7 +22,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        'This guide walks through all 7 chakras together — what each one governs, the pattern that traditionally signals it feels blocked, and one accessible healing practice to pair with it. If you want the foundational overview first, start with the beginner\'s guide.',
+        'This guide is about blockages. It walks through all 7 chakras together — what each one governs, the pattern that traditionally signals it feels blocked, and one accessible traditional practice to pair with it. If you want the foundational overview first, start with the beginner\'s guide.',
     },
     {
       type: 'internal-link',
@@ -32,44 +33,45 @@ export default {
     {
       type: 'paragraph',
       text:
-        'Function: grounding, physical safety, financial and material stability. Sign of blockage: chronic restlessness, anxiety about survival or money, feeling perpetually unsettled. Healing practice: slow, grounding breathwork, walking barefoot, and postures like Mountain Pose that emphasise a stable base.',
+        'Function: grounding, physical safety, financial and material stability. Sign of blockage: chronic restlessness, anxiety about survival or money, feeling perpetually unsettled. Traditional practice: slow, grounding breathwork, walking barefoot, and postures like Mountain Pose that emphasise a stable base.',
     },
+    { type: 'internal-link', postSlug: 'walking-meditation-root-chakra-grounding', label: 'A walking practice for the Root chakra' },
     { type: 'heading', level: 2, text: '2. Sacral (Svadhisthana) — Creativity and Pleasure' },
     {
       type: 'paragraph',
       text:
-        'Function: creativity, emotional flow, sensuality and adaptability. Sign of blockage: creative blocks, emotional numbness, or swinging into excess. Healing practice: gentle hip-opening postures, free-form movement, and journaling to reconnect with emotion.',
+        'Function: creativity, emotional flow, sensuality and adaptability. Sign of blockage: creative blocks, emotional numbness, or swinging into excess. Traditional practice: gentle hip-opening postures, free-form movement, and journaling to reconnect with emotion.',
     },
     { type: 'heading', level: 2, text: '3. Solar Plexus (Manipura) — Willpower and Confidence' },
     {
       type: 'paragraph',
       text:
-        'Function: personal power, confidence, decisiveness. Sign of blockage: chronic self-doubt, or overcompensating with control and domination. Healing practice: core-strengthening postures, breath-of-fire pranayama, and small acts of decisive follow-through.',
+        'Function: personal power, confidence, decisiveness. Sign of blockage: chronic self-doubt, or overcompensating with control and domination. Traditional practice: core-strengthening postures, breath-of-fire pranayama, and small acts of decisive follow-through.',
     },
     { type: 'cta-tool', toolSlug: 'chakra-assessment', label: 'Take the Free Chakra Assessment to See Where You Stand' },
     { type: 'heading', level: 2, text: '4. Heart (Anahata) — Love and Connection' },
     {
       type: 'paragraph',
       text:
-        'Function: compassion, connection, the bridge between the more physical lower chakras and the more subtle upper ones. Sign of blockage: difficulty trusting others, or over-giving at your own expense. Healing practice: chest-opening postures, loving-kindness meditation, and rose quartz as a traditional focal stone.',
+        'Function: compassion, connection, the bridge between the more physical lower chakras and the more subtle upper ones. Sign of blockage: difficulty trusting others, or over-giving at your own expense. Traditional practice: chest-opening postures, loving-kindness meditation, and rose quartz as a traditional focal stone.',
     },
     { type: 'heading', level: 2, text: '5. Throat (Vishuddha) — Expression and Truth' },
     {
       type: 'paragraph',
       text:
-        'Function: authentic communication, honest expression, listening. Sign of blockage: difficulty speaking up, or talking over others without listening. Healing practice: humming or chanting the seed sound HAM, gentle neck stretches, and journaling unspoken thoughts.',
+        'Function: authentic communication, honest expression, listening. Sign of blockage: difficulty speaking up, or talking over others without listening. Traditional practice: humming or chanting the seed sound HAM, gentle neck stretches, and journaling unspoken thoughts.',
     },
     { type: 'heading', level: 2, text: '6. Third Eye (Ajna) — Intuition and Insight' },
     {
       type: 'paragraph',
       text:
-        'Function: intuition, clarity, seeing beyond the immediate and literal. Sign of blockage: confusion, overthinking, or dismissing your own instincts. Healing practice: seated meditation with a focus between the eyebrows, and reducing sensory overload before sleep.',
+        'Function: intuition, clarity, seeing beyond the immediate and literal. Sign of blockage: confusion, overthinking, or dismissing your own instincts. Traditional practice: seated meditation with a focus between the eyebrows, and reducing sensory overload before sleep.',
     },
     { type: 'heading', level: 2, text: '7. Crown (Sahasrara) — Unity and Wisdom' },
     {
       type: 'paragraph',
       text:
-        'Function: a felt sense of connection to something larger than the individual self. Sign of blockage: rigid cynicism, or feeling disconnected from meaning and purpose. Healing practice: silent meditation, time in nature, and simply sitting with stillness without an agenda.',
+        'Function: a felt sense of connection to something larger than the individual self. Sign of blockage: rigid cynicism, or feeling disconnected from meaning and purpose. Traditional practice: silent meditation, time in nature, and simply sitting with stillness without an agenda.',
     },
     { type: 'diagram', id: 'chakra-column', caption: 'All 7 chakras, root to crown, with their core functions.' },
     {
@@ -86,6 +88,8 @@ export default {
       postSlug: '7-chakras-daily-balancing-practice',
       label: 'Ready to build a routine? See the daily 7-chakra balancing practice',
     },
+    { type: 'internal-link', postSlug: 'seven-chakras-chart-colors-symbols-mantras', label: "See each chakra's colour, seed mantra and symbol side by side" },
+    { type: 'internal-link', postSlug: 'what-are-chakras-used-for-benefits-myths', label: "What chakra work can and cannot do: benefits and myths" },
   ],
   relatedToolSlugs: ['chakra-assessment', 'kundalini', 'crystals'],
   faqs: [
@@ -103,7 +107,7 @@ export default {
     },
     {
       id: 'all-7-chakras-faq-3',
-      header: 'How often should I practice chakra healing?',
+      header: 'How often should I practise chakra work?',
       body:
         'Short, consistent sessions generally serve better than occasional long ones. A few minutes of breathwork or meditation most days is a common recommendation, focused on whichever one or two chakras feel most relevant to your life right now rather than trying to work through all seven every time.',
     },

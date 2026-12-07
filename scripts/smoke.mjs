@@ -494,6 +494,21 @@ for (const path of ['/', '/about', '/tools', '/contact', '/courses', '/blog/nume
   await page.waitForTimeout(500);
   await open(page, '/tools/sadhana');
   check('save: chart listed under "Saved on this device"', await page.getByText(/^Vedic Birth Chart\s*·/).first().isVisible());
+
+  // 5b. The ā of this page's heading is not in Cinzel Decorative's own file. A face of that family that covers
+  //     it has to be in use, or the letter shows in a stand-in font of another design.
+  const macron = await page.evaluate(() => {
+    const letter = [...(document.querySelector('h1')?.textContent ?? '')].find((ch) => /[Ā-ʯḀ-ỿ]/.test(ch));
+    if (!letter) return { letter: null, covered: true };
+    const code = letter.codePointAt(0);
+    const covered = [...document.fonts].some((face) => face.status === 'loaded' && face.family.replace(/["']/g, '') === 'Cinzel Decorative'
+      && face.unicodeRange.split(',').some((part) => {
+        const m = part.trim().match(/^U\+([0-9a-f]+)(?:-([0-9a-f]+))?$/i);
+        return m !== null && parseInt(m[1], 16) <= code && code <= parseInt(m[2] ?? m[1], 16);
+      }));
+    return { letter, covered };
+  });
+  check('sādhana: the heading’s transliteration letter comes from the heading font', macron.covered, `letter ${macron.letter}`);
   await page.getByRole('button', { name: /delete everything on this device/i }).click();
   await page.getByRole('button', { name: /yes, delete everything/i }).click();
   await page.waitForTimeout(500);
@@ -502,11 +517,13 @@ for (const path of ['/', '/about', '/tools', '/contact', '/courses', '/blog/nume
   check('save: storage key removed after delete', storedAfter === null, String(storedAfter));
 }
 
-// 6. Coming-soon tool is noindex; retired and unfinished pages show "not found".
+// 6. Kundali Matching is a live, indexable tool; retired and unfinished pages show "not found".
 {
   await open(page, '/tools/kundali-matching');
   const robots = await page.evaluate(() => [...document.querySelectorAll('meta[name="robots"]')].map((m) => m.content).join(' | '));
-  check('/tools/kundali-matching: robots noindex', /noindex/.test(robots), robots);
+  check('/tools/kundali-matching: indexable', /\bindex\b/.test(robots) && !/noindex/.test(robots), robots);
+  check('/tools/kundali-matching: the tool is on the page, not a "coming soon" notice',
+    !/is on its way/i.test(await page.evaluate(() => document.body.innerText)));
   // On Hostinger, .htaccess answers retired course URLs with a real 410 Gone; locally the app shows "not found".
   for (const path of ['/courses/chakra-healing', '/legal']) {
     const response = await open(page, path);
@@ -559,6 +576,142 @@ for (const path of ['/', '/about', '/tools', '/contact', '/courses', '/blog/nume
 
   await open(page, '/how-we-calculate');
   check('/how-we-calculate: lists the reference charts', /Reference charts we pass/.test(await page.evaluate(() => document.body.innerText)));
+}
+
+// 8. Reference pages (numbers, charts, the 2027 calendar): each arrives complete, a move inside the app
+//    loads the page's saved data, and an address with no page behind it is a missing page.
+{
+  const refPaths = ['/numerology', '/numerology/mulank-5', '/numerology/bhagyank-7', '/numerology/mulank-4-bhagyank-8', '/numerology/missing-number-5',
+    '/numerology/repeated-number-1', '/numerology/name-number-23', '/numerology/chaldean-compound-numbers', '/numerology/number-compatibility-chart',
+    '/numerology/mobile-number-pair-chart', '/numerology/personal-year-2027', '/numerology/kua-number', '/calendar', '/calendar/ekadashi-2027', '/calendar/january-2027'];
+  for (const path of refPaths) {
+    const messages = [];
+    const p = await context.newPage();
+    p.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') messages.push(`${m.type()}: ${m.text()}`); });
+    p.on('pageerror', (e) => messages.push(`pageerror: ${e.message}`));
+    const response = await open(p, path);
+    const { h1, skips } = await headingReport(p);
+    check(`${path}: HTTP 200, one h1, no skipped heading levels`, response?.status() === 200 && h1 === 1 && skips.length === 0, `status ${response?.status()}, h1 ${h1}, ${skips.join(', ')}`);
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+    await p.waitForTimeout(400);
+    check(`${path}: no console warnings or errors`, messages.length === 0, messages.slice(0, 3).join(' | '));
+    const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${path}: no sideways scroll at 390px`, overflow <= 0, `${overflow}px wider than the screen`);
+    await p.close();
+  }
+
+  await open(page, '/numerology');
+  const fetched = [];
+  page.on('request', (r) => { if (r.url().includes('/ref-data/')) fetched.push(new URL(r.url()).pathname); });
+  await page.locator('main a[href="/numerology/mulank-5"]').first().click();
+  await page.waitForFunction(() => /Mulank 5/.test(document.querySelector('h1')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {});
+  check('reference: a move inside the app loads the page from its saved data', fetched.includes('/ref-data/numerology/mulank-5.json')
+    && /Mulank 5/.test(await page.locator('h1').innerText()), fetched.join(', '));
+  check('reference: the browser title follows the page', /Mulank 5/.test(await page.title()), await page.title());
+  await page.goBack();
+  await page.waitForFunction(() => /Numerology Numbers/i.test(document.querySelector('h1')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {});
+  check('reference: Back returns to the index', /Numerology Numbers/i.test(await page.locator('h1').innerText()));
+
+  const missing = await open(page, '/numerology/no-such-number');
+  check('/numerology/no-such-number: HTTP 404 with the branded page', missing?.status() === 404 && /This path is uncharted/i.test(await page.evaluate(() => document.body.innerText)),
+    `status ${missing?.status()}`);
+
+  // A day in a month table opens the Panchang on that day.
+  await open(page, '/calendar/january-2027');
+  await page.locator('main a[href="/tools/panchang?date=2027-01-03"]').first().click();
+  await page.waitForSelector('[data-testid="panchang-limbs"]', { timeout: 15000 }).catch(() => {});
+  const limbs = await page.locator('[data-testid="panchang-limbs"]').innerText().catch(() => '');
+  check('calendar: a day in the month table opens the Panchang on that day', /Sunday, 3 January 2027/i.test(limbs) && /Ekadashi/i.test(limbs), limbs.slice(0, 120));
+}
+
+// 9. A tool page downloads its own written copy and no other tool's, and a move to another tool shows that tool's copy.
+{
+  const p = await context.newPage();
+  const scripts = [];
+  p.on('request', (r) => { const m = /\/assets\/([^/]+\.js)$/.exec(new URL(r.url()).pathname); if (m) scripts.push(m[1]); });
+  await open(p, '/tools/nakshatra');
+  const about = await p.evaluate(() => document.querySelector('#about')?.textContent ?? '');
+  check('/tools/nakshatra: its written copy is on the page', about.length > 300, `${about.length} characters`);
+  check('/tools/nakshatra: fetches its own copy file', scripts.some((f) => /^nakshatra-[\w-]+\.js$/.test(f)), scripts.join(', ').slice(0, 300));
+  const others = scripts.filter((f) => /^(loshu-grid|kundali-matching|mobile-numerology|planetary-hours|vrat-calendar|mantra-timer|chakra-assessment|puja-aarti|planet-mandala|life-path|chakra-frequency-player)-/.test(f));
+  check('/tools/nakshatra: no other tool’s copy is downloaded', others.length === 0, others.join(', '));
+  const next = await p.locator('#related-tools a[href^="/tools/"]').first().getAttribute('href');
+  const before = await p.locator('#about h2').innerText();
+  await p.locator('#related-tools a[href^="/tools/"]').first().click();
+  await p.waitForFunction((was) => { const h = document.querySelector('#about h2')?.textContent; return !!h && h !== was; }, before, { timeout: 10000 }).catch(() => {});
+  const after = await p.locator('#about h2').innerText().catch(() => '');
+  check(`tool pages: moving to ${next} shows that tool’s copy`, new URL(p.url()).pathname === next && after.length > 0 && after !== before, `"${before}" then "${after}"`);
+  await p.close();
+}
+
+// 10. An article page downloads its own article and no other; the blog index downloads none; and a move
+//     from the index to an article shows that article. The pages that list posts ask the database for
+//     admin-written ones with one small request, and a visitor never downloads the database client.
+{
+  const p = await context.newPage();
+  const scripts = [];
+  const messages = [];
+  const tableAnswers = [];
+  p.on('request', (r) => { const m = /\/assets\/([^/]+\.js)$/.exec(new URL(r.url()).pathname); if (m) scripts.push(m[1]); });
+  p.on('response', (r) => { if (r.request().method() === 'GET' && new URL(r.url()).pathname === '/rest/v1/posts') tableAnswers.push(r.status()); });
+  const databaseClient = (list) => list.filter((f) => /^supabase(Client)?-/.test(f));
+  const checkPostsRequest = (where, list) => {
+    check(`${where}: a visitor does not download the database client`, databaseClient(list).length === 0, databaseClient(list).join(', '));
+    check(`${where}: admin-written posts are asked for once, and the database answers`, tableAnswers.length === 1 && tableAnswers[0] === 200, `answers: ${tableAnswers.join(', ') || 'none'}`);
+  };
+  p.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') messages.push(`${m.type()}: ${m.text()}`); });
+  p.on('pageerror', (e) => messages.push(`pageerror: ${e.message}`));
+  // An article's file is named after its slug, with the build's eight-character stamp.
+  const isArticleFile = (file, slug) => file.startsWith(`${slug}-`) && /^[\w-]{8}\.js$/.test(file.slice(slug.length + 1));
+  const slug = 'best-time-to-meditate-morning-vs-evening';
+
+  // The text of the article itself: its paragraphs, lists and headings, not the title or the summary.
+  const articleText = () => p.evaluate(() => [...document.querySelectorAll('main p.text-body, main ul.text-body, main ol.text-body, main h2[id]')]
+    .map((el) => el.textContent ?? '').join(' ').length);
+
+  await open(p, `/blog/${slug}`);
+  const length = await articleText();
+  check(`/blog/${slug}: the article is on the page`, length > 2000, `${length} characters of article text`);
+  check(`/blog/${slug}: no console warnings or errors`, messages.length === 0, messages.slice(0, 3).join(' | '));
+  const onArticle = [...scripts];
+  check(`/blog/${slug}: fetches its own article file`, onArticle.some((f) => isArticleFile(f, slug)), onArticle.join(', ').slice(0, 300));
+  checkPostsRequest(`/blog/${slug}`, onArticle);
+
+  scripts.length = 0;
+  tableAnswers.length = 0;
+  await open(p, '/blog');
+  checkPostsRequest('/blog', scripts);
+  const cards = await p.evaluate(() => [...document.querySelectorAll('main a[href^="/blog/"]')]
+    .filter((a) => !a.getAttribute('href').startsWith('/blog/category/'))
+    .map((a) => ({ href: a.getAttribute('href'), title: a.querySelector('h3')?.textContent ?? '' })));
+  const slugs = [...new Set(cards.map((c) => c.href.split('/').pop()))];
+  check('/blog: lists the articles', slugs.length >= 30 && slugs.includes(slug), `${slugs.length} articles listed`);
+  const fetchedBy = (list, skip) => list.filter((f) => slugs.some((s) => s !== skip && isArticleFile(f, s)));
+  check(`/blog/${slug}: no other article is downloaded`, fetchedBy(onArticle, slug).length === 0, fetchedBy(onArticle, slug).join(', '));
+  check('/blog: no article is downloaded to list them', fetchedBy(scripts, null).length === 0, fetchedBy(scripts, null).join(', '));
+
+  const target = cards.find((c) => c.title && c.href !== `/blog/${slug}`);
+  const targetSlug = target?.href.split('/').pop() ?? '';
+  scripts.length = 0;
+  await p.locator(`main a[href="${target?.href}"]`).first().click();
+  await p.waitForFunction((title) => document.querySelector('h1')?.textContent === title, target?.title, { timeout: 10000 }).catch(() => {});
+  const shown = await articleText();
+  check(`blog: moving to ${target?.href} shows that article`, new URL(p.url()).pathname === target?.href
+    && (await p.locator('h1').innerText()) === target?.title && shown > 2000, `"${await p.locator('h1').innerText().catch(() => '')}", ${shown} characters of article text`);
+  check(`blog: the move fetches ${targetSlug} and no other article`, scripts.some((f) => isArticleFile(f, targetSlug)) && fetchedBy(scripts, targetSlug).length === 0,
+    scripts.join(', ').slice(0, 300));
+  // The article is asked for when its link is pressed (src/main.tsx), not once the page's code has arrived.
+  const asked = scripts.findIndex((f) => isArticleFile(f, targetSlug));
+  const pageCode = scripts.findIndex((f) => f.startsWith('BlogPostPage-'));
+  check('blog: the article downloads alongside the article page’s code', asked >= 0 && (pageCode < 0 || asked < pageCode), `article request ${asked}, page code request ${pageCode}`);
+  check('blog: no console warnings or errors after the move', messages.length === 0, messages.slice(0, 3).join(' | '));
+
+  // The home page lists the latest posts too.
+  scripts.length = 0;
+  tableAnswers.length = 0;
+  await open(p, '/');
+  checkPostsRequest('/', scripts);
+  await p.close();
 }
 
 await browser.close();

@@ -1,6 +1,7 @@
 import { useContext, useEffect } from 'react';
 import { getSEOOverrides } from '@/lib/siteContent';
-import { buildHead, HeadContext, type SEOInput } from '@/lib/seoHead';
+import { SITE_URL } from '@/config/site';
+import { buildHead, HeadContext, FEED_PATH, FEED_TITLE, type SEOInput } from '@/lib/seoHead';
 import { useOverridesVersion } from './useOverridesVersion';
 
 export type { SEOInput } from '@/lib/seoHead';
@@ -17,6 +18,19 @@ function upsertCanonical(href: string) {
   el.setAttribute('href', href);
 }
 
+function upsertFeedLink() {
+  const sel = 'link[rel="alternate"][type="application/rss+xml"]';
+  let el = document.head.querySelector<HTMLLinkElement>(sel);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'alternate');
+    el.setAttribute('type', 'application/rss+xml');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('title', FEED_TITLE);
+  el.setAttribute('href', SITE_URL + FEED_PATH);
+}
+
 /**
  * Sets per-route title/meta/canonical/JSON-LD, reactive to admin SEO overrides. During the static
  * build there is no document: the input is handed to the build instead, which writes the same tags
@@ -30,10 +44,13 @@ export function useSEO(input: SEOInput): void {
   const jsonLdKey = JSON.stringify(input.jsonLd ?? null);
 
   useEffect(() => {
+    // Still waiting for data: leave the pre-rendered head alone rather than overwrite it with placeholders.
+    if (input.ready === false) return;
     const head = buildHead(input, getSEOOverrides()[input.key]);
     document.title = head.title;
     for (const [attr, key, content] of head.meta) upsertMeta(attr, key, content);
     upsertCanonical(head.canonical);
+    upsertFeedLink();
 
     document.querySelectorAll('script[data-seo-jsonld]').forEach((n) => n.remove());
     const scripts = head.jsonLd.map((obj) => {

@@ -6,77 +6,126 @@ export default {
   title: 'A Simple Daily Practice to Balance All 7 Chakras',
   seoTitle: '7 Chakras Daily Practice: A 10-Minute Balancing Routine',
   excerpt:
-    'A short, beginner-friendly daily routine that moves through all 7 chakras — breath, posture and a moment of focus for each one.',
+    'A daily chakra routine in three sizes (two, ten and twenty minutes), with a step for each of the 7 centres and the site\'s own timers and sound tools.',
   category: 'energy',
   tags: ['7 chakras', 'chakra practice', 'daily ritual', 'chakra balancing', 'meditation', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
+  updatedAt: '2026-12-07',
   keyTakeaways: [
-    'A full 7-chakra practice can take as little as 10 minutes — roughly one minute of focused breath or intention per chakra.',
+    'The routine comes in three sizes: two minutes for one chakra, ten minutes for all seven, and about twenty minutes with breathwork and sound.',
     'Each step pairs a chakra with one simple physical or mental cue rather than a long, complicated ritual.',
     'Consistency matters more than intensity — a short daily practice generally serves better than an occasional long one.',
     'This is a reflective wellness routine, not a medical treatment, and works best alongside — not instead of — proper care.',
   ],
+  howToName: 'How to do a 10-minute daily chakra routine',
   howToSteps: [
-    { name: 'Sit comfortably and take three slow breaths', text: 'Settle your body and mind before starting, without any particular chakra in mind yet.' },
-    { name: 'Root — one minute of grounding', text: 'Feel the weight of your body against the floor or chair. Silently repeat "I am safe" or the seed sound LAM.' },
-    { name: 'Sacral — one minute of gentle movement', text: 'Rock your hips slightly or place a hand below your navel, allowing a little softness into the body.' },
-    { name: 'Solar Plexus — one minute of steady breath', text: 'Place a hand above your navel and breathe with slight resistance, noticing your own quiet confidence.' },
-    { name: 'Heart — one minute at the chest', text: 'Place both hands over your heart and silently offer yourself one kind thought.' },
-    { name: 'Throat — one minute of sound', text: 'Hum gently or repeat the seed sound HAM, noticing the vibration in your throat.' },
-    { name: 'Third Eye — one minute of stillness', text: 'Close your eyes and rest your attention lightly between your eyebrows, without straining to see anything.' },
-    { name: 'Crown — one minute of open awareness', text: 'Let your attention widen beyond the body entirely, sitting quietly with no specific focus at all.' },
+    { name: 'Sit and settle (one minute)', text: 'Sit with an upright, easy spine and take three slow breaths, with no particular chakra in mind yet.' },
+    { name: 'Root (one minute)', text: 'Feel the weight of your body against the floor or chair. Silently repeat "I am safe" or the seed sound LAM.' },
+    { name: 'Sacral (one minute)', text: 'Rock your hips slightly, or rest a hand below your navel, and let a little softness into the body. Silently repeat VAM if you like.' },
+    { name: 'Solar Plexus (one minute)', text: 'Rest a hand above your navel and breathe with slight resistance, noticing steadiness. Silently repeat RAM if you like.' },
+    { name: 'Heart (one minute)', text: 'Place both hands over the centre of your chest and offer yourself one kind thought. Silently repeat YAM if you like.' },
+    { name: 'Throat (one minute)', text: 'Hum gently, or repeat the seed sound HAM aloud, and notice the vibration in your throat.' },
+    { name: 'Third Eye (one minute)', text: 'Close your eyes and rest your attention lightly between your eyebrows, without straining to see anything.' },
+    { name: 'Crown (one minute)', text: 'Let your attention widen beyond the body and sit with no specific focus at all.' },
+    { name: 'Close (one minute)', text: 'Take three slow breaths, wiggle your fingers and toes, and open your eyes when you are ready.' },
   ],
   content: [
     {
       type: 'paragraph',
       text:
-        'You do not need an hour, a mat, or any special equipment to move through all 7 chakras in a day. This is a simple, roughly 10-minute practice — about one minute of focused attention per chakra — that beginners can do from a chair, first thing in the morning or last thing at night.',
+        'You do not need an hour, a mat or any special equipment to give each of the seven chakras a little attention in a day. This post is a routine in three sizes: a two-minute version for the days when little is possible, a ten-minute pass through all seven centres, and a longer twenty-minute session for a quiet weekend morning. Pick the size that fits today rather than the one that sounds most impressive.',
     },
-    { type: 'heading', level: 2, text: 'The Practice, Step by Step' },
+    {
+      type: 'internal-link',
+      postSlug: 'seven-chakras-beginners-guide',
+      label: 'New to the seven centres? Read the beginner\'s guide first',
+    },
+    { type: 'heading', level: 2, text: 'The Two-Minute Version' },
+    {
+      type: 'paragraph',
+      text:
+        'Choose the one chakra whose theme feels most relevant this week. Sit for a minute with your attention at its place in the body, then spend the second minute on its seed sound, silently or aloud. If nothing stands out, the Root is a sensible default for an unsettled day and the Heart for a tense one. This short version is enough to keep the habit alive.',
+    },
+    { type: 'cta-tool', toolSlug: 'chakra-assessment', label: 'Not sure which chakra to choose? Take the free test' },
+    { type: 'heading', level: 2, text: 'The Ten-Minute Routine, Step by Step' },
+    {
+      type: 'paragraph',
+      text:
+        'This is the core of the practice: about one minute of focused attention per chakra, root to crown, from a chair or the floor. Read it through once, then follow the steps below.',
+    },
     {
       type: 'list',
       style: 'number',
       items: [
-        'Sit comfortably and take three slow breaths to settle in.',
-        'Root: feel your weight against the floor or chair; silently repeat "I am safe" or the seed sound LAM.',
-        'Sacral: rock your hips gently or rest a hand below the navel, allowing a little softness in.',
-        'Solar Plexus: rest a hand above the navel and breathe with slight resistance, noticing your own quiet confidence.',
-        'Heart: place both hands over your chest and offer yourself one kind thought.',
-        'Throat: hum gently, or repeat the seed sound HAM, feeling the vibration.',
-        'Third Eye: close your eyes and rest attention lightly between the eyebrows.',
-        'Crown: let attention widen beyond the body entirely, sitting quietly with no specific focus.',
+        'Sit with an upright, easy spine and take three slow breaths to settle in (one minute).',
+        'Root: feel your weight against the floor or chair, and silently repeat "I am safe" or the seed sound LAM.',
+        'Sacral: rock your hips gently, or rest a hand below the navel, and let a little softness in. VAM is the seed sound.',
+        'Solar Plexus: rest a hand above the navel and breathe with slight resistance, noticing steadiness. RAM is the seed sound.',
+        'Heart: place both hands over the centre of your chest and offer yourself one kind thought. YAM is the seed sound.',
+        'Throat: hum gently, or repeat HAM aloud, and feel the vibration.',
+        'Third Eye: close your eyes and rest attention lightly between the eyebrows, without straining.',
+        'Crown: let attention widen beyond the body, with no specific focus.',
+        'Close with three slow breaths, move your fingers and toes, and open your eyes.',
       ],
     },
     { type: 'diagram', id: 'chakra-column', caption: 'Move through each chakra in order, root to crown.' },
-    { type: 'cta-tool', toolSlug: 'chakra-assessment', label: 'Not Sure Where to Start? Take the Free Chakra Assessment' },
+    {
+      type: 'internal-link',
+      postSlug: 'chakra-meditation-guided-script-seven-centers',
+      label: 'Want exact words for each stage? Use the read-along chakra meditation script',
+    },
+    { type: 'heading', level: 2, text: 'The Twenty-Minute Session' },
+    {
+      type: 'paragraph',
+      text:
+        'On a day with more time, begin with five minutes of breathing, then run the ten-minute pass, then finish with a few minutes of sound. Each addition uses a tool that is already on this site.',
+    },
+    {
+      type: 'list',
+      style: 'bullet',
+      items: [
+        '**Breath first (about five minutes).** Alternate-nostril breathing settles the mind before you start. The Pranayama Timer paces it with a guide for each nostril.',
+        '**The ten-minute pass.** Use the Japa Counter to count rounds of a seed sound if you would rather chant than stay silent at the Throat or Heart stage.',
+        '**Sound to finish (about five minutes).** Sit quietly with the Chakra Frequency Player on a low volume, or the Sound Bath Mixer if you prefer bowls and tanpura. These are listening aids, not treatments.',
+      ],
+    },
+    { type: 'cta-tool', toolSlug: 'pranayama', label: 'Pace the opening breath with the Pranayama Timer' },
+    { type: 'cta-tool', toolSlug: 'mantra-timer', label: 'Count rounds of each seed sound with the Japa Counter' },
+    { type: 'cta-tool', toolSlug: 'chakra-frequency-player', label: 'Finish with a chakra tone in the Frequency Player' },
     { type: 'heading', level: 2, text: 'Making It a Habit' },
     {
       type: 'paragraph',
       text:
-        'Most people find this practice easiest to sustain by attaching it to something already in the daily routine — right after waking, right before brushing teeth at night, or during a coffee before the day starts. If ten minutes feels like too much at first, start with just the Root and Heart steps and build up gradually; a genuinely daily two-minute habit will outperform an ambitious routine you abandon after a week.',
+        'The routine bends to the day. If sitting is uncomfortable, do it standing, or lying on your back with your knees bent. If the Throat step feels awkward in a shared house, hum very quietly or repeat the sound silently. If one centre holds your attention more than the others, give it a second minute and shorten another stage; nothing in the tradition asks for equal time. After a week or two, many people find it useful to note in a few words which stage was easiest to settle into and which was hardest. That note is only a record of attention, not a score, and it shows you where the routine is already comfortable and where it needs more patience.',
+    },
+    { type: 'internal-link', postSlug: 'walking-meditation-root-chakra-grounding', label: 'No time to sit? A walking version for the Root chakra' },
+    {
+      type: 'paragraph',
+      text:
+        'Most people find the routine easiest to keep by attaching it to something already in the day: right after waking, before the evening meal, or during the first coffee. Morning suits people who like to set an intention; evening suits those winding down. Whichever you choose, keep it the same for a few weeks so the time itself becomes the cue.',
     },
     {
       type: 'callout',
       tone: 'tip',
       title: 'Missing a day is normal',
       text:
-        'This is a practice, not a perfect streak. If you miss a day, simply pick back up the next one — there is no penalty in the tradition for an inconsistent start, and most people\'s practice becomes steadier over months, not days.',
+        'This is a practice, not a perfect streak. If you miss a day, pick it up the next one. A genuine two-minute habit will do more for you than an ambitious routine abandoned after a week.',
     },
     {
       type: 'internal-link',
       postSlug: 'all-7-chakras-functions-blockages-healing',
-      label: 'Want more detail on each chakra\'s function? See the full functions & healing guide',
+      label: 'Looking for a practice matched to one chakra? See the signs and practices guide',
     },
     {
       type: 'callout',
       tone: 'warning',
       title: 'A complementary practice, not medical care',
       text:
-        'This routine is a traditional wellness practice for reflection and grounding — it is not a treatment for any physical or mental health condition. If you are dealing with a persistent symptom or concern, please see a qualified doctor or licensed mental health professional.',
+        'This routine is a traditional wellness practice for reflection and grounding. It is not a treatment for any physical or mental health condition. If you are dealing with a persistent symptom or concern, please see a qualified doctor or licensed mental health professional.',
     },
   ],
-  relatedToolSlugs: ['chakra-assessment', 'kundalini', 'crystals'],
+  relatedToolSlugs: ['chakra-assessment', 'pranayama', 'mantra-timer', 'chakra-frequency-player'],
   faqs: [
     {
       id: '7-chakras-daily-practice-faq-1',

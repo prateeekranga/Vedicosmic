@@ -23,7 +23,8 @@ function ensure(): AudioContext | null {
       master.gain.value = 0.9;
       master.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') void ctx.resume();
+    const st = ctx.state as string;
+    if (st === 'suspended' || st === 'interrupted') void ctx.resume().catch(() => { /* needs a gesture */ });
     return ctx;
   } catch { return null; }
 }
@@ -147,7 +148,7 @@ function tap(c: AudioContext, soft = false) {
 
 export const Sound = {
   unlock() { ensure(); },
-  setVolume(v: number) { const c = ensure(); if (c && master) master.gain.value = Math.max(0, Math.min(1, v)); },
+  setVolume(v: number) { const c = ensure(); if (c && master) master.gain.setTargetAtTime(Math.max(0, Math.min(1, v)), c.currentTime, 0.02); },
   play(type: SoundType) {
     const c = ensure();
     if (!c || !master) return;

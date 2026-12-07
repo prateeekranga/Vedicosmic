@@ -1,4 +1,4 @@
-import { dateInZone, timeInZone } from '@/engine/time';
+import { dateInZone, localDateKey, timeInZone } from '@/engine/time';
 
 export function formatDuration(totalSeconds: number): string {
   if (!isFinite(totalSeconds) || totalSeconds < 0) return '0:00';
@@ -47,8 +47,9 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-export function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
+/** The visitor's local calendar day as YYYY-MM-DD (not UTC, so "today" flips at local midnight). */
+export function todayKey(d: Date = new Date()): string {
+  return localDateKey(d);
 }
 
 /** Clock time of an instant in a given IANA zone, rounded to the nearest minute, e.g. "6:42 am". */

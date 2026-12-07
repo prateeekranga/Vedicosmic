@@ -6,7 +6,7 @@ export default {
   title: 'Pranayama for Beginners: 5 Breathing Techniques to Calm Your Mind',
   seoTitle: 'Pranayama for Beginners: 5 Calming Breathing Techniques',
   excerpt:
-    "A practical beginner's guide to pranayama, the yogic art of breath control: five techniques, from calming Bhramari to energizing Kapalabhati, with safe steps.",
+    "A practical beginner's guide to pranayama, the yogic art of breath control: five techniques, from calming Bhramari to energising Kapalabhati, with safe steps.",
   category: 'meditation-yoga',
   tags: ['pranayama', 'breathing techniques', 'nadi shodhana', 'yoga breathing', 'breathwork', 'beginner yoga'],
   authorId: 'parikshiva',
@@ -17,6 +17,7 @@ export default {
     'Kapalabhati and any breath-retention technique are more stimulating and are not recommended during pregnancy or with certain health conditions.',
     'Five to ten minutes a day of one or two gentle techniques builds a stronger foundation than an occasional long session.',
   ],
+  howToName: 'How to practise Nadi Shodhana (alternate nostril breathing)',
   howToSteps: [
     { name: 'Sit comfortably', text: 'Sit with a tall, relaxed spine and your shoulders soft.' },
     { name: 'Position your right hand', text: 'Rest your left hand on your knee. Fold your right hand\'s index and middle fingers into your palm, leaving your thumb, ring finger and little finger free.' },
@@ -34,15 +35,17 @@ export default {
     {
       type: 'paragraph',
       text:
-        "In yogic thought, breath and mind are treated as two expressions of the same underlying current — when the breath is shallow and agitated, the mind tends to follow; when the breath is slow, steady, and full, the mind settles with it. This is why pranayama sits at the centre of almost every yogic path, not as a warm-up but as a practice in its own right — used to calm an anxious mind before meditation, to build energy and focus before demanding effort, or simply to return to the present moment. The five techniques below are widely taught to beginners because they are simple to learn, safe for most healthy adults when practiced gently, and cover the full range of what pranayama can offer — from deeply calming to genuinely energizing.",
+        "In yogic thought, breath and mind are treated as two expressions of the same underlying current — when the breath is shallow and agitated, the mind tends to follow; when the breath is slow, steady, and full, the mind settles with it. This is why pranayama sits at the centre of almost every yogic path, not as a warm-up but as a practice in its own right — used to calm an anxious mind before meditation, to build energy and focus before demanding effort, or simply to return to the present moment. The five techniques below are widely taught to beginners because they are simple to learn, safe for most healthy adults when practised gently, and cover the full range of what pranayama can offer — from deeply calming to genuinely energising.",
     },
+    { type: 'internal-link', postSlug: 'best-time-to-meditate-morning-vs-evening', label: "When to practise: morning or evening" },
     { type: 'heading', level: 2, text: '5 Pranayama Techniques for Beginners' },
     { type: 'heading', level: 3, text: '1. Nadi Shodhana — Alternate Nostril Breathing' },
     {
       type: 'paragraph',
       text:
-        'Nadi Shodhana means "channel purification." The tradition holds that subtle energy travels along two main channels (nadis) — Ida, associated with the left nostril and a cooling, lunar quality, and Pingala, associated with the right nostril and a heating, solar quality. Alternating the breath between nostrils is traditionally said to **balance** these two currents, which is why this technique is so often practiced before meditation to settle a restless or scattered mind.',
+        'Nadi Shodhana means "channel purification." The tradition holds that subtle energy travels along two main channels (nadis) — Ida, associated with the left nostril and a cooling, lunar quality, and Pingala, associated with the right nostril and a heating, solar quality. Alternating the breath between nostrils is traditionally said to **balance** these two currents, which is why this technique is so often practised before meditation to settle a restless or scattered mind.',
     },
+    { type: 'internal-link', postSlug: 'chakras-subtle-body-prana-flow', label: "Prana and nadis explained: the idea behind the breath" },
     {
       type: 'list',
       style: 'number',
@@ -59,7 +62,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Kapalabhati is one of the traditional cleansing practices (shatkarmas) of Hatha yoga, built from short, forceful exhales driven by the lower abdomen, with the inhale left completely passive. It is considered an **energizing and clearing** technique rather than a calming one — practitioners describe it as stoking inner heat, sharpening focus, and clearing a foggy mind. Because it is more active and stimulating than the other techniques here, it's best practiced gently at first and built up slowly rather than rushed.",
+        "Kapalabhati is one of the traditional cleansing practices (shatkarmas) of Hatha yoga, built from short, forceful exhales driven by the lower abdomen, with the inhale left completely passive. It is considered an **energising and clearing** technique rather than a calming one — practitioners describe it as stoking inner heat, sharpening focus, and clearing a foggy mind. Because it is more active and stimulating than the other techniques here, it's best practised gently at first and built up slowly rather than rushed.",
     },
     {
       type: 'list',
@@ -125,7 +128,7 @@ export default {
     },
     { type: 'cta-tool', toolSlug: 'pranayama', label: 'Try the Guided Pranayama Tool' },
     { type: 'cta-tool', toolSlug: 'soundbath', label: 'Explore the Soundbath Tool' },
-    { type: 'cta-tool', toolSlug: 'tratak', label: 'Try Trataka — candle-gazing meditation' },
+    { type: 'cta-tool', toolSlug: 'tratak', label: 'Try Trataka, candle-gazing meditation' },
   ],
   relatedToolSlugs: ['pranayama', 'soundbath', 'tratak'],
   faqs: [
@@ -139,19 +142,19 @@ export default {
       id: 'pranayama-for-beginners-faq-2',
       header: 'Is it normal to feel lightheaded when starting breath retention practices?',
       body:
-        "Mild lightheadedness can happen when you're new to slowing or holding the breath, especially with more active techniques like Kapalabhati or any practice that includes a held pause (kumbhaka) — the body is adjusting to a different rhythm of oxygen and carbon dioxide than it's used to. That said, it should be brief and mild, not distressing. If you feel dizzy, stop the practice immediately, return to normal breathing, and rest until it passes. If lightheadedness is frequent, intense, or doesn't resolve quickly, stop practicing that technique and check in with a qualified teacher or your doctor before continuing — it isn't something to push through.",
+        "Mild lightheadedness can happen when you're new to slowing or holding the breath, especially with more active techniques like Kapalabhati or any practice that includes a held pause (kumbhaka) — the body is adjusting to a different rhythm of oxygen and carbon dioxide than it's used to. That said, it should be brief and mild, not distressing. If you feel dizzy, stop the practice immediately, return to normal breathing, and rest until it passes. If lightheadedness is frequent, intense, or doesn't resolve quickly, stop practising that technique and check in with a qualified teacher or your doctor before continuing — it isn't something to push through.",
     },
     {
       id: 'pranayama-for-beginners-faq-3',
       header: 'Can pranayama replace meditation?',
       body:
-        "Not exactly, though the two are closely related and often practiced together. Pranayama works primarily with the breath and, through it, the state of the nervous system and mind — many people use it as preparation, since a settled breath makes it much easier to sit still and meditate afterward. Meditation itself is a separate practice of sustained, quiet attention. Think of pranayama as clearing the ground and meditation as what you do once you're standing on it — complementary steps on the same path, rather than substitutes for one another.",
+        "Not exactly, though the two are closely related and often practised together. Pranayama works primarily with the breath and, through it, the state of the nervous system and mind — many people use it as preparation, since a settled breath makes it much easier to sit still and meditate afterward. Meditation itself is a separate practice of sustained, quiet attention. Think of pranayama as clearing the ground and meditation as what you do once you're standing on it — complementary steps on the same path, rather than substitutes for one another.",
     },
     {
       id: 'pranayama-for-beginners-faq-4',
       header: 'Is pranayama safe during pregnancy?',
       body:
-        "Gentle techniques without breath retention — such as Sama Vritti practiced softly, or simple relaxed nostril breathing — are generally considered acceptable for many pregnant women, but pregnancy changes how the body responds to breathwork, so this is not a place for self-guided experimentation. **Kapalabhati and any technique involving breath retention (kumbhaka) are not recommended during pregnancy.** Please talk to your doctor and, ideally, work with a prenatal-qualified yoga teacher who can guide you to what's appropriate for your trimester and individual health.",
+        "Gentle techniques without breath retention — such as Sama Vritti practised softly, or simple relaxed nostril breathing — are generally considered acceptable for many pregnant women, but pregnancy changes how the body responds to breathwork, so this is not a place for self-guided experimentation. **Kapalabhati and any technique involving breath retention (kumbhaka) are not recommended during pregnancy.** Please talk to your doctor and, ideally, work with a prenatal-qualified yoga teacher who can guide you to what's appropriate for your trimester and individual health.",
     },
     {
       id: 'pranayama-for-beginners-faq-5',

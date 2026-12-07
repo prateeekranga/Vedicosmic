@@ -7,6 +7,9 @@
     <loc>https://vedicosmic.com/sitemap-tools.xml</loc>
   </sitemap>
   <sitemap>
+    <loc>https://vedicosmic.com/sitemap-reference.xml</loc>
+  </sitemap>
+  <sitemap>
     <loc>https://vedicosmic.com/sitemap-blog.xml</loc>
   </sitemap>
 </sitemapindex>

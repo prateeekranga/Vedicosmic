@@ -24,6 +24,15 @@ const PRESETS: { id: string; name: string; vols: Vols }[] = [
   { id: 'dawn', name: 'Morning Sadhana', vols: { tanpura: 0.55, bowls: 0.2, om: 0.15, rain: 0.15, chimes: 0.5, bass: 0.1 } },
 ];
 
+/** Glide a gain to a new level from wherever it is now. Clearing earlier ramps matters: a slider moved during
+ *  the 2.5 s fade-in would otherwise be ramped back to the old level when that first ramp finished. */
+function glide(g: AudioParam, to: number, sec: number, ctx: AudioContext) {
+  const now = ctx.currentTime;
+  g.cancelScheduledValues(now);
+  g.setValueAtTime(g.value, now);
+  g.linearRampToValueAtTime(to, now + sec);
+}
+
 interface LayerNode { gain: GainNode; timers: number[]; oscs: (OscillatorNode | AudioBufferSourceNode)[] }
 interface Eng { ctx: AudioContext; master: GainNode; layers: Record<LayerId, LayerNode> }
 
@@ -147,7 +156,7 @@ function buildEngine(vols: Vols, masterVol: number): Eng | null {
 function stopEngine(e: Eng | null) {
   if (!e) return;
   try {
-    e.master.gain.linearRampToValueAtTime(0, e.ctx.currentTime + 1.2);
+    glide(e.master.gain, 0, 1.2, e.ctx);
     window.setTimeout(() => {
       Object.values(e.layers).forEach((l) => {
         l.timers.forEach((t) => { window.clearInterval(t); window.clearTimeout(t); });
@@ -165,6 +174,8 @@ export default function SoundBathTool() {
   const [masterVol, setMasterVol] = useState(0.7);
   const [playing, setPlaying] = useState(false);
   const engRef = useRef<Eng | null>(null);
+  // each level bar breathes at its own pace; chosen once, so a re-render never changes it
+  const [pulse] = useState(() => LAYERS.map(() => 2 + Math.random()));
   const { beginTratak, endTratak } = useSound();
 
   const start = () => {
@@ -178,20 +189,32 @@ export default function SoundBathTool() {
   };
   useEffect(() => () => { stopEngine(engRef.current); endTratak(); }, [endTratak]);
 
+  // a locked screen or a phone call can suspend the context: carry on when the visitor is back
+  useEffect(() => {
+    if (!playing) return;
+    const onVisible = () => {
+      const c = engRef.current?.ctx;
+      const st = c?.state as string | undefined;
+      if (document.visibilityState === 'visible' && c && (st === 'suspended' || st === 'interrupted')) void c.resume().catch(() => { /* */ });
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [playing]);
+
   const setLayer = (id: LayerId, v: number) => {
     setVols((prev) => ({ ...prev, [id]: v }));
     const e = engRef.current;
-    if (e) e.layers[id].gain.gain.linearRampToValueAtTime(v, e.ctx.currentTime + 0.15);
+    if (e) glide(e.layers[id].gain.gain, v, 0.15, e.ctx);
   };
   const setMaster = (v: number) => {
     setMasterVol(v);
     const e = engRef.current;
-    if (e) e.master.gain.linearRampToValueAtTime(v, e.ctx.currentTime + 0.15);
+    if (e) glide(e.master.gain, v, 0.15, e.ctx);
   };
   const applyPreset = (p: Vols) => {
     setVols(p);
     const e = engRef.current;
-    if (e) (Object.keys(p) as LayerId[]).forEach((k) => e.layers[k].gain.gain.linearRampToValueAtTime(p[k], e.ctx.currentTime + 0.6));
+    if (e) (Object.keys(p) as LayerId[]).forEach((k) => glide(e.layers[k].gain.gain, p[k], 0.6, e.ctx));
   };
 
   return (
@@ -236,7 +259,7 @@ export default function SoundBathTool() {
 
         {/* layer sliders */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {LAYERS.map((l) => {
+          {LAYERS.map((l, li) => {
             const v = vols[l.id];
             return (
               <div key={l.id} className={`rounded-2xl border p-4 transition-colors ${v > 0 && playing ? 'border-gold-400/25 bg-gold-400/[0.03]' : 'border-white/10 bg-white/[0.02]'}`}>
@@ -244,9 +267,9 @@ export default function SoundBathTool() {
                   <p className="flex items-center gap-2 text-sm font-medium text-white">
                     <span className="text-lg">{l.icon}</span> {l.name}
                   </p>
-                  <span className="font-mono text-xs text-white/40">{Math.round(v * 100)}</span>
+                  <span className="font-mono text-xs text-white/60">{Math.round(v * 100)}</span>
                 </div>
-                <p className="mt-0.5 text-xs text-white/45">{l.desc}</p>
+                <p className="mt-0.5 text-xs text-white/60">{l.desc}</p>
                 <input type="range" min={0} max={100} value={Math.round(v * 100)}
                   onChange={(e) => setLayer(l.id, Number(e.target.value) / 100)}
                   className="mt-3 w-full accent-gold-400" aria-label={`${l.name} volume`} />
@@ -254,7 +277,7 @@ export default function SoundBathTool() {
                 <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/5">
                   <motion.div className="h-full rounded-full"
                     animate={{ width: `${v * 100}%`, opacity: playing && v > 0 ? [0.5, 1, 0.5] : 0.5 }}
-                    transition={{ opacity: { duration: 2 + Math.random(), repeat: Infinity } }}
+                    transition={{ opacity: { duration: pulse[li], repeat: Infinity } }}
                     style={{ background: 'linear-gradient(90deg,#39B7F0,#FFD700)' }} />
                 </div>
               </div>
@@ -262,7 +285,7 @@ export default function SoundBathTool() {
           })}
         </div>
 
-        <p className="mt-5 text-xs text-white/35">
+        <p className="mt-5 text-xs text-white/60">
           Site background music pauses automatically while the bath plays, and returns when you stop.
         </p>
       </Card>

@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useMemo } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, Clock, RefreshCw } from 'lucide-react';
 import { useBlogPost } from '@/hooks/useBlogPost';
@@ -27,14 +27,23 @@ import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { SITE_URL } from '@/config/site';
 import type { BlogPost } from '@/types/blog.types';
 import { enter } from '@/lib/hydration';
+import { formatPostDate } from '@/lib/postDate';
+import { rankRelated } from '@/components/blog/related';
+import NotFound from '@/pages/NotFound';
 
+/**
+ * A slug that is neither a static post nor a database post is a real 404 at the server, and the
+ * browser shows the same page. A database post is fetched in the browser, so an unknown slug shows
+ * nothing (as the server rendered it) until that fetch settles.
+ */
 export default function BlogPostPage() {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const { post, loading, notFound } = useBlogPost(slug);
+  if (notFound) return <NotFound />;
+  return <PostView slug={slug} post={post} loading={loading} />;
+}
 
-  useEffect(() => { if (notFound) navigate('/blog', { replace: true }); }, [notFound, navigate]);
-
+function PostView({ slug, post, loading }: { slug: string | undefined; post: BlogPost | undefined; loading: boolean }) {
   const category = post ? getBlogCategory(post.category) : undefined;
 
   useSEO({
@@ -74,11 +83,10 @@ function BlogPostBody({ post }: { post: BlogPost }) {
   const category = getBlogCategory(post.category);
   const author = getPerson(post.authorId);
   const readingTime = post.readingTimeMin ?? estimateReadingTime(post.content);
-  const dateFmt = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-  const publishedDate = dateFmt(post.publishedAt);
-  const updatedDate = post.updatedAt && post.updatedAt !== post.publishedAt ? dateFmt(post.updatedAt) : undefined;
+  const publishedDate = formatPostDate(post.publishedAt, 'long');
+  const updatedDate = post.updatedAt && post.updatedAt !== post.publishedAt ? formatPostDate(post.updatedAt, 'long') : undefined;
   const { posts: allPosts } = useAllBlogPosts();
-  const more = allPosts.filter((p) => p.category === post.category && p.slug !== post.slug).slice(0, 3);
+  const more = useMemo(() => rankRelated(post, allPosts), [post, allPosts]);
   const toc = tocEntries(post.content);
   const menu: OnThisPageItem[] = [
     ...toc.map((e) => ({ id: e.id, label: e.text, level: e.level })),
@@ -89,13 +97,11 @@ function BlogPostBody({ post }: { post: BlogPost }) {
 
   return (
     // Wide screens: the article's headings to its left, related tools and articles to its right.
-    <div className="xl:grid xl:grid-cols-[12rem_minmax(0,1fr)_18rem] xl:items-start xl:gap-10 2xl:grid-cols-[14rem_minmax(0,1fr)_21rem] 2xl:gap-14">
-      <div className="hidden xl:block xl:self-stretch">
-        {toc.length > 0 && <OnThisPage items={menu} label="In this article" className="side-sticky xl:pt-12" />}
-      </div>
-
-      <motion.div initial={enter({ opacity: 0, y: 16 })} animate={{ opacity: 1, y: 0 }} className="mx-auto min-w-0 max-w-3xl xl:mx-0 xl:max-w-none">
-        <div className="mb-6 flex items-center gap-x-2 text-sm text-white/40">
+    // The DOM order is the reading order (title, key takeaways, then the article menu, then the text);
+    // on wide screens the grid places the menu in the left column and the text under the title.
+    <div className="xl:grid xl:grid-cols-[12rem_minmax(0,1fr)_18rem] xl:items-start xl:gap-x-10 2xl:grid-cols-[14rem_minmax(0,1fr)_21rem] 2xl:gap-x-14">
+      <motion.div initial={enter({ opacity: 0, y: 16 })} animate={{ opacity: 1, y: 0 }} className="mx-auto min-w-0 max-w-3xl xl:col-start-2 xl:row-start-1 xl:mx-0 xl:max-w-none">
+        <div className="mb-6 flex items-center gap-x-2 text-sm text-white/60">
           <Link to="/" className="shrink-0 hover:text-white/70">Home</Link><span className="shrink-0">/</span>
           <Link to="/blog" className="shrink-0 hover:text-white/70">Blog</Link><span className="shrink-0">/</span>
           {category && <><Link to={`/blog/category/${category.id}`} className="shrink-0 hover:text-white/70">{category.label}</Link><span className="shrink-0">/</span></>}
@@ -111,7 +117,7 @@ function BlogPostBody({ post }: { post: BlogPost }) {
         <p data-speakable className="mt-4 text-lg leading-relaxed text-white/70">{post.excerpt}</p>
         {post.keyTakeaways && post.keyTakeaways.length > 0 && <KeyTakeaways items={post.keyTakeaways} />}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-white/45">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-white/60">
             {author && <span>{author.name}</span>}
             <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Published {publishedDate}</span>
             {updatedDate && <span className="inline-flex items-center gap-1.5"><RefreshCw className="h-3.5 w-3.5" /> Updated {updatedDate}</span>}
@@ -120,14 +126,22 @@ function BlogPostBody({ post }: { post: BlogPost }) {
           <ShareBar url={shareUrl} title={post.title} text={post.excerpt} />
         </div>
 
-        {/* On wide screens the same list is the side menu instead. */}
-        <div className="mt-8 sm:mt-10 xl:hidden">
-          <TableOfContents blocks={post.content} />
-        </div>
+      </motion.div>
 
-        <div className="mt-8 sm:mt-10">
-          <BlogContentRenderer blocks={post.content} />
-        </div>
+      {/* Wide screens: the article's headings as a side menu. */}
+      <div className="hidden xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:block xl:self-stretch">
+        {toc.length > 0 && <OnThisPage items={menu} label="In this article" className="side-sticky xl:pt-12" />}
+      </div>
+
+      <motion.div initial={enter({ opacity: 0, y: 16 })} animate={{ opacity: 1, y: 0 }} className="mx-auto mt-8 min-w-0 max-w-3xl sm:mt-10 xl:col-start-2 xl:row-start-2 xl:mx-0 xl:max-w-none">
+        {/* Below wide screens the same list sits here instead. */}
+        {toc.length > 0 && (
+          <div className="mb-8 sm:mb-10 xl:hidden">
+            <TableOfContents blocks={post.content} />
+          </div>
+        )}
+
+        <BlogContentRenderer blocks={post.content} />
 
         {author && (
           <div className="mt-8 sm:mt-10">
@@ -154,13 +168,13 @@ function BlogPostBody({ post }: { post: BlogPost }) {
         )}
       </motion.div>
 
-      <div className="mx-auto max-w-3xl xl:mx-0 xl:max-w-none xl:self-stretch">
+      <div className="mx-auto max-w-3xl xl:col-start-3 xl:row-span-2 xl:row-start-1 xl:mx-0 xl:max-w-none xl:self-stretch">
         <div className="side-sticky xl:pt-12">
           <RelatedTools slugs={post.relatedToolSlugs ?? []} />
 
           {more.length > 0 && (
             <section className="mt-12 sm:mt-16 xl:mt-10 xl:first:mt-0">
-              <h2 className={`mb-6 xl:mb-3 ${SIDE_H2}`}>More on {category?.label ?? post.category}</h2>
+              <h2 className={`mb-6 xl:mb-3 ${SIDE_H2}`}>Related articles</h2>
               <div className="grid gap-6 sm:grid-cols-2 xl:hidden">
                 {more.map((p) => <BlogPostCard key={p.id} post={p} />)}
               </div>
@@ -169,7 +183,7 @@ function BlogPostBody({ post }: { post: BlogPost }) {
                   <li key={p.id}>
                     <Link to={`/blog/${p.slug}`} className="group block rounded-xl border border-white/10 bg-white/[0.02] p-3 transition-colors hover:border-white/25">
                       <span className="block text-sm leading-snug text-white/80 group-hover:text-gold-pale">{p.title}</span>
-                      <span className="mt-1 block text-xs text-white/60">{p.readingTimeMin ?? estimateReadingTime(p.content)} min read</span>
+                      <span className="mt-1 block text-xs text-white/60">{p.readingTimeMin} min read</span>
                     </Link>
                   </li>
                 ))}

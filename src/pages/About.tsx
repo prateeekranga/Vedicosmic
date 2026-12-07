@@ -8,6 +8,8 @@ import { ABOUT_CONTENT } from '@/data/aboutContent';
 import { getPerson } from '@/content/people';
 import { useSEO } from '@/hooks/useSEO';
 import { enter } from '@/lib/hydration';
+import { webPageSchema } from '@/lib/schema';
+import { ORGANIZATION_ID } from '@/config/site';
 
 export default function About() {
   const content = ABOUT_CONTENT;
@@ -15,6 +17,11 @@ export default function About() {
   useSEO({
     key: '/about', path: '/about', title: 'About VediCosmic: Free Vedic Tools, No Ads',
     description: 'Who runs VediCosmic, what it is for, and how its free Vedic astrology, panchang and practice tools work.',
+    jsonLd: webPageSchema({
+      path: '/about', type: 'AboutPage', name: 'About VediCosmic: Free Vedic Tools, No Ads',
+      description: 'Who runs VediCosmic, what it is for, and how its free Vedic astrology, panchang and practice tools work.',
+      mainEntityId: ORGANIZATION_ID,
+    }),
   });
   return (
     <div className="pb-24">

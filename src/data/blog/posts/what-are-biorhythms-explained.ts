@@ -51,7 +51,7 @@ export default {
     },
     {
       type: 'paragraph',
-      text: 'The theory stayed a fairly obscure curiosity for most of the 20th century until it was picked up commercially in the 1970s, when biorhythm calculators, paperback books, and even standalone calculating machines and home computer software became a genuine pop-culture fad in the United States and Japan. That commercial boom is largely why biorhythms are still recognizable today — not because the underlying claims gained any scientific footing in the meantime.',
+      text: 'The theory stayed a fairly obscure curiosity for most of the 20th century until it was picked up commercially in the 1970s, when biorhythm calculators, paperback books, and even standalone calculating machines and home computer software became a genuine pop-culture fad in the United States and Japan. That commercial boom is largely why biorhythms are still recognisable today — not because the underlying claims gained any scientific footing in the meantime.',
     },
     { type: 'heading', level: 2, text: 'What the Science Actually Says' },
     {
@@ -76,6 +76,8 @@ export default {
       type: 'paragraph',
       text: 'If you decide to plot your own cycles, the most honest way to enjoy a biorhythm chart is as exactly what it is: a playful, reflective prompt rather than a verified forecast of your physical, emotional, or intellectual state. Treated that way, there is no harm in glancing at the waves on a given morning — just keep the science-versus-folklore line clear, and save any real health, safety, or major life decisions for evidence-based sources rather than a sine wave drawn from your birthday.',
     },
+    { type: 'internal-link', postSlug: 'how-to-calculate-biorhythm-cycles', label: "Work out your own cycles by hand" },
+    { type: 'internal-link', postSlug: 'biorhythm-compatibility-between-two-people', label: "Comparing two people's cycles" },
   ],
   relatedToolSlugs: ['biorhythm'],
   faqs: [

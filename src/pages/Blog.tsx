@@ -1,43 +1,57 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Search, X, ArrowRight, Clock } from 'lucide-react';
 import { BLOG_CATEGORIES, getBlogCategory } from '@/data/blogCategories';
 import { getPerson } from '@/content/people';
 import { useAllBlogPosts } from '@/hooks/useAllBlogPosts';
 import { useOverridesVersion } from '@/hooks/useOverridesVersion';
 import { useSEO } from '@/hooks/useSEO';
-import { breadcrumbList } from '@/lib/schema';
-import { estimateReadingTime } from '@/lib/blogUtils';
+import { breadcrumbList, collectionPageSchema } from '@/lib/schema';
+import { formatPostDate } from '@/lib/postDate';
 import { BlogPostCard } from '@/components/blog/BlogPostCard';
 import { CategoryEmblem } from '@/components/blog/CategoryEmblem';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import type { BlogPost } from '@/types/blog.types';
+import type { BlogPostMeta } from '@/types/blog.types';
 import { enter } from '@/lib/hydration';
+import { SITE_URL } from '@/config/site';
+import NotFound from '@/pages/NotFound';
 
 /** Editorial spotlight for the latest article — shown only on the unfiltered blog
  *  hub, so search/category/author views stay a plain, predictable grid. */
-function SpotlightPost({ post }: { post: BlogPost }) {
+function SpotlightPost({ post }: { post: BlogPostMeta }) {
   const category = getBlogCategory(post.category);
   const author = getPerson(post.authorId);
-  const readingTime = post.readingTimeMin ?? estimateReadingTime(post.content);
-  const date = new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const readingTime = post.readingTimeMin;
+  const date = formatPostDate(post.publishedAt, 'long');
+  const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // An image that failed before hydration never fires onError in React, so look once on mount.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
+  const showImage = !!post.heroImage && !failed;
 
   return (
     <Link to={`/blog/${post.slug}`}>
       <Card hover className="group grid overflow-hidden p-0 lg:grid-cols-2 xl:grid-cols-[3fr_2fr]">
         {/* Beside the text the picture fills a fixed-height frame, so a tall photo cannot stretch the card. */}
         <div className="relative aspect-[16/10] overflow-hidden bg-cosmic-light lg:aspect-auto lg:min-h-[24rem] xl:min-h-[28rem]">
-          {post.heroImage && (
+          {showImage ? (
+            // The largest picture on the page: loaded at once and at high priority. React 18 does not know
+            // `fetchPriority`, so the attribute is passed in its HTML spelling.
             <img
-              src={post.heroImage} alt={post.title} loading="eager" decoding="async"
+              ref={imgRef} src={post.heroImage} alt={post.title} width={1200} height={750} loading="eager" decoding="async"
+              {...{ fetchpriority: 'high' }}
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 lg:absolute lg:inset-0"
-              onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextElementSibling?.classList.remove('hidden'); }}
+              onError={() => setFailed(true)}
             />
+          ) : (
+            <CategoryEmblem category={post.category} className="absolute inset-0 h-full w-full opacity-70" />
           )}
-          <CategoryEmblem category={post.category} className={`absolute inset-0 h-full w-full opacity-70 ${post.heroImage ? 'hidden' : ''}`} />
           <div className="absolute inset-0 bg-gradient-to-t from-cosmic-darker via-transparent to-transparent lg:bg-gradient-to-r" />
         </div>
         <div className="flex flex-col justify-center p-6 sm:p-8 xl:p-10">
@@ -47,7 +61,7 @@ function SpotlightPost({ post }: { post: BlogPost }) {
           </div>
           <h3 className="mt-4 font-heading text-h2 text-white group-hover:text-gold-pale">{post.title}</h3>
           <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/60">{post.excerpt}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/40">
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60">
             {author && <span>{author.name}</span>}
             {author && <span aria-hidden>·</span>}
             <span>{date}</span>
@@ -63,9 +77,14 @@ function SpotlightPost({ post }: { post: BlogPost }) {
   );
 }
 
+/** Unknown /blog/category/<x> is a real 404 at the server; the browser shows the same page instead of redirecting. */
 export default function Blog() {
   const { categoryId } = useParams();
-  const navigate = useNavigate();
+  if (categoryId && (categoryId === 'all' || !getBlogCategory(categoryId))) return <NotFound />;
+  return <BlogList categoryId={categoryId} />;
+}
+
+function BlogList({ categoryId }: { categoryId?: string }) {
   const ov = useOverridesVersion();
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
@@ -74,11 +93,12 @@ export default function Blog() {
   const author = getPerson(authorId ?? undefined);
 
   const category = categoryId ? getBlogCategory(categoryId) : undefined;
-  useEffect(() => {
-    if (categoryId && !category) navigate('/blog', { replace: true });
-  }, [categoryId, category, navigate]);
 
   const { posts: allPosts, loading: postsLoading } = useAllBlogPosts();
+  const listed = useMemo(
+    () => (categoryId ? allPosts.filter((p) => p.category === categoryId) : allPosts),
+    [categoryId, allPosts],
+  );
 
   useSEO(
     categoryId && category
@@ -88,11 +108,17 @@ export default function Blog() {
           title: `${category.label} Articles · VediCosmic Blog`,
           description: category.description,
           ready: !postsLoading,
-          jsonLd: breadcrumbList([
-            { name: 'Home', path: '/' },
-            { name: 'Blog', path: '/blog' },
-            { name: category.label, path: `/blog/category/${categoryId}` },
-          ]),
+          jsonLd: [
+            breadcrumbList([
+              { name: 'Home', path: '/' },
+              { name: 'Blog', path: '/blog' },
+              { name: category.label, path: `/blog/category/${categoryId}` },
+            ], `${SITE_URL}/blog/category/${categoryId}#breadcrumb`),
+            collectionPageSchema(
+              { path: `/blog/category/${categoryId}`, name: `${category.label} Articles`, description: category.description },
+              listed,
+            ),
+          ],
         }
       : {
           key: '/blog',
@@ -100,7 +126,16 @@ export default function Blog() {
           title: 'Blog: Vedic Astrology, Numerology & Practice · VediCosmic',
           description: 'In-depth guides on numerology, Vedic astrology, energy healing, cosmology, rituals, and meditation — free to read, grounded in tradition.',
           ready: !postsLoading,
-          jsonLd: breadcrumbList([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }]),
+          jsonLd: [
+            breadcrumbList([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }], `${SITE_URL}/blog#breadcrumb`),
+            collectionPageSchema(
+              {
+                path: '/blog', name: 'Blog: Vedic Astrology, Numerology & Practice',
+                description: 'In-depth guides on numerology, Vedic astrology, energy healing, cosmology, rituals, and meditation.',
+              },
+              listed,
+            ),
+          ],
         },
   );
 
@@ -135,8 +170,6 @@ export default function Blog() {
     return counts;
   }, [byAuthor]);
 
-  if (categoryId && !category) return null;
-
   return (
     <div className="container-vc py-16 sm:py-24">
       <SectionHeading
@@ -160,7 +193,7 @@ export default function Blog() {
 
       <div className="mx-auto mt-8 sm:mt-10 max-w-xl">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
           <input
             type="search"
             value={query}
@@ -171,7 +204,7 @@ export default function Blog() {
           />
           {query && (
             <button onClick={() => setQuery('')} aria-label="Clear search"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/35 hover:text-white/70">
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white">
               <X className="h-4 w-4" />
             </button>
           )}
@@ -183,17 +216,19 @@ export default function Blog() {
           const active = c.id === 'all' ? !categoryId : categoryId === c.id;
           const count = c.id === 'all' ? byAuthor.length : categoryCounts.get(c.id) ?? 0;
           return (
-            <button key={c.id} onClick={() => navigate(c.id === 'all' ? '/blog' : `/blog/category/${c.id}`)}
+            <Link key={c.id} to={c.id === 'all' ? '/blog' : `/blog/category/${c.id}`} aria-current={active ? 'page' : undefined}
               className={`relative inline-flex items-center gap-1.5 rounded-full border px-5 py-2 text-sm transition-all ${
                 active ? 'border-gold-soft/60 text-gold-pale' : 'border-white/10 text-white/60 hover:border-white/30'
               }`}>
               {active && <motion.span layoutId="blog-cat" className="absolute inset-0 -z-10 rounded-full bg-gold-bright/10" />}
               {c.label}
-              <span className={`text-xs ${active ? 'text-gold-soft/70' : 'text-white/35'}`}>{count}</span>
-            </button>
+              <span className={`text-xs ${active ? 'text-gold-soft' : 'text-white/60'}`}>{count}</span>
+            </Link>
           );
        })}
       </div>
+
+      <h2 className="sr-only">{category ? `${category.label} articles` : 'All articles'}</h2>
 
       {spotlight && (
         <div className="mt-12 sm:mt-16">

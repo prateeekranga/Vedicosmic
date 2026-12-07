@@ -27,8 +27,7 @@ export function QuickActionCards() {
         const isActive = activePreset === presetId;
         return (
           <motion.div key={title} whileHover={{ y: -2 }}>
-            <button type="button" onClick={() => play(presetId)}
-              aria-label={`${title} — play the ${preset?.name} tone`} className="block w-full text-left">
+            <button type="button" onClick={() => play(presetId)} className="block w-full text-left">
               <Card hover accent={accent} className={`h-full p-5 ${isActive ? 'border-white/25' : ''}`}>
                 <span className="grid h-11 w-11 place-items-center rounded-xl"
                   style={{ background: `${preset?.color}1A`, color: preset?.color }}>
@@ -36,6 +35,7 @@ export function QuickActionCards() {
                 </span>
                 <p className="mt-3 text-sm font-medium text-white">{title}</p>
                 <p className="mt-1 text-xs leading-relaxed text-white/55">{text}</p>
+                <span className="sr-only">Plays the {preset?.name} tone.</span>
               </Card>
             </button>
           </motion.div>

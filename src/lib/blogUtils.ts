@@ -11,7 +11,7 @@ function textOf(block: BlogContentBlock): string {
     case 'callout': return block.text;
     case 'image': return block.caption ?? '';
     case 'diagram': return block.caption ?? '';
-    case 'cta-tool': case 'internal-link': case 'divider': return '';
+    case 'cta-tool': case 'internal-link': case 'internal-page': case 'divider': return '';
   }
 }
 
@@ -27,6 +27,13 @@ export function estimateReadingTime(blocks: BlogContentBlock[]): number {
 /** Total word count across all text-bearing blocks — feeds BlogPosting JSON-LD's `wordCount`. */
 export function estimateWordCount(blocks: BlogContentBlock[]): number {
   return wordCountOf(blocks);
+}
+
+/** Slugs of the posts an article links to with a link card, in the order they appear, each once. */
+export function linkedPostSlugs(blocks: BlogContentBlock[]): string[] {
+  const out = new Set<string>();
+  for (const b of blocks) if (b.type === 'internal-link') out.add(b.postSlug);
+  return [...out];
 }
 
 export function slugify(text: string): string {

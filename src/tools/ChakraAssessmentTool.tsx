@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flower2, ChevronRight, RotateCcw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { CHAKRAS, chakraReading, chakraScores, chakraStatus } from '@/data/chakras';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -17,6 +17,11 @@ const LIKERT = [
 // Flatten to 21 questions, tracking chakra index.
 const QUESTIONS = CHAKRAS.flatMap((ch, ci) => ch.questions.map((q) => ({ chakra: ci, text: q })));
 
+/** One answer per question, keyed by the question's position: answering a question again replaces its answer. */
+export const withAnswer = (answers: Record<number, number>, step: number, v: number): Record<number, number> => ({ ...answers, [step]: v });
+/** The question before this one, never before the first. Going back keeps every answer already given. */
+export const stepBack = (step: number) => Math.max(0, step - 1);
+
 export default function ChakraAssessmentTool() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -31,15 +36,30 @@ export default function ChakraAssessmentTool() {
   );
   const scores = totals.map((t) => t.percent);
 
+  // One answer per question: a second tap inside the 180 ms pause would otherwise queue a second "next" and
+  // skip a question, which then scores 0 and drags that chakra below the lowest possible total.
+  const advance = useRef<number | null>(null);
+  useEffect(() => () => { if (advance.current != null) window.clearTimeout(advance.current); }, []);
+
   const answer = (v: number) => {
-    setAnswers((a) => ({ ...a, [step]: v }));
-    setTimeout(() => {
+    if (advance.current != null) return;
+    setAnswers((a) => withAnswer(a, step, v));
+    advance.current = window.setTimeout(() => {
+      advance.current = null;
       if (step + 1 >= QUESTIONS.length) setDone(true);
       else setStep((s) => s + 1);
     }, 180);
   };
 
-  const reset = () => { setStep(0); setAnswers({}); setDone(false); };
+  const back = () => {
+    if (advance.current != null) { window.clearTimeout(advance.current); advance.current = null; }
+    setStep(stepBack);
+  };
+
+  const reset = () => {
+    if (advance.current != null) { window.clearTimeout(advance.current); advance.current = null; }
+    setStep(0); setAnswers({}); setDone(false);
+  };
 
   const save = () => {
     const lowest = scores.indexOf(Math.min(...scores));
@@ -65,7 +85,7 @@ export default function ChakraAssessmentTool() {
       {!done && (
         <Card className="p-6 sm:p-8">
           <div className="mb-6">
-            <div className="mb-2 flex justify-between text-xs text-white/50">
+            <div className="mb-2 flex justify-between text-xs text-white/60">
               <span>Question {step + 1} of {QUESTIONS.length}</span>
               <span>{curChakra.name}</span>
             </div>
@@ -82,13 +102,18 @@ export default function ChakraAssessmentTool() {
               <p className="mb-6 font-heading text-h3 text-white">{q.text}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {LIKERT.map((l) => (
-                  <button key={l.v} onClick={() => answer(l.v)}
-                    className="flex items-center justify-between rounded-xl border border-white/10 bg-cosmic-light/20 px-5 py-4 text-left text-white/80 transition-all hover:border-white/30 hover:bg-white/5">
+                  <button key={l.v} onClick={() => answer(l.v)} aria-pressed={answers[step] === l.v}
+                    className={`flex items-center justify-between rounded-xl border px-5 py-4 text-left text-white/80 transition-all hover:border-white/30 hover:bg-white/5 ${answers[step] === l.v ? 'border-gold-400/60 bg-gold-400/10 text-white' : 'border-white/10 bg-cosmic-light/20'}`}>
                     {l.label}
-                    <ChevronRight className="h-4 w-4 opacity-40" />
+                    <ChevronRight aria-hidden className="h-4 w-4 opacity-40" />
                   </button>
                 ))}
               </div>
+              {step > 0 && (
+                <div className="mt-5">
+                  <Button variant="ghost" size="sm" onClick={back}><ChevronLeft className="h-4 w-4" /> Back</Button>
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
         </Card>
@@ -128,7 +153,7 @@ export default function ChakraAssessmentTool() {
                           style={{ background: `${ch.color}22`, color: ch.color }}>{ch.bija}</span>
                         <div className="flex-1">
                           <div className="font-medium text-white">{ch.name}</div>
-                          <div className="text-xs text-white/45">{ch.sanskrit} · {ch.element}</div>
+                          <div className="text-xs text-white/60">{ch.sanskrit} · {ch.element}</div>
                         </div>
                         <Badge tone={st.tone}>{st.label}</Badge>
                       </div>
@@ -139,7 +164,7 @@ export default function ChakraAssessmentTool() {
                       <p className="mt-3 text-xs leading-relaxed text-white/55">
                         {chakraReading(ch, st.level)}
                       </p>
-                      <div className="mt-3 text-xs text-white/45">
+                      <div className="mt-3 text-xs text-white/60">
                         <span className="text-white/60">Restore with:</span> {ch.yoga.slice(0, 2).join(', ')} · crystals: {ch.crystals.slice(0, 2).join(', ')}
                       </div>
                     </Card>

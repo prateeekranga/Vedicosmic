@@ -91,6 +91,8 @@ export default {
       postSlug: 'start-daily-spiritual-practice-sadhana',
       label: 'Building a Sadhana? Here’s how to make any daily practice actually stick',
     },
+    { type: 'cta-tool', toolSlug: 'sadhana', label: "Fit it into today's practice with Daily Sadhana" },
+    { type: 'internal-link', postSlug: 'best-time-to-meditate-morning-vs-evening', label: "Choosing when to practise: morning or evening" },
   ],
   relatedToolSlugs: ['tarot'],
   faqs: [

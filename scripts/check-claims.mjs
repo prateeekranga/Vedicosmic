@@ -30,8 +30,9 @@ const BANNED = [
 
 /** Known false positives: [published-path regex, pattern `why`]. Keep this list short and explain each entry. */
 const ALLOW = [
-  // supabase-js ships an `mfa.enroll()` method in the shared vendor chunk; it is library code, not copy.
-  [/^assets\/vendor-[\w-]+\.js$/, 'course enrolment that does not exist'],
+  // supabase-js ships an `mfa.enroll()` method; it is library code, not copy. It lives in its own
+  // chunk (vite.config.ts) and used to sit in the shared vendor chunk.
+  [/^assets\/(?:vendor|supabase)-[\w-]+\.js$/, 'course enrolment that does not exist'],
 ];
 
 const EXTENSIONS = new Set(['.html', '.js', '.txt', '.xml', '.json', '.webmanifest']);

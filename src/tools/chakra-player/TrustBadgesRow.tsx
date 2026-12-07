@@ -21,7 +21,7 @@ export function TrustBadgesRow() {
           </span>
           <div>
             <p className="text-sm font-medium text-white">{title}</p>
-            <p className="text-xs text-white/45">{text}</p>
+            <p className="text-xs text-white/60">{text}</p>
           </div>
         </div>
       ))}

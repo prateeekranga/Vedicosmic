@@ -61,7 +61,7 @@ export function LegalLayout({
           <motion.div initial={enter({ opacity: 0, y: 20 })} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <Badge tone="cyan">{eyebrow}</Badge>
             <h1 className="mt-5 font-display text-h1 text-white">{title}</h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-white/45">Last updated {updated}</p>
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60">Last updated {updated}</p>
             <p className="mx-auto mt-6 max-w-2xl text-body leading-relaxed text-white/65">{intro}</p>
           </motion.div>
         </div>

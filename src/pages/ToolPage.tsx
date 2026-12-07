@@ -3,9 +3,9 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getTool, liveTools, TOOL_ACCENT_BG } from '@/content/routes';
-import { getToolContent } from '@/content/toolContent';
 import { getToolHub } from '@/content/toolHubs';
 import { guidesFor } from '@/content/toolGuides';
+import { referenceFor } from '@/content/siteReference';
 import { TOOL_COMPONENTS, preloadTool } from '@/tools/registry';
 import { getToolFaqs } from '@/data/toolFaqs';
 import { Button } from '@/components/ui/Button';
@@ -21,6 +21,7 @@ import { ShareResultProvider, useShareText } from '@/contexts/ShareContext';
 import { useSound } from '@/contexts/SoundContext';
 import { useChakraPlayer } from '@/hooks/useChakraPlayer';
 import { useSEO } from '@/hooks/useSEO';
+import { useToolContent } from '@/lib/toolContentSource';
 import { SITE_URL } from '@/config/site';
 import { toolPageDescription, toolPageJsonLd, toolPageTitle } from '@/lib/schema';
 import { trackEvent } from '@/lib/analytics';
@@ -81,7 +82,8 @@ export default function ToolPage() {
 function ToolPageInner({ tool }: { tool: ToolMeta }) {
   const { enterTool, exitTool } = useSound();
   const { pauseIfPlaying } = useChakraPlayer();
-  const content = getToolContent(tool.slug);
+  // In the browser this waits for the tool's own copy file; the page's HTML is already on screen.
+  const content = useToolContent(tool.slug);
   const crumbs = toolCrumbs(tool);
   const faqs = toolFaqs(tool, content);
 
@@ -140,6 +142,7 @@ function ToolBody({ tool, content, faqs }: { tool: ToolMeta; content: ToolConten
   const heading = tool.h1 ?? tool.name;
   const frame = FRAME_CLASS[content?.frame ?? 'standard'];
   const guides = guidesFor(tool.slug);
+  const reference = comingSoon ? [] : referenceFor(tool.slug);
 
   // Start fetching the tool's code as soon as this page's own code runs.
   if (typeof window !== 'undefined' && !comingSoon) preloadTool(tool.slug);
@@ -308,7 +311,7 @@ function ToolBody({ tool, content, faqs }: { tool: ToolMeta; content: ToolConten
           )}
         </div>
 
-        {(related.length > 0 || guides.length > 0) && (
+        {(related.length > 0 || reference.length > 0 || guides.length > 0) && (
           <div className="mx-auto mt-16 max-w-3xl xl:mx-0 xl:mt-0 xl:max-w-none xl:self-stretch">
             <div className="side-sticky">
               {related.length > 0 && (
@@ -337,6 +340,25 @@ function ToolBody({ tool, content, faqs }: { tool: ToolMeta; content: ToolConten
                       <Link to={hub.path} className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">All {hub.label.toLowerCase()} tools</Link>
                     </p>
                   )}
+                </section>
+              )}
+
+              {reference.length > 0 && (
+                <section id="reference" className={SIDE_SECTION}>
+                  <h2 className={SIDE_H2}>Charts and dates</h2>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:mt-3 xl:grid-cols-1 xl:gap-2">
+                    {reference.map((r) => (
+                      <li key={r.to}>
+                        <Link to={r.to} className="group flex h-full items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-white/25 xl:p-3">
+                          <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold-soft xl:mt-0.5" />
+                          <span className="min-w-0">
+                            <span className="block text-sm leading-snug text-white/85 group-hover:text-white">{r.label}</span>
+                            {r.note && <span className="mt-0.5 block text-xs leading-snug text-white/60">{r.note}</span>}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               )}
 

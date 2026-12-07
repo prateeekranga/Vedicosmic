@@ -129,6 +129,26 @@ describe('vrats', () => {
     }
   });
 
+  describe('2027 in Delhi, against the published Drik Panchang lists', () => {
+    const y27 = vratsBetween('2027-01-01', 365, DELHI);
+    const dates = (kind: string) => y27.filter((v) => v.kind === kind).map((v) => v.date);
+
+    it('gives Pradosh on the evening that holds more of the Trayodashi (5 January, not 4 January)', () => {
+      // Trayodashi begins 18:16 on the 4th (1 h 45 min of Pradosh kaal) and runs to 20:39 on the 5th (all of it).
+      expect(dates('pradosh')).toHaveLength(25);
+      expect(dates('pradosh')).toContain('2027-01-05');
+      expect(dates('pradosh')).not.toContain('2027-01-04');
+      expect(dates('pradosh')).toContain('2027-01-20');
+      expect(dates('pradosh')).toContain('2027-12-25');
+    });
+
+    it('keeps February Sankashti Chaturthi, which is in force at no moonrise', () => {
+      // Chaturthi runs 21:49 on 23 Feb to about 20:40 on 24 Feb; moonrises are 20:57 and 21:59.
+      expect(dates('chaturthi')).toHaveLength(12);
+      expect(dates('chaturthi')).toContain('2027-02-24');
+    });
+  });
+
   it('has one Purnima and one Amavasya per lunar month', () => {
     expect(year.filter((v) => v.kind === 'purnima').length).toBeGreaterThanOrEqual(12);
     expect(year.filter((v) => v.kind === 'purnima').length).toBeLessThanOrEqual(13);

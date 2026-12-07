@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RotateCcw, Sparkles } from 'lucide-react';
 import {
-  compareYMD, dashaOn, formatYMD, normalizeName, parseISODate, personalCycles, profile,
+  compareYMD, dashaOn, formatYMD, normalizeName, parseISODate, personalCycles, profile, toISODate,
   type CalcStep, type CoreNumber, type DashaNow, type YMD, type ExpressionPlane, type NumerologyProfile, type PersonalCycles,
 } from '@/engine/numerology';
 import { localDateKey } from '@/engine/time';
@@ -23,7 +23,7 @@ import { LoShuGrid } from '@/components/numerology/LoShuGrid';
 import { NumberCard } from '@/components/numerology/NumberCard';
 import { HowCalculated, NumerologyMethodLine } from '@/components/numerology/HowCalculated';
 import { ResultActions } from '@/components/numerology/ResultActions';
-import { PrintReport } from '@/components/numerology/PrintReport';
+import { LazyPrintReport } from '@/components/numerology/LazyPrintReport';
 import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { useShareResult } from '@/contexts/ShareContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -57,17 +57,23 @@ export default function BlueprintTool() {
   const [dob, setDob] = useState('');
   const [gender, setGender] = useState<GenderChoice>('');
   const [error, setError] = useState('');
-  const [result, setResult] = useState<Result | null>(null);
+  const [computed, setResult] = useState<Result | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const { saveReading } = useDeviceStore();
   const { notify } = useToast();
+
+  // The report belongs to the details it was made from: once the name, date or gender is changed it is hidden until
+  // "Show my numbers" is pressed again, so a report is never shown beside a form that describes someone else.
+  const result = computed && computed.displayName === name.trim() && toISODate(computed.profile.loShu.date) === dob
+    && (computed.profile.loShu.gender ?? '') === gender ? computed : null;
 
   const compute = () => {
     const date = parseISODate(dob);
     if (!date) return;
     const parsed = normalizeName(name);
     if (!name.trim()) { setError('Please enter your name.'); return; }
-    if (!/[A-Z]/.test(parsed.letters)) {
+    // A name with some letters from another script would be counted without them and give a wrong number.
+    if (!/[A-Z]/.test(parsed.letters) || parsed.hasNonLatin) {
       setError(parsed.hasNonLatin
         ? 'The name numbers are defined for the English alphabet. Please type your name in English letters.'
         : 'Please type your name using the letters A to Z.');
@@ -123,8 +129,13 @@ export default function BlueprintTool() {
     <div className="space-y-10">
       <Card className="p-6 sm:p-8">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          <Input id="blueprint-name" label="Full name" autoComplete="off" placeholder="As you usually write it"
-            value={name} error={error || undefined} onChange={(e) => setName(e.target.value)} />
+          <div>
+            <Input id="blueprint-name" label="Full name" autoComplete="off" placeholder="As you usually write it"
+              value={name} className={error ? 'border-error' : undefined} aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'blueprint-name-error' : undefined}
+              onChange={(e) => { setName(e.target.value); setError(''); }} />
+            {error && <p id="blueprint-name-error" role="alert" className="mt-1 text-xs text-error">{error}</p>}
+          </div>
           <BirthFields idPrefix="blueprint" dob={dob} onDob={setDob} gender={gender} onGender={setGender} />
         </div>
         <p className="mt-3 text-xs leading-relaxed text-white/55">
@@ -134,8 +145,8 @@ export default function BlueprintTool() {
           <Button onClick={compute} disabled={!dob || !name.trim()}>
             <Sparkles className="mr-2 h-4 w-4" /> Show my numbers
           </Button>
-          {result && (
-            <Button variant="ghost" onClick={() => { setResult(null); setName(''); setDob(''); setGender(''); }}>
+          {computed && (
+            <Button variant="ghost" onClick={() => { setResult(null); setError(''); setName(''); setDob(''); setGender(''); }}>
               <RotateCcw className="mr-2 h-4 w-4" /> Start again
             </Button>
           )}
@@ -347,10 +358,10 @@ export default function BlueprintTool() {
           <section className="space-y-4">
             <HowCalculated steps={steps(result.profile, result.now)} />
             <NumerologyMethodLine method="Western numbers use Pythagorean letter values and the component method; the grid, Mulank, Bhagyank and dasha follow the Indian Lo Shu method; the name number uses Cheiro’s Chaldean values." />
-            <ResultActions toolSlug="numerology" onSave={save} saveLabel="Save this report" />
+            <ResultActions key={`${result.displayName}|${dob}|${gender}`} toolSlug="numerology" onSave={save} saveLabel="Save this report" />
           </section>
 
-          <PrintReport report={report} />
+          <LazyPrintReport report={report} />
           <p className="text-xs text-white/55">The printed report has every number above with its working. Choose the sections, add a name, notes and a cover page, and print in colour or black and white, or save it as a PDF.</p>
         </div>
       )}

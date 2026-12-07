@@ -20,7 +20,7 @@ import { BirthFields } from '@/components/numerology/BirthFields';
 import { NumberCard } from '@/components/numerology/NumberCard';
 import { HowCalculated, NumerologyMethodLine } from '@/components/numerology/HowCalculated';
 import { ResultActions } from '@/components/numerology/ResultActions';
-import { PrintReport } from '@/components/numerology/PrintReport';
+import { LazyPrintReport } from '@/components/numerology/LazyPrintReport';
 import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { useShareResult } from '@/contexts/ShareContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -64,7 +64,9 @@ function steps(r: Result): CalcStep[] {
 
 export default function LifePathTool() {
   const [dob, setDob] = useState('');
-  const [result, setResult] = useState<Result | null>(null);
+  const [computed, setResult] = useState<Result | null>(null);
+  // The report is hidden once the date is changed, until "Show my Life Path" is pressed again.
+  const result = computed && toISODate(computed.date) === dob ? computed : null;
   const heading = useRef<HTMLHeadingElement>(null);
   const { saveReading } = useDeviceStore();
   const { notify } = useToast();
@@ -110,7 +112,7 @@ export default function LifePathTool() {
           <Button onClick={() => compute(dob)} disabled={!dob}>
             <Compass className="mr-2 h-4 w-4" /> Show my Life Path
           </Button>
-          {result && (
+          {computed && (
             <Button variant="ghost" onClick={() => { setResult(null); setDob(''); }}>
               <RotateCcw className="mr-2 h-4 w-4" /> Start again
             </Button>
@@ -217,10 +219,10 @@ export default function LifePathTool() {
           <section className="space-y-4">
             <HowCalculated steps={steps(result)} />
             <NumerologyMethodLine method="Life Path by the component method: month, day and year are each added down first, keeping 11, 22 and 33." />
-            <ResultActions toolSlug="life-path" link={{ dob: toISODate(result.date), gender: null }} onSave={save} saveLabel="Save this report" />
+            <ResultActions key={dob} toolSlug="life-path" link={{ dob: toISODate(result.date), gender: null }} onSave={save} saveLabel="Save this report" />
           </section>
 
-          <PrintReport report={report} />
+          <LazyPrintReport report={report} />
         </div>
       )}
     </div>

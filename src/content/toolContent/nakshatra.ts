@@ -55,6 +55,7 @@ const content: ToolContent = {
     { slug: 'astrology', why: 'See the Moon beside the Lagna and the other grahas in a full kundli.' },
     { slug: 'panchang', why: 'Find which nakshatra the Moon is in today, and until when.' },
     { slug: 'planetary-hours', why: 'See which of the seven planets rules the present hour.' },
+    { slug: 'kundali-matching', why: 'Match two birth stars across the eight kootas of Ashtakoota.' },
   ],
   features: [
     'Janma nakshatra and pada from birth details',

@@ -41,9 +41,9 @@ export default {
         info: '#60A5FA',
       },
       fontFamily: {
-        display: ['"Cinzel Decorative"', 'serif'],
-        heading: ['Cinzel', 'serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Cinzel Decorative"', '"Cinzel Decorative Fallback"', '"Cinzel Decorative Fallback Noto"', 'serif'],
+        heading: ['Cinzel', '"Cinzel Fallback"', '"Cinzel Fallback Noto"', 'serif'],
+        body: ['Inter', '"Inter Fallback"', '"Inter Fallback Roboto"', 'system-ui', 'sans-serif'],
         sacred: ['"Noto Sans Devanagari"', 'serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
@@ -102,6 +102,15 @@ export default {
           '0%, 100%': { opacity: '0.4' },
           '50%': { opacity: '0.75' },
         },
+        // The home hero's glow and scroll arrow: in CSS so the browser runs them without JavaScript.
+        'glow-swell': {
+          '0%, 100%': { opacity: '0.7' },
+          '50%': { opacity: '1' },
+        },
+        'nudge-down': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(8px)' },
+        },
         flicker: {
           '0%, 100%': { transform: 'scale(1) translateY(0) skewX(0deg)', opacity: '0.95' },
           '25%': { transform: 'scale(1.04, 0.98) translateY(-1px) skewX(1.5deg)', opacity: '1' },
@@ -133,6 +142,8 @@ export default {
         aurora: 'aurora 22s ease-in-out infinite',
         'aurora-slow': 'aurora 34s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 8s ease-in-out infinite',
+        'glow-swell': 'glow-swell 9s ease-in-out infinite',
+        'nudge-down': 'nudge-down 2s ease-in-out infinite',
         flicker: 'flicker 0.45s ease-in-out infinite',
         'breath-cycle': 'breath-cycle 10s ease-in-out infinite',
         'gradient-flow': 'gradient-flow 28s ease-in-out infinite',

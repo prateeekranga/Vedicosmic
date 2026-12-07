@@ -11,7 +11,7 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Field';
 import { HowCalculated, NumerologyMethodLine } from '@/components/numerology/HowCalculated';
 import { ResultActions } from '@/components/numerology/ResultActions';
-import { PrintReport } from '@/components/numerology/PrintReport';
+import { LazyPrintReport } from '@/components/numerology/LazyPrintReport';
 import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { useShareResult } from '@/contexts/ShareContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -159,10 +159,10 @@ export default function ChaldeanTool() {
           <section className="space-y-4">
             <HowCalculated steps={result.steps} />
             <NumerologyMethodLine method={`Cheiro’s Chaldean letter values (1 to 8; no letter is 9). ${COMPOUND_SOURCE}`} />
-            <ResultActions toolSlug="chaldean" onSave={save} saveLabel="Save these numbers" />
+            <ResultActions key={`${result.compound}-${result.root}`} toolSlug="chaldean" onSave={save} saveLabel="Save these numbers" />
           </section>
 
-          {printable && <PrintReport report={printable} />}
+          {printable && <LazyPrintReport report={printable} />}
         </div>
       )}
     </div>

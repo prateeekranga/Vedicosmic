@@ -2,10 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted fonts (public/fonts, licences in README.txt). Files are split by unicode-range, so a page fetches a
+ * file only when it shows characters from it. Inter and Cinzel are variable files; one face per weight keeps the
+ * weights exactly as the Google Fonts CSS declared them.
+ *
+ * The "... Fallback" faces are fonts already on the visitor's device, scaled so that this site's own wording takes
+ * about the same width and the same line height as in the web font: lines rarely re-wrap when the web font arrives.
+ * Arial and Times New Roman cover Windows, macOS and iOS. Android has neither, so each stack goes on to a
+ * "... Fallback Roboto" or "... Fallback Noto" face (Roboto and Noto Serif are Android's own fonts). Android 12 and
+ * later carry Roboto as one variable file with no bold file to name, so bold body text there waits unscaled.
+ * size-adjust = (width of the site's text in the web font) / (its width in the local font), measured over 62 pages
+ * at two widths; ascent-override and descent-override = the web font's ascent and descent / that size-adjust. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/cinzel-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/cinzel-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/cinzel-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/cinzel-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/cinzel-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/cinzel-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel Decorative'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/cinzel-decorative-700-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel Decorative'; font-style: normal; font-weight: 900; font-display: swap; src: url('/fonts/cinzel-decorative-900-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Cinzel Decorative has no transliteration letters (the ā of Sādhana, the Ū of Ūrdhvaretas), and a heading used to
+ * show them in the stand-in font. Cinzel is the same design and has them, so its file fills that range here. Its
+ * heaviest weight is 700, which also serves the 900 face. */
+@font-face { font-family: 'Cinzel Decorative'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/cinzel-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'Cinzel Decorative'; font-style: normal; font-weight: 900; font-display: swap; src: url('/fonts/cinzel-iast-v1.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0323, U+1E00-1EFF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: optional; src: url('/fonts/jetbrains-mono-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: optional; src: url('/fonts/jetbrains-mono-latin-v1.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/noto-sans-devanagari-rest-v1.woff2') format('woff2'); unicode-range: U+0900-097F; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/fonts/noto-sans-devanagari-400-v1.woff2') format('woff2'); unicode-range: U+0901-0903, U+0905-090A, U+090F-0910, U+0913-0918, U+091A-0928, U+092A-0930, U+0932, U+0935-0939, U+093C, U+093E-0943, U+0947-0948, U+094B-094D, U+0950, U+0964-0965, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Noto Sans Devanagari'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('/fonts/noto-sans-devanagari-700-v1.woff2') format('woff2'); unicode-range: U+0901-0903, U+0905-090A, U+090F-0910, U+0913-0918, U+091A-0928, U+092A-0930, U+0932, U+0935-0939, U+093C, U+093E-0943, U+0947-0948, U+094B-094D, U+0950, U+0964-0965, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Inter Fallback'; font-weight: 400 500; src: local('Arial'); size-adjust: 106.4%; ascent-override: 91.1%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; font-weight: 600 700; src: local('Arial Bold'); size-adjust: 100%; ascent-override: 96.9%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Fallback'; font-weight: 400 500; src: local('Times New Roman'); size-adjust: 134.6%; ascent-override: 72.5%; descent-override: 27.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Fallback'; font-weight: 600 700; src: local('Times New Roman Bold'); size-adjust: 127.3%; ascent-override: 76.7%; descent-override: 29.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Decorative Fallback'; font-weight: 400 500; src: local('Times New Roman'); size-adjust: 141.5%; ascent-override: 69%; descent-override: 26.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Decorative Fallback'; font-weight: 600 700; src: local('Times New Roman Bold'); size-adjust: 137.2%; ascent-override: 71.2%; descent-override: 27.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback Roboto'; font-weight: 400 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 107.1%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback Roboto'; font-weight: 600 700; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 107.6%; ascent-override: 90.1%; descent-override: 22.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Fallback Noto'; font-weight: 400 500; src: local('Noto Serif'), local('NotoSerif'); size-adjust: 113.7%; ascent-override: 85.9%; descent-override: 32.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Fallback Noto'; font-weight: 600 700; src: local('Noto Serif Bold'), local('NotoSerif-Bold'); size-adjust: 109.1%; ascent-override: 89.5%; descent-override: 34.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Decorative Fallback Noto'; font-weight: 400 500; src: local('Noto Serif'), local('NotoSerif'); size-adjust: 126.2%; ascent-override: 77.4%; descent-override: 29.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Cinzel Decorative Fallback Noto'; font-weight: 600 700; src: local('Noto Serif Bold'), local('NotoSerif-Bold'); size-adjust: 118.7%; ascent-override: 82.3%; descent-override: 31.3%; line-gap-override: 0%; }
+
 :root {
-  --font-display: 'Cinzel Decorative', serif;
-  --font-heading: 'Cinzel', serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Cinzel Decorative', 'Cinzel Decorative Fallback', 'Cinzel Decorative Fallback Noto', serif;
+  --font-heading: 'Cinzel', 'Cinzel Fallback', 'Cinzel Fallback Noto', serif;
+  --font-body: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', system-ui, sans-serif;
   --font-sacred: 'Noto Sans Devanagari', serif;
 }
 
@@ -112,9 +162,13 @@ body {
 }
 
 /* Focus visibility (accessibility floor) */
+/* Keyboard focus: a ring that follows the element's own shape. No border-radius here, or a
+   round button would turn square when it takes focus. */
 :focus-visible {
   outline: 2px solid #39b7f0;
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
+
+/* Shell: a heading target should not hide under the fixed header (hash links). */
+[id] { scroll-margin-top: 5.5rem; }

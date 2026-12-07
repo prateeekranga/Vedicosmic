@@ -11,10 +11,11 @@ export default {
   tags: ['what is chakras', 'chakra meaning', 'chakra history', 'tantric tradition', 'yoga philosophy', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
+  updatedAt: '2026-12-07',
   keyTakeaways: [
     'The word "chakra" is Sanskrit for "wheel" or "disc," describing a point where subtle energy is said to gather in the body.',
-    'Chakras were first described in early Yoga Upanishads and developed more fully in medieval tantric texts.',
-    'The now-common seven-chakra model is a later synthesis — some classical texts describe different numbers or arrangements.',
+    'The word chakra is old, and systems of body centres appear in tantric and yogic texts of the first and second millennium CE.',
+    'The now-common seven-chakra model is a later synthesis, best known through the Sat-Chakra-Nirupana (16th century). Other texts describe different numbers or arrangements.',
     'The chakra system entered Western wellness culture largely through 20th-century translations and yoga\'s global spread.',
   ],
   content: [
@@ -33,7 +34,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        'The earliest textual references to chakra-like centres appear in the Yoga Upanishads, a group of texts composed roughly between the last centuries BCE and the early centuries CE. The system was developed much further within medieval tantric literature, particularly texts associated with Hatha Yoga and Kaula tantra, which is where the now-familiar seven-centre model, along with seed mantras, lotus-petal counts, and presiding deities for each chakra, was systematised in real detail.',
+        'The word chakra is old and has many uses in Sanskrit, but the body centres we now call chakras are described in tantric and yogic texts of the first and second millennium CE, and the texts differ from each other in how many centres they name, where they put them and what they call them. Scholars disagree about how early particular texts are, so no single date is given here. The seven-chakra system best known today comes through later texts such as the Sat-Chakra-Nirupana, written in the 16th century, and through its English translation in the early 20th century. That is where the now-familiar seven centres, with their seed mantras, lotus-petal counts and presiding deities, are laid out in detail.',
     },
     {
       type: 'internal-link',
@@ -51,12 +52,12 @@ export default {
     {
       type: 'paragraph',
       text:
-        'The chakra system entered widespread Western awareness largely through early-20th-century translations of tantric texts, followed by the global spread of yoga as a physical and spiritual practice later in the century. Along the way, some elements — particularly the now-standard color associations — were added or adapted by Western teachers rather than drawn directly from the earliest Sanskrit sources.',
+        'The chakra system entered widespread Western awareness largely through early-20th-century translations of tantric texts, followed by the global spread of yoga as a physical and spiritual practice later in the century. Along the way, some elements — particularly the now-standard colour associations — were added or adapted by Western teachers rather than drawn directly from the earliest Sanskrit sources.',
     },
     {
       type: 'internal-link',
       postSlug: 'seven-chakras-chart-colors-symbols-mantras',
-      label: 'See the full chart of chakra colors, mantras and symbols',
+      label: 'See the full chart of chakra colours, mantras and symbols',
     },
     {
       type: 'quote',
@@ -69,38 +70,28 @@ export default {
       text:
         'Chakras are a symbolic system from a long-standing spiritual and philosophical tradition. They have not been anatomically verified by modern science, and understanding their history is a matter of intellectual and cultural interest — not a medical claim.',
     },
+    { type: 'internal-link', postSlug: 'what-are-chakras-used-for-benefits-myths', label: "What chakras are used for today, and the common myths" },
+    { type: 'internal-link', postSlug: 'chakras-subtle-body-prana-flow', label: "Prana, nadis and kundalini: the wider subtle body" },
   ],
   relatedToolSlugs: ['kundalini', 'chakra-assessment', 'crystals'],
   faqs: [
     {
       id: 'what-is-a-chakra-faq-1',
-      header: 'Which ancient texts first describe the chakra system?',
+      header: 'Which ancient texts describe the chakra system, and was it always seven?',
       body:
-        'The earliest references appear in the Yoga Upanishads, composed roughly between the last centuries BCE and the early centuries CE. The system was developed in much greater detail later, in medieval tantric texts associated with Hatha Yoga.',
-    },
-    {
-      id: 'what-is-a-chakra-faq-2',
-      header: 'Is the 7-chakra system the only version described in the tradition?',
-      body:
-        'No. Different tantric schools describe varying numbers and arrangements of energy centres — some with five, some with more than seven, and some including additional minor points. The seven-chakra model is a later synthesis that became the standard teaching framework, but it is not the only historical version.',
+        'Systems of body centres appear in tantric and yogic texts of the first and second millennium CE, and they do not agree on the number: some describe five, some more than seven, and some add minor centres. The seven-chakra model best known today comes through later texts such as the Sat-Chakra-Nirupana (16th century) and its early-20th-century English translation. Its consistency across yoga studios and apps reflects a widely adopted convention more than one unchanging ancient rule.',
     },
     {
       id: 'what-is-a-chakra-faq-3',
       header: 'How did chakras become popular in the West?',
       body:
-        'Largely through early-20th-century English translations of tantric texts, followed by the global spread of yoga as both a physical and spiritual practice later in the century. Some familiar elements, especially the standard color scheme, were adapted or added by Western teachers along the way rather than drawn directly from the oldest Sanskrit sources.',
+        'Largely through early-20th-century English translations of tantric texts, followed by the global spread of yoga as both a physical and spiritual practice later in the century. Some familiar elements, especially the standard colour scheme, were adapted or added by Western teachers along the way rather than drawn directly from the oldest Sanskrit sources.',
     },
     {
       id: 'what-is-a-chakra-faq-4',
       header: 'Is "chakra" a Hindu or Buddhist concept?',
       body:
         'Chakra-like subtle-body centres appear in both Hindu tantric traditions and in Vajrayana Buddhist tantra, each with somewhat different names, numbers and interpretations. The seven-chakra model most widely taught today draws primarily from the Hindu tantric and Hatha Yoga lineage.',
-    },
-    {
-      id: 'what-is-a-chakra-faq-5',
-      header: 'Did the number of chakras always used to be seven?',
-      body:
-        'No — the number seven became the dominant teaching model over time, but earlier and parallel texts describe different counts and arrangements. The consistency you see today across yoga studios and wellness apps reflects a widely-adopted modern convention more than a single unchanging ancient rule.',
     },
   ],
 } satisfies BlogPost;

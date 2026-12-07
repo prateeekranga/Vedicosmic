@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { visibleBlogPosts } from '@/lib/blogOverrides';
-import { fetchPublicPosts } from '@/lib/blogApi';
-import type { BlogPost } from '@/types/blog.types';
+import { toMeta } from '@/lib/blogMeta';
+import type { BlogPostMeta } from '@/types/blog.types';
 
-let dbPostsCache: Promise<BlogPost[]> | null = null;
-function loadDbPosts(): Promise<BlogPost[]> {
+let dbPostsCache: Promise<BlogPostMeta[]> | null = null;
+function loadDbPosts(): Promise<BlogPostMeta[]> {
   if (!dbPostsCache) {
-    dbPostsCache = fetchPublicPosts().catch((err) => {
+    // Loaded on demand, after hydration: no public page carries the database client in its entry code.
+    // A list needs only each post's record, so the articles themselves are let go of here.
+    dbPostsCache = import('@/lib/blogApi').then((api) => api.fetchPublicPosts()).then((posts) => posts.map(toMeta)).catch((err) => {
       dbPostsCache = null; // let a later mount retry instead of caching the failure forever
       throw err;
     });
@@ -14,19 +16,22 @@ function loadDbPosts(): Promise<BlogPost[]> {
   return dbPostsCache;
 }
 
-function mergeAndSort(staticPosts: BlogPost[], dbPosts: BlogPost[]): BlogPost[] {
-  return [...staticPosts, ...dbPosts].sort((a, b) => {
+function mergeAndSort(staticPosts: BlogPostMeta[], dbPosts: BlogPostMeta[]): BlogPostMeta[] {
+  // A database post with the slug of a static post never replaces it: the static post wins.
+  const taken = new Set(staticPosts.map((p) => p.slug));
+  return [...staticPosts, ...dbPosts.filter((p) => !taken.has(p.slug))].sort((a, b) => {
     if (!!a.isPinned !== !!b.isPinned) return a.isPinned ? -1 : 1;
     return +new Date(b.publishedAt) - +new Date(a.publishedAt);
   });
 }
 
-/** Merges the 18 static posts with live DB-authored posts — used everywhere the site lists
- *  posts (Blog.tsx hub/category grids, ToolPage.tsx's "From the Blog" section). DB posts don't
- *  get the static posts' manual drag-order override; they sort by pinned then published date,
- *  same as blogOverrides.ts's own documented default. */
-export function useAllBlogPosts(): { posts: BlogPost[]; loading: boolean; error: string | null } {
-  const [dbPosts, setDbPosts] = useState<BlogPost[] | null>(null);
+/** Merges the static posts with live DB-authored posts — used everywhere the site lists posts
+ *  (the home page, Blog.tsx hub/category grids, an article's "Related articles"). It gives each
+ *  post's list record, never an article's text (src/data/blog/meta.ts). DB posts don't get the
+ *  static posts' manual drag-order override; they sort by pinned then published date, same as
+ *  blogOverrides.ts's own documented default. */
+export function useAllBlogPosts(): { posts: BlogPostMeta[]; loading: boolean; error: string | null } {
+  const [dbPosts, setDbPosts] = useState<BlogPostMeta[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

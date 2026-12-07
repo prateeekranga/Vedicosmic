@@ -4,13 +4,14 @@ export default {
   id: 'how-to-calculate-biorhythm-cycles',
   slug: 'how-to-calculate-biorhythm-cycles',
   title: 'How to Calculate Your Biorhythm Cycles: A Step-by-Step Guide',
-  seoTitle: 'How to Calculate Your Biorhythm Cycles',
+  seoTitle: 'How to Calculate Biorhythm by Date of Birth, Step by Step',
   excerpt:
     "A step-by-step guide to calculating your physical, emotional and intellectual biorhythm cycles by hand, from your date of birth.",
   category: 'cosmology',
   tags: ['biorhythm', 'how to calculate biorhythm', 'biorhythm cycles', 'personal cycles', 'biorhythm calculator'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-03',
+  updatedAt: '2026-12-06',
   heroImage: '/images/blog/pexels-5417666.webp',
   keyTakeaways: [
     'Every biorhythm cycle is calculated from the same base number: the total number of days you have been alive on the date you are checking.',
@@ -47,7 +48,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Every biorhythm cycle is built from the same starting number: the total number of days between your date of birth and the date you want to check, counted inclusively. For example, someone born on 1 January 2000 checking their cycles on 3 August 2026 has lived exactly 9,711 days. Getting this number right is the only genuinely fiddly part of the whole calculation — a date calculator makes it instant, but you can also count manually by adding up the days in each full year (365, or 366 in a leap year) between your birth year and the target year, then adding the remaining days.",
+        "Every biorhythm cycle is built from the same starting number: the total number of days between your date of birth and the date you want to check. For example, someone born on 1 January 2000 checking their cycles on 3 August 2026 has lived 9,711 days (the plain difference between the two dates). Getting this number right is the only genuinely fiddly part of the whole calculation — a date calculator makes it instant, but you can also count manually by adding up the days in each full year (365, or 366 in a leap year) between your birth year and the target year, then adding the remaining days.",
     },
     { type: 'heading', level: 2, text: 'Step 2: Divide by Each Cycle Length' },
     {
@@ -69,7 +70,7 @@ export default {
       text:
         "Using the example above — 9,711 days lived — the physical cycle remainder is 9,711 ÷ 23 = 422 remainder 5; the emotional remainder is 9,711 ÷ 28 = 346 remainder 23; and the intellectual remainder is 9,711 ÷ 33 = 294 remainder 9.",
     },
-    { type: 'cta-tool', toolSlug: 'biorhythm', label: 'Skip the Arithmetic — Plot Your Cycles Free' },
+    { type: 'cta-tool', toolSlug: 'biorhythm', label: 'Skip the Arithmetic: Plot Your Cycles Free' },
     { type: 'heading', level: 2, text: 'Step 3: Read the Remainder Against the Cycle' },
     {
       type: 'paragraph',

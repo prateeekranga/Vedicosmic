@@ -23,7 +23,7 @@ async function loadData() {
   return { TOOLS, STATIC_ROUTES, BLOG_POSTS, BLOG_CATEGORIES, TOOL_HUBS, SITE_URL, SITE_NAME, SITE_DESCRIPTION };
 }
 
-const SITEMAPS = { pages: 'sitemap-pages.xml', tools: 'sitemap-tools.xml', blog: 'sitemap-blog.xml' };
+const SITEMAPS = { pages: 'sitemap-pages.xml', tools: 'sitemap-tools.xml', reference: 'sitemap-reference.xml', blog: 'sitemap-blog.xml' };
 
 function urlset(entries, SITE_URL) {
   const urls = entries.map((p) => [
@@ -40,7 +40,10 @@ function sitemapIndex(SITE_URL) {
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...items, '</sitemapindex>', ''].join('\n');
 }
 
-function buildLlmsTxt({ SITE_NAME, SITE_DESCRIPTION, SITE_URL, tools, TOOL_HUBS, BLOG_POSTS, pages }) {
+/** Pages made from one pattern, one per number: llms.txt names the pattern instead of listing each. */
+const PER_NUMBER = /^\/numerology\/((missing-number|repeated-number|mulank|bhagyank|name-number)-\d+|mulank-\d-bhagyank-\d)$/;
+
+function buildLlmsTxt({ SITE_NAME, SITE_DESCRIPTION, SITE_URL, tools, TOOL_HUBS, BLOG_POSTS, pages, reference }) {
   // Tools grouped by category, each group headed by its hub page.
   const toolLines = TOOL_HUBS.map((hub) => [
     `### [${hub.h1}](${SITE_URL}${hub.path})`,
@@ -49,7 +52,23 @@ function buildLlmsTxt({ SITE_NAME, SITE_DESCRIPTION, SITE_URL, tools, TOOL_HUBS,
   ].join('\n')).join('\n\n') + `\n\nMethods and reference checks: ${SITE_URL}/how-we-calculate`;
   const blogLines = BLOG_POSTS.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`).join('\n');
   const pageLines = pages.map((r) => `- [${r.seoLabel}](${SITE_URL}${r.path})`).join('\n');
-  return `# ${SITE_NAME}\n\n> ${SITE_DESCRIPTION}\n\nVediCosmic is a free Vedic astrology, panchang, numerology and practice website. Every tool runs its calculations in the visitor's browser.\n\n## Tools\n\n${toolLines}\n\n## Blog\n\n${blogLines}\n\n## Pages\n\n${pageLines}\n`;
+  // Reference pages: the indexes, charts and dated lists by name; the per-number pages by their address pattern.
+  const listed = reference.filter((p) => !PER_NUMBER.test(p.path));
+  const perNumber = reference.length - listed.length;
+  const referenceBlock = reference.length === 0 ? '' : [
+    '## Reference',
+    '',
+    'Fixed reference pages built from the same data and engines as the tools.',
+    '',
+    ...listed.map((p) => `- [${p.h1}](${SITE_URL}${p.path})`),
+    ...(perNumber > 0 ? [
+      '',
+      `One page per number (${perNumber} pages): ${SITE_URL}/numerology/mulank-1 to mulank-9, /numerology/bhagyank-1 to bhagyank-9, /numerology/mulank-M-bhagyank-B for every pair of 1 to 9, /numerology/missing-number-1 to 9, /numerology/repeated-number-1 to 9, /numerology/name-number-10 to 52.`,
+    ] : []),
+    '',
+    '',
+  ].join('\n');
+  return `# ${SITE_NAME}\n\n> ${SITE_DESCRIPTION}\n\nVediCosmic is a free Vedic astrology, panchang, numerology and practice website. Every tool runs its calculations in the visitor's browser.\n\n## Tools\n\n${toolLines}\n\n${referenceBlock}## Blog\n\n${blogLines}\n\n## Pages\n\n${pageLines}\n`;
 }
 
 async function main() {
@@ -70,7 +89,8 @@ async function main() {
     await fs.writeFile(path.join(distDir, file), urlset(entries, data.SITE_URL));
   }
   await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemapIndex(data.SITE_URL));
-  await fs.writeFile(path.join(distDir, 'llms.txt'), buildLlmsTxt({ ...data, tools, pages }));
+  const reference = manifest.filter((p) => p.group === 'reference' && p.indexable);
+  await fs.writeFile(path.join(distDir, 'llms.txt'), buildLlmsTxt({ ...data, tools, pages, reference }));
   console.log(`[seo] wrote sitemap.xml (index of ${Object.keys(SITEMAPS).length}, ${count} urls) and llms.txt to dist/`);
 }
 

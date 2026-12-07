@@ -58,7 +58,7 @@ const content: ToolContent = {
   relatedTools: [
     { slug: 'loshu-grid', why: 'Place the same date of birth in the Lo Shu square to see missing numbers.' },
     { slug: 'numerology', why: 'Add your name for the Expression, Soul Urge and Personality numbers.' },
-    { slug: 'chaldean', why: 'Find the name number that Indian numerologists pair with the Mulank.' },
+    { slug: 'biorhythm', why: 'Chart the same birth date as three fixed cycles, a popular theory.' },
     { slug: 'mobile-numerology', why: 'Compare a phone number with your Mulank and Bhagyank.' },
   ],
   features: [

@@ -4,7 +4,11 @@ import { daysInMonth, isValidYMD } from '@/engine/numerology/core';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const pad = (n: number) => String(n).padStart(2, '0');
-const YEARS = Array.from({ length: 110 }, (_, i) => new Date().getFullYear() - i);
+// The list starts from the year this module loaded (identical for the static render and the first
+// client render); after mount it moves to the real current year if a tab was left open over New Year.
+const LOADED_YEAR = new Date().getFullYear();
+const YEARS_BACK = 121; // current year and 120 years before it
+const yearsFrom = (top: number) => Array.from({ length: YEARS_BACK }, (_, i) => top - i);
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Why a chosen day, month and year cannot be used, or null when they make a usable date. */
@@ -28,6 +32,9 @@ export function DateSelect({
 }: { value: string; onChange: (iso: string) => void; label?: string; className?: string; allowFuture?: boolean }) {
   const [d, setD] = useState(''); const [m, setM] = useState(''); const [y, setY] = useState('');
   const errorId = useId();
+  const [topYear, setTopYear] = useState(LOADED_YEAR);
+  useEffect(() => { const now = new Date().getFullYear(); if (now > topYear) setTopYear(now); }, [topYear]);
+  const years = yearsFrom(topYear);
 
   // hydrate only from a complete ISO value (never wipe partial in-progress input)
   useEffect(() => {
@@ -48,19 +55,20 @@ export function DateSelect({
   return (
     <fieldset className={`min-w-0 ${className}`} aria-describedby={problem ? errorId : undefined}>
       {label && <legend className="mb-1.5 block text-sm text-white/70">{label}</legend>}
-      <div className="grid grid-cols-3 gap-3">
-        <Select aria-label="Day" aria-invalid={problem ? true : undefined} value={d}
+      {/* The month names are the longest words here, so that column gets the most room. */}
+      <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)_minmax(0,1fr)] gap-2 sm:gap-3">
+        <Select aria-label="Day" className="px-3" aria-invalid={problem ? true : undefined} value={d}
           onChange={(e) => { setD(e.target.value); emit(e.target.value, m, y); }}>
           <option value="">Day</option>
           {Array.from({ length: 31 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
         </Select>
-        <Select aria-label="Month" value={m} onChange={(e) => { setM(e.target.value); emit(d, e.target.value, y); }}>
+        <Select aria-label="Month" className="px-3" value={m} onChange={(e) => { setM(e.target.value); emit(d, e.target.value, y); }}>
           <option value="">Month</option>
           {MONTHS.map((mn, i) => <option key={mn} value={i + 1}>{mn}</option>)}
         </Select>
-        <Select aria-label="Year" value={y} onChange={(e) => { setY(e.target.value); emit(d, m, e.target.value); }}>
+        <Select aria-label="Year" className="px-3" value={y} onChange={(e) => { setY(e.target.value); emit(d, m, e.target.value); }}>
           <option value="">Year</option>
-          {YEARS.map((yy) => <option key={yy} value={yy}>{yy}</option>)}
+          {years.map((yy) => <option key={yy} value={yy}>{yy}</option>)}
         </Select>
       </div>
       {problem && <p id={errorId} role="alert" className="mt-1.5 text-xs text-error">{problem} Please check the date.</p>}

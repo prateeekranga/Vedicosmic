@@ -12,8 +12,13 @@ import { SITE_SCHEMA } from '@/components/seo/SiteJsonLd';
 import { STATIC_ROUTES, TOOLS, TOOL_CATEGORIES } from '@/content/routes';
 import { TOOL_HUBS } from '@/content/toolHubs';
 import { getToolContent } from '@/content/toolContent';
-import { BLOG_POSTS } from '@/data/blog';
+import { BLOG_POSTS, getBlogPost } from '@/data/blog';
 import { BLOG_CATEGORIES } from '@/data/blogCategories';
+import { REFERENCE_ENTRIES, getRefPage, hasOwnCard } from '@/content/reference';
+import { RefDataContext } from '@/lib/refData';
+import { ToolContentContext } from '@/lib/toolContentSource';
+import { BlogPostContext } from '@/lib/blogPostSource';
+import { streamText } from '@/lib/streamText';
 
 export { REDIRECTS, GONE_PREFIXES } from '@/content/redirects';
 
@@ -28,20 +33,26 @@ export interface Rendered {
 export function render(url: string): Promise<Rendered> {
   const collector: HeadCollector = {};
   return new Promise((resolve, reject) => {
-    let html = '';
+    const chunks: Buffer[] = [];
     const sink = new Writable({
-      write(chunk, _enc, done) { html += chunk.toString(); done(); },
+      write(chunk: Buffer | string, _enc, done) { chunks.push(Buffer.from(chunk)); done(); },
     });
     sink.on('finish', () => {
       const seo = collector.seo;
-      resolve({ html, head: seo ? headFor(seo) : null, noindex: !!seo?.noindex });
+      resolve({ html: streamText(chunks), head: seo ? headFor(seo) : null, noindex: !!seo?.noindex });
     });
     const { pipe } = renderToPipeableStream(
       <StrictMode>
         <HeadContext.Provider value={collector}>
-          <StaticRouter location={url}>
-            <App />
-          </StaticRouter>
+          <RefDataContext.Provider value={getRefPage}>
+            <ToolContentContext.Provider value={getToolContent}>
+              <BlogPostContext.Provider value={getBlogPost}>
+                <StaticRouter location={url}>
+                  <App />
+                </StaticRouter>
+              </BlogPostContext.Provider>
+            </ToolContentContext.Provider>
+          </RefDataContext.Provider>
         </HeadContext.Provider>
       </StrictMode>,
       {
@@ -92,5 +103,16 @@ export function routesToRender() {
       })),
       ...BLOG_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({ path: `/blog/category/${c.id}`, indexable: true, eyebrow: 'Articles' })),
     ],
+    // Reference pages: their date is the day the family's data was last checked, so the daily rebuild never bumps it.
+    reference: REFERENCE_ENTRIES.map((e) => {
+      const page = getRefPage(e.path)!;
+      return { path: e.path, indexable: true, lastmod: page.lastReviewed, eyebrow: page.eyebrow, sub: page.sub, card: hasOwnCard(e) };
+    }),
   };
+}
+
+/** A reference page's data as the browser fetches it when a visitor moves between pages inside the app. */
+export function refDataJson(path: string): string | null {
+  const page = getRefPage(path);
+  return page ? JSON.stringify(page) : null;
 }

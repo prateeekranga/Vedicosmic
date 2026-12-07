@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, DEFAULT_OG_IMAGE, ORGANIZATION_ID, WEBSITE_ID } from '@/config/site';
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, ORGANIZATION_ID, WEBSITE_ID } from '@/config/site';
+import { CONTACT_CONTENT } from '@/data/contactContent';
+import { personId } from '@/lib/schema';
 
 /** Site-wide Organization + WebSite JSON-LD. The static build writes it into every page's head too. */
 export const SITE_SCHEMA = [
@@ -9,8 +11,11 @@ export const SITE_SCHEMA = [
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: SITE_URL + DEFAULT_OG_IMAGE,
+    // The square 512px icon (public/icon-512.png), the shape search engines want for a logo.
+    logo: { '@type': 'ImageObject', url: SITE_URL + '/icon-512.png', width: 512, height: 512 },
     description: SITE_DESCRIPTION,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_CONTENT.email, url: SITE_URL + '/contact' },
+    founder: { '@type': 'Person', '@id': personId('parikshiva'), name: 'Parikshiva', url: SITE_URL + '/about' },
   },
   {
     '@context': 'https://schema.org',

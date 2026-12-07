@@ -10,6 +10,7 @@ export default {
   tags: ['nakshatra', 'birth star', 'vedic astrology', 'lunar mansion', 'jyotish', 'moon sign'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
+  updatedAt: '2026-12-06',
   keyTakeaways: [
     'A Nakshatra is one of 27 lunar mansions the Moon passes through, each 13°20′ wide — far more precise than your 30-degree Moon sign (Rashi).',
     'The Moon moves through roughly one Nakshatra per day, making your birth Nakshatra a sharp, personal marker.',
@@ -23,22 +24,24 @@ export default {
     },
     {
       type: 'paragraph',
-      text: 'Where a Rashi (Moon sign) paints in broad strokes — twelve possible signs, each roughly a month of the year — a Nakshatra narrows that down to a slice of sky the Moon crosses in about one day. Two people born the same month, even the same week, can carry different Nakshatras and, by tradition, meaningfully different inner temperaments. This guide walks through what the 27 Nakshatras are, introduces a few of them by name, explains the Pada (quarter) system within each one, and shows you how to find your own.',
+      text: 'Where a Rashi (Moon sign) paints in broad strokes — twelve possible signs, each held by the Moon for about two and a quarter days — a Nakshatra narrows that down to a slice of sky the Moon crosses in about one day. Two people born the same month, even the same week, can carry different Nakshatras and, by tradition, meaningfully different inner temperaments. This guide walks through what the 27 Nakshatras are, introduces a few of them by name, explains the Pada (quarter) system within each one, and shows you how to find your own.',
     },
     { type: 'heading', level: 2, text: 'What Are the 27 Nakshatras?' },
     {
       type: 'paragraph',
       text: 'The sidereal zodiac used in Vedic astrology spans a full 360 degrees of sky. Western astrology divides that circle into 12 signs of 30 degrees each. Jyotish adds a second, older layer on top of that same circle: 27 Nakshatras, each spanning exactly 13°20′. The word nakshatra is often translated as "lunar mansion" or "star constellation" — each one was originally anchored to a visible star or star cluster near the Moon\'s path, though today its position is calculated mathematically rather than by looking at the night sky.',
     },
+    { type: 'internal-link', postSlug: 'vedic-vs-western-astrology', label: "Why your Vedic Moon sign differs from your Western Sun sign" },
     {
       type: 'paragraph',
       text: 'Because the Moon completes its orbit around the Earth in about 27.3 days, it moves through roughly one Nakshatra per day — spending only about a day in each mansion before advancing to the next. That daily rhythm is why the Nakshatras are the backbone of the Panchang (Vedic almanac) and why Jyotish treats the Moon\'s Nakshatra at birth as such a fine-grained, personal marker: it changes far more often than your Rashi does, so pinpointing it tells an astrologer something quite specific about the moment you arrived.',
     },
+    { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: "How the Moon's nakshatra fits into the daily panchang" },
     {
       type: 'paragraph',
       text: 'Each Nakshatra carries its own name, a ruling deity drawn from Vedic mythology, a symbol that captures its essential nature, and a planetary ruler (one of the nine grahas) that repeats in a fixed cycle across all 27. Traditionally, these layers of meaning are read together — deity, symbol, and ruling planet — to describe the temperament, gifts, and challenges associated with being born under that particular mansion.',
     },
-    { type: 'diagram', id: 'nakshatra-wheel', caption: 'The 27 Nakshatras ringing the sidereal zodiac, with the Moon at center.' },
+    { type: 'diagram', id: 'nakshatra-wheel', caption: 'The 27 Nakshatras ringing the sidereal zodiac, with the Moon at centre.' },
     { type: 'heading', level: 2, text: 'A Few Nakshatras and Their Traditional Meaning' },
     {
       type: 'paragraph',
@@ -53,7 +56,7 @@ export default {
         '**Rohini** — Ruled by the Moon itself and governed by Prajapati, the creator. Symbolized by an ox cart, Rohini is linked with fertility, beauty, and magnetism; it is considered one of the most auspicious lunar mansions, deeply tied to growth and material flourishing.',
         '**Pushya** — Ruled by Saturn and governed by Brihaspati, guru of the gods. Its symbol, a cow\'s udder or lotus, points to nourishment and steady devotion — Pushya is widely regarded in the tradition as one of the most auspicious of all 27 Nakshatras for beginning important undertakings.',
         '**Ashlesha** — Ruled by Mercury and governed by the Nagas, serpent deities. Symbolized by a coiled snake, it speaks to penetrating insight, hypnotic charm, and a mystic, sometimes guarded depth of perception.',
-        '**Revati** — The final Nakshatra, ruled by Mercury and governed by Pushan, the nourisher and protector of travelers. Symbolized by a fish, Revati carries themes of safe passage, completion, and quiet compassion — a gentle close to the full 27-mansion cycle before it begins again at Ashwini.',
+        '**Revati** — The final Nakshatra, ruled by Mercury and governed by Pushan, the nourisher and protector of travellers. Symbolized by a fish, Revati carries themes of safe passage, completion, and quiet compassion — a gentle close to the full 27-mansion cycle before it begins again at Ashwini.',
       ],
     },
     {
@@ -65,7 +68,7 @@ export default {
     { type: 'heading', level: 2, text: 'What Is a Pada?' },
     {
       type: 'paragraph',
-      text: 'Each Nakshatra is further divided into four equal quarters called **Padas**, each spanning 3°20′ of sky. This matters for two reasons. First, the four Padas of a Nakshatra are traditionally linked to the four aims of life recognized in Vedic thought — dharma (purpose), artha (resource), kama (desire), and moksha (liberation) — with each Pada carrying a flavor of that particular aim. Second, and more practically, each Pada falls within a specific Navamsha (D9, or ninth-harmonic sign), a finer subdivision used elsewhere in the chart. So knowing your Pada, not just your Nakshatra, sharpens the reading even further — 27 Nakshatras times 4 Padas gives 108 total divisions across the zodiac, a number with its own long resonance in Vedic and yogic tradition.',
+      text: 'Each Nakshatra is further divided into four equal quarters called **Padas**, each spanning 3°20′ of sky. This matters for two reasons. First, the four Padas of a Nakshatra are traditionally linked to the four aims of life recognised in Vedic thought — dharma (purpose), artha (resource), kama (desire), and moksha (liberation) — with each Pada carrying a flavor of that particular aim. Second, and more practically, each Pada falls within a specific Navamsha (D9, or ninth-harmonic sign), a finer subdivision used elsewhere in the chart. So knowing your Pada, not just your Nakshatra, sharpens the reading even further — 27 Nakshatras times 4 Padas gives 108 total divisions across the zodiac, a number with its own long resonance in Vedic and yogic tradition.',
     },
     {
       type: 'paragraph',
@@ -86,6 +89,7 @@ export default {
       type: 'paragraph',
       text: 'Your Nakshatra is best understood as one more layer of symbolic self-knowledge in the larger Jyotish system — a companion to your Rashi and Ascendant, not a replacement for them. Read together, they offer a richly textured, traditional lens for reflection, not a fixed script for how your life must unfold.',
     },
+    { type: 'cta-tool', toolSlug: 'astrology', label: "Make a free kundli to see your Moon nakshatra and pada" },
   ],
   relatedToolSlugs: ['nakshatra'],
   faqs: [

@@ -10,7 +10,7 @@ import {
   DIGITS, LOSHU_INDIAN_STANDARD, RELATION_POINTS, RELATION_TABLE, analyseMobile, birthdayNumber, chaldeanName,
   compatibilityLevel, daysInMonth, expression, gridDigits, isValidYMD, kua, lifePath, loShu, mobileCompatibility,
   normalizeMobile, normalizeName, pairImpact, pairRelation,
-  parseISODate, personalCycles, pinnacles, profile, reduce, relationsOf, rootOf, soulUrge,
+  parseISODate, personalCycles, pinnacleAt, pinnacles, profile, reduce, relationsOf, rootOf, soulUrge,
   type Digit, type Gender, type LoShuConfig, type YMD,
 } from '@/engine/numerology';
 
@@ -302,5 +302,24 @@ describe('engine hygiene', () => {
       const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
       expect(/new Date\(|Date\.now\(|Date\.parse\(/.test(code), file).toBe(false);
     }
+  });
+});
+
+describe('defects found in the 6 December 2026 audit', () => {
+  it('a birth date still to come (an old shared link) sits in the first pinnacle, not the last', () => {
+    const date = { y: 2099, m: 12, d: 31 };
+    const list = pinnacles(date);
+    expect(pinnacleAt(list, -74).index).toBe(1);
+    expect(pinnacleAt(list, 0).index).toBe(1);
+    expect(pinnacleAt(list, 200).index).toBe(4);
+  });
+
+  it('letters that Unicode does not split into base and mark are counted the English way', () => {
+    expect(normalizeName('Ørsted').words).toEqual(['ORSTED']);
+    expect(normalizeName('Łukasz').words).toEqual(['LUKASZ']);
+    expect(normalizeName('Æther Œuvre').words).toEqual(['AETHER', 'OEUVRE']);
+    expect(normalizeName('Ørsted').hasNonLatin).toBe(false);
+    expect(normalizeName('राहुल Sharma').hasNonLatin).toBe(true);
+    expect(chaldeanName('Łukasz')?.compound).toBe(chaldeanName('Lukasz')?.compound);
   });
 });

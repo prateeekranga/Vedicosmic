@@ -37,6 +37,7 @@ export default {
       text:
         "Numerology borrowed this same fixed arrangement of the digits 1 through 9 and gave it a new job. Instead of reading it as a static cosmic diagram, practitioners plot the digits of a person's own date of birth into the grid's nine cells. Where a digit lands is fixed — it isn't open to interpretation — but how many times each one appears, and which ones never appear at all, becomes a deeply personal reading. Each of the nine cells is **traditionally associated** with one of the classical planets, so the completed grid is often described as your birth date's own planetary fingerprint.",
     },
+    { type: 'internal-link', postSlug: 'vastu-shastra-basics', label: 'A different tradition of directions: Vastu Shastra' },
     { type: 'heading', level: 2, text: 'How to Build Your Lo Shu Grid' },
     {
       type: 'paragraph',
@@ -95,11 +96,13 @@ export default {
       text:
         "Once your digits are placed, two simple patterns do most of the reading. The first is repetition: when a number appears **two or more times**, that cell's planetary quality is considered amplified — you carry an extra measure of that energy to draw on. Three repeats are read as a genuinely dominant trait worth channelling with awareness; four or more is considered intense enough that it can tip into excess if it isn't consciously balanced.",
     },
+    { type: 'internal-page', path: '/numerology/repeated-number-1', label: 'What a repeated number means in the grid', description: 'Read what it is traditionally taken to mean when a digit appears more than once, starting with 1.' },
     {
       type: 'paragraph',
       text:
         "The second pattern is absence. A number that never appears among your birth-date digits is traditionally read as a **missing number** — not a flaw or a verdict, but a quality this life invites you to build deliberately rather than lean on instinctively. Most people are missing two or three numbers; a truly \"full\" grid with every cell occupied is rare.",
     },
+    { type: 'internal-page', path: '/numerology', label: 'Every missing and repeated number, 1 to 9', description: 'Open the numerology guide, with a page for each missing number and each repeated number.' },
     {
       type: 'paragraph',
       text:
@@ -131,6 +134,8 @@ export default {
       text:
         "None of this is a verdict on your character or a forecast of what will happen to you. The Lo Shu Grid is a **traditional framework for self-reflection** — a mirror that highlights natural strengths to lean on and quiet growth areas to work with consciously, not a fixed script your life is bound to follow.",
     },
+    { type: 'internal-link', postSlug: 'life-path-number-guide-2026', label: "Compare with the Western method: the Life Path number guide" },
+    { type: 'internal-link', postSlug: 'mobile-number-numerology', label: "Check a phone number against your birth numbers" },
   ],
   relatedToolSlugs: ['loshu-grid'],
   faqs: [

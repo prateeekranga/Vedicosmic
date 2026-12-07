@@ -6,6 +6,8 @@ import { Card } from '@/components/ui/Card';
 import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useSound } from '@/contexts/SoundContext';
+import { Ambient } from '@/lib/ambient';
+import { useWakeLock } from '@/hooks/useWakeLock';
 
 /* ─────────────────────────── techniques ─────────────────────────── */
 
@@ -14,11 +16,11 @@ interface Ph { act: Act; secs: number; nostril?: 'L' | 'R'; label: string; say?:
 type TechId = 'box' | '478' | 'nadi' | 'bhastrika' | 'calm';
 
 const TECHS: { id: TechId; name: string; sub: string; rounds: number[]; note: string }[] = [
-  { id: 'box', name: 'Box Breathing', sub: 'Sama Vritti · 4-4-4-4', rounds: [6, 8, 12], note: 'Equal inhale, hold, exhale, hold — steadies the nervous system like a square drawn in breath.' },
+  { id: 'box', name: 'Box Breathing', sub: 'Sama Vritti · 4-4-4-4', rounds: [6, 8, 12], note: 'Equal inhale, hold, exhale, hold — four equal parts, like a square drawn in breath.' },
   { id: '478', name: '4 · 7 · 8', sub: 'The relaxing breath', rounds: [4, 6, 8], note: 'Inhale 4, hold 7, exhale 8 — a slow pattern many people use to wind down before sleep.' },
-  { id: 'nadi', name: 'Nadi Shodhana', sub: 'Alternate nostril', rounds: [4, 6, 9], note: 'Alternate-nostril breathing balances ida and pingala — the lunar and solar channels.' },
-  { id: 'bhastrika', name: 'Bhastrika', sub: 'Bellows breath', rounds: [2, 3, 4], note: 'Rapid bellows pumping followed by retention — heating, energising, awakening.' },
-  { id: 'calm', name: 'Deep Calm', sub: 'Slow belly breath · 5-5', rounds: [8, 12, 16], note: 'Simple, slow diaphragmatic breathing — the foundation of every practice.' },
+  { id: 'nadi', name: 'Nadi Shodhana', sub: 'Alternate nostril', rounds: [4, 6, 9], note: 'Alternate-nostril breathing, traditionally said to balance ida and pingala, the lunar and solar channels.' },
+  { id: 'bhastrika', name: 'Bhastrika', sub: 'Bellows breath', rounds: [2, 3, 4], note: 'Rapid bellows pumping followed by retention, traditionally described as heating and energising.' },
+  { id: 'calm', name: 'Deep Calm', sub: 'Slow belly breath · 5-5', rounds: [8, 12, 16], note: 'Simple, slow diaphragmatic breathing, traditionally the starting point of the practice.' },
 ];
 
 const SAY = {
@@ -67,6 +69,20 @@ function buildPhases(t: TechId, rounds: number): Ph[] {
   return ph;
 }
 
+/**
+ * Where a session is `elapsed` seconds after it began: the phase that is running, whole seconds left in it,
+ * and whether every phase is over. Read from the clock, so a throttled or sleeping tab catches up
+ * instead of running slow.
+ */
+export function phaseAtElapsed(phases: readonly { secs: number }[], elapsed: number): { idx: number; left: number; done: boolean } {
+  let end = 0;
+  for (let i = 0; i < phases.length; i++) {
+    end += phases[i].secs;
+    if (elapsed < end) return { idx: i, left: Math.max(1, Math.ceil(end - elapsed)), done: false };
+  }
+  return { idx: Math.max(0, phases.length - 1), left: 0, done: true };
+}
+
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 /* ─────────────────────────────  tool  ───────────────────────────── */
@@ -89,9 +105,13 @@ export default function PranayamaTool() {
   const curRound = Math.min(rounds, Math.floor(idx / roundLen) + 1);
 
   const hideTimer = useRef<number | null>(null);
+  const startedAt = useRef(0);
+  const idxRef = useRef(0);
+  const cueTimer = useRef<number | null>(null);
   const { recordPracticeSession } = useDeviceStore();
   const { notify } = useToast();
   const { speak, stopSpeak } = useSound();
+  useWakeLock(phase === 'session');
 
   // orb scale target: last in/out decides
   const scaleTarget = useMemo(() => {
@@ -103,38 +123,44 @@ export default function PranayamaTool() {
   }, [idx, phases]);
 
   const start = () => {
+    startedAt.current = Date.now(); idxRef.current = 0;
     setIdx(0); setPhaseLeft(phases[0].secs); setPhase('session');
     document.documentElement.requestFullscreen?.().catch(() => {});
-    if (voiceOn && phases[0].say) window.setTimeout(() => speak(voiceLang === 'hi' ? phases[0].sayHi! : phases[0].say!, voiceLang), 500);
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
+    if (voiceOn && phases[0].say) cueTimer.current = window.setTimeout(() => speak(voiceLang === 'hi' ? phases[0].sayHi! : phases[0].say!, voiceLang), 500);
   };
   const exitFs = () => { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); };
-  const finish = useCallback(() => { setPhase('setup'); stopSpeak(); exitFs(); }, [stopSpeak]);
-  useEffect(() => () => stopSpeak(), [stopSpeak]);
+  const finish = useCallback(() => {
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
+    setPhase('setup'); stopSpeak(); exitFs();
+  }, [stopSpeak]);
+  // leaving the page mid-session: stop the voice, drop the timers and give the screen back
+  useEffect(() => () => {
+    if (cueTimer.current) window.clearTimeout(cueTimer.current);
+    stopSpeak();
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  }, [stopSpeak]);
 
-  // phase clock
+  // phase clock: position is read from the clock, never counted in ticks
   useEffect(() => {
     if (phase !== 'session') return;
     const id = window.setInterval(() => {
-      setPhaseLeft((s) => {
-        if (s > 1) return s - 1;
-        // advance phase
-        setIdx((i) => {
-          const next = i + 1;
-          if (next >= phases.length) {
-            window.clearInterval(id);
-            setPhase('done');
-            recordPracticeSession(Math.max(1, Math.round(total / 60)));
-            if (voiceOn) speak(voiceLang === 'hi' ? 'अभ्यास पूर्ण हुआ। कुछ क्षण सहज साँस के साथ बैठिए।' : 'Practice complete. Sit for a few moments with the natural breath.', voiceLang);
-            return i;
-          }
-          const p = phases[next];
-          if (voiceOn && p.say) speak(voiceLang === 'hi' ? p.sayHi! : p.say!, voiceLang);
-          setPhaseLeft(p.secs);
-          return next;
-        });
-        return 0;
-      });
-    }, 1000);
+      const r = phaseAtElapsed(phases, (Date.now() - startedAt.current) / 1000);
+      if (r.done) {
+        window.clearInterval(id);
+        setPhase('done');
+        recordPracticeSession(Math.max(1, Math.round(total / 60)));
+        if (voiceOn) speak(voiceLang === 'hi' ? 'अभ्यास पूर्ण हुआ। कुछ क्षण सहज साँस के साथ बैठिए।' : 'Practice complete. Sit for a few moments with the natural breath.', voiceLang);
+        return;
+      }
+      if (r.idx !== idxRef.current) {
+        idxRef.current = r.idx;
+        setIdx(r.idx);
+        const p = phases[r.idx];
+        if (voiceOn && p.say) speak(voiceLang === 'hi' ? p.sayHi! : p.say, voiceLang);
+      }
+      setPhaseLeft(r.left);
+    }, 250);
     return () => window.clearInterval(id);
   }, [phase, phases, total, recordPracticeSession, voiceOn, voiceLang, speak]);
 
@@ -147,8 +173,12 @@ export default function PranayamaTool() {
       if (hideTimer.current) window.clearTimeout(hideTimer.current);
       hideTimer.current = window.setTimeout(() => setShowControls(false), 2800);
     };
-    window.addEventListener('keydown', onKey); window.addEventListener('mousemove', onMove); onMove();
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('mousemove', onMove); };
+    // a touch screen has no mouse: a tap must bring the End button back
+    window.addEventListener('keydown', onKey); window.addEventListener('mousemove', onMove); window.addEventListener('pointerdown', onMove); onMove();
+    return () => {
+      window.removeEventListener('keydown', onKey); window.removeEventListener('mousemove', onMove); window.removeEventListener('pointerdown', onMove);
+      if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    };
   }, [phase, finish]);
 
   const elapsed = useMemo(() => phases.slice(0, idx).reduce((a, p) => a + p.secs, 0) + (cur ? cur.secs - phaseLeft : 0), [phases, idx, cur, phaseLeft]);
@@ -191,7 +221,7 @@ export default function PranayamaTool() {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <button onClick={() => setVoiceOn((v) => !v)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/50'}`}>
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-all ${voiceOn ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/60'}`}>
               <Mic className="h-4 w-4" /> Voice pacing {voiceOn ? (voiceLang === 'hi' ? '· हिन्दी' : '· English') : 'off'}
             </button>
             {voiceOn && ([{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }] as const).map((l) => (
@@ -210,7 +240,10 @@ export default function PranayamaTool() {
               ⚠ Bhastrika is a vigorous practice — skip it during pregnancy, or with high blood pressure or heart conditions, and stop if dizzy.
             </p>
           )}
-          <p className="mt-2 text-xs text-white/40">Opens a distraction-free full screen. Press Esc anytime to return.</p>
+          {voiceOn && voiceLang === 'hi' && !Ambient.hasVoice('hi') && (
+            <p className="mt-2 text-xs text-amber-200/70">This device has no Hindi voice installed, so the spoken cues may stay silent. The words on screen still guide you.</p>
+          )}
+          <p className="mt-2 text-xs text-white/60">Opens a distraction-free full screen. Press Esc anytime to return.</p>
         </Card>
       </div>
     );
@@ -250,7 +283,7 @@ export default function PranayamaTool() {
           {(['L', 'R'] as const).map((n) => (
             <div key={n} className="flex flex-col items-center gap-1.5">
               <span className={`h-4 w-4 rounded-full transition-all duration-500 ${cur.nostril === n ? 'scale-125 bg-gold-400 shadow-glow-gold' : 'bg-white/15'}`} />
-              <span className={cur.nostril === n ? 'text-gold-300' : 'text-white/35'}>{n === 'L' ? 'Left' : 'Right'}</span>
+              <span className={cur.nostril === n ? 'text-gold-300' : 'text-white/60'}>{n === 'L' ? 'Left' : 'Right'}</span>
             </div>
           ))}
         </div>
@@ -284,9 +317,9 @@ export default function PranayamaTool() {
               <p className="font-sacred text-h4 text-gradient-gold">ॐ शान्तिः</p>
               <h3 className="mt-2 font-heading text-h4 text-white">Practice complete</h3>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
-                {rounds} rounds of {T.name}. Sit quietly and let the breath return to its own natural rhythm — notice how still the mind has become.
+                {rounds} rounds of {T.name}. Sit quietly and let the breath return to its own natural rhythm, and notice how you feel.
               </p>
-              <p className="mt-3 text-xs text-white/40">Session added to your practice streak on this device.</p>
+              <p className="mt-3 text-xs text-white/60">Session added to your practice streak on this device.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button onClick={start}><RotateCcw className="mr-2 h-4 w-4" /> Practice again</Button>
                 <Button variant="outline" onClick={() => { finish(); notify('Breathe easy.'); }}>Finish</Button>

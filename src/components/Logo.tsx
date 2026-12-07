@@ -1,10 +1,19 @@
 import { Link } from 'react-router-dom';
-import logoFull from '@/assets/logo-full.png';
+// 192px and 128px copies of the same artwork (shown at 44-96px, so 2x is covered); the browser picks
+// the smaller one where it is sharp enough, as on most phones. public/logo-full.png stays full size for share cards.
+import logoFull from '@/assets/logo-full-192.webp';
+import logoSmall from '@/assets/logo-full-128.webp';
 
 const SIZES = {
   // responsive heights — scales down on phones, up on larger screens
   md: 'h-11 sm:h-12 md:h-14',
   lg: 'h-20 sm:h-24',
+} as const;
+
+/** The displayed width at each breakpoint (the artwork is square, so width = the height above). */
+const DISPLAY_WIDTHS = {
+  md: '(min-width: 768px) 56px, (min-width: 640px) 48px, 44px',
+  lg: '(min-width: 640px) 96px, 80px',
 } as const;
 
 /**
@@ -24,7 +33,12 @@ export function Logo({
         style={{ background: 'radial-gradient(circle, rgba(255,224,140,0.75) 0%, rgba(255,183,43,0.30) 55%, transparent 75%)' }} />
       <img
         src={logoFull}
+        srcSet={`${logoSmall} 128w, ${logoFull} 192w`}
+        sizes={DISPLAY_WIDTHS[size]}
         alt="VediCosmic — The Inner Journey"
+        width={192}
+        height={192}
+        decoding="async"
         className={`relative w-auto object-contain transition-transform duration-700 group-hover:scale-[1.04] ${SIZES[size]}`}
       />
     </Link>

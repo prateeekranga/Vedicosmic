@@ -4,6 +4,7 @@ import {
 import type { DeviceData, JournalEntry, PracticeStreak, SavedReading } from '@/types/device.types';
 import { localDateKey } from '@/engine/time';
 import { trackEvent, type AnalyticsEvent } from '@/lib/analytics';
+import { DEVICE_STORE_KEY, clearOtherSaved } from '@/lib/deviceKeys';
 
 const STREAK_EVENTS: Record<number, AnalyticsEvent> = { 3: 'streak_3', 7: 'streak_7', 30: 'streak_30' };
 
@@ -12,7 +13,7 @@ const STREAK_EVENTS: Record<number, AnalyticsEvent> = { 3: 'streak_3', 7: 'strea
  * agrees — saved readings and journal reflections. Nothing here is sent anywhere, and there are
  * no accounts or passwords. Replaces the old browser-only "sign in", whose data is migrated once.
  */
-const KEY = 'vc:device:v1';
+const KEY = DEVICE_STORE_KEY;
 const LEGACY_SESSION_KEY = 'vedicosmic:auth';
 const LEGACY_USERS_KEY = 'vedicosmic:users';
 
@@ -71,6 +72,13 @@ function load(): DeviceData {
   }
 }
 
+/** Removing a stone is always allowed (like deleting a reading, and it keeps kits saved before the
+ *  consent step existed); adding one saves to the device, so it needs consent, as saveReading does. */
+export function toggleCrystalIn(d: DeviceData, crystalId: string): DeviceData {
+  if (d.crystalKit.includes(crystalId)) return { ...d, crystalKit: d.crystalKit.filter((id) => id !== crystalId) };
+  return d.consented ? { ...d, crystalKit: [...d.crystalKit, crystalId] } : d;
+}
+
 interface DeviceStoreValue {
   data: DeviceData;
   /** Days in a row, counting today or yesterday as unbroken; 0 once a day is missed. */
@@ -81,6 +89,7 @@ interface DeviceStoreValue {
   addJournalEntry: (e: Omit<JournalEntry, 'id' | 'date'>) => void;
   deleteReading: (id: string) => void;
   deleteJournalEntry: (id: string) => void;
+  /** Removes a stone always; adds one only when the visitor has consented. */
   toggleCrystal: (crystalId: string) => void;
   recordPracticeSession: (repetitions: number) => void;
   /** Removes everything VediCosmic stored in this browser, including consent. */
@@ -124,12 +133,7 @@ export function DeviceStoreProvider({ children }: { children: ReactNode }) {
     setData((d) => ({ ...d, journalEntries: d.journalEntries.filter((e) => e.id !== id) }));
   }, []);
 
-  const toggleCrystal = useCallback((crystalId: string) => {
-    setData((d) => ({
-      ...d,
-      crystalKit: d.crystalKit.includes(crystalId) ? d.crystalKit.filter((id) => id !== crystalId) : [...d.crystalKit, crystalId],
-    }));
-  }, []);
+  const toggleCrystal = useCallback((crystalId: string) => setData((d) => toggleCrystalIn(d, crystalId)), []);
 
   const recordPracticeSession = useCallback((repetitions: number) => {
     setData((d) => {
@@ -153,6 +157,8 @@ export function DeviceStoreProvider({ children }: { children: ReactNode }) {
 
   const clearAll = useCallback(() => {
     try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+    // The tools that keep their own item (a count, a city, print preferences) lose it too.
+    clearOtherSaved();
     setData(EMPTY);
   }, []);
 

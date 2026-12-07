@@ -132,6 +132,11 @@ export class ChakraPlayerEngine {
   private sleepRemainingAtPauseMs: number | null = null;
   private sleepMinutesArmed: number | null = null;
 
+  // Pending "suspend the context once the fade has finished" timers. A play pressed before one fires
+  // must cancel it, or the context is suspended under the new playback and the player is silent.
+  private suspendTimerId: number | null = null;
+  private onVisible: (() => void) | null = null;
+
   private recorderTap: GainNode | null = null;
   private recorderDest: MediaStreamAudioDestinationNode | null = null;
   private mediaRecorder: MediaRecorder | null = null;
@@ -196,6 +201,14 @@ export class ChakraPlayerEngine {
         this.transportGain.gain.value = 0;
         this.masterGain.connect(this.transportGain);
         this.transportGain.connect(this.ctx.destination);
+        // A phone call or a locked screen can interrupt the context: carry on when the visitor is back.
+        this.onVisible = () => {
+          const c = this.ctx;
+          if (document.visibilityState !== 'visible' || !c || this.playStartedAtMs == null) return;
+          const st = c.state as string;
+          if (st === 'suspended' || st === 'interrupted') void c.resume().catch(() => { /* needs a gesture */ });
+        };
+        document.addEventListener('visibilitychange', this.onVisible);
       }
       return this.ctx;
     } catch { return null; }
@@ -205,7 +218,9 @@ export class ChakraPlayerEngine {
   async play(preset: PresetId, opts: PlayerOptions): Promise<void> {
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain || !this.transportGain) throw new Error('Web Audio API unavailable');
-    if (ctx.state === 'suspended') await ctx.resume();
+    this.clearSuspendTimer();
+    const st = ctx.state as string;
+    if (st === 'suspended' || st === 'interrupted') await ctx.resume();
 
     const samePreset = preset === this.currentPreset;
     const sameOpts = optsEqual(opts, this.currentOpts);
@@ -244,12 +259,26 @@ export class ChakraPlayerEngine {
       this.sleepDeadlineMs = null;
     }
     if (this.sleepTimeoutId != null) { window.clearTimeout(this.sleepTimeoutId); this.sleepTimeoutId = null; }
-    window.setTimeout(() => { try { void ctx.suspend(); } catch { /* */ } }, PAUSE_FADE_SEC * 1000 + 50);
+    this.scheduleSuspend(ctx, PAUSE_FADE_SEC * 1000 + 50);
+  }
+
+  private clearSuspendTimer() {
+    if (this.suspendTimerId != null) { window.clearTimeout(this.suspendTimerId); this.suspendTimerId = null; }
+  }
+
+  private scheduleSuspend(ctx: AudioContext, ms: number) {
+    this.clearSuspendTimer();
+    this.suspendTimerId = window.setTimeout(() => {
+      this.suspendTimerId = null;
+      try { void ctx.suspend(); } catch { /* */ }
+    }, ms);
   }
 
   /** Full teardown — stops/disconnects every node and closes the context. Call on unmount only. */
   stop(): void {
     this.cancelSleepTimer();
+    this.clearSuspendTimer();
+    if (this.onVisible) { document.removeEventListener('visibilitychange', this.onVisible); this.onVisible = null; }
     this.stopRecordingInternal();
     this.playStartedAtMs = null;
     this.elapsedAtPauseMs = null;
@@ -316,7 +345,12 @@ export class ChakraPlayerEngine {
     this.sleepMinutesArmed = null;
     if (!ctx || !this.transportGain) { this.onSleepComplete?.(); return; }
     ramp(this.transportGain.gain, 0, SLEEP_FADEOUT_SEC, ctx);
-    window.setTimeout(() => { try { void ctx.suspend(); } catch { /* */ } }, SLEEP_FADEOUT_SEC * 1000 + 100);
+    // Playback has ended: freeze the elapsed clock as pause() does, or the next play would count the idle gap.
+    if (this.playStartedAtMs != null) {
+      this.elapsedAtPauseMs = Date.now() - this.playStartedAtMs;
+      this.playStartedAtMs = null;
+    }
+    this.scheduleSuspend(ctx, SLEEP_FADEOUT_SEC * 1000 + 100);
     this.onSleepComplete?.();
   }
 

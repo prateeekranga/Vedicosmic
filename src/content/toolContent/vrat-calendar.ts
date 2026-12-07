@@ -24,7 +24,7 @@ const content: ToolContent = {
   howToRead: {
     heading: 'How to read the vrat dates',
     items: [
-      { term: 'Ekadashi', text: 'The eleventh tithi of each fortnight, kept as a fast for Vishnu. It is shown on the day whose sunrise falls in Ekadashi.' },
+      { term: 'Ekadashi', text: 'The eleventh tithi of each fortnight, kept as a fast for Vishnu. It is shown on the day whose sunrise falls in Ekadashi, under its own name, such as Nirjala or Devshayani, which comes from its lunar month and fortnight.' },
       { term: 'Pradosh', text: 'The thirteenth tithi, kept for Shiva at dusk. It is shown on the day when Trayodashi is in force in the 2 hours 24 minutes after sunset, and it is named for its weekday, as in Soma Pradosh on a Monday.' },
       { term: 'Purnima and Amavasya', text: 'The full moon and the new moon, each on the day whose sunrise falls in that tithi.' },
       { term: 'Sankashti Chaturthi', text: 'The fourth tithi of the dark fortnight, kept for Ganesha until the Moon is seen. It is shown on the day when Chaturthi is in force at moonrise.' },

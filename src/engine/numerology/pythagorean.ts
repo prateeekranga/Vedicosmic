@@ -148,6 +148,8 @@ function digitOf(n: number): number {
 
 /** The pinnacle in force at a given age. */
 export function pinnacleAt(list: Pinnacle[], age: number): Pinnacle {
+  // A birth date still to come (an old shared link) has a negative age: the first pinnacle, not the last.
+  if (age < list[0].fromAge) return list[0];
   return list.find((p) => age >= p.fromAge && (p.toAge === null || age < p.toAge)) ?? list[list.length - 1];
 }
 

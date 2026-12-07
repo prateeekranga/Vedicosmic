@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { NavDropdown } from '@/components/layout/NavDropdown';
 import { useSound } from '@/contexts/SoundContext';
 import { TOOL_CATEGORIES, liveTools } from '@/content/routes';
-import { hubPath } from '@/content/toolHubs';
+import { hubPath } from '@/content/hubLinks';
 import type { ToolCategory } from '@/types/tool.types';
 
 function SoundToggle({ className = '' }: { className?: string }) {
@@ -111,7 +111,32 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); setMobileSection(null); }, [location.pathname]);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
+
+  // Any navigation closes the menu, including a click on the link of the page you are already on
+  // (the path does not change then, but the location key does).
+  useEffect(() => { setMobileOpen(false); setMobileSection(null); }, [location.key]);
+
+  // While the menu is open: Escape closes it, the page behind does not scroll (the exact previous
+  // value is restored), focus moves into the menu, and goes back to the button when it closes.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const button = menuButtonRef.current;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { returnFocus.current = true; setMobileOpen(false); setMobileSection(null); }
+    };
+    document.addEventListener('keydown', onKey);
+    const raf = requestAnimationFrame(() => mobileListRef.current?.querySelector<HTMLElement>('a, button')?.focus());
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      if (returnFocus.current) { returnFocus.current = false; button?.focus(); }
+    };
+  }, [mobileOpen]);
 
   // Shows a bottom fade + keeps it in sync with actual scroll position, so the
   // long mobile menu never looks abruptly "cut off" without a scroll affordance.
@@ -196,8 +221,9 @@ export function Navbar() {
           <div className="flex items-center gap-2 md:hidden">
             <SoundToggle />
             <button
+              ref={menuButtonRef}
               className="grid h-11 w-11 place-items-center text-white" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((o) => !o)}
+              onClick={() => { returnFocus.current = mobileOpen; setMobileOpen((o) => !o); }}
             >
               {mobileOpen ? <X /> : <Menu />}
             </button>
@@ -214,6 +240,7 @@ export function Navbar() {
               style={{ minHeight: 'calc(100dvh - 68px)' }}
             >
               <ul ref={mobileListRef}
+                onClick={(e) => { if ((e.target as HTMLElement).closest('a')) { returnFocus.current = false; setMobileOpen(false); setMobileSection(null); } }}
                 className="container-vc flex max-h-[calc(100vh-68px)] flex-col gap-1 overflow-y-auto py-4"
                 style={{ maxHeight: 'calc(100dvh - 68px)' }}>
                 <li>
@@ -229,7 +256,7 @@ export function Navbar() {
                 >
                   {TOOLS_PER_CATEGORY.map(({ id, label, tools }) => (
                     <div key={id} className="mb-2">
-                      <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-white/35">{label}</p>
+                      <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-white/60">{label}</p>
                       {tools.slice(0, MAX_PER_CATEGORY).map((tool) => (
                         <Link key={tool.id} to={`/tools/${tool.slug}`} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/70 hover:bg-white/5 hover:text-white">
                           <tool.Icon className="h-4 w-4 text-gold-soft" /> {tool.name}
@@ -259,7 +286,7 @@ export function Navbar() {
 
                 <li className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/8 px-4 pt-3">
                   {LEGAL_LINKS.map((l) => (
-                    <Link key={l.to} to={l.to} className="text-xs text-white/35 hover:text-white/60">{l.label}</Link>
+                    <Link key={l.to} to={l.to} className="text-xs text-white/60 hover:text-white">{l.label}</Link>
                   ))}
                 </li>
               </ul>

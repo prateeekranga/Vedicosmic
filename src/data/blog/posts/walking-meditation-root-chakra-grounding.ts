@@ -22,12 +22,12 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Seated meditation gets most of the attention, but it isn't the only traditional form — walking meditation replaces physical stillness with slow, deliberate movement as the object of attention, and for people who find sitting agitating or physically uncomfortable, it can be a genuinely better fit rather than a consolation prize. It also happens to pair unusually well with Root chakra work, since both center on the same basic theme: a felt, physical connection to the ground beneath you.",
+        "Seated meditation gets most of the attention, but it isn't the only traditional form — walking meditation replaces physical stillness with slow, deliberate movement as the object of attention, and for people who find sitting agitating or physically uncomfortable, it can be a genuinely better fit rather than a consolation prize. It also happens to pair unusually well with Root chakra work, since both centre on the same basic theme: a felt, physical connection to the ground beneath you.",
     },
     {
       type: 'internal-link',
       postSlug: 'all-7-chakras-functions-blockages-healing',
-      label: 'New to the Root chakra specifically? See its function, blockage signs and healing practice',
+      label: 'New to the Root chakra specifically? See its function, blockage signs and traditional practice',
     },
     {
       type: 'image',
@@ -39,7 +39,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "The Root chakra's traditional theme is grounding, safety and a stable physical connection to the world — and few things make that connection more literal than paying full attention to your own feet meeting the ground, step after step. Where seated Root chakra meditation asks you to imagine grounding, walking meditation lets you practice it directly, with real, felt physical contact instead of visualization alone.",
+        "The Root chakra's traditional theme is grounding, safety and a stable physical connection to the world — and few things make that connection more literal than paying full attention to your own feet meeting the ground, step after step. Where seated Root chakra meditation asks you to imagine grounding, walking meditation lets you practice it directly, with real, felt physical contact instead of visualisation alone.",
     },
     { type: 'heading', level: 2, text: 'A Simple Walking Meditation Technique' },
     {

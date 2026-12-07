@@ -1,16 +1,11 @@
 /**
- * The tools index and its four category pages (/tools/category/<id>). The hub URL has three
- * segments on purpose: two tools have the slugs `numerology` and `astrology`, so a two-segment
- * hub would collide with them.
+ * The tools index and its four category pages (/tools/category/<id>). Each hub's name and address
+ * come from hubLinks.ts, which is all the menu and the footer load.
  */
 import type { FAQItem } from '@/types/content.types';
-import type { ToolCategory } from '@/types/tool.types';
+import { hubLink, hubPath, type HubLink } from '@/content/hubLinks';
 
-export interface ToolHub {
-  id: ToolCategory;
-  path: string;
-  /** Label in navigation, chips and breadcrumbs. */
-  label: string;
+export interface ToolHub extends HubLink {
   h1: string;
   /** 30–60 characters. */
   title: string;
@@ -21,13 +16,11 @@ export interface ToolHub {
   guide: { heading: string; items: { question: string; toolSlug: string; answer: string }[] };
 }
 
-export const hubPath = (id: ToolCategory) => `/tools/category/${id}`;
+export { hubPath };
 
 export const TOOL_HUBS: ToolHub[] = [
   {
-    id: 'numerology',
-    path: hubPath('numerology'),
-    label: 'Numerology',
+    ...hubLink('numerology'),
     h1: 'Numerology Calculators',
     title: 'Numerology Calculators: Name, Date of Birth & Lo Shu Grid',
     description: 'Five free numerology calculators: Life Path and name numbers, Mulank and Bhagyank, the Lo Shu grid, Chaldean name numbers and mobile number numerology.',
@@ -47,9 +40,7 @@ export const TOOL_HUBS: ToolHub[] = [
     },
   },
   {
-    id: 'astrology',
-    path: hubPath('astrology'),
-    label: 'Astrology',
+    ...hubLink('astrology'),
     h1: 'Vedic Astrology Calculators',
     title: 'Vedic Astrology Tools: Kundli, Nakshatra, Rahu Kaal & Hora',
     description: 'Free Jyotish tools: cast a kundli with Lagna and dasha, find your janma nakshatra, and see Rahu Kaal, Abhijit muhurat and hora timings for your city.',
@@ -69,9 +60,7 @@ export const TOOL_HUBS: ToolHub[] = [
     },
   },
   {
-    id: 'energy',
-    path: hubPath('energy'),
-    label: 'Energy & Practice',
+    ...hubLink('energy'),
     h1: 'Practice Tools: Breath, Mantra and Meditation',
     title: 'Meditation, Pranayama, Japa & Puja Tools for Daily Practice',
     description: 'Free practice tools: a pranayama timer, 108-bead japa counter, Trataka, chakra test, sound bath, virtual puja and a daily sadhana page. No sign-up.',
@@ -93,11 +82,9 @@ export const TOOL_HUBS: ToolHub[] = [
     },
   },
   {
-    id: 'cosmology',
-    path: hubPath('cosmology'),
-    label: 'Cosmology',
+    ...hubLink('cosmology'),
     h1: 'Calendar and Cosmology Tools',
-    title: 'Vrat Calendar, Yantra Geometry & Biorhythm Tools',
+    title: 'Biorhythm, Vrat Calendar & Sacred Geometry Tools',
     description: 'Upcoming Ekadashi, Purnima and Pradosh dates for your city, fourteen yantras drawn step by step, and a biorhythm chart from your date of birth. Free.',
     intro: [
       'Three tools about time and form. The vrat calendar works out fasting days such as Ekadashi, Pradosh and Purnima for your city from where the Moon actually is, using the tithi in force at sunrise. The sacred geometry lab draws fourteen classical yantras one stroke at a time so that the construction can be followed. The biorhythm calculator plots three fixed cycles from a date of birth, a twentieth-century model some people use as a prompt for reflection.',

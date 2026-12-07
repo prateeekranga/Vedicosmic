@@ -381,8 +381,11 @@ describe('dates that suit, counted from today', () => {
 
 describe('checking a phone, vehicle or house number', () => {
   it('adds the digits down to one number and says how it sits beside the Driver and Conductor', () => {
-    // 919876543210 adds to 55, then 10, then 1: unfriendly to the Conductor (Ketu), friendly to the Driver (Mercury).
-    expect(checkNumber('+91 98765 43210', person)).toMatchObject({ digits: '919876543210', total: 55, root: 1, fit: 'mixed' });
+    // The country code is left out, as the Mobile tool leaves it out: 9876543210 adds to 45, so the same phone gives
+    // the same root here and there (the +91 used to add 10 and move it to 1).
+    expect(checkNumber('+91 98765 43210', person)).toMatchObject({ digits: '9876543210', total: 45, root: 9, fit: 'friendly' });
+    expect(checkNumber('0091 98765 43210', person)).toMatchObject({ digits: '9876543210', root: 9 });
+    expect(checkNumber('098765 43210', person)).toMatchObject({ digits: '9876543210', root: 9 });
     expect(checkNumber('5', person)).toMatchObject({ root: 5, fit: 'yours' });
     expect(checkNumber('7', person)).toMatchObject({ root: 7, fit: 'yours' });
     expect(checkNumber('2', person)).toMatchObject({ root: 2, fit: 'challenging' });

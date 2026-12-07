@@ -45,12 +45,12 @@ export function ChakraMiniPlayer() {
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: info.color }} aria-hidden />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-white">{info.name}</p>
-              <p className="truncate font-mono text-xs text-white/45">
+              <p className="truncate font-mono text-xs text-white/60">
                 {info.freq} Hz{timeLabel ? ` · ${timeLabel}` : ''}
               </p>
             </div>
             <div className="hidden items-center gap-2 sm:flex">
-              {player.masterVolume === 0 ? <VolumeX className="h-4 w-4 text-white/40" /> : <Volume2 className="h-4 w-4 text-white/40" />}
+              {player.masterVolume === 0 ? <VolumeX className="h-4 w-4 text-white/60" /> : <Volume2 className="h-4 w-4 text-white/60" />}
               <input type="range" min={0} max={100} value={Math.round(player.masterVolume * 100)}
                 onChange={(e) => player.setMasterVolume(Number(e.target.value) / 100)}
                 className="w-24 accent-gold-400" aria-label="Master volume" />
@@ -59,7 +59,7 @@ export function ChakraMiniPlayer() {
               onClick={() => (player.isPlaying ? player.pause() : player.play(player.activePreset!))}>
               {player.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </Button>
-            <Link to={OWN_PAGE} className="hidden text-xs text-white/45 hover:text-white sm:inline">
+            <Link to={OWN_PAGE} className="hidden text-xs text-white/60 hover:text-white sm:inline">
               Open player
             </Link>
             <Button variant="ghost" size="sm" aria-label="Stop and close" onClick={player.stop}>

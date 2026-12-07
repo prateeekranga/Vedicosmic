@@ -36,7 +36,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 aria-label="Dismiss"
                 onClick={() => setToasts((x) => x.filter((y) => y.id !== t.id))}
-                className="text-white/40 hover:text-white"
+                className="text-white/60 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>

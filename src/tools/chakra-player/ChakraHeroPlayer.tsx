@@ -79,12 +79,12 @@ export function ChakraHeroPlayer() {
                 className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div className="h-full rounded-full transition-[width]" style={{ width: `${progressPct}%`, background: active.color }} />
               </div>
-              <p className="mt-1.5 font-mono text-xs text-white/40">{formatMmSs(player.remainingMs!)} until sleep</p>
+              <p className="mt-1.5 font-mono text-xs text-white/60">{formatMmSs(player.remainingMs!)} until sleep</p>
             </div>
           ) : player.elapsedMs != null ? (
-            <p className="font-mono text-xs text-white/40">{formatMmSs(player.elapsedMs)} elapsed</p>
+            <p className="font-mono text-xs text-white/60">{formatMmSs(player.elapsedMs)} elapsed</p>
           ) : (
-            <p className="text-xs text-white/35">Choose a tone above to begin</p>
+            <p className="text-xs text-white/60">Choose a tone above to begin</p>
           )}
         </div>
 
@@ -114,11 +114,11 @@ export function ChakraHeroPlayer() {
             <input type="range" min={0} max={100} value={Math.round(player.masterVolume * 100)}
               onChange={(e) => player.setMasterVolume(Number(e.target.value) / 100)}
               className="w-full accent-gold-400" aria-label="Master volume" />
-            <span className="w-9 shrink-0 font-mono text-xs text-white/40">{Math.round(player.masterVolume * 100)}%</span>
+            <span className="w-9 shrink-0 font-mono text-xs text-white/60">{Math.round(player.masterVolume * 100)}%</span>
           </div>
         </div>
 
-        <p className="mt-5 text-xs text-white/35">
+        <p className="mt-5 text-xs text-white/60">
           Site background music pauses automatically while a tone plays, and returns when you pause.
         </p>
       </div>

@@ -15,6 +15,7 @@
  * grid; a tone says how a period's planet sits beside the person's own two planets.
  */
 import { DIGITS, compareYMD, rootOf, type Digit, type YMD } from './core';
+import { normalizeMobile } from './mobile';
 import { PLANET_OF, RELATION_TABLE, type Relation } from './relations';
 import type { GridAnalysis, LineId, LineStatus, LoShuResult } from './loshu';
 import {
@@ -426,7 +427,9 @@ export interface NumberCheck {
  * the careful tiers. Null when the text holds no digit from 1 to 9.
  */
 export function checkNumber(text: string, result: LoShuResult): NumberCheck | null {
-  const digits = text.replace(/[^0-9]/g, '');
+  // A phone number is read as the Mobile tool reads it: +91, 0091 and a trunk 0 are not part of it.
+  const phone = normalizeMobile(text);
+  const digits = phone.strippedPrefix ? phone.digits.join('') : text.replace(/[^0-9]/g, '');
   const total = [...digits].reduce((a, c) => a + Number(c), 0);
   if (total === 0) return null;
   const root = rootOf(total);

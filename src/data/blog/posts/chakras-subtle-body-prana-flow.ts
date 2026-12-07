@@ -23,6 +23,7 @@ export default {
       text:
         'The chakras are rarely described in isolation in the original texts — they are one part of a wider traditional map called the "subtle body," which also includes channels of energy flow (nadis) and life-force itself (prana). Understanding how these three fit together gives a fuller picture of what the chakra system is actually describing.',
     },
+    { type: 'internal-link', postSlug: 'what-is-a-chakra-meaning-origin', label: "Where the word chakra comes from" },
     { type: 'heading', level: 2, text: 'What Is Prana?' },
     {
       type: 'paragraph',
@@ -70,6 +71,7 @@ export default {
       postSlug: 'seven-chakras-beginners-guide',
       label: 'Back to the full 7 chakras beginner\'s guide',
     },
+    { type: 'internal-link', postSlug: 'chakra-meditation-guided-script-seven-centers', label: "Put it into practice: a guided meditation through the seven centres" },
   ],
   relatedToolSlugs: ['kundalini', 'chakra-assessment'],
   faqs: [

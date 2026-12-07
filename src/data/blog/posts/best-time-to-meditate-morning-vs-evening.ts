@@ -16,7 +16,7 @@ export default {
     'There is no single scientifically proven "best" time to meditate — consistency at a chosen time matters more than which time you pick.',
     'Morning meditation tends to suit people who want to set a calm baseline before the day\'s demands begin.',
     'Evening meditation tends to suit people who want to process and release the day before sleep.',
-    'Vedic tradition specifically favors Brahma Muhurta, the pre-dawn hours, though this is a traditional recommendation rather than a scientific requirement.',
+    'Vedic tradition specifically favours Brahma Muhurta, the pre-dawn hours, though this is a traditional recommendation rather than a scientific requirement.',
   ],
   content: [
     {
@@ -34,7 +34,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Meditating before the day's obligations begin means practicing on a relatively calm, unhurried mind, before emails, conversations and decisions have accumulated. Many people also find it easier to protect a consistent morning slot, since evenings are more prone to last-minute plans, fatigue, or simply forgetting once the day gets busy. The tradeoff is that mornings can feel groggy, and some people need a short warm-up (a few stretches, a glass of water) before they can settle into stillness at all.",
+        "Meditating before the day's obligations begin means practising on a relatively calm, unhurried mind, before emails, conversations and decisions have accumulated. Many people also find it easier to protect a consistent morning slot, since evenings are more prone to last-minute plans, fatigue, or simply forgetting once the day gets busy. The tradeoff is that mornings can feel groggy, and some people need a short warm-up (a few stretches, a glass of water) before they can settle into stillness at all.",
     },
     { type: 'cta-tool', toolSlug: 'panchang', label: 'See Today\'s Brahma Muhurta Time on the Panchang Page' },
     { type: 'heading', level: 2, text: 'The Case for Evening Meditation' },
@@ -52,7 +52,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Classical Vedic tradition names a specific window — Brahma Muhurta, roughly the last 48 minutes before sunrise — as the most favorable time for meditation and spiritual practice. The traditional reasoning holds that the mind is naturally quieter in these hours, before the world's noise and one's own daily concerns have fully woken up, and that this stillness is easier to access than to manufacture later in a busy day.",
+        "Classical Vedic tradition names a specific window — Brahma Muhurta, roughly the last 48 minutes before sunrise — as the most favourable time for meditation and spiritual practice. The traditional reasoning holds that the mind is naturally quieter in these hours, before the world's noise and one's own daily concerns have fully woken up, and that this stillness is easier to access than to manufacture later in a busy day.",
     },
     {
       type: 'internal-link',
@@ -71,7 +71,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Across most meditation research and traditional teaching alike, consistency at whichever time you actually choose outperforms picking the theoretically ideal time and then practicing sporadically. A daily 10-minute evening practice you actually keep will do more for you than an ambitious 5 a.m. Brahma Muhurta sitting you manage twice a month. Pick the time your real schedule and energy levels can honestly support, and treat that choice as good enough.",
+        "Across most meditation research and traditional teaching alike, consistency at whichever time you actually choose outperforms picking the theoretically ideal time and then practising sporadically. A daily 10-minute evening practice you actually keep will do more for you than an ambitious 5 a.m. Brahma Muhurta sitting you manage twice a month. Pick the time your real schedule and energy levels can honestly support, and treat that choice as good enough.",
     },
     {
       type: 'quote',
@@ -86,6 +86,7 @@ export default {
     },
     { type: 'divider' },
     { type: 'internal-link', postSlug: 'chakra-meditation-guided-script-seven-centers', label: 'Ready to practice? Follow our full guided chakra meditation script' },
+    { type: 'internal-link', postSlug: 'pranayama-for-beginners', label: "Settle in first: pranayama for beginners" },
   ],
   relatedToolSlugs: ['panchang', 'sadhana', 'mantra-timer'],
   faqs: [
@@ -99,7 +100,7 @@ export default {
       id: 'best-time-to-meditate-faq-2',
       header: 'What is Brahma Muhurta and why is it recommended?',
       body:
-        "Brahma Muhurta is the roughly 48-minute window before sunrise, traditionally considered the most favorable time for meditation and spiritual practice in Vedic tradition. The reasoning is that the mind is naturally quieter in these hours, before the day's activity and noise begin, making stillness easier to access.",
+        "Brahma Muhurta is the roughly 48-minute window before sunrise, traditionally considered the most favourable time for meditation and spiritual practice in Vedic tradition. The reasoning is that the mind is naturally quieter in these hours, before the day's activity and noise begin, making stillness easier to access.",
     },
     {
       id: 'best-time-to-meditate-faq-3',

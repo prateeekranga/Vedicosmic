@@ -38,6 +38,7 @@ export default {
       type: 'paragraph',
       text: "A Life Path number comes from reducing your full birth date to a single digit (1–9), with the master numbers 11, 22 and 33 kept intact where they appear. Once both people know their number, a numerologist looks at how the two sit next to each other — not by memorising 81 fixed verdicts, but by reading a handful of relationships between the numbers themselves.",
     },
+    { type: 'internal-link', postSlug: 'life-path-number-guide-2026', label: "How to calculate each person's Life Path number" },
     {
       type: 'list',
       style: 'bullet',
@@ -52,6 +53,7 @@ export default {
       type: 'paragraph',
       text: "None of this sorts pairings into 'good' and 'bad.' Numerologists more often describe pairings as **naturally harmonious** — where the two numbers' instincts already point the same direction — or **friction-prone but growth-rich** — where the numbers pull in different directions and the relationship has to do real work to hold together, often becoming stronger for it.",
     },
+    { type: 'internal-page', path: '/numerology/number-compatibility-chart', label: 'Compare any two numbers in one chart', description: 'See how each pair of numbers is traditionally read side by side in a compatibility chart.' },
     { type: 'cta-tool', toolSlug: 'life-path', label: 'Find your Life Path number first' },
     { type: 'heading', level: 2, text: 'Example Life Path Pairings' },
     {
@@ -84,6 +86,7 @@ export default {
       type: 'paragraph',
       text: "Life Path comparison is a useful, portable framework, but it isn't the tradition's deepest tool for relationship matching. Vedic astrology developed **Ashtakoot Guna Milan** specifically for this purpose: a 36-point system that compares two birth charts across eight kootas — including temperament, mutual attraction and long-term compatibility — based on each person's Moon nakshatra at birth. It considers far more astronomical detail than a single reduced number ever could, which is why Kundali matching and numerology compatibility are best read as two honest lenses on the same relationship, not competing verdicts.",
     },
+    { type: 'internal-link', postSlug: 'nakshatras-explained-27-lunar-mansions', label: "The Moon nakshatra behind Ashtakoot matching" },
     { type: 'divider' },
     {
       type: 'paragraph',

@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   DIGITS, MOBILE_STANDARD, PAIR_IMPACT, PAIR_YOGA, analyseMobile, chaldeanName, compatibilityLevel, loShu,
-  mobileCompatibility, numberChecklist, pairRelation, rootsForBirth, weightedLevel, yogaImpact,
+  mobileCompatibility, normalizeMobile, numberChecklist, pairRelation, rootsForBirth, weightedLevel, yogaImpact,
   type MobilePurpose,
 } from '@/engine/numerology';
 
@@ -201,5 +201,17 @@ describe('name number', () => {
     expect(r.nameFit).toEqual({ compound: name.compound, root: name.root, relation: pairRelation(r.root, name.root) });
     expect(analyseMobile('9817145678', { name: '   ' })!.nameFit).toBeNull();
     expect(analyseMobile('9817145678', { name: 'राहुल' })!.nameFit).toBeNull();
+  });
+});
+
+describe('country code and trunk zero in every common way of writing a number', () => {
+  it.each([
+    ['9876543210', null], ['+91 98765 43210', '+91'], ['919876543210', '+91'], ['09876543210', '0'],
+    ['0091 98765 43210', '+91'], ['+91 (0) 98765 43210', '+91'], ['+91-98765-43210', '+91'],
+  ])('%s is read as 9876543210', (text, prefix) => {
+    const n = normalizeMobile(text);
+    expect(n.digits.join('')).toBe('9876543210');
+    expect(n.strippedPrefix).toBe(prefix);
+    expect(analyseMobile(text)?.root).toBe(9);
   });
 });

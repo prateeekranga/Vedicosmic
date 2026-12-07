@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Link as LinkIcon, Printer } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { SaveOnDeviceButton } from '@/components/device/SaveOnDeviceButton';
@@ -28,6 +28,9 @@ export function ResultActions({
   const { notify } = useToast();
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  // No timer outlives the component, and none from an earlier press is left to switch the tick off early.
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
     if (!link) return;
@@ -36,7 +39,8 @@ export function ResultActions({
       await navigator.clipboard.writeText(buildResultLink(toolSlug, link));
       setCopied(true);
       notify('Link copied. It contains your date of birth.');
-      setTimeout(() => setCopied(false), 2500);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2500);
     } catch {
       notify('Could not copy the link in this browser.', 'info');
     }

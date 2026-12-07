@@ -38,7 +38,7 @@ export default {
     { type: 'heading', level: 3, text: '2. Vara — the Weekday' },
     {
       type: 'paragraph',
-      text: 'Vara is the familiar seven-day week, but in Jyotish each day is understood as ruled by a specific planet: Sunday by the Sun, Monday by the Moon, Tuesday by Mars, Wednesday by Mercury, Thursday by Jupiter, Friday by Venus, and Saturday by Saturn. That ruling planet is thought to color the general temperament of the day and is one factor weighed alongside the other four limbs when selecting a time for an activity.',
+      text: 'Vara is the familiar seven-day week, but in Jyotish each day is understood as ruled by a specific planet: Sunday by the Sun, Monday by the Moon, Tuesday by Mars, Wednesday by Mercury, Thursday by Jupiter, Friday by Venus, and Saturday by Saturn. That ruling planet is thought to colour the general temperament of the day and is one factor weighed alongside the other four limbs when selecting a time for an activity.',
     },
     {
       type: 'cta-tool',
@@ -50,6 +50,7 @@ export default {
       type: 'paragraph',
       text: 'Nakshatra marks which of the 27 lunar mansions the Moon currently occupies — a much finer division of the sky than the 12 zodiac signs, with the Moon moving through roughly one Nakshatra per day. Each Nakshatra carries its own ruling deity, symbol, and traditional temperament, and this is the same placement used to calculate a person\'s birth star. We cover the full 27 Nakshatras, their rulers, and the Pada quarter system in a dedicated guide — the Panchang simply tracks which one the Moon is passing through on any given day.',
     },
+    { type: 'internal-link', postSlug: 'nakshatras-explained-27-lunar-mansions', label: "The 27 nakshatras in detail, with their deities and padas" },
     { type: 'heading', level: 3, text: '4. Yoga — the Combined Angle' },
     {
       type: 'paragraph',
@@ -69,11 +70,12 @@ export default {
     { type: 'heading', level: 2, text: 'Why the Panchang Matters for Timing (Muhurta)' },
     {
       type: 'paragraph',
-      text: 'Once all five limbs are known for a given day and place, a Vedic astrologer can assess how favorable that window of time is for a particular kind of activity. This practice is called **Muhurta** — the art of selecting an auspicious moment. Traditionally, a wedding, a housewarming (Griha Pravesh), the start of a new business, or a first day of travel is not simply scheduled whenever convenient; the Panchang is consulted so the Tithi, Vara, Nakshatra, Yoga, and Karana of the chosen moment are aligned as favorably as possible for the intention behind the event.',
+      text: 'Once all five limbs are known for a given day and place, a Vedic astrologer can assess how favourable that window of time is for a particular kind of activity. This practice is called **Muhurta** — the art of selecting an auspicious moment. Traditionally, a wedding, a housewarming (Griha Pravesh), the start of a new business, or a first day of travel is not simply scheduled whenever convenient; the Panchang is consulted so the Tithi, Vara, Nakshatra, Yoga, and Karana of the chosen moment are aligned as favourably as possible for the intention behind the event.',
     },
+    { type: 'internal-page', path: '/calendar', label: 'Hindu calendar for 2027, month by month', description: 'Open the 2027 Hindu calendar, with the vrat dates of the year and a tithi table for each month.' },
     {
       type: 'paragraph',
-      text: 'It is worth being direct about how this practice is best understood. Muhurta is a **traditional cultural and spiritual framework**, refined and passed down across generations of Jyotish practice — it is not a scientifically validated predictor of outcomes, and no serious teacher of the tradition claims it guarantees a result. What it offers is something the tradition itself values highly: a considered, intentional beginning, chosen with care rather than left to chance, in keeping with a worldview where time itself has texture and quality worth honoring.',
+      text: 'It is worth being direct about how this practice is best understood. Muhurta is a **traditional cultural and spiritual framework**, refined and passed down across generations of Jyotish practice — it is not a scientifically validated predictor of outcomes, and no serious teacher of the tradition claims it guarantees a result. What it offers is something the tradition itself values highly: a considered, intentional beginning, chosen with care rather than left to chance, in keeping with a worldview where time itself has texture and quality worth honouring.',
     },
     {
       type: 'cta-tool',
@@ -84,6 +86,8 @@ export default {
       type: 'paragraph',
       text: 'The Panchang also governs the second major reason people consult it daily: knowing exactly when a fast (Vrat) or festival falls. Observances like Ekadashi, Purnima, Amavasya, Sankashti Chaturthi, and countless regional festivals are all defined by a specific Tithi, not a fixed date on the solar calendar — which is exactly why festival dates shift each year relative to the Gregorian calendar, and why a dedicated Vrat calendar, calculated from the same Panchang mathematics, is the most reliable way to know when to observe them.',
     },
+    { type: 'internal-page', path: '/calendar/january-2027', label: 'The Hindu calendar for January 2027', description: 'See the tithi, nakshatra and vrat dates of every day of January 2027 in one table.' },
+    { type: 'internal-link', postSlug: 'ekadashi-fasting-guide', label: "How the tithi decides the Ekadashi fast" },
     {
       type: 'cta-tool',
       toolSlug: 'vrat-calendar',
@@ -117,7 +121,7 @@ export default {
     {
       id: 'panchang-101-tithi-nakshatra-faq-3',
       header: 'How is the Panchang used to choose a wedding date?',
-      body: 'An astrologer working in the Muhurta tradition checks the Tithi, Vara, Nakshatra, Yoga, and Karana of candidate dates and times, looking for a combination considered favorable for marriage according to classical guidelines, while also avoiding periods traditionally held to be unfavorable. This is treated as a respected cultural and spiritual practice for choosing an intentional, well-considered beginning — not as a scientific guarantee of how the marriage itself will unfold.',
+      body: 'An astrologer working in the Muhurta tradition checks the Tithi, Vara, Nakshatra, Yoga, and Karana of candidate dates and times, looking for a combination considered favourable for marriage according to classical guidelines, while also avoiding periods traditionally held to be unfavourable. This is treated as a respected cultural and spiritual practice for choosing an intentional, well-considered beginning — not as a scientific guarantee of how the marriage itself will unfold.',
     },
     {
       id: 'panchang-101-tithi-nakshatra-faq-4',

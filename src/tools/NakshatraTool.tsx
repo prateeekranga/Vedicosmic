@@ -99,7 +99,7 @@ export default function NakshatraTool() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-white/75">
             <Sparkles className="mr-1 inline h-4 w-4 text-gold-300" />
             Your janma nakshatra is <b className="text-gold-300">{NAKS[result.idx].name} · {NAKS[result.idx].dev}</b>, pada {result.pada}
-            <span className="text-white/40"> (sidereal Moon {result.lon.toFixed(2)}°)</span>
+            <span className="text-white/60"> (sidereal Moon {result.lon.toFixed(2)}°)</span>
           </motion.p>
         )}
         {result && (
@@ -159,7 +159,7 @@ export default function NakshatraTool() {
             <text x={C} y={C + 4} textAnchor="middle" fontSize="11" fill="rgba(255,255,255,0.85)">{nak.name}</text>
             <text x={C} y={C + 18} textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.45)">#{nak.n} of 27 · {nak.ruler}</text>
           </svg>
-          <p className="mt-2 text-center text-[11px] text-white/35">Tap any segment · colours show the ruling planet</p>
+          <p className="mt-2 text-center text-[11px] text-white/60">Tap any segment · colours show the ruling planet</p>
         </Card>
 
         {/* details */}
@@ -172,28 +172,28 @@ export default function NakshatraTool() {
               </div>
               <div className="grid gap-3 text-sm sm:grid-cols-2">
                 <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
-                  <p className="text-xs text-white/40">Ruling planet</p>
+                  <p className="text-xs text-white/60">Ruling planet</p>
                   <p className="mt-0.5 flex items-center gap-2 text-white/85">
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: RULER_COLOR[nak.ruler] }} />{nak.ruler}
                   </p>
                 </div>
                 <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
-                  <p className="text-xs text-white/40">Presiding deity</p>
+                  <p className="text-xs text-white/60">Presiding deity</p>
                   <p className="mt-0.5 text-white/85">{nak.deity}</p>
                 </div>
                 <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
-                  <p className="text-xs text-white/40">Symbol</p>
+                  <p className="text-xs text-white/60">Symbol</p>
                   <p className="mt-0.5 text-white/85">{nak.symbol}</p>
                 </div>
                 <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
-                  <p className="text-xs text-white/40">Span</p>
+                  <p className="text-xs text-white/60">Span</p>
                   <p className="mt-0.5 text-white/85">{(sel * SEG).toFixed(2)}° – {((sel + 1) * SEG).toFixed(2)}°</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed text-white/65"><Sparkles className="mr-1 inline h-4 w-4 text-gold-soft" />{nak.trait}</p>
               <div className="flex flex-wrap gap-2">
                 {[1, 2, 3, 4].map((p) => (
-                  <span key={p} className={`rounded-full border px-2.5 py-1 text-xs ${result && result.idx === sel && result.pada === p ? 'border-gold-soft/60 bg-gold-bright/10 text-gold-pale' : 'border-white/10 text-white/45'}`}>
+                  <span key={p} className={`rounded-full border px-2.5 py-1 text-xs ${result && result.idx === sel && result.pada === p ? 'border-gold-soft/60 bg-gold-bright/10 text-gold-pale' : 'border-white/10 text-white/60'}`}>
                     Pada {p}
                   </span>
                 ))}

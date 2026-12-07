@@ -10,6 +10,8 @@ import { Accordion } from '@/components/ui/Accordion';
 import { Badge } from '@/components/ui/Badge';
 import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
+import { ReferenceFamilies } from '@/components/ReferenceFamilies';
+import { HUB_REFERENCE } from '@/content/siteReference';
 import type { ToolMeta } from '@/types/tool.types';
 import NotFound from '@/pages/NotFound';
 
@@ -157,6 +159,16 @@ function IndexPage() {
         ))
       )}
 
+      {!matches && (
+        <section id="reference" className="mt-20">
+          <h2 className={H2}>Charts and dates to look up</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/60">
+            Pages with nothing to enter: the fixed tables the calculators work from, and the year’s dates worked out ahead.
+          </p>
+          <ReferenceFamilies className="mt-6" />
+        </section>
+      )}
+
       {/* Wide screens: the heading and note to the left, the questions to the right. */}
       <section id="faq" className="mx-auto mt-20 max-w-3xl lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 xl:gap-16">
         <div>
@@ -183,6 +195,7 @@ function HubPage({ hub }: { hub: ToolHub }) {
     { name: hub.label, path: hub.path },
   ];
   const url = SITE_URL + hub.path;
+  const families = HUB_REFERENCE[hub.id];
 
   useSEO({
     key: hub.path, path: hub.path, title: hub.title, description: hub.description,
@@ -228,6 +241,13 @@ function HubPage({ hub }: { hub: ToolHub }) {
         <h2 className={H2}>All {hub.label.toLowerCase()} tools</h2>
         <ToolGrid tools={tools} />
       </section>
+
+      {families && (
+        <section id="reference" className="mt-14">
+          <h2 className={H2}>Charts and dates to look up</h2>
+          <ReferenceFamilies ids={families} className="mt-6" />
+        </section>
+      )}
 
       <p className="mt-12 text-sm">
         <Link to={TOOLS_INDEX.path} className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">See every tool</Link>

@@ -1,9 +1,49 @@
-import { defineConfig } from 'vite';
+import { defineConfig, transformWithEsbuild, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import fs from 'node:fs/promises';
 import path from 'node:path';
+import { toMeta } from './src/lib/blogMeta';
+
+/**
+ * Answers `src/data/blog/posts/<slug>.ts?meta` with that post's list record (toMeta) and nothing
+ * else. The lists of posts (src/data/blog/meta.ts) are made of these, so the home page, the blog
+ * index and an article's "Related articles" carry titles and summaries but no article's text.
+ *
+ * The post file is read and run here, while building. It can be run on its own because a post file
+ * is plain data whose only import is a type (tests/blog-data.test.ts checks that).
+ */
+function blogPostMeta(): Plugin {
+  const POST_FILE = /\/src\/data\/blog\/posts\/[^/]+\.ts$/;
+  return {
+    name: 'vc-blog-post-meta',
+    enforce: 'pre',
+    async load(id) {
+      const [file, query = ''] = id.split('?');
+      if (!POST_FILE.test(file) || !new URLSearchParams(query).has('meta')) return null;
+      this.addWatchFile(file); // an edit to the post rebuilds its record
+      const { code } = await transformWithEsbuild(await fs.readFile(file, 'utf8'), file, { loader: 'ts', sourcemap: false });
+      const post = (await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)).default;
+      return `export default ${JSON.stringify(toMeta(post))};`;
+    },
+  };
+}
+
+/** The package a module comes from (`@scope/name` or `name`), from the last node_modules in its id. */
+function packageOf(id: string): string | undefined {
+  const at = id.lastIndexOf('node_modules/');
+  if (at < 0) return undefined;
+  const parts = id.slice(at + 'node_modules/'.length).split('/');
+  return parts[0].startsWith('@') ? `${parts[0]}/${parts[1]}` : parts[0];
+}
+
+/** Packages that only the charting library (recharts) uses. Check `vendor` after adding a chart library. */
+const CHART_PACKAGES = new Set([
+  'recharts', 'recharts-scale', 'react-smooth', 'lodash', 'decimal.js-light', 'fast-equals', 'eventemitter3',
+  'tiny-invariant', 'react-is', 'prop-types', 'internmap', 'react-transition-group', 'dom-helpers',
+]);
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react()],
+  plugins: [blogPostMeta(), react()],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },
@@ -13,6 +53,8 @@ export default defineConfig(({ isSsrBuild }) => ({
     target: 'es2020',
     // The server bundle (scripts/ssg.mjs) only renders pages; it needs no public files or hashed names.
     copyPublicDir: !isSsrBuild,
+    // Which built file holds each page's code: scripts/ssg.mjs reads it to preload a page's own files, then removes it from dist/.
+    manifest: !isSsrBuild,
     sourcemap: false,
     cssCodeSplit: true,
     chunkSizeWarningLimit: 600,
@@ -20,22 +62,29 @@ export default defineConfig(({ isSsrBuild }) => ({
     rollupOptions: {
       output: isSsrBuild ? { entryFileNames: '[name].js', chunkFileNames: 'chunks/[name]-[hash].js' } : {
         manualChunks(id) {
+          const pkg = packageOf(id);
+          if (!pkg) return;
           // Core React runtime — always needed, cache forever. `scheduler` is react-dom's
           // internal dependency; without it here it falls into `vendor`, which creates a
           // vendor <-> react-core chunk cycle (Rollup warns "Circular chunk") whose load
           // order can leave `React` undefined at first access in whichever chunk runs first.
-          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/scheduler/')) return 'react-core';
-          if (id.includes('node_modules/react-router-dom') || id.includes('node_modules/react-router/')) return 'router';
+          if (pkg === 'react' || pkg === 'react-dom' || pkg === 'scheduler') return 'react-core';
+          if (pkg === 'react-router-dom' || pkg === 'react-router' || pkg === '@remix-run/router') return 'router';
           // Animation — large but shared across many pages
-          if (id.includes('node_modules/framer-motion')) return 'motion';
-          // Charts — only used by BiorhythmTool, load on demand
-          if (id.includes('node_modules/recharts') || id.includes('node_modules/victory') || id.includes('node_modules/d3-')) return 'charts';
+          if (pkg === 'framer-motion' || pkg === 'motion-dom' || pkg === 'motion-utils') return 'motion';
+          // Charts — recharts is used only by the admin dashboard (the Biorhythm chart is drawn by hand).
+          // Its own dependencies go with it: left to `vendor`, they made up two thirds of a file every page downloads.
+          if (CHART_PACKAGES.has(pkg) || pkg.startsWith('d3-') || pkg.startsWith('victory')) return 'charts';
           // Icons — lucide ships individual files, keep together
-          if (id.includes('node_modules/lucide-react')) return 'icons';
+          if (pkg === 'lucide-react') return 'icons';
           // Calculation engine's astronomy library — only the tools that cast charts or panchang need it
-          if (id.includes('node_modules/astronomy-engine')) return 'astro';
-          // Everything else in node_modules → vendor
-          if (id.includes('node_modules/')) return 'vendor';
+          if (pkg === 'astronomy-engine') return 'astro';
+          // Database client and image rasteriser: only the admin and the post fetch need them, never the entry.
+          if (pkg.startsWith('@supabase/') || pkg === 'iceberg-js' || pkg === 'html-to-image') return 'supabase';
+          // The QR encoder is used only by printed reports: left unassigned, it travels with them.
+          if (pkg === 'uqr') return;
+          // What the site's shell itself needs (class-name helpers) → vendor
+          return 'vendor';
         },
         // Stable filenames for better CDN caching
         entryFileNames: 'assets/[name]-[hash].js',

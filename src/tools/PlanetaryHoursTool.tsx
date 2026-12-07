@@ -25,7 +25,9 @@ export default function PlanetaryHoursTool() {
   // A link from the Panchang page can ask for another day with ?date=YYYY-MM-DD.
   const [params] = useSearchParams();
   const asked = params.get('date');
-  const askedDate = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && !Number.isNaN(Date.parse(`${asked}T12:00:00Z`)) ? asked : null;
+  // A real calendar date between 1900 and 2100: "2026-02-31" would otherwise roll over into March.
+  const askedDate = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && +asked.slice(0, 4) >= 1900 && +asked.slice(0, 4) <= 2100
+    && new Date(`${asked}T12:00:00Z`).toISOString().slice(0, 10) === asked ? asked : null;
 
   // The hora day runs sunrise to sunrise: before today's sunrise it is still yesterday's.
   const today = useMemo(() => sunTimesAt(now, place), [now, place]);
@@ -100,7 +102,7 @@ export default function PlanetaryHoursTool() {
                       className={`flex items-center gap-3 rounded-lg px-3 py-2 ${isCurrent ? 'bg-white/8 ring-1 ring-gold-soft/40' : 'hover:bg-white/3'}`}>
                       <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: HORA_META[h.planet].color }} />
                       <span className="w-24 text-sm text-white/80">{h.planet}</span>
-                      <span className="text-xs text-white/40">{HORA_META[h.planet].sa}</span>
+                      <span className="text-xs text-white/60">{HORA_META[h.planet].sa}</span>
                       <span className="ml-auto font-mono text-xs text-white/50">{clock(h.start)}</span>
                     </motion.div>
                   );

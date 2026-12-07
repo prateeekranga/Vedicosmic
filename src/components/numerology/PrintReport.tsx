@@ -7,6 +7,7 @@ import {
 } from '@/lib/print/printSettings';
 import type { PrintReportData } from '@/lib/print/types';
 import { trackEvent } from '@/lib/analytics';
+import '@/styles/print.css';
 
 /**
  * The printed version of a result, and the options shown before printing. The report itself is

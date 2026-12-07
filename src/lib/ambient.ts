@@ -13,11 +13,21 @@ const getCtx = (): AudioContext | null => {
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AC) return null;
       ctx = new AC();
+      // iOS "interrupts" a context for a call or a locked screen, and a tab that was hidden can come back
+      // suspended: pick the sound up again when the visitor returns.
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') resumeIfStopped(ctx);
+      });
     }
-    if (ctx.state === 'suspended') void ctx.resume();
+    resumeIfStopped(ctx);
     return ctx;
   } catch { return null; }
 };
+function resumeIfStopped(c: AudioContext | null) {
+  if (!c) return;
+  const st = c.state as string;
+  if (st === 'suspended' || st === 'interrupted') void c.resume().catch(() => { /* needs a gesture */ });
+}
 
 interface Scene { gain: GainNode; oscs: OscillatorNode[]; timer?: number; audio?: HTMLAudioElement; reverbIn?: GainNode }
 let bg: Scene | null = null;
@@ -188,6 +198,15 @@ export const Ambient = {
     } catch { /* */ }
   },
   stopSpeak() { try { window.speechSynthesis.cancel(); } catch { /* */ } },
+  /** True when the device has a voice for the language (or its voices have not loaded yet, so we cannot tell). */
+  hasVoice(lang: 'en' | 'hi'): boolean {
+    try {
+      const voices = window.speechSynthesis?.getVoices?.() ?? [];
+      if (!voices.length) return true;
+      const pref = lang === 'hi' ? 'hi' : 'en';
+      return voices.some((vc) => vc.lang && vc.lang.toLowerCase().startsWith(pref));
+    } catch { return false; }
+  },
 
   // ---- per-tool soundscapes ----
   enterTool(def: { chord: number[]; bells: number[]; beat?: number; reverbSec?: number; type?: OscillatorType; filter?: number; shimmer?: number; subGain?: number; every?: [number, number] }) {

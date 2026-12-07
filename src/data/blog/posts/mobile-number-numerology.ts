@@ -83,6 +83,7 @@ export default {
       type: 'paragraph',
       text: "None of these pairings are fixed laws — different numerologists and different regional traditions describe specific digit combinations somewhat differently, the way different tarot decks vary a card's meaning while keeping its broad theme intact. The consistent thread across traditions is the underlying logic: repetition amplifies, and adjoining pairs are read as either supporting or unsettling each other.",
     },
+    { type: 'internal-page', path: '/numerology/mobile-number-pair-chart', label: 'Every two-digit pair in a mobile number', description: 'Look up what each pair of digits in a phone number is traditionally taken to mean.' },
     { type: 'heading', level: 2, text: 'Reading a Mobile Number Against Your Life Path Number' },
     {
       type: 'paragraph',
@@ -120,8 +121,10 @@ export default {
     { type: 'divider' },
     {
       type: 'paragraph',
-      text: "If you're curious what your own mobile number's root number and digit patterns look like — and how they sit with your Mulank and Bhagyank (the day number and the Life Path digit) — the calculator below does the arithmetic instantly and lays out the two-digit combinations for you.",
+      text: "If you're curious what your own mobile number's root number and digit patterns look like — and how they sit with your Mulank (your birth day reduced to one digit) and your Bhagyank (all the digits of your full birth date added and reduced to one digit; it is the same single digit as your Life Path root, except that the Bhagyank never keeps 11, 22 or 33, while the Life Path does) — the calculator below does the arithmetic instantly and lays out the two-digit combinations for you.",
     },
+    { type: 'internal-link', postSlug: 'loshu-grid-explained', label: "See how repeated digits are read in the Lo Shu grid" },
+    { type: 'internal-link', postSlug: 'chaldean-numerology-explained', label: "The same two-step method for a name: Chaldean numerology" },
   ],
   relatedToolSlugs: ['mobile-numerology'],
   faqs: [

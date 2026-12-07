@@ -6,7 +6,7 @@ export default {
   title: 'How to Calculate a Master Number in Numerology (Step-by-Step)',
   seoTitle: 'How to Calculate Your Master Number: 11, 22 & 33 Explained',
   excerpt:
-    'A focused, step-by-step guide to calculating and recognising Master Numbers 11, 22 and 33 in numerology — with the most common mistake to avoid.',
+    'How to spot Master Numbers 11, 22 and 33 in numerology, what each one stands for, and the most common mistake that erases them from a reading.',
   category: 'numerology',
   tags: ['master number', 'numerology', 'life path number', 'master numbers 11 22 33', 'numerology calculator'],
   authorId: 'parikshiva',
@@ -18,39 +18,48 @@ export default {
     'Master Numbers can appear in the month, day, year, or the final total when calculating a Life Path number.',
     'The most common mistake is reducing a Master Number to a single digit before checking for it, which erases it from the reading entirely.',
   ],
+  howToName: 'How to check for a Master Number (11, 22 or 33)',
   howToSteps: [
-    { name: 'Write out the number you are reducing', text: 'This is usually a birth date component (day, month or year) or a running sum — for example, the day 29.' },
-    { name: 'Add the digits together', text: 'For 29, add 2 + 9 = 11.' },
-    { name: 'Check the result against 11, 22 and 33 before reducing further', text: 'If the sum equals exactly 11, 22 or 33, stop here — this is a Master Number.' },
-    { name: 'If it is not a Master Number, keep reducing', text: 'Any other two-digit result gets added again until you reach a single digit, e.g. 15 becomes 1 + 5 = 6.' },
-    { name: 'Carry the Master Number forward unreduced', text: 'When combining this result with other parts of a calculation (like a full Life Path sum), use 11, 22 or 33 as-is, not its reduced form.' },
+    { name: 'Add the digits of one part', text: 'Take a birth day, month or year, or a running sum, and add its digits. For the day 29, add 2 + 9 = 11.' },
+    { name: 'Compare the result with 11, 22 and 33', text: 'Before reducing further, check whether the sum is exactly 11, 22 or 33. If it is, stop: this is a Master Number.' },
+    { name: 'Otherwise keep reducing', text: 'Any other two-digit result is added again until it reaches a single digit, for example 15 becomes 1 + 5 = 6.' },
+    { name: 'Carry a Master Number forward whole', text: 'When you combine the parts, use 11, 22 or 33 as it stands, not 2, 4 or 6, and run the same check on the final total.' },
   ],
   content: [
     {
       type: 'paragraph',
       text:
-        "In numerology, a Master Number is one of three totals — 11, 22 or 33 — that the tradition says should never be reduced to a single digit. If, at any stage of a calculation, you land exactly on one of these three sums, the rule is simple: stop there and keep it whole. This guide walks through exactly how to spot one, calculate one, and avoid the single most common mistake people make.",
+        "In numerology, a Master Number is one of three totals — 11, 22 or 33 — that the tradition says should never be reduced to a single digit. If, at any stage of a calculation, you land exactly on one of these three sums, the rule is simple: stop there and keep it whole. This guide covers only what is special to these three numbers: how to spot one, what each is read as, and the most common mistake. The full Life Path working, month by month, is in the Life Path guide.",
+    },
+    {
+      type: 'internal-link',
+      postSlug: 'life-path-number-guide-2026',
+      label: 'The full Life Path calculation, step by step, with every number 1 to 9',
     },
     { type: 'heading', level: 2, text: 'The Three Master Numbers' },
+    {
+      type: 'paragraph',
+      text:
+        "A Master Number is read as a higher potential paired with a harder path to it. An 11 carries all of 2's sensitivity and cooperation, amplified into intuition and inspiration, but also amplified self-doubt until that intensity is channelled. A 22 carries 4's discipline scaled up to build at a genuinely large scale, but with a heavier weight of expectation. A 33 carries 6's nurturing instinct raised into a rare, teacher-like devotion to others, often at the cost of attending to its own needs. Numerologists sometimes still glance at the reduced digit (11 to 2, 22 to 4, 33 to 6) as a quieter undertone beneath the amplified number, but the Master Number itself is what gets reported.",
+    },
     {
       type: 'list',
       style: 'bullet',
       items: [
-        '**11** — reduces to 2, but is kept whole and read as heightened intuition and sensitivity.',
-        '**22** — reduces to 4, but is kept whole and read as the "Master Builder," combining discipline with large-scale vision.',
-        '**33** — reduces to 6, but is kept whole and read as the "Master Teacher," a rare, devoted form of nurturing.',
+        '**11, the Intuitive.** Heightened sensitivity and insight; the work is grounding that intensity instead of being overwhelmed by it.',
+        '**22, the Master Builder.** The practical skill of 4 with the vision to think in decades and institutions, not just projects.',
+        "**33, the Master Teacher.** The rarest of the three in most traditions' telling, combining 6's care with a mentoring devotion to others' growth; the work is including yourself in that care.",
       ],
     },
-    { type: 'heading', level: 2, text: 'How to Calculate a Master Number, Step by Step' },
+    { type: 'heading', level: 2, text: 'How to Check for a Master Number, Step by Step' },
     {
       type: 'list',
       style: 'number',
       items: [
-        'Take any number you are reducing — a birth month, day, year, or a running sum in a calculation.',
-        'Add its digits together. For example, 29 becomes 2 + 9 = 11.',
-        'Before reducing any further, check: does the result equal 11, 22 or 33? If yes, stop — you have found a Master Number.',
-        'If the result is any other two-digit number, keep adding its digits until you reach a single digit (or a Master Number appears along the way).',
-        'Carry the Master Number forward exactly as-is into any further calculation — never reduce it to 2, 4 or 6.',
+        'Add the digits of a birth day, month or year, or of a running sum. The day 29 becomes 2 + 9 = 11.',
+        'Before reducing any further, check whether the result is exactly 11, 22 or 33. If it is, stop: you have found a Master Number.',
+        'If it is any other two-digit number, keep adding its digits until you reach a single digit, for example 15 becomes 1 + 5 = 6.',
+        'Carry a Master Number forward as it stands, and run the same check on the final total.',
       ],
     },
     {
@@ -61,12 +70,7 @@ export default {
     {
       type: 'cta-tool',
       toolSlug: 'life-path',
-      label: 'Skip the arithmetic — calculate your Life Path number free',
-    },
-    {
-      type: 'internal-link',
-      postSlug: 'life-path-number-guide-2026',
-      label: 'Read the full Life Path Number guide, including what each number 1-9 means',
+      label: 'Skip the arithmetic: calculate your Life Path number free',
     },
     { type: 'heading', level: 2, text: 'The Most Common Calculation Mistake' },
     {
@@ -82,6 +86,7 @@ export default {
       text:
         "Master Numbers most often come up while calculating a Life Path number, but the same reduction rule applies anywhere in numerology that a number is being reduced to a single digit — including an Expression number (calculated from the letters of a full name) or a Birthday number. Wherever the calculation involves digit-sum reduction, the same check applies: stop at 11, 22 or 33, and do not reduce further.",
     },
+    { type: 'internal-link', postSlug: 'chaldean-numerology-explained', label: "Reading a name instead: Chaldean compound and root numbers" },
     {
       type: 'callout',
       tone: 'info',
@@ -91,6 +96,7 @@ export default {
     },
     { type: 'divider' },
     { type: 'cta-tool', toolSlug: 'numerology', label: 'See all your core numbers in the Numerology Calculator' },
+    { type: 'internal-link', postSlug: 'loshu-grid-explained', label: "Another way to read a birth date: the Lo Shu grid" },
   ],
   relatedToolSlugs: ['life-path', 'numerology'],
   faqs: [

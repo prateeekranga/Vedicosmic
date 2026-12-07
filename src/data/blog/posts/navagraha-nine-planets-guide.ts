@@ -10,6 +10,7 @@ export default {
   tags: ['navagraha', 'nine planets', 'vedic astrology', 'rahu and ketu', 'jyotish', 'grahas'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
+  updatedAt: '2026-12-06',
   keyTakeaways: [
     'The Navagraha are the nine grahas of Vedic astrology: Surya, Chandra, Mangal, Budha, Guru, Shukra, and Shani, plus the lunar nodes Rahu and Ketu.',
     'Rahu and Ketu are not physical bodies but mathematically calculated points where the Moon\'s orbit crosses the ecliptic — yet Jyotish treats them as full "shadow planets," or Chhaya Grahas.',
@@ -51,6 +52,7 @@ export default {
         '**Ketu (South Node)** — detachment, spirituality, and past-life karma; Rahu\'s counterpart, associated with liberation (Moksha) and sudden endings.',
       ],
     },
+    { type: 'internal-link', postSlug: 'navagraha-remedies-mantras-gemstones-rituals', label: "Traditional remedies for each graha: mantras, gems and puja" },
     { type: 'heading', level: 2, text: 'Rahu and Ketu: The Two Shadow Planets' },
     {
       type: 'paragraph',
@@ -58,7 +60,7 @@ export default {
     },
     {
       type: 'paragraph',
-      text: 'Despite having no physical mass, Rahu and Ketu are treated in Jyotish as full grahas with real predictive weight — classified as **Chhaya Grahas**, or "shadow planets." The reasoning is rooted in classical mythology: the story of the demon Svarbhanu, beheaded by Vishnu after tricking his way into a sip of the gods\' nectar of immortality, with the severed head becoming Rahu and the body becoming Ketu. Because both halves had already tasted immortality, neither could truly die — they persist in the sky as points, forever tied to eclipses, since an eclipse occurs precisely when the Sun or Moon crosses paths with one of these two nodes. That mythic origin is also why Rahu and Ketu are so strongly associated with karma, destiny, and unfinished business: a story about desire, deception, and a fate that could not be undone.',
+      text: 'Despite having no physical mass, Rahu and Ketu are treated in Jyotish as full grahas with real interpretive weight — classified as **Chhaya Grahas**, or "shadow planets." The reasoning is rooted in classical mythology: the story of the demon Svarbhanu, beheaded by Vishnu after tricking his way into a sip of the gods\' nectar of immortality, with the severed head becoming Rahu and the body becoming Ketu. Because both halves had already tasted immortality, neither could truly die — they persist in the sky as points, forever tied to eclipses, since an eclipse occurs precisely when the Sun or Moon crosses paths with one of these two nodes. That mythic origin is also why Rahu and Ketu are so strongly associated with karma, destiny, and unfinished business: a story about desire, deception, and a fate that could not be undone.',
     },
     {
       type: 'callout',
@@ -69,13 +71,14 @@ export default {
     { type: 'heading', level: 2, text: 'How the Navagraha Shape Timing: Planetary Hours and Dashas' },
     {
       type: 'paragraph',
-      text: 'The Navagraha aren\'t only about personality and mythology — they\'re the literal scaffolding behind two of the most-used timing systems in Jyotish. The first is day-rulership: each day of the seven-day week is assigned to one of the seven visible grahas (Sunday to the Sun, Monday to the Moon, Tuesday to Mars, and so on), and that same logic extends further into **planetary hours**, where each daylight and nighttime hour cycles through a fixed sequence of graha rulers. This is the same Vara concept covered in our guide to the Panchang, where the weekday\'s ruling planet is treated as one of the five limbs that color a given day.',
+      text: 'The Navagraha aren\'t only about personality and mythology — they\'re the literal scaffolding behind two of the most-used timing systems in Jyotish. The first is day-rulership: each day of the seven-day week is assigned to one of the seven visible grahas (Sunday to the Sun, Monday to the Moon, Tuesday to Mars, and so on), and that same logic extends further into **planetary hours**, where each daylight and nighttime hour cycles through a fixed sequence of graha rulers. This is the same Vara concept covered in our guide to the Panchang, where the weekday\'s ruling planet is treated as one of the five limbs that colour a given day.',
     },
     { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: 'Read the full Panchang 101 guide to Tithi, Vara, Nakshatra, Yoga and Karana' },
     {
       type: 'paragraph',
       text: 'The second, larger-scale system is the **Vimshottari Dasha** — a fixed 120-year sequence of planetary periods, calculated from the Moon\'s Nakshatra at birth, that assigns each of the nine grahas a distinct span of years to "rule" a person\'s life. Jupiter\'s Dasha runs 16 years, Saturn\'s 19, Rahu\'s 18, Ketu\'s just 7, and so on, all nine adding up to 120 years total. Within each major Dasha, sub-periods (Antardashas) cycle through all nine grahas again in miniature, which is how Jyotish practitioners narrow a broad life theme down to a specific window of months or years. None of this would work without the Navagraha as a defined, ordered set — the Dasha system is, in effect, the nine grahas translated directly into a timeline.',
     },
+    { type: 'internal-link', postSlug: 'nakshatras-explained-27-lunar-mansions', label: "How the Moon's nakshatra sets the starting dasha" },
     { type: 'divider' },
     {
       type: 'paragraph',

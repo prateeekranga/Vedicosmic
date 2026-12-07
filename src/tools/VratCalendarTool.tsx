@@ -9,6 +9,7 @@ import { skyAt } from '@/engine/panchang';
 import { vratsBetween, type Vrat } from '@/engine/vrat';
 import { dateInZone } from '@/engine/time';
 import { formatIsoDate } from '@/lib/format';
+import { vratTitle } from '@/lib/vratTitle';
 import { usePreferredPlace } from '@/hooks/usePreferredPlace';
 
 /* ── animated moon that shows a given illuminated phase (0=new,0.5=full,1=new) ── */
@@ -55,24 +56,27 @@ const KIND_NOTE: Record<Vrat['kind'], string> = {
   ekadashi: 'The 11th tithi — sacred to Vishnu. A day of fasting, japa and lightness; the mind turns easily inward.',
   purnima: 'The full moon — high tide of the mind and emotions. Ideal for meditation, charity and satsang.',
   amavasya: 'The new moon — a dark, inward day for ancestral remembrance (tarpana) and quiet rest.',
-  pradosh: 'The 13th tithi at dusk — sacred to Shiva. Worship in the twilight hour dissolves obstacles.',
+  pradosh: 'The 13th tithi at dusk — sacred to Shiva, who is worshipped in the twilight hour, traditionally to ease obstacles.',
   chaturthi: 'The 4th tithi of Krishna paksha — sacred to Ganesha, remover of obstacles.',
   ashtami: 'The 8th tithi — often kept for the Divine Mother (Durga Ashtami).',
 };
+/** A vrat with the name the list shows: an Ekadashi by its own name, as the calendar pages give it. */
+type ListedVrat = Vrat & { title: string };
+
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
 const relative = (n: number) => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `in ${n} days`;
 
 export default function VratCalendarTool() {
   const [place, setPlace] = usePreferredPlace();
   const [remind, setRemind] = useState<Record<string, boolean>>({});
-  const [vrats, setVrats] = useState<Vrat[] | null>(null);
+  const [vrats, setVrats] = useState<ListedVrat[] | null>(null);
   const today = dateInZone(Date.now(), place.zone);
   const sky = useMemo(() => skyAt(Date.now()), []);
 
   // Six weeks of sunrise, sunset, moonrise and tithi searches: run just after the page paints.
   useEffect(() => {
     setVrats(null);
-    const id = window.setTimeout(() => setVrats(vratsBetween(today, 45, place)), 0);
+    const id = window.setTimeout(() => setVrats(vratsBetween(today, 45, place).map((v) => ({ ...v, title: vratTitle(v, place) }))), 0);
     return () => window.clearTimeout(id);
   }, [today, place]);
 
@@ -117,7 +121,7 @@ export default function VratCalendarTool() {
           </div>
           <div className="min-w-0 flex-1">
             <span className="eyebrow">Next observance</span>
-            <p className="font-heading text-h4 text-white">{next.name}</p>
+            <p className="font-heading text-h4 text-white">{next.title}</p>
             <p className="text-sm text-white/55">{formatIsoDate(next.date, { weekday: 'long', day: 'numeric', month: 'long' })} · {relative(daysBetween(today, next.date))}</p>
           </div>
           <Badge tone="gold">{relative(daysBetween(today, next.date))}</Badge>
@@ -141,16 +145,17 @@ export default function VratCalendarTool() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-sm font-medium text-white">{v.name}</p>
+                        <p className="text-sm font-medium text-white">{v.title}</p>
                         <span className="h-1.5 w-1.5 rounded-full" style={{ background: KIND_COLOR[v.kind] }} />
-                        <span className="text-xs text-white/45">{formatIsoDate(v.date)}</span>
+                        {/* A named Ekadashi no longer says its fortnight, so it follows the date. */}
+                        <span className="text-xs text-white/60">{formatIsoDate(v.date)}{v.kind === 'ekadashi' && v.title !== v.name ? ` · ${v.paksha} paksha` : ''}</span>
                       </div>
                       <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/50">{KIND_NOTE[v.kind]}</p>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-2">
                       <span className={`text-xs font-medium ${n <= 1 ? 'text-gold-300' : 'text-white/60'}`}>{relative(n)}</span>
-                      <button onClick={() => toggle(id)} aria-label="Toggle reminder"
-                        className={`grid h-8 w-8 place-items-center rounded-lg border transition-colors ${remind[id] ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/12 text-white/40 hover:text-white/70'}`}>
+                      <button onClick={() => toggle(id)} aria-pressed={!!remind[id]} aria-label={`Mark ${v.title}, ${formatIsoDate(v.date)}`}
+                        className={`grid h-8 w-8 place-items-center rounded-lg border transition-colors ${remind[id] ? 'border-gold-400/50 bg-gold-400/10 text-gold-300' : 'border-white/20 text-white/60 hover:text-white'}`}>
                         {remind[id] ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
                       </button>
                     </div>

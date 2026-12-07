@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Data files the reference pages fetch when a visitor moves between them. Each page's HTML already holds its own.
+Disallow: /ref-data/
 
 Sitemap: https://vedicosmic.com/sitemap.xml

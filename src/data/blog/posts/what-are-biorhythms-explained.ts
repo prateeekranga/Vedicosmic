@@ -10,10 +10,11 @@ export default {
   tags: ['biorhythms', 'self-reflection', 'pseudoscience', 'personal cycles', 'wellness tools', 'history of ideas'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'Biorhythm theory proposes three fixed sine-wave cycles from birth — physical (23 days), emotional (28 days), and intellectual (33 days) — that combine to describe how a given day might feel.',
     'It is a **Western, 20th-century theory** with no scientific validation, entirely separate from Vedic cosmology — it should not be confused with the Panchang, Nakshatras, or other traditional Jyotish timing systems covered elsewhere on this site.',
-    'Controlled studies have repeatedly failed to find predictive validity in the physical, emotional, or intellectual cycles biorhythm theory describes.',
+    'The research review discussed in this article found no predictive value in the physical, emotional, or intellectual cycles the theory describes.',
     'Many people still enjoy plotting their cycles as a light, reflective journaling prompt — as entertainment and a nudge toward self-observation, not as a health or decision-making tool.',
   ],
   content: [
@@ -47,18 +48,18 @@ export default {
     { type: 'heading', level: 2, text: 'Where the Idea Came From' },
     {
       type: 'paragraph',
-      text: 'Biorhythm theory has a documented, traceable, and quite recent origin — nothing about it stretches back centuries. It emerged in the early 1900s from the independent work of two European physicians: Wilhelm Fliess, a Berlin ear-nose-throat doctor and, notably, a close associate of Sigmund Freud, who proposed the 23-day and 28-day cycles around 1897, and Hermann Swoboda, a psychology professor in Vienna, who developed similar ideas around the same period. Decades later, an Austrian engineer named Alfred Teltscher is generally credited with adding the 33-day intellectual cycle in the 1920s.',
+      text: 'Biorhythm theory has a documented, traceable, and quite recent origin — nothing about it stretches back centuries. It emerged around the turn of the 20th century from two Europeans: Wilhelm Fliess, a Berlin physician and a friend of Sigmund Freud, who devised the 23-day and 28-day rhythms in the late 19th century, and Hermann Swoboda, a Viennese psychology professor, who reached similar conclusions in 1904. Later, Alfred Teltscher, an engineering professor at the University of Innsbruck, built on Swoboda’s work and proposed the 33-day cycle for mental ability and alertness.',
     },
     {
       type: 'paragraph',
-      text: 'The theory stayed a fairly obscure curiosity for most of the 20th century until it was picked up commercially in the 1970s, when biorhythm calculators, paperback books, and even standalone calculating machines and home computer software became a genuine pop-culture fad in the United States and Japan. That commercial boom is largely why biorhythms are still recognisable today — not because the underlying claims gained any scientific footing in the meantime.',
+      text: 'The theory stayed a fairly obscure curiosity for most of the 20th century until it became popular in the United States in the 1970s, when books, arcade machines, home computer programs and handheld biorhythm calculators made it a genuine pop-culture fad. That commercial boom is largely why biorhythms are still recognisable today — not because the underlying claims gained any scientific footing in the meantime.',
     },
     { type: 'heading', level: 2, text: 'What the Science Actually Says' },
     {
       type: 'callout',
       tone: 'warning',
       title: 'No predictive validity has been demonstrated',
-      text: 'Since the 1970s, researchers have run numerous controlled studies testing whether biorhythm cycles predict things like accident rates, athletic performance, exam scores, or mood. The consistent finding across this body of research is that biorhythm charts perform no better than chance or than a random date would. No peer-reviewed evidence supports the physical, emotional, or intellectual cycles as biorhythm theory describes them, and the framework is regarded by scientists as pseudoscience. It should not be used to make health, safety, or major decision-making choices.',
+      text: 'A 1998 review in the journal Psychological Reports (Terence Hines) examined 134 studies of biorhythm theory. Thirty-five reported some support, and the review found methodological and statistical errors behind those results; the other 99 found none. Its conclusion was that biorhythm theory is not valid, and the idea is widely classed as pseudoscience. It should not be used to make health, safety, or major decision-making choices.',
     },
     {
       type: 'paragraph',
@@ -84,12 +85,12 @@ export default {
     {
       id: 'what-are-biorhythms-explained-faq-1',
       header: 'Is there scientific evidence that biorhythms are real?',
-      body: 'No. Multiple controlled studies since the 1970s have tested whether the physical, emotional, and intellectual cycles proposed by biorhythm theory predict outcomes such as accidents, athletic performance, or mood, and none have found the cycles to perform better than chance. The scientific and psychological consensus treats biorhythm theory as pseudoscience — an interesting historical idea, but not a validated model of the body or mind.',
+      body: 'No. A 1998 review in Psychological Reports examined 134 studies of biorhythm theory. Thirty-five reported some support, but the review traced those results to errors in method or statistics, and concluded that the theory is not valid. It is widely classed as pseudoscience: an interesting historical idea, but not a validated model of the body or mind.',
     },
     {
       id: 'what-are-biorhythms-explained-faq-2',
       header: 'Who invented biorhythm theory, and when?',
-      body: 'The physical and emotional cycles were proposed independently in the late 1890s by Wilhelm Fliess, a Berlin physician, and Hermann Swoboda, a Vienna-based psychology professor. The intellectual cycle was added later, in the 1920s, generally credited to Austrian engineer Alfred Teltscher. The theory remained a niche idea for decades before becoming a commercial pop-culture fad in the 1970s.',
+      body: 'The 23-day and 28-day cycles were devised in the late 19th century by Wilhelm Fliess, a Berlin physician. Hermann Swoboda, a Viennese psychology professor, reached similar conclusions in 1904. The 33-day intellectual cycle was added later by Alfred Teltscher, an engineering professor at Innsbruck. The theory remained a niche idea for decades before becoming a pop-culture fad in the United States in the 1970s.',
     },
     {
       id: 'what-are-biorhythms-explained-faq-3',
@@ -107,4 +108,18 @@ export default {
       body: 'Treated as a light, reflective prompt — a nudge to check in with how you feel physically, emotionally, and mentally — a biorhythm chart is harmless entertainment for most people. The concern is only in treating it as a genuine predictor: it should not be used to make health, safety, financial, or other significant decisions, since no scientific evidence supports its forecasting claims.',
     },
   ],
+  sources: [
+    {
+      title: 'Comprehensive review of biorhythm theory',
+      by: 'Terence M. Hines, Psychological Reports, volume 83, issue 1, 1998, pages 19 to 64 (DOI 10.2466/pr0.1998.83.1.19)',
+      note: 'The review behind the evidence section. It examined 134 studies; 35 reported some support, the review attributes those to methodological and statistical errors, the other 99 found none, and it concludes that biorhythm theory is not valid. The publisher’s page refuses automatic access, so the details were checked in the Europe PMC and Crossref records of the article.',
+    },
+    {
+      title: 'Biorhythm (pseudoscience)',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Fliess devising the 23- and 28-day rhythms in the late 19th century, Swoboda reaching similar conclusions in 1904, Teltscher proposing the 33-day cycle, the 1970s popularity in the United States, and the Hines review’s conclusion that the theory is not valid.',
+      url: 'https://en.wikipedia.org/wiki/Biorhythm_(pseudoscience)',
+    },
+  ],
+  topic: { name: 'Biorhythm (pseudoscience)', sameAs: 'https://en.wikipedia.org/wiki/Biorhythm_(pseudoscience)' },
 } satisfies BlogPost;

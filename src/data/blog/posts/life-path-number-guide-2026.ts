@@ -17,7 +17,7 @@ export default {
   ],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'Your Life Path number comes from reducing your full birth date to a single digit — no birth time or place needed.',
     'Reduce month, day and year separately, then add the three results together and reduce once more.',
@@ -39,7 +39,7 @@ export default {
     },
     {
       type: 'paragraph',
-      text: "It helps to be clear about what that mirror is and isn't. A Life Path number is a **traditional, symbolic framework** — a lens numerologists have refined over centuries to describe temperament and tendency, not a scientifically measured trait or a fixed destiny. Two people can share the exact same number and lead very different lives, shaped by upbringing, choice and circumstance. Read it the way you'd read any thoughtful personality framework: a starting point for self-reflection, not a verdict on who you are or what will happen to you.",
+      text: "It helps to be clear about what that mirror is and isn't. A Life Path number is a **traditional, symbolic framework** — a lens numerologists have refined over time to describe temperament and tendency, not a scientifically measured trait or a fixed destiny. Two people can share the exact same number and lead very different lives, shaped by upbringing, choice and circumstance. Read it the way you'd read any thoughtful personality framework: a starting point for self-reflection, not a verdict on who you are or what will happen to you.",
     },
     { type: 'heading', level: 2, text: 'How to Calculate Your Life Path Number' },
     {
@@ -157,4 +157,20 @@ export default {
       body: 'The digit-sum method itself does not change — you are still adding the digits of the day, month and full year — but the date needs to be in the Gregorian calendar for the result to match how most numerologists teach and compare it today. If a birth date comes from a different calendar system, convert it to its Gregorian equivalent first, then run the same reduction. Always write the year in full (1990, not 90) so you are summing all four digits, not two.',
     },
   ],
+  sources: [
+    {
+      title: 'Numerology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Defines numerology as a belief in an occult, divine or mystical relationship between a number and metaphysical phenomena or ideas, and describes the Pythagorean method of giving letters the values 1 to 9. It does not describe the Life Path calculation itself.',
+      url: 'https://en.wikipedia.org/wiki/Numerology',
+    },
+    {
+      title: 'A Test of Numerology: Birth Numbers Do Not Predict Nobel Prize Winners',
+      by: 'Jeremy E. C. Genovese, Journal of Articles in Support of the Null Hypothesis, 2017',
+      note: 'A published test of the claim that a birth date reduced to a single digit says something about a person. For Nobel Prize winners from 1901 to 2010 the birth numbers were spread no differently from chance. This is one narrow test, but it is why the article treats the Life Path number as a tool for reflection and not as a measurement.',
+      url: 'https://facultyprofile.csuohio.edu/en/publications/a-test-of-numerology-birth-numbers-do-not-predict-nobel-prize-win/',
+    },
+  ],
+  method: 'numerology-western',
+  topic: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
 } satisfies BlogPost;

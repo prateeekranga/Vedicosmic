@@ -11,6 +11,7 @@ export default {
   tags: ['chakra meditation', 'guided meditation', 'meditation script', 'chakras', 'meditation for beginners'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-08',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-9032698.webp',
   keyTakeaways: [
     'A full chakra meditation moves attention through all 7 centres in order, root to crown, pairing each with a brief phrase and a moment of stillness.',
@@ -67,7 +68,7 @@ export default {
       tone: 'tip',
       title: 'Reading it live vs. memorising the flow',
       text:
-        "The first few times, it's completely fine to keep your eyes open and read this script line by line. Most people find that after three or four sessions, the seven-part structure becomes familiar enough to move through with eyes closed the whole way, which tends to deepen the practice considerably. Recording yourself reading it slowly, then playing it back with eyes closed, is a popular middle step.",
+        "The first few times, it's completely fine to keep your eyes open and read this script line by line. Many people find that after a few sessions the seven-part structure becomes familiar enough to move through with eyes closed the whole way. Recording yourself reading it slowly, then playing it back with eyes closed, is a popular middle step.",
     },
     { type: 'internal-link', postSlug: 'chakra-visualization-meditation-techniques', label: 'Want to add colour and imagery to this script? See our guide to chakra visualisation techniques' },
     { type: 'cta-tool', toolSlug: 'mantra-timer', label: 'Use the Free Mantra Timer to Pace Each Stage' },
@@ -116,4 +117,25 @@ export default {
         "Not necessarily. Many experienced practitioners spend an entire session on just one or two chakras that feel most relevant that day, rather than moving through all seven every time. The full script is a useful complete practice, but a shorter, single-chakra version is equally valid.",
     },
   ],
+  sources: [
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'Supports the order of the script: the classical text describes the centres in ascending order from the Root at the base of the spine (verse 4) to the Throat (28 to 29) and the Third Eye (32), with the thousand-petalled lotus at the top (40). The phrases spoken in the script are this site’s own, not from the text.',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Background on the chakras as a meditation aid and the statement that there is no scientific evidence that chakras exist.',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'Used for the safety wording and the claim of benefit: meditation is usually considered to have few risks, some studies reported negative experiences, much research on benefit has been preliminary, and it should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

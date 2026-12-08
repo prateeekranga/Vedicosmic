@@ -11,10 +11,10 @@ export default {
   tags: ['7 chakras', 'chakra colours', 'chakra symbols', 'bija mantra', 'chakra chart', 'chakra information', 'chakra mudra', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
-  updatedAt: '2026-12-07',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
-    'Each of the 7 chakras is traditionally paired with a place in the body, an element, a colour, a Sanskrit seed mantra (bija), a lotus symbol and a petal count.',
-    "Colours run the visible spectrum from red at the Root to violet (or white/gold) at the Crown, following the chakras' base-to-crown order.",
+    'Each of the 7 chakras is traditionally paired with a place in the body, an element, a Sanskrit seed mantra (bija), a lotus symbol and a petal count, and in modern teaching with a colour.',
+    "The rainbow colours, red at the Root to violet (or white/gold) at the Crown, are a modern Western scheme: the Sat-Chakra-Nirupana describes other colours.",
     'These associations vary slightly between schools — treat this chart as a widely-used reference, not a single fixed law.',
     'Mantras and colours are typically used as a focal point in meditation, not as a substitute for medical or psychological care.',
   ],
@@ -40,17 +40,17 @@ export default {
         '**4. Heart — Anahata.** Place: centre of the chest. Element: air. Colour: green (sometimes shown with pink). Seed mantra: YAM. Symbol: a twelve-petaled lotus.',
         '**5. Throat — Vishuddha.** Place: the throat. Element: ether (akasha). Colour: blue. Seed mantra: HAM. Symbol: a sixteen-petaled lotus.',
         '**6. Third Eye — Ajna.** Place: between the eyebrows. Associated with light, mind and inner sight rather than a classical element. Colour: indigo. Seed mantra: OM (or AUM). Symbol: a two-petaled lotus.',
-        '**7. Crown — Sahasrara.** Place: top of the head. Associated with unity, beyond the physical elements. Colour: violet, or often shown as white or gold. No single seed mantra: traditionally described as silent, or represented by pure OM. Symbol: a thousand-petaled lotus.',
+        '**7. Crown — Sahasrara.** Place: top of the head. Associated with unity, beyond the physical elements. Colour: violet, or often shown as white or gold. No single seed mantra: modern teaching describes it as silent, or represented by pure OM. Symbol: a thousand-petaled lotus.',
       ],
     },
-    { type: 'diagram', id: 'chakra-column', caption: 'The 7 chakras with their traditional colours, root to crown.' },
+    { type: 'diagram', id: 'chakra-column', caption: 'The 7 chakras with their commonly taught colours, root to crown.' },
     {
       type: 'heading', level: 2, text: 'Why the Colours Follow the Spectrum',
     },
     {
       type: 'paragraph',
       text:
-        "Most modern charts run the 7 chakra colours in the order of the visible light spectrum — red, orange, yellow, green, blue, indigo, violet — mirroring the chakras' own base-to-crown progression. This is largely a 20th-century Western teaching convention layered onto the older Sanskrit system; classical tantric texts focus far more on the seed mantra, lotus-petal count and presiding deity of each chakra than on a fixed colour. If you see a chart with slightly different colours (green and pink both used for the Heart, for instance), that's a difference between teaching traditions, not an error.",
+        "Most modern charts run the 7 chakra colours in the order of the visible light spectrum — red, orange, yellow, green, blue, indigo, violet — mirroring the chakras' own base-to-crown progression. This is a 20th-century Western teaching convention layered onto the older Sanskrit system: one account credits C. W. Leadbeater’s 1927 book The Chakras with adding the seven rainbow colours. The Sat-Chakra-Nirupana does give colours, but different ones, and it gives them to lotuses and regions rather than as one rainbow. In Woodroffe’s translation the Root has crimson petals and a yellow square of earth (verses 4 to 5). The Sacral has a vermilion lotus and a white half-moon of water (14 to 15). The Solar Plexus has a lotus the colour of rain-clouds (19). The Heart has a smoke-coloured hexagon of air (22). The Throat has a smoky purple lotus and a white circle of ether (28 to 29). The Third Eye has a white lotus of two petals (32), and the Crown a thousand-petalled lotus whiter than the full moon (40). If you see a chart with slightly different colours (green and pink both used for the Heart, for instance), that's a difference between teaching traditions, not an error.",
     },
     { type: 'internal-link', postSlug: 'what-is-a-chakra-meaning-origin', label: "Where the colour associations came from" },
     { type: 'cta-tool', toolSlug: 'crystals', label: 'Explore Crystals Matched to Each Chakra' },
@@ -94,7 +94,7 @@ export default {
       id: 'seven-chakras-chart-faq-3',
       header: 'Why do chakra colours vary between different sources?',
       body:
-        "Classical Sanskrit texts emphasise seed mantras, lotus-petal counts and presiding deities far more than colour, so the now-common spectrum-based colour scheme is largely a modern teaching convention. Different authors and schools have made slightly different choices (especially for the Heart, shown as green or pink), which is why you'll see minor variation across books and websites.",
+        "The Sat-Chakra-Nirupana does give colours, but for lotuses and regions and not as a rainbow, so the now-common spectrum-based colour scheme is a modern Western teaching convention. Different authors and schools have made slightly different choices (especially for the Heart, shown as green or pink), which is why you'll see minor variation across books and websites.",
     },
     {
       id: 'seven-chakras-chart-faq-4',
@@ -127,4 +127,25 @@ export default {
         'It reflects the most common modern teaching found across yoga and wellness sources, which draws mainly on Hatha Yoga and tantric traditions. Some schools describe different colours, mudras or secondary details, so treat it as a widely used reference rather than the only correct version.',
     },
   ],
+  sources: [
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'The classical text for the petal counts (4, 6, 10, 12, 16, 2 and 1,000), the elements and the seed sounds LAM, VAM, RAM, YAM and HAM in the chart, and for the text’s own colours: crimson petals and a yellow square for the Root (verses 4 to 5), a vermilion lotus and a white half-moon for the Sacral (14 to 15), a rain-cloud lotus for the Solar Plexus (19), a smoke-coloured hexagon for the Heart (22), a smoky purple lotus and a white circle for the Throat (28 to 29), white for the Third Eye (32) and the Crown (40).',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The seven rainbow colours credited to C. W. Leadbeater in 1927, how counts and arrangements of chakras differ between texts, and the statement that there is no scientific evidence that chakras exist.',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'Used for the wording that colour and mantra are focus aids and not care. It says meditation usually carries few risks, that much research has been preliminary, and that it should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

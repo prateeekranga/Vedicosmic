@@ -11,6 +11,7 @@ export default {
   tags: ['vedic chakras', 'navagraha', 'chakras', 'jyotish', 'vedic astrology', 'subtle body'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-03',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-4172882.webp',
   keyTakeaways: [
     'The chakra system and Jyotish (Vedic astrology) are two distinct traditions, but many modern practitioners draw a working correspondence between the 7 chakras and the 9 grahas (Navagraha).',
@@ -94,14 +95,14 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Anyone exploring this connection deserves an honest account of its limits. Jyotish, as a classical discipline, has its own extensive internal logic — houses, aspects, Dashas, yogas — that does not, in its foundational texts, reference the seven-chakra Hatha Yoga model directly; the two traditions were largely developed and transmitted by different lineages of practitioners for centuries before the modern wellness movement began actively cross-referencing them. That doesn't make the correspondence invalid or unworthy of exploring — many living traditions borrow and synthesise across lineages, and the pairing above has real explanatory power for a lot of people — but it should be understood as exactly that: a thoughtful modern synthesis, not an unbroken ancient rule.",
+        "Anyone exploring this connection deserves an honest account of its limits. Jyotish, as a classical discipline, has its own extensive internal logic — houses, aspects, Dashas, yogas — that does not, in its foundational texts, reference the seven-chakra Hatha Yoga model directly; the two traditions were largely developed and transmitted by different lineages of practitioners for centuries before the modern wellness movement began actively cross-referencing them. The seven-chakra model itself, the one used in this pairing, became widely known through early twentieth-century translations and Western esoteric writers; older Hindu tantric texts more often describe six chakras plus the crown. That doesn't make the correspondence unworthy of exploring — many living traditions borrow and synthesise across lineages, and the pairing above feels meaningful to many people — but it should be understood as exactly that: a modern correspondence, not a classical teaching and not an unbroken ancient rule.",
     },
     {
       type: 'callout',
       tone: 'warning',
       title: 'Two symbolic frameworks, not medical or predictive tools',
       text:
-        "Both the chakra system and Jyotish are traditional, symbolic frameworks for reflection. Neither has been scientifically verified, and neither should be used to diagnose or treat any physical or mental health condition, or to make major life, financial, or medical decisions on their own. If you are dealing with a real health concern, please consult a qualified doctor or licensed mental health professional.",
+        "Both the chakra system and Jyotish are traditional, symbolic frameworks for reflection. Neither has been scientifically verified, chakras are not organs or structures that anatomy has found, and neither should be used to diagnose or treat any physical or mental health condition, or to make major life, financial, or medical decisions on their own. If you are dealing with a real health concern, please consult a qualified doctor or licensed mental health professional. If you try a breathing or yoga practice alongside this, ask a doctor first if you are pregnant or have a heart, lung or blood-pressure condition, avoid forceful breathing, and stop if you feel dizzy or unwell.",
     },
     { type: 'divider' },
     {
@@ -143,4 +144,25 @@ export default {
         "You don't need to combine them to benefit from either — plenty of people practice chakra work or study Jyotish entirely independently, and both stand on their own. Combining them is simply an option some practitioners find useful for a fuller, two-angle view of the same life pattern, not a requirement of either tradition.",
     },
   ],
+  sources: [
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The number of chakras varies between traditions, from four to seven; the classical Hindu scheme is six plus the sahasrara; the seven-chakra model is tied to The Serpent Power (1919), and Western Theosophical writers; further correspondences, including planets and astrological signs, were added in later esoteric writing; there is no scientific evidence that chakras exist, and scholars stress they were not meant as physical organs. It gives no specific planet-to-chakra pairing, so the pairing here rests on modern teaching and not on this source.',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+    {
+      title: 'Hindu astrology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Jyotish as a system of houses, nakshatras, grahas and dashas, with no mention of chakras, and the statement that the scientific community rejects astrology and finds no evidence for its premises.',
+      url: 'https://en.wikipedia.org/wiki/Hindu_astrology',
+    },
+    {
+      title: 'Yoga: Effectiveness and Safety',
+      by: 'National Center for Complementary and Integrative Health (NCCIH), US National Institutes of Health',
+      note: 'The basis for the safety note. Yoga is generally considered safe for healthy people when performed properly, beginners should avoid forceful breathing, pregnant people and people with health conditions should talk to a health care provider, and yoga should not replace seeing a provider about a medical problem. The page does not mention chakras.',
+      url: 'https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

@@ -18,6 +18,7 @@ export default {
   ],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'Numerology compatibility compares each partner\'s Life Path number to describe relationship dynamics, not to predict fate.',
     'Odd-Life-Path pairs tend toward independence; even-Life-Path pairs tend toward partnership and structure.',
@@ -31,7 +32,7 @@ export default {
     },
     {
       type: 'paragraph',
-      text: "It's worth being honest about what this comparison can and cannot do. A Life Path reading can surface real, recognisable patterns — where two people naturally sync, and where they'll have to work harder to understand each other. It cannot tell you whether you should be together, predict how long a relationship will last, or replace the slower work of actually getting to know someone. Treat it the way you'd treat any personality framework: useful for naming what's happening, not for deciding what happens next.",
+      text: "It's worth being honest about what this comparison can and cannot do. A Life Path reading can surface real, recognisable patterns — where two people naturally sync, and where they'll have to work harder to understand each other. It cannot tell you whether you should be together, predict how long a relationship will last, or replace the slower work of actually getting to know someone. Numerology has no scientific support: one published test, of birth numbers against Nobel Prize winners, found nothing beyond chance. Treat it the way you'd treat any personality framework: useful for naming what's happening, not for deciding what happens next.",
     },
     { type: 'heading', level: 2, text: 'How Numerology Compatibility Works' },
     {
@@ -122,4 +123,32 @@ export default {
       body: 'Reduce each digit of a full birth date down to a single number by adding the digits together repeatedly, keeping 11, 22 or 33 intact if that sum appears before the final reduction. Our free Life Path tool does this calculation instantly for both of you, along with a fuller numerology breakdown, so you can compare numbers without doing the arithmetic by hand.',
     },
   ],
+  sources: [
+    {
+      title: 'Numerology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Defines numerology as a belief in an occult, divine or mystical relationship between a number and metaphysical phenomena or ideas. It does not discuss comparing two Life Path numbers; the pairings in this article are the tradition’s common teaching, not a documented rule.',
+      url: 'https://en.wikipedia.org/wiki/Numerology',
+    },
+    {
+      title: 'A Test of Numerology: Birth Numbers Do Not Predict Nobel Prize Winners',
+      by: 'Jeremy E. C. Genovese, Journal of Articles in Support of the Null Hypothesis, 2017',
+      note: 'The test mentioned in the article: Nobel Prize winners’ birth numbers (a birth date reduced to one digit) from 1901 to 2010 were spread no differently from chance. It did not test relationships; it is cited only for the lack of evidence behind birth-number claims.',
+      url: 'https://facultyprofile.csuohio.edu/en/publications/a-test-of-numerology-birth-numbers-do-not-predict-nobel-prize-win/',
+    },
+    {
+      title: 'Astrological compatibility, section on compatibility in Indian astrology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The eight factors of Ashtakoot matching (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi) whose points total 36.',
+      url: 'https://en.wikipedia.org/wiki/Astrological_compatibility',
+    },
+    {
+      title: 'Kundali Match Tutorial, What is Kundali Match?',
+      by: 'Drik Panchang',
+      note: 'A cross-check only, from a panchang site: that kundali matching uses eight kutas with a maximum of 36 gunas. It gives no classical text.',
+      url: 'https://www.drikpanchang.com/tutorials/jyotisha/kundali-match/kundali-match.html',
+    },
+  ],
+  method: 'numerology-western',
+  topic: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
 } satisfies BlogPost;

@@ -11,7 +11,7 @@ export default {
   tags: ['biorhythm', 'how to calculate biorhythm', 'biorhythm cycles', 'personal cycles', 'biorhythm calculator'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-03',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-5417666.webp',
   keyTakeaways: [
     'Every biorhythm cycle is calculated from the same base number: the total number of days you have been alive on the date you are checking.',
@@ -109,7 +109,7 @@ export default {
       tone: 'warning',
       title: 'An unverified, reflective framework',
       text:
-        "This calculation reproduces a traditional biorhythm chart accurately, but the underlying theory itself has no scientific validation — controlled studies have found no predictive power in these cycles. Treat any result as a light, reflective prompt, not a forecast, and never use it for health, safety, or major decisions.",
+        "This calculation reproduces a traditional biorhythm chart accurately, but the underlying theory itself has no scientific validation: a 1998 review of 134 studies concluded that it is not valid. Treat any result as a light, reflective prompt, not a forecast, and never use it for health, safety, or major decisions.",
     },
     { type: 'divider' },
     { type: 'cta-tool', toolSlug: 'biorhythm', label: 'Plot Your Physical, Emotional & Intellectual Cycles Free' },
@@ -147,4 +147,18 @@ export default {
         "Yes — a biorhythm calculator tool runs this same day-count-and-remainder arithmetic instantly and plots it as a visual chart, which is faster and less error-prone than manual counting, especially across leap years.",
     },
   ],
+  sources: [
+    {
+      title: 'Biorhythm (pseudoscience)',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The three cycles of 23, 28 and 33 days that begin at birth, and where they come from (Fliess, Swoboda, Teltscher). The day-count and remainder steps in this article are plain arithmetic and are not taken from it.',
+      url: 'https://en.wikipedia.org/wiki/Biorhythm_(pseudoscience)',
+    },
+    {
+      title: 'Comprehensive review of biorhythm theory',
+      by: 'Terence M. Hines, Psychological Reports, volume 83, issue 1, 1998, pages 19 to 64 (DOI 10.2466/pr0.1998.83.1.19)',
+      note: 'The review behind the warning box. It examined 134 studies of the 23-, 28- and 33-day cycles; 35 reported some support, which the review attributes to errors in method or statistics, and it concludes that the theory is not valid. The publisher’s page refuses automatic access, so the details were checked in the Europe PMC and Crossref records of the article.',
+    },
+  ],
+  topic: { name: 'Biorhythm (pseudoscience)', sameAs: 'https://en.wikipedia.org/wiki/Biorhythm_(pseudoscience)' },
 } satisfies BlogPost;

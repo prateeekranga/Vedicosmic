@@ -18,7 +18,7 @@ export default {
   ],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'Chaldean numerology is traditionally said to predate the more familiar Pythagorean system, with practitioners tracing its roots to ancient Babylon and Mesopotamia.',
     'Its letter-to-number chart runs only 1-8 — no letter is ever assigned to 9, which is treated as sacred and held in reserve rather than given out.',
@@ -37,12 +37,12 @@ export default {
     { type: 'heading', level: 2, text: 'Where Chaldean Numerology Claims Its Origins' },
     {
       type: 'paragraph',
-      text: "Practitioners trace Chaldean numerology back to the **Chaldeans**, a Semitic-speaking people of ancient Mesopotamia closely tied to Babylon, who are widely credited in occult and astrological circles with early work in astronomy, astrology, and the study of numbers as living forces rather than abstract quantities. The tradition holds that this system predates the Pythagorean chart by centuries, developed by scholar-priests who treated numbers, sound, and celestial bodies as three expressions of a single underlying order. Whether that specific chain of transmission survives in verifiable historical records is genuinely debated — much of what is known about Chaldean intellectual life comes from later Greek and Roman accounts rather than the Chaldeans' own numerological texts. What has survived, in continuous practitioner use, is the distinctive chart itself.",
+      text: "Practitioners trace Chaldean numerology back to the **Chaldeans**, a Semitic-speaking people of ancient Mesopotamia closely tied to Babylon, who are widely credited in occult and astrological circles with early work in astronomy, astrology, and the study of numbers as living forces rather than abstract quantities. The tradition holds that this system predates the Pythagorean chart by centuries, developed by scholar-priests who treated numbers, sound, and celestial bodies as three expressions of a single underlying order. Whether that specific chain of transmission survives in verifiable historical records is genuinely debated — much of what is known about Chaldean intellectual life comes from later Greek and Roman accounts rather than the Chaldeans' own numerological texts. Greek and Roman writers often used \"Chaldean\" simply to mean an astrologer, so the name alone does not show that the chart came from Babylon. Cheiro, whose book sets out this chart, said he learned his theories of numbers from a sect of Brahmins in the East, and wrote that the Hindus, together with the Chaldeans and Egyptians, were the masters of the hidden meaning of numbers. What has survived, in continuous practitioner use, is the distinctive chart itself.",
     },
     { type: 'heading', level: 2, text: 'How the Chaldean Chart Differs From Pythagorean Numerology' },
     {
       type: 'paragraph',
-      text: "If you've read our guide to the Life Path number, you've already met the Pythagorean system, which assigns letters to numbers 1 through 9 by working straight through the alphabet in order (A=1, B=2, C=3, and so on, wrapping back to 1 after I). Chaldean numerology throws that simplicity out entirely. Its chart is built on **sound vibration** — letters that are believed to share a similar phonetic energy are grouped under the same number, regardless of where they fall in the alphabet. That's why, in the Chaldean chart, A and I sit under 1 alongside J, Q and Y, while B sits under 2 next to the very differently-sounding K and R.",
+      text: "If you've read our guide to the Life Path number, you've already met the Pythagorean system, which assigns letters to numbers 1 through 9 by working straight through the alphabet in order (A=1, B=2, C=3, and so on, wrapping back to 1 after I). Chaldean numerology throws that simplicity out entirely. Practitioners describe its chart as built on **sound vibration** — letters that are believed to share a similar phonetic energy are grouped under the same number, regardless of where they fall in the alphabet. That's why, in the Chaldean chart, A and I sit under 1 alongside J, Q and Y, while B sits under 2 next to the very differently-sounding K and R.",
     },
     {
       type: 'list',
@@ -143,4 +143,38 @@ export default {
       body: 'No. Like other numerology systems, Chaldean numerology is a traditional, symbolic framework rather than a scientifically tested method, and there is no peer-reviewed evidence that a name\'s letter sum determines personality or life outcomes. Many people find genuine value in it as a structured tool for self-reflection and pattern recognition — worth engaging with in that spirit, rather than as an evidenced prediction of the future.',
     },
   ],
+  sources: [
+    {
+      title: 'Cheiros Book Of Numbers',
+      by: 'Cheiro (Count Louis Hamon), Herbert Jenkins, London; a scan on the Internet Archive from the Digital Library of India collection',
+      note: 'A printed source for the chart in this article. The scan’s text is partly garbled, so only part of the letter table can be read from it (N 5, O 7, P 8, Q 1, R 2, S 3, T 4, U, V, W 6, X 5, Y 1, Z 7). It gives the reason for having no letter for 9, that 9 is the “9-lettered name of God”, and describes compound numbers up to 52. It says its author learned theories of numbers from a sect of Brahmins in the East and says the Hindus, together with the Chaldeans and Egyptians, were the masters of the hidden meaning of numbers.',
+      url: 'https://archive.org/stream/in.ernet.dli.2015.70770/2015.70770.Cheiros-Book-Of-Numbers_djvu.txt',
+    },
+    {
+      title: 'Chaldea',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The Chaldeans as West Semitic-speaking settlers in southern Mesopotamia, first named in 852 BC, and the later use of “Chaldean” by Greek and Roman writers for astrologers and astronomers. It says nothing about numerology, which is why the Babylonian origin is presented as the tradition’s claim.',
+      url: 'https://en.wikipedia.org/wiki/Chaldea',
+    },
+    {
+      title: 'Cheiro',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Cheiro as the Irish-born William John Warner (born 1866), an astrologer, palmist and numerologist who also used the name Count Louis Hamon, and who claimed to have learned Chaldean numerology in India.',
+      url: 'https://en.wikipedia.org/wiki/Cheiro',
+    },
+    {
+      title: 'Numerology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Defines numerology as a belief in an occult, divine or mystical relationship between a number and metaphysical phenomena or ideas and describes the Pythagorean letter values 1 to 9 that the article compares the Chaldean chart with. It does not cover Chaldean numerology.',
+      url: 'https://en.wikipedia.org/wiki/Numerology',
+    },
+    {
+      title: 'A Test of Numerology: Birth Numbers Do Not Predict Nobel Prize Winners',
+      by: 'Jeremy E. C. Genovese, Journal of Articles in Support of the Null Hypothesis, 2017',
+      note: 'A published test of a digit-reduction claim: Nobel Prize winners’ birth numbers from 1901 to 2010 were spread no differently from chance. It did not test name numbers; it is cited for the lack of evidence behind numerology’s readings.',
+      url: 'https://facultyprofile.csuohio.edu/en/publications/a-test-of-numerology-birth-numbers-do-not-predict-nobel-prize-win/',
+    },
+  ],
+  method: 'numerology-names',
+  topic: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
 } satisfies BlogPost;

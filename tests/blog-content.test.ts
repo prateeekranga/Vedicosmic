@@ -160,9 +160,10 @@ describe('search result text', () => {
     }
   });
 
-  it('gives every merged survivor the December 2026 update date', () => {
+  it('gives every merged survivor an update date no earlier than the merge (7 December 2026)', () => {
     for (const slug of ['seven-chakras-beginners-guide', 'seven-chakras-chart-colors-symbols-mantras']) {
-      expect(BLOG_POSTS.find((p) => p.slug === slug)!.updatedAt).toBe('2026-12-07');
+      const updated = BLOG_POSTS.find((p) => p.slug === slug)!.updatedAt ?? '';
+      expect(updated >= '2026-12-07', `${slug} updatedAt ${updated}`).toBe(true);
     }
   });
 });
@@ -198,6 +199,13 @@ describe('trust and structure', () => {
     }
   });
 
+  it('every article lists at least two sources, each with a note on what it supports', () => {
+    for (const p of BLOG_POSTS) {
+      expect(p.sources?.length ?? 0, `${p.slug} sources`).toBeGreaterThanOrEqual(2);
+      for (const src of p.sources ?? []) expect(src.note?.trim() ?? '', `${p.slug}: ${src.title} has no note`).not.toBe('');
+    }
+  });
+
   it('a method link names a section of /how-we-calculate, and a topic names its Wikipedia article', () => {
     for (const p of BLOG_POSTS) {
       if (p.method !== undefined) expect(Object.keys(METHOD_SECTIONS), `${p.slug}: method ${p.method}`).toContain(p.method);
@@ -224,9 +232,12 @@ describe('trust and structure', () => {
 describe('copy', () => {
   it('uses British spelling in the text a reader sees', () => {
     const AMERICAN = /\b(color|center|favor|behavior|neighbor)\w*|\w*(organiz|realiz|visualiz|analyz|recogniz)\w*|\bpractic(ed|ing)\b/i;
+    // Names of institutions keep their own spelling.
+    const PROPER_NAMES = /National Center for Complementary and Integrative Health/g;
     const hits: string[] = [];
     for (const p of BLOG_POSTS) {
-      for (const t of visibleText(p)) {
+      for (const raw of visibleText(p)) {
+        const t = raw.replace(PROPER_NAMES, '');
         const m = t.match(AMERICAN);
         if (m) hits.push(`${p.slug}: "${m[0]}" in "${t.slice(Math.max(0, (m.index ?? 0) - 30), (m.index ?? 0) + 50)}"`);
       }

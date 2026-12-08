@@ -11,6 +11,7 @@ export default {
   tags: ['ekadashi', 'vrat fasting', 'hindu fasting', 'vedic rituals', 'lunar calendar', 'lord vishnu'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'Ekadashi falls twice a month, on the eleventh day of each lunar fortnight — roughly 24 times a year.',
     'The vrat is built around detachment from excess, freeing energy for prayer and reflection rather than punishing the body.',
@@ -26,7 +27,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "The Hindu lunar month is divided into two fortnights (**pakshas**): Shukla Paksha, the waxing phase as the Moon grows from new to full, and Krishna Paksha, the waning phase as it shrinks back down. Each fortnight has its own eleventh day, so Ekadashi arrives roughly every fourteen to fifteen days — around twenty-four times a year, occasionally more when the lunar calendar inserts an extra month. Each of the twenty-four (or so) Ekadashis across the year even carries its own name and story in the Puranas, though the underlying practice — a day set apart for reflection, restraint and prayer — stays consistent.",
+        "The Hindu lunar month is divided into two fortnights (**pakshas**): Shukla Paksha, the waxing phase as the Moon grows from new to full, and Krishna Paksha, the waning phase as it shrinks back down. Each fortnight has its own eleventh day, so Ekadashi arrives roughly every fourteen to fifteen days — around twenty-four times a year, occasionally more when the lunar calendar inserts an extra month. Each of the twenty-four (or so) Ekadashis across the year even carries its own name, and in many traditions its own story, though the underlying practice — a day set apart for reflection, restraint and prayer — stays consistent.",
     },
     { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: "How the tithi decides each Ekadashi date: Panchang 101" },
     { type: 'heading', level: 2, text: 'The Spiritual Meaning of Ekadashi' },
@@ -38,7 +39,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "At its core, the Ekadashi vrat is built around the idea of **detachment from excess** — a day to consciously step back from the heaviness of ordinary eating, distraction and routine, and turn attention inward instead. The fast is traditionally understood not as a punishment of the body but as a way of lightening it, so that energy which normally goes into digestion and daily busyness is freed up for prayer, reflection and a felt sense of connection to something larger than day-to-day concerns. It's a practice of **discipline in service of devotion**, observed with the understanding that a still mind and a light body tend to support each other.",
+        "At its core, the Ekadashi vrat is built around the idea of **detachment from excess** — a day to consciously step back from the heaviness of ordinary eating, distraction and routine, and turn attention inward instead. The fast is traditionally understood not as a punishment of the body but as a way of lightening it, so that attention which normally goes into meals and daily busyness is freed up for prayer, reflection and a felt sense of connection to something larger than day-to-day concerns. It's a practice of **discipline in service of devotion**, and practitioners often say that a still mind and a light body support each other.",
     },
     { type: 'heading', level: 2, text: 'How Ekadashi Fasting Traditionally Works' },
     {
@@ -69,7 +70,7 @@ export default {
       tone: 'warning',
       title: 'Please fast responsibly — health comes first',
       text:
-        "Fasting, especially the stricter Nirjala form, can be genuinely risky for some people. **Pregnant and breastfeeding women, people with diabetes or low blood sugar, anyone with a heart, kidney or blood pressure condition, people on regular medication, young children, and the elderly** should speak with a qualified doctor before fasting — and many traditional authorities explicitly exempt these very groups from a full fast, permitting a lighter observance or none at all. If you feel dizzy, unwell, or unusually weak on any fasting day, please break the fast and eat or drink something right away. Devotion never requires risking your health.",
+        "Fasting, especially the stricter Nirjala form, can be genuinely risky for some people. **Pregnant and breastfeeding women, people with diabetes or low blood sugar, anyone with a heart, kidney or blood pressure condition, people on regular medication, young children, and the elderly** should speak with a qualified doctor before fasting — and many families and teachers allow these very groups a lighter observance, or none at all, in place of a full fast. If you feel dizzy, unwell, or unusually weak on any fasting day, please break the fast and eat or drink something right away. Devotion never requires risking your health.",
     },
     { type: 'heading', level: 2, text: 'Ekadashi as One Form of Vrat' },
     {
@@ -104,13 +105,13 @@ export default {
       id: 'ekadashi-fasting-guide-faq-1',
       header: 'How often does Ekadashi occur?',
       body:
-        "Ekadashi falls on the eleventh day of each of the two lunar fortnights in the Hindu calendar — once during the waxing phase (Shukla Paksha) and once during the waning phase (Krishna Paksha) — so it occurs roughly every fourteen to fifteen days, about twenty-four times a year. Because it follows the lunar calendar rather than fixed solar dates, its Gregorian date shifts from month to month, which is why checking a current vrat calendar is the most reliable way to know the exact dates.",
+        "Ekadashi falls on the eleventh day of each of the two lunar fortnights in the Hindu calendar — once during the waxing phase (Shukla Paksha) and once during the waning phase (Krishna Paksha) — so it occurs roughly every fourteen to fifteen days, about twenty-four times a year. Because it follows the lunar calendar rather than fixed solar dates, its Gregorian date shifts from month to month, which is why checking a current vrat calendar is the most reliable way to know the exact dates. Our vrat calendar marks Ekadashi on the day whose sunrise falls in the eleventh tithi (the first of two days if it covers both sunrises, and the day it falls in if it begins and ends between two sunrises); some Vaishnava traditions use a different rule that can move the date by a day.",
     },
     {
       id: 'ekadashi-fasting-guide-faq-2',
       header: 'Is everyone required to fast completely on Ekadashi?',
       body:
-        "No. There is no single universal rule, and practice varies widely by individual, family lineage and region. Many people observe a full (Nirjala) waterless fast, but a large number follow a partial phalahar fast with permitted foods, or simply avoid grains for the day. Many traditions also explicitly exempt pregnant and breastfeeding women, young children, the elderly, and people with certain health conditions from a full fast, permitting a lighter observance instead — sincerity of intention matters more than the strictness of the method.",
+        "No. There is no single universal rule, and practice varies widely by individual, family lineage and region. Many people observe a full (Nirjala) waterless fast, but a large number follow a partial phalahar fast with permitted foods, or simply avoid grains for the day. Many families and teachers also allow pregnant and breastfeeding women, young children, the elderly, and people with certain health conditions a lighter observance instead of a full fast — sincerity of intention matters more than the strictness of the method.",
     },
     {
       id: 'ekadashi-fasting-guide-faq-3',
@@ -122,7 +123,7 @@ export default {
       id: 'ekadashi-fasting-guide-faq-4',
       header: 'Is it safe to fast if I have a medical condition?',
       body:
-        "Please speak with a qualified doctor before fasting if you have diabetes, low blood sugar, a heart, kidney or blood pressure condition, are pregnant or breastfeeding, are on regular medication, or are elderly or very young. Many traditional authorities explicitly exempt these groups from a full or waterless fast and permit a lighter observance instead — there is no spiritual requirement to put your health at risk. If you ever feel dizzy, faint or unwell while fasting, break the fast and eat or drink something immediately.",
+        "Please speak with a qualified doctor before fasting if you have diabetes, low blood sugar, a heart, kidney or blood pressure condition, are pregnant or breastfeeding, are on regular medication, or are elderly or very young. Many families and teachers allow these groups a lighter observance instead of a full or waterless fast — there is no spiritual requirement to put your health at risk. If you ever feel dizzy, faint or unwell while fasting, break the fast and eat or drink something immediately.",
     },
     {
       id: 'ekadashi-fasting-guide-faq-5',
@@ -131,4 +132,32 @@ export default {
         "A vrat is a voluntarily undertaken religious vow or observance — which may involve fasting, specific prayers, charitable acts, or a combination — kept for a set period in pursuit of spiritual merit or a personal intention. Ekadashi is one of the most widely observed vrats in the Hindu calendar, but it sits alongside many others, such as Karva Chauth, Navratri fasting and Pradosh Vrat, all sharing the same underlying idea of disciplined, sincere devotion offered on a chosen day.",
     },
   ],
+  sources: [
+    {
+      title: 'Ekadashi',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Ekadashi as the eleventh tithi of both fortnights, dedicated to Vishnu, usually 24 a year with two extra in a leap year; the fasting forms Nirjala, Jalahar, Ksheerbhoji, Phalahari and Naktabhoji; and the remark that strict fasting may not suit everyone’s health, so devotees choose a form that fits them. It gives no source for the exemption of particular groups.',
+      url: 'https://en.wikipedia.org/wiki/Ekadashi',
+    },
+    {
+      title: 'Fasting',
+      by: 'MyHealth London (NHS West and North London), published by MyWay Digital Health',
+      note: 'Part of the basis for the safety note. A page on fasting for people with cardiovascular conditions, framed around Ramadan: people on insulin or sulphonylurea diabetes tablets, older people and those with kidney problems should speak to their health team before fasting, dehydration can cause serious kidney problems, and anyone who feels unwell should stop fasting. It does not mention pregnancy or children.',
+      url: 'https://www.myhealthlondon.nhs.uk/get-involved/our-communities/fasting/',
+    },
+    {
+      title: 'Intermittent fasting',
+      by: 'Know Diabetes, with NHS West and North London (MyWay Digital Health)',
+      note: 'The other part of the basis for the safety note. Pregnant or breastfeeding women should not attempt intermittent fasting, people with a history of eating disorders should not fast, and people on insulin or sulphonylureas risk hypos and should tell their diabetes team. It is about intermittent fasting for health, not religious fasting.',
+      url: 'https://www.knowdiabetes.org.uk/be-healthier/nutrition-hub/find-the-right-diet/intermittent-fasting/',
+    },
+    {
+      title: 'Hindu calendar',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The tithi, the lunar fortnights and the insertion of an extra month about once every 32 to 33 months, which explains why festival dates move on the Gregorian calendar.',
+      url: 'https://en.wikipedia.org/wiki/Hindu_calendar',
+    },
+  ],
+  method: 'vrat-dates',
+  topic: { name: 'Ekadashi', sameAs: 'https://en.wikipedia.org/wiki/Ekadashi' },
 } satisfies BlogPost;

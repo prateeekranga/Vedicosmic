@@ -11,6 +11,7 @@ export default {
   tags: ['walking meditation', 'root chakra', 'grounding', 'meditation techniques', 'mindful walking'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-08',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-397096.webp',
   keyTakeaways: [
     'Walking meditation replaces stillness with slow, deliberate movement as the object of attention — a genuine alternative to seated practice, not a lesser version of it.',
@@ -22,7 +23,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Seated meditation gets most of the attention, but it isn't the only traditional form — walking meditation replaces physical stillness with slow, deliberate movement as the object of attention, and for people who find sitting agitating or physically uncomfortable, it can be a genuinely better fit rather than a consolation prize. It also happens to pair unusually well with Root chakra work, since both centre on the same basic theme: a felt, physical connection to the ground beneath you.",
+        "Seated meditation gets most of the attention, but it isn't the only traditional form (Buddhist traditions teach walking meditation, such as kinhin in Zen) — walking meditation replaces physical stillness with slow, deliberate movement as the object of attention, and for people who find sitting agitating or physically uncomfortable, it can be a genuinely better fit rather than a consolation prize. It also happens to pair unusually well with Root chakra work, since both centre on the same basic theme: a felt, physical connection to the ground beneath you.",
     },
     {
       type: 'internal-link',
@@ -84,7 +85,7 @@ export default {
       tone: 'info',
       title: 'A grounding practice, not medical treatment',
       text:
-        "Walking meditation is a traditional mindfulness and grounding practice for reflection and calm. It is not a treatment for any physical or mental health condition, and it does not replace qualified medical advice for mobility, balance or foot health concerns.",
+        "Walking meditation is a traditional mindfulness and grounding practice for reflection and calm. It is not a treatment for any physical or mental health condition, and it does not replace qualified medical advice for mobility, balance or foot health concerns. Pairing it with the Root chakra is a modern idea; the Buddhist practice is taught without chakras. A 2025 systematic review of 10 trials of Buddhist walking meditation, walking meditation or mindful walking in adults and older adults judged them safe and potentially effective for physical and mental health. It found no study at low risk of bias, so the evidence is promising and not settled.",
     },
   ],
   relatedToolSlugs: ['chakra-assessment', 'pranayama', 'kundalini'],
@@ -120,4 +121,31 @@ export default {
         "The core technique can be adapted to very short distances, a slow pace, or even a supported walk with a cane or walker — the attentive quality matters more than the distance covered. Anyone with a mobility condition should consult their doctor about what pace and surface are appropriate for them specifically.",
     },
   ],
+  sources: [
+    {
+      title: 'Walking meditation',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Walking meditation in Theravada practice (a straight path walked back and forth, noting lifting, moving and placing) and as kinhin between periods of sitting in Zen. It describes the practice without chakras.',
+      url: 'https://en.wikipedia.org/wiki/Walking_meditation',
+    },
+    {
+      title: 'Effects of Buddhist Walking Meditation, Walking Meditation or Mindful Walking on the Health of Adults and Older Adults: A Systematic Review',
+      by: 'Montalva-Valenzuela and colleagues, Psychiatry International, 2025',
+      note: 'A review of 10 trials. Its abstract calls these practices safe and potentially effective for physical and mental health in adults and older adults; it reports no study at low risk of bias, interventions of 4 to 24 weeks, and says the evidence is promising but not yet sufficient for firm conclusions.',
+      url: 'https://www.mdpi.com/2673-5318/6/4/122',
+    },
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'Supports the Root chakra pairing with earth: the Root is the four-petalled lotus at the base of the spine with a yellow square region of earth (verses 4 to 5). The text says nothing about walking.',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'Used for the safety wording: meditation is usually considered to have few risks, some studies reported negative experiences, and it should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Walking meditation', sameAs: 'https://en.wikipedia.org/wiki/Walking_meditation' },
 } satisfies BlogPost;

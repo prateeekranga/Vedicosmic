@@ -10,7 +10,7 @@ export default {
   tags: ['vedic astrology', 'western astrology', 'sidereal zodiac', 'tropical zodiac', 'moon sign', 'ayanamsa'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'Western astrology uses the tropical zodiac, anchored to the equinoxes; Vedic astrology uses the sidereal zodiac, anchored to the fixed stars.',
     'The gap between them (ayanamsa) has grown to roughly 24 degrees due to the precession of the equinoxes — which is why a Vedic Moon sign often lands one sign "earlier" than a Western Sun sign.',
@@ -97,7 +97,7 @@ export default {
     {
       id: 'vedic-vs-western-astrology-faq-3',
       header: 'What is ayanamsa, and why do different Vedic astrologers use slightly different values?',
-      body: 'Ayanamsa is the Sanskrit term for the accumulated gap between the tropical and sidereal zodiacs, caused by the precession of the equinoxes. Because there are a few different ways to define the exact reference star or point the sidereal zodiac is measured from, several ayanamsa systems exist — Lahiri (also called Chitrapaksha), Raman, and the KP (Krishnamurti) ayanamsa among them — and they can differ from one another by roughly a degree. Lahiri is the most widely used today; it was adopted as the official standard by India\'s calendar reform committee in 1955 and underlies most Vedic birth chart software.',
+      body: 'Ayanamsa is the Sanskrit term for the accumulated gap between the tropical and sidereal zodiacs, caused by the precession of the equinoxes. Because there are a few different ways to define the exact reference star or point the sidereal zodiac is measured from, several ayanamsa systems exist — Lahiri (also called Chitrapaksha), Raman, and the KP (Krishnamurti) ayanamsa among them — and their values differ slightly. Lahiri is the most widely used in India today; it is named after N. C. Lahiri, who was secretary of India’s Calendar Reform Committee in the 1950s, and it is the one our tools use.',
     },
     {
       id: 'vedic-vs-western-astrology-faq-4',
@@ -110,4 +110,38 @@ export default {
       body: 'Not always, though it helps. The Moon changes Rashi roughly every two and a quarter days, so knowing your birth date and approximate time of day is usually enough — unless you happened to be born close to the boundary between two signs, in which case the exact hour can matter. Your Ascendant (rising sign) and house placements are far more time-sensitive, since those shift every few minutes, so for a complete and reliable chart it\'s always best to enter your exact birth time, date, and location.',
     },
   ],
+  sources: [
+    {
+      title: 'Ayanāṃśa',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Calls the Lahiri ayanamsa by far the most prevalent system in India and gives its presumed value as 24.2 degrees by 2026, which matches the roughly 24 degrees in this article. It also lists the Raman and other ayanamsas.',
+      url: 'https://en.wikipedia.org/wiki/Ayan%C4%81%E1%B9%83%C5%9Ba',
+    },
+    {
+      title: 'Axial precession',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The precession cycle of about 25,772 years, a drift of about 50 arcseconds a year and one degree about every 72 years, the figures used here.',
+      url: 'https://en.wikipedia.org/wiki/Axial_precession',
+    },
+    {
+      title: 'Sidereal and tropical astrology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Tropical systems fix 0 degrees of Aries at the March equinox; sidereal systems follow the observable sky and correct for precession with an ayanamsa; Hindu astrology uses the sidereal zodiac, with Lahiri the most widely used ayanamsa.',
+      url: 'https://en.wikipedia.org/wiki/Sidereal_and_tropical_astrology',
+    },
+    {
+      title: 'Brihat Parashara Hora Shastra, volume 1',
+      by: 'Translated by R. Santhanam, Ranjan Publications',
+      note: 'Chapter 3 on the characters of the planets says the Sun is the soul of all and the Moon is the mind, the classical basis for the Moon’s role in Jyotish described here. The text does not itself compare the Moon sign with the Sun sign.',
+      url: 'https://archive.org/stream/BPHSEnglish/BPHS%20-%201%20RSanthanam_djvu.txt',
+    },
+    {
+      title: 'History of the Positional Astronomy Centre',
+      by: 'India Meteorological Department, Positional Astronomy Centre, Kolkata',
+      note: 'The Calendar Reform Committee was formed in 1952 under the Council of Scientific and Industrial Research with Meghnad Saha as chairman, and N. C. Lahiri was its member secretary. The page does not mention the ayanamsa.',
+      url: 'https://packolkata.imd.gov.in/history.php',
+    },
+  ],
+  method: 'ayanamsa',
+  topic: { name: 'Sidereal and tropical astrology', sameAs: 'https://en.wikipedia.org/wiki/Sidereal_and_tropical_astrology' },
 } satisfies BlogPost;

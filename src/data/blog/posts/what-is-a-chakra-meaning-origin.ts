@@ -11,7 +11,7 @@ export default {
   tags: ['what is chakras', 'chakra meaning', 'chakra history', 'tantric tradition', 'yoga philosophy', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
-  updatedAt: '2026-12-07',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'The word "chakra" is Sanskrit for "wheel" or "disc," describing a point where subtle energy is said to gather in the body.',
     'The word chakra is old, and systems of body centres appear in tantric and yogic texts of the first and second millennium CE.',
@@ -28,13 +28,13 @@ export default {
     {
       type: 'paragraph',
       text:
-        'Chakra (चक्र) is Sanskrit for "wheel" or "disc." The image is deliberate: each centre is traditionally described as a spinning wheel of energy, rather than a static point. This is why chakras are so often illustrated as circular, lotus-like forms in traditional art — the wheel imagery isn\'t decorative, it\'s central to what the word itself is describing.',
+        'Chakra (चक्र) is Sanskrit for "wheel" or "disc." In the Sat-Chakra-Nirupana each centre is pictured as a lotus with a fixed number of petals, and later teaching often pictures it as a spinning wheel of light. That is why chakras are so often drawn as circular, lotus-like forms.',
     },
     { type: 'heading', level: 2, text: 'Where Does the Concept Come From?' },
     {
       type: 'paragraph',
       text:
-        'The word chakra is old and has many uses in Sanskrit, but the body centres we now call chakras are described in tantric and yogic texts of the first and second millennium CE, and the texts differ from each other in how many centres they name, where they put them and what they call them. Scholars disagree about how early particular texts are, so no single date is given here. The seven-chakra system best known today comes through later texts such as the Sat-Chakra-Nirupana, written in the 16th century, and through its English translation in the early 20th century. That is where the now-familiar seven centres, with their seed mantras, lotus-petal counts and presiding deities, are laid out in detail.',
+        'The word chakra is old and has many uses in Sanskrit, but the body centres we now call chakras are described in tantric and yogic texts of the first and second millennium CE, and the texts differ from each other in how many centres they name, where they put them and what they call them. Scholars disagree about how early particular texts are, so no single date is given here. The seven-chakra system best known today comes through later texts such as the Sat-Chakra-Nirupana, written by Purnananda in the 16th century (1577, according to the translator’s preface and Wikipedia), and through its English translation in the early 20th century. That is where the now-familiar seven centres, with their seed mantras, lotus-petal counts and presiding deities, are laid out in detail.',
     },
     {
       type: 'internal-link',
@@ -52,7 +52,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        'The chakra system entered widespread Western awareness largely through early-20th-century translations of tantric texts, followed by the global spread of yoga as a physical and spiritual practice later in the century. Along the way, some elements — particularly the now-standard colour associations — were added or adapted by Western teachers rather than drawn directly from the earliest Sanskrit sources.',
+        'The chakra system entered widespread Western awareness largely through early-20th-century translations of tantric texts, followed by the global spread of yoga as a physical and spiritual practice later in the century. Along the way, some elements — particularly the now-standard colour associations — were added or adapted by Western teachers rather than drawn directly from the earliest Sanskrit sources. One account credits C. W. Leadbeater’s 1927 book The Chakras with the seven rainbow colours; the Sat-Chakra-Nirupana gives different ones.',
     },
     {
       type: 'internal-link',
@@ -94,4 +94,19 @@ export default {
         'Chakra-like subtle-body centres appear in both Hindu tantric traditions and in Vajrayana Buddhist tantra, each with somewhat different names, numbers and interpretations. The seven-chakra model most widely taught today draws primarily from the Hindu tantric and Hatha Yoga lineage.',
     },
   ],
+  sources: [
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'The text this post names. By Purnananda; the translator’s preface dates the Shri-tattva-chintamani, which contains it, to 1577, and this translation’s preface is dated September 1918. Its title means a description of six centres; it places the thousand-petalled lotus above them (verse 40). It pictures each centre as a lotus with a set number of petals and gives colours that differ from the modern rainbow.',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The word means wheel; texts differ on the number of chakras (four, five, six, eight or more); the Sat-Chakra-Nirupana is dated 1577; the seven rainbow colours are credited to Leadbeater in 1927; Tibetan Buddhist tantra generally teaches four chakras; and there is no scientific evidence that chakras exist.',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

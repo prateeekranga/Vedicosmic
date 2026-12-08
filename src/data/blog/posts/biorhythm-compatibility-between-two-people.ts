@@ -11,11 +11,12 @@ export default {
   tags: ['biorhythm compatibility', 'biorhythm', 'personal cycles', 'relationship compatibility', 'biorhythm theory'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-03',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-1646311.webp',
   keyTakeaways: [
     'Biorhythm compatibility theory compares two people\'s physical, emotional and intellectual cycles to describe how "in sync" they might be on a given day.',
     'It is calculated by plotting both people\'s three cycles on the same timeline and comparing how closely each pair of waves aligns.',
-    'Like base biorhythm theory, compatibility charts have no scientific validation — no controlled study has found they predict real relationship outcomes.',
+    'Like base biorhythm theory, compatibility charts have no scientific validation: we know of no study showing that they predict real relationship outcomes.',
     'Many people still use a compatibility chart as a light, playful conversation-starter with a partner, friend or colleague — not as a serious relationship metric.',
   ],
   content: [
@@ -80,7 +81,7 @@ export default {
       tone: 'warning',
       title: 'No scientific support for predicting relationship outcomes',
       text:
-        "No controlled study has found that biorhythm compatibility charts predict real relationship quality, conflict, or outcomes. This extension carries the same lack of scientific validation as base biorhythm theory, and should never be used to make decisions about a relationship, a hire, or any other significant choice involving another person.",
+        "We know of no study showing that biorhythm compatibility charts predict real relationship quality, conflict, or outcomes. A 1998 review of 134 studies of biorhythm theory concluded that the theory itself is not valid, and this extension carries the same lack of scientific validation, and should never be used to make decisions about a relationship, a hire, or any other significant choice involving another person.",
     },
     { type: 'heading', level: 2, text: 'A Playful Way to Use It, Honestly' },
     {
@@ -119,7 +120,7 @@ export default {
       id: 'biorhythm-compatibility-faq-4',
       header: 'Is there scientific support for biorhythm compatibility?',
       body:
-        "No. No controlled study has found that biorhythm compatibility charts predict real relationship outcomes, conflict, or quality. It carries the same lack of scientific validation as base biorhythm theory and should not be used to make decisions about a relationship.",
+        "No. We know of no study showing that biorhythm compatibility charts predict real relationship outcomes, conflict, or quality. It carries the same lack of scientific validation as base biorhythm theory and should not be used to make decisions about a relationship.",
     },
     {
       id: 'biorhythm-compatibility-faq-5',
@@ -128,4 +129,18 @@ export default {
         "Many people use it as a lighthearted conversation-starter with a partner or friend — checking a chart together and then actually asking each other how you're both feeling that day, treating the chart as a prompt for real conversation rather than a genuine forecast.",
     },
   ],
+  sources: [
+    {
+      title: 'Comprehensive review of biorhythm theory',
+      by: 'Terence M. Hines, Psychological Reports, volume 83, issue 1, 1998, pages 19 to 64 (DOI 10.2466/pr0.1998.83.1.19)',
+      note: 'The evidence behind the warning box, for the single-person theory that compatibility charts build on. It examined 134 studies; 35 reported some support, which the review attributes to errors in method or statistics, and it concludes that biorhythm theory is not valid. It does not look at compatibility charts, and this article says so. The publisher’s page refuses automatic access, so the details were checked in the Europe PMC and Crossref records of the article.',
+    },
+    {
+      title: 'Biorhythm (pseudoscience)',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The three cycles of 23, 28 and 33 days that compatibility charts compare, their origins with Fliess, Swoboda and Teltscher, and why the theory is classed as pseudoscience. It does not discuss compatibility between two people.',
+      url: 'https://en.wikipedia.org/wiki/Biorhythm_(pseudoscience)',
+    },
+  ],
+  topic: { name: 'Biorhythm (pseudoscience)', sameAs: 'https://en.wikipedia.org/wiki/Biorhythm_(pseudoscience)' },
 } satisfies BlogPost;

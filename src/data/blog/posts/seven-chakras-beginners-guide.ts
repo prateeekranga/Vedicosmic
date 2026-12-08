@@ -11,7 +11,7 @@ export default {
   tags: ['chakras', 'energy healing', 'root chakra', 'crown chakra', 'subtle body', 'chakra balancing'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
-  updatedAt: '2026-12-07',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'The 7 chakras are a symbolic map of the subtle body, from the grounding Root (Muladhara) to the expansive Crown (Sahasrara). The one-line list below gives the name, place, colour, seed sound and theme of each.',
     'Seven is the most widely taught count today, not the only one: some older texts describe other numbers and minor centres.',
@@ -35,7 +35,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Name, Sanskrit name, place in the body, colour, seed sound (bija mantra) and the theme the tradition gives each one. Colours and seed sounds vary a little between schools; the chart linked below explains why.",
+        "Name, Sanskrit name, place in the body, colour, seed sound (bija mantra) and the theme the tradition gives each one. The rainbow colours are a modern Western scheme and not the colours the classical text gives, and seed sounds vary a little between schools. The chart linked below explains both.",
     },
     {
       type: 'list',
@@ -72,7 +72,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "Traditional texts describe each chakra with its own presiding deity, seed sound and lotus-petal count, and different schools within the tantric tradition don't always agree on every detail. What's shared across most modern presentations is this simple base-to-crown progression — from matter to meaning, from ground to sky.",
+        "Traditional texts describe each chakra with its own presiding deity, seed sound and lotus-petal count, and different schools within the tantric tradition don't always agree on every detail. In the Sat-Chakra-Nirupana, for example, the Root is a four-petalled lotus with a yellow square of earth and the seed sound LAM, and the Throat a sixteen-petalled lotus of smoky purple with a white circle of ether and the seed sound HAM. That text’s title means a description of six centres: it places the thousand-petalled lotus above them. What's shared across most modern presentations is this simple base-to-crown progression — from matter to meaning, from ground to sky.",
     },
     { type: 'internal-link', postSlug: 'seven-chakras-chart-colors-symbols-mantras', label: 'Colours, symbols, petal counts and seed mantras, side by side' },
     { type: 'diagram', id: 'chakra-column', caption: 'The 7 chakras, root to crown, along the body\'s central axis.' },
@@ -97,14 +97,14 @@ export default {
     {
       type: 'paragraph',
       text:
-        "People who work with this framework often notice imbalance through recurring emotional or behavioural patterns — persistent anxiety and restlessness pointing toward the Root, difficulty expressing needs pointing toward the Throat, and so on. Traditional practice responds with **complementary wellness habits** rather than any single fix: pranayama (breathwork) to settle the nervous system, chakra-specific asanas (yoga postures) to bring attention to a particular area of the body, seated meditation, sound or mantra practice using each chakra's seed syllable, and certain crystals that practitioners traditionally pair with each centre — for example grounding stones like red jasper for the Root, or rose quartz for the Heart.",
+        "People who work with this framework often notice imbalance through recurring emotional or behavioural patterns — persistent anxiety and restlessness pointing toward the Root, difficulty expressing needs pointing toward the Throat, and so on. Traditional practice responds with **complementary wellness habits** rather than any single fix: pranayama (breathwork), which many people find settling, chakra-specific asanas (yoga postures) to bring attention to a particular area of the body, seated meditation, sound or mantra practice using each chakra's seed syllable, and certain crystals that practitioners traditionally pair with each centre — for example grounding stones like red jasper for the Root, or rose quartz for the Heart.",
     },
     {
       type: 'callout',
       tone: 'warning',
       title: 'A complementary practice, not medical or mental health care',
       text:
-        "The chakra system is a **traditional, symbolic framework** for reflection and wellness practice — it has not been anatomically verified, and it does not diagnose, treat, cure or prevent any physical or mental health condition. If you're dealing with a real physical symptom, persistent low mood, anxiety, or any other health concern, please see a qualified medical doctor or licensed mental health professional. Chakra work can sit alongside good care as a grounding, reflective practice — it should never replace it.",
+        "The chakra system is a **traditional, symbolic framework** for reflection and wellness practice — it has not been anatomically verified, and it does not diagnose, treat, cure or prevent any physical or mental health condition. If you're dealing with a real physical symptom, persistent low mood, anxiety, or any other health concern, please see a qualified medical doctor or licensed mental health professional. Chakra work can sit alongside good care as a grounding, reflective practice — it should never replace it. Breathing practices should stay gentle: stop if you feel dizzy or unwell, and ask a doctor first if you have a heart, lung or blood-pressure condition.",
     },
     { type: 'internal-link', postSlug: 'what-are-chakras-used-for-benefits-myths', label: "What chakra work is used for, and the common myths" },
     { type: 'cta-tool', toolSlug: 'crystals', label: 'Explore Crystals by Chakra' },
@@ -145,7 +145,7 @@ export default {
       id: 'seven-chakras-beginners-guide-faq-4',
       header: 'Do I need special training to work with my chakras?',
       body:
-        "No — simple practices like quiet breathing, gentle yoga postures, or a few minutes of seated meditation are accessible to complete beginners and are exactly where most people start. That said, if you want to go deeper — learning the seed mantras, subtler postures, or how to build a full practice around all seven centres — guided instruction from an experienced teacher or a structured course can help you learn safely and avoid picking up habits from unreliable sources.",
+        "No — simple practices like quiet breathing, gentle yoga postures, or a few minutes of seated meditation are accessible to complete beginners and are exactly where most people start. That said, if you want to go deeper — learning the seed mantras, subtler postures, or how to build a full practice around all seven centres — guided instruction from an experienced teacher can help you learn safely and avoid picking up habits from unreliable sources.",
     },
     {
       id: 'seven-chakras-beginners-guide-faq-5',
@@ -172,4 +172,25 @@ export default {
         "The traditional teaching order runs Root to Crown, an ascending progression from the most physical themes to the most expansive. Most people do not work through all seven in strict sequence, though. They start with whichever theme feels most relevant to their life right now, which is often the Root or the Heart.",
     },
   ],
+  sources: [
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'The classical text behind the seven-chakra list, written by Purnananda (the translator’s preface dates his Shri-tattva-chintamani, of which it is a part, to 1577; this translation’s preface is dated September 1918). It describes each lotus with its petals, its region of earth, water, fire, air or ether and its seed sound: the Root has four crimson petals, a yellow square and LAM (verses 4 to 5), the Sacral six vermilion petals and VAM (14 to 15), the Throat a smoky purple lotus of sixteen petals, a white circle and HAM (28 to 29), the Third Eye a white lotus of two petals (32), and the thousand-petalled lotus lies above the six (40). Its colours differ from the modern rainbow.',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The meaning of the word, how different texts count four, five, six, eight or more chakras, Purnananda’s text dated 1577, the seven rainbow colours credited to C. W. Leadbeater in 1927, and the statement that there is no scientific evidence that chakras exist.',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'Used for the health wording. It says mindfulness and meditation are usually considered to have few risks, that few studies have looked for harm, that some studies reported negative experiences with anxiety and depression the most common, that much research has been preliminary, and that meditation should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

@@ -11,7 +11,7 @@ export default {
   tags: ['7 chakras', 'chakra practice', 'daily ritual', 'chakra balancing', 'meditation', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
-  updatedAt: '2026-12-07',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'The routine comes in three sizes: two minutes for one chakra, ten minutes for all seven, and about twenty minutes with breathwork and sound.',
     'Each step pairs a chakra with one simple physical or mental cue rather than a long, complicated ritual.',
@@ -85,7 +85,7 @@ export default {
       type: 'list',
       style: 'bullet',
       items: [
-        '**Breath first (about five minutes).** Alternate-nostril breathing settles the mind before you start. The Pranayama Timer paces it with a guide for each nostril.',
+        '**Breath first (about five minutes).** Alternate-nostril breathing is traditionally used to settle the mind before you start. The Pranayama Timer paces it with a guide for each nostril.',
         '**The ten-minute pass.** Use the Japa Counter to count rounds of a seed sound if you would rather chant than stay silent at the Throat or Heart stage.',
         '**Sound to finish (about five minutes).** Sit quietly with the Chakra Frequency Player on a low volume, or the Sound Bath Mixer if you prefer bowls and tanpura. These are listening aids, not treatments.',
       ],
@@ -122,7 +122,7 @@ export default {
       tone: 'warning',
       title: 'A complementary practice, not medical care',
       text:
-        'This routine is a traditional wellness practice for reflection and grounding. It is not a treatment for any physical or mental health condition. If you are dealing with a persistent symptom or concern, please see a qualified doctor or licensed mental health professional.',
+        'This routine is a traditional wellness practice for reflection and grounding. It is not a treatment for any physical or mental health condition. Keep the breathing gentle, stop if you feel dizzy or unwell, and ask a doctor first if you have a heart, lung or blood-pressure condition. If you are dealing with a persistent symptom or concern, please see a qualified doctor or licensed mental health professional.',
     },
   ],
   relatedToolSlugs: ['chakra-assessment', 'pranayama', 'mantra-timer', 'chakra-frequency-player'],
@@ -158,4 +158,31 @@ export default {
         'No — the routine described here uses only breath and attention. Crystals, mantras and incense are traditional complements many people add later, but none of them are required to begin.',
     },
   ],
+  sources: [
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'The seven-step order, root to crown, follows the classical text, and the seed sounds LAM, VAM, RAM, YAM and HAM used in the routine are those the text gives for the Root, Sacral, Solar Plexus, Heart and Throat (Bija Lam, Vam, Ram, Yam and Ham in the commentary). The routine itself, its timings and its phrases are this site’s own.',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Background on the chakras and the statement that there is no scientific evidence that chakras exist; the routine is a reflective practice and makes no claim about energy.',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+    {
+      title: 'How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing',
+      by: 'Zaccaro and colleagues, Frontiers in Human Neuroscience, 2018',
+      note: 'Background for the breathing step: a review of 15 studies of slow breathing in healthy people that reports links with increased parasympathetic activity and psychological well-being. It does not study alternate-nostril breathing or chakras.',
+      url: 'https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00353/full',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'Used for the safety wording: meditation is usually considered to have few risks, few studies have looked for harm, and it should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

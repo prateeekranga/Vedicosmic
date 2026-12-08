@@ -11,6 +11,7 @@ export default {
   tags: ['the chakras', 'subtle body', 'prana', 'nadis', 'kundalini', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'In yogic anatomy, the chakras are not isolated points — they sit along channels of subtle energy called nadis.',
     'Prana is the traditional term for subtle life-force, said to move through the nadis and gather at each chakra.',
@@ -50,7 +51,7 @@ export default {
       tone: 'tip',
       title: 'A gradual process, never a forced one',
       text:
-        'Traditional teaching consistently warns against forcing kundalini energy or attempting intense practices without guidance. A slow, steady approach — simple breathwork and meditation, built up gradually — is the recommended path, especially for beginners.',
+        'Many teachers warn against forcing kundalini energy or attempting intense practices without guidance. A slow, steady approach — simple breathwork and meditation, built up gradually — is the usual advice, especially for beginners. Keep breathing practices gentle, and stop if you feel dizzy, distressed or unwell. Ask a doctor first if you have a heart, lung or blood-pressure condition, and see a doctor if distress persists.',
     },
     { type: 'heading', level: 2, text: 'Subtle Body vs. Physical Nervous System' },
     {
@@ -97,7 +98,7 @@ export default {
       id: 'chakras-subtle-body-faq-4',
       header: 'Can breathing exercises really affect subtle energy?',
       body:
-        'Traditional teaching holds that breath and prana are closely linked, which is why pranayama practices are considered a direct way to work with subtle energy. There is no scientific measurement of "subtle energy" itself, but breathwork does have well-documented effects on the nervous system and stress response, which is likely part of why these practices feel calming in real, tangible ways.',
+        'Traditional teaching holds that breath and prana are closely linked, which is why pranayama practices are considered a direct way to work with subtle energy. There is no scientific measurement of "subtle energy" itself, but a 2018 systematic review of 15 studies (Zaccaro and colleagues, listed in the sources) found links between slow breathing and parasympathetic activity, emotional control and psychological well-being in healthy people. That may be part of why these practices feel calming, though it says nothing about prana.',
     },
     {
       id: 'chakras-subtle-body-faq-5',
@@ -106,4 +107,31 @@ export default {
         'No. The subtle body — chakras, nadis and prana — is a traditional, symbolic model distinct from the anatomical nervous system studied in medicine. Some writers draw loose comparisons to nerve plexuses or glands, but this is an interpretive analogy, not a verified anatomical claim.',
     },
   ],
+  sources: [
+    {
+      title: 'Nadi (yoga)',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Texts disagree on the number of nadis (the Hatha Yoga Pradipika and Goraksha Samhita give 72,000, the Shiva Samhita 350,000); Ida on the left and Pingala on the right of the spine, Sushumna in the centre running through the seven chakras; the nadis are said to connect at the chakras; the comparison with meridians.',
+      url: 'https://en.wikipedia.org/wiki/Nadi_(yoga)',
+    },
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'Verses 1 to 3 describe the Sushumna nadi in the middle with Shashi and Mihira (the Ida and Pingala) on either side, and inside it the Chitrini nadi that pierces the lotuses within the backbone. Verses 10 and 11 describe the sleeping Kundalini coiled three and a half times round the Linga at the Root.',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing',
+      by: 'Zaccaro and colleagues, Frontiers in Human Neuroscience, 2018',
+      note: 'Supports the one scientific statement in the post: a review of 15 studies of slow breathing in healthy people that reports links with increased parasympathetic activity, with markers of emotional control and with psychological well-being. It does not test prana or subtle energy.',
+      url: 'https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00353/full',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'Used for the safety wording. It says meditation is usually considered to have few risks, that few studies have looked for harm, that some studies reported negative experiences, and that meditation should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Subtle body', sameAs: 'https://en.wikipedia.org/wiki/Subtle_body' },
 } satisfies BlogPost;

@@ -10,6 +10,7 @@ export default {
   tags: ['panchang', 'hindu calendar', 'tithi', 'muhurta', 'vedic calendar', 'nakshatra'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'The Panchang combines five limbs — Tithi, Vara, Nakshatra, Yoga and Karana — to describe the character of a single day.',
     'A Tithi is defined by a fixed 12-degree Sun-Moon angle, not by clock time, so it can run 19 to 26 hours and occasionally be skipped or repeated.',
@@ -136,4 +137,38 @@ export default {
       body: 'Hindu festivals and Vrat (fasting) days are defined by a specific Tithi in the lunisolar calendar, not by a fixed date in the solar Gregorian calendar. Because a lunar year runs shorter than a solar year and periodic adjustments (like an intercalary Adhik Maas) keep the two loosely in sync, the same Tithi lands on a different Gregorian date each year. A Panchang-based Vrat calendar recalculates these dates annually so the correct day is never missed.',
     },
   ],
+  sources: [
+    {
+      title: 'Panchangam',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Panchanga means having five limbs (tithi, nakshatra, yoga, karana, vara); a tithi is 12 degrees of the Moon’s lead over the Sun, a karana is half a tithi (6 degrees), and yoga is found by adding the Sun’s and Moon’s longitudes. It lists finding the auspicious time (muhurta) among the purposes of a panchangam.',
+      url: 'https://en.wikipedia.org/wiki/Panchangam',
+    },
+    {
+      title: 'Tithi',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Tithis vary in duration from about 19 to 26 hours, there are 30 in a lunar month, a tithi is the time the Moon-Sun angle takes to increase by 12 degrees, the tithi at sunrise is the tithi of the day, and a kshaya tithi begins after one sunrise and ends before the next.',
+      url: 'https://en.wikipedia.org/wiki/Tithi',
+    },
+    {
+      title: 'Hindu calendar',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. A karana is half a tithi with 4 fixed and 7 repeating karanas; yoga is the sum of the Sun’s and Moon’s longitudes divided into 27 parts of 13°20′; the amanta month ends at the new moon and is used mostly in southern and western states, the purnimanta month ends at the full moon and is used north of the Vindhyas.',
+      url: 'https://en.wikipedia.org/wiki/Hindu_calendar',
+    },
+    {
+      title: 'Vākyapañcāṅga',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The Vakya almanac, used in Tamil Nadu and kept by the Srirangam temple and Sringeri, rests on older Siddhanta texts and verse-encoded values, while Thirugaṇita (Drik-style) almanacs use modern parameters; it quotes scholars who call the Vakya methods for eclipses and the Mahapatas rough.',
+      url: 'https://en.wikipedia.org/wiki/V%C4%81kyapa%C3%B1c%C4%81%E1%B9%85ga',
+    },
+    {
+      title: 'History of the Positional Astronomy Centre',
+      by: 'India Meteorological Department, Positional Astronomy Centre, Kolkata',
+      note: 'The Calendar Reform Committee of 1952 recommended a Rashtriya Panchang with a solar calendar system for civil purposes and a luni-solar calendar system for religious purposes, whose first issue began with the Saka year 1879 (1957 to 58 CE). It does not describe the five limbs.',
+      url: 'https://packolkata.imd.gov.in/history.php',
+    },
+  ],
+  method: 'panchang',
+  topic: { name: 'Panchangam', sameAs: 'https://en.wikipedia.org/wiki/Panchangam' },
 } satisfies BlogPost;

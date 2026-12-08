@@ -11,12 +11,13 @@ export default {
   tags: ['chakra visualisation', 'chakra meditation', 'meditation techniques', 'chakras', 'energy healing'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-08',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-3822864.webp',
   keyTakeaways: [
     'Chakra visualisation pairs each energy centre with a specific colour, shape and simple mental image to give meditation a concrete focal point.',
     'A common technique is picturing a spinning wheel of coloured light at each chakra location, glowing brighter and steadier with each breath.',
     "Struggling to \"see\" anything vividly is completely normal — a vague sense of colour or warmth works just as well as a sharp mental picture.",
-    'Visualisation is a traditional focusing tool for meditation, not a scientifically measurable technique, and works best alongside — never instead of — real self-care.',
+    'Visualisation is a traditional focusing tool for meditation, not a scientifically verified treatment, and works best alongside — never instead of — real self-care.',
   ],
   content: [
     {
@@ -39,7 +40,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "The most common chakra visualisation pictures each centre as a spinning wheel or disc of coloured light, matching the chakra's traditional colour, growing slightly brighter and steadier with each inhale. You don't need to hold a razor-sharp image — a loose sense of colour, warmth or light at that point in the body works just as well as a vivid picture, and most people's visualisation becomes clearer with practice rather than starting out sharp.",
+        "The most common chakra visualisation pictures each centre as a spinning wheel or disc of coloured light, matching the chakra's colour in the common modern scheme, growing slightly brighter and steadier with each inhale. You don't need to hold a razor-sharp image — a loose sense of colour, warmth or light at that point in the body works just as well as a vivid picture, and most people's visualisation becomes clearer with practice rather than starting out sharp.",
     },
     { type: 'heading', level: 2, text: 'A Visualisation for Each Chakra' },
     {
@@ -81,7 +82,7 @@ export default {
       tone: 'warning',
       title: 'A focusing tool, not medical or mental health care',
       text:
-        "Chakra visualisation is a traditional meditation technique for focus and reflection — it has no scientifically measurable effect on the body, and does not diagnose, treat, cure or prevent any condition. If you are dealing with a real health concern, please see a qualified doctor or licensed mental health professional.",
+        "Chakra visualisation is a traditional meditation technique for focus and reflection — chakras are not a scientifically verified part of the body, and the practice does not diagnose, treat, cure or prevent any condition. If you are dealing with a real health concern, please see a qualified doctor or licensed mental health professional.",
     },
   ],
   relatedToolSlugs: ['chakra-assessment', 'crystals', 'kundalini'],
@@ -114,7 +115,28 @@ export default {
       id: 'chakra-visualization-faq-5',
       header: 'Why do some sources use different colours for the same chakra?',
       body:
-        "Chakra colours follow a widely-used but not universally fixed convention, largely a modern teaching tool rather than a rule stated identically in every classical text. If a source shows the Heart chakra as pink instead of green, for instance, that reflects a different teaching tradition rather than an error — pick whichever colour resonates and stay consistent with it in your own practice.",
+        "Chakra colours follow a widely-used but not universally fixed convention, largely a modern Western teaching convention. The Sat-Chakra-Nirupana, a classical text, describes different colours (for example crimson petals for the Root and smoky purple for the Throat). If a source shows the Heart chakra as pink instead of green, for instance, that reflects a different teaching tradition rather than an error — pick whichever colour resonates and stay consistent with it in your own practice.",
     },
   ],
+  sources: [
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'The classical text describes each centre as a lotus with a set number of petals and its own colours, which differ from the rainbow used in this post: crimson petals and a yellow square for the Root (verses 4 to 5), a smoky purple lotus and a white circle for the Throat (28 to 29), a white lotus of two petals for the Third Eye (32), a thousand-petalled lotus for the Crown (40).',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The seven rainbow colours credited to C. W. Leadbeater in 1927, and the statement that there is no scientific evidence that chakras exist.',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'Used for the safety wording: meditation is usually considered to have few risks, some studies reported negative experiences, much research has been preliminary, and meditation should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

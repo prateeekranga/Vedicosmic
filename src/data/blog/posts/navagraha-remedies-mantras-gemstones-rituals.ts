@@ -11,6 +11,7 @@ export default {
   tags: ['navagraha', 'navagraha remedies', 'vedic astrology', 'planetary mantras', 'gemstones', 'jyotish'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-03',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-4094847.webp',
   keyTakeaways: [
     'Navagraha remedies are traditional practices — mantras, gemstones, colours, fasting and simple rituals — used in Jyotish to ease the effect of a weak or difficult planet in a birth chart.',
@@ -56,14 +57,14 @@ export default {
     {
       type: 'paragraph',
       text:
-        "The single most accessible remedy, across nearly every graha, is simply chanting that graha's mantra with consistency — no gemstone, temple visit, or priest required. Most traditional guidance recommends repeating the mantra 108 times, using a mala (a string of prayer beads) to keep count without breaking focus, ideally on that graha's ruling day of the week or during its ruling planetary hour. A gemstone or specific colour is treated as a complementary layer on top of this — never a replacement for the core mantra practice, and never something to buy or wear without first understanding what it is meant to support.",
+        "The single most accessible remedy, across nearly every graha, is simply chanting that graha's mantra with consistency — no gemstone, temple visit, or priest required. Popular modern guidance suggests repeating the mantra 108 times, using a mala (a string of prayer beads) to keep count without breaking focus, ideally on that graha's ruling day of the week or during its ruling planetary hour. The classical Brihat Parashara Hora Shastra gives its own, much larger counts for the planets' mantras. A gemstone or specific colour is treated by those who use it as a complementary layer on top of this — never a replacement for the mantra practice.",
     },
     {
       type: 'callout',
       tone: 'tip',
       title: 'Start with the mantra, not the gemstone',
       text:
-        "Traditional Jyotish is clear that a gemstone worn without the corresponding mantra practice, or worn for the wrong graha for your specific chart, is not considered a meaningful remedy on its own. If you are new to this, start with the mantra and a consistent day of practice before considering any gemstone purchase — and ideally consult an experienced Jyotish practitioner about your specific chart first.",
+        "Many Jyotish teachers say that a gemstone worn without the corresponding mantra practice, or for the wrong graha for a specific chart, is not considered a meaningful remedy on its own. If you are new to this, the simplest place to begin is the mantra and a consistent day of practice, which costs nothing. Gemstones are a matter of tradition and personal belief, and an experienced Jyotish practitioner is the person to ask about a specific chart.",
     },
     { type: 'heading', level: 2, text: 'Remedies During a Difficult Dasha' },
     {
@@ -86,7 +87,7 @@ export default {
       tone: 'warning',
       title: 'A traditional practice, not a guaranteed outcome',
       text:
-        "Navagraha remedies are a traditional, symbolic practice within Jyotish, offered here for cultural and educational understanding. They are not scientifically verified, do not guarantee any specific outcome, and should never replace real-world action, financial planning, or professional medical or legal advice where those are genuinely needed.",
+        "Navagraha remedies are a traditional, symbolic practice within Jyotish, offered here for cultural and educational understanding. There is no scientific evidence that a gemstone, a mantra or a ritual changes how a planet affects a life, and this page does not suggest that anyone should buy or wear anything. Remedies do not guarantee any specific outcome and should never replace real-world action, financial planning, or professional medical or legal advice where those are genuinely needed.",
     },
   ],
   relatedToolSlugs: ['planet-mandala', 'mantra-timer', 'puja-aarti'],
@@ -95,7 +96,7 @@ export default {
       id: 'navagraha-remedies-faq-1',
       header: 'What is the most common remedy for a weak or afflicted planet?',
       body:
-        "Chanting that graha's mantra with consistency — typically 108 repetitions using a mala, ideally on the graha's ruling day of the week — is the most widely recommended and accessible remedy, since it requires no gemstone purchase or temple visit.",
+        "Chanting that graha's mantra with consistency — typically 108 repetitions using a mala, ideally on the graha's ruling day of the week — is the most widely recommended and accessible remedy, since it requires no gemstone or temple visit.",
     },
     {
       id: 'navagraha-remedies-faq-2',
@@ -119,7 +120,28 @@ export default {
       id: 'navagraha-remedies-faq-5',
       header: 'Are Navagraha remedies a substitute for real-world action?',
       body:
-        "No. Traditional teaching frames remedies as a support for facing a difficult period with more steadiness, not a replacement for practical steps like proper financial planning, honest communication, or professional medical care where those are genuinely needed. Remedies work alongside real-world action, never instead of it.",
+        "No. Traditional teaching frames remedies as a support for facing a difficult period with more steadiness, not a replacement for practical steps like proper financial planning, honest communication, or professional medical care where those are genuinely needed. Remedies are meant to sit alongside real-world action, never instead of it.",
     },
   ],
+  sources: [
+    {
+      title: 'Brihat Parashara Hora Shastra, volume 2',
+      by: 'Translated by R. Santhanam, Ranjan Publications',
+      note: 'Chapter 84 on remedial measures says people who want peace, wealth and good health should worship the planets by prayers, recitation of mantras and charity, describes how to make and worship the planets’ images, and gives a prescribed number of recitations for each planet’s mantra (7,000 for the Sun, 11,000 for the Moon and so on). In the chapter text we read we found no instruction to wear a gemstone.',
+      url: 'https://archive.org/stream/BPHSEnglish/BPHS%20-%202%20RSanthanam_djvu.txt',
+    },
+    {
+      title: 'Navaratna',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The traditional pairing of ruby with the Sun, pearl with the Moon, red coral with Mars, emerald with Mercury, yellow sapphire with Jupiter, diamond with Venus, blue sapphire with Saturn, hessonite with Rahu and cat’s eye with Ketu, taken from Sanskrit works including the Brihat Jataka. It says the supposed astrological benefits of wearing gems have not been scientifically quantified.',
+      url: 'https://en.wikipedia.org/wiki/Navaratna',
+    },
+    {
+      title: 'Hindu astrology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. States that the scientific community rejects astrology and that testing has found no evidence for its premises, which applies equally to remedies drawn from it.',
+      url: 'https://en.wikipedia.org/wiki/Hindu_astrology',
+    },
+  ],
+  topic: { name: 'Navagraha', sameAs: 'https://en.wikipedia.org/wiki/Navagraha' },
 } satisfies BlogPost;

@@ -11,12 +11,13 @@ export default {
   tags: ['sound healing', 'solfeggio frequencies', 'chakra sound healing', 'singing bowls', 'meditation music'],
   authorId: 'parikshiva',
   publishedAt: '2026-08-08',
+  updatedAt: '2026-12-08',
   heroImage: '/images/blog/pexels-6252095.webp',
   keyTakeaways: [
     'Solfeggio frequencies are a set of specific tones (like 396 Hz or 528 Hz) marketed as corresponding to specific chakras or healing effects.',
-    'Their claimed ancient origin is disputed — most historians trace the modern popular version to a 20th-century reconstruction, not an unbroken ancient tradition.',
-    'No controlled scientific study has verified that specific Hz frequencies produce the specific healing effects claimed for them.',
-    'Sound — singing bowls, chanting, ambient music — does have well-documented general relaxation benefits, independent of whether the specific "healing frequency" claims hold up.',
+    'Their claimed ancient origin does not hold up: the popular version is traced to the 1970s, not to an unbroken ancient tradition.',
+    'Fact-checkers report no scientific or clinical evidence that specific Hz frequencies produce the specific healing effects claimed for them.',
+    'Some small studies of singing bowls report lower anxiety and better well-being, which is a separate question from whether any "healing frequency" claim holds up.',
   ],
   content: [
     {
@@ -28,7 +29,7 @@ export default {
       type: 'image',
       src: '/images/blog/pexels-6252095.webp',
       alt: 'A person holding a Tibetan singing bowl during a sound meditation session',
-      caption: 'Singing bowls and sound meditation have a genuine calming effect, whatever the underlying frequency.',
+      caption: 'Singing bowls and sound meditation feel calming to many people, whatever the underlying frequency.',
     },
     { type: 'heading', level: 2, text: 'What Solfeggio Frequencies Actually Are' },
     {
@@ -40,26 +41,26 @@ export default {
     {
       type: 'paragraph',
       text:
-        "The claimed origin story — that these frequencies were encoded in ancient Gregorian chants and later suppressed or lost — does not hold up well under historical scrutiny. Musicologists and historians who have examined the claim generally trace the modern Solfeggio frequency movement to the work of a single 20th-century researcher, Dr. Joseph Puleo, who proposed deriving them from a numerological reading of Bible verse numbers in the 1970s, a method with no support in actual historical chant scholarship. This doesn't necessarily make the tones unpleasant or useless to listen to — it simply means the \"rediscovered ancient secret\" framing is not historically accurate.",
+        "The claimed origin story — that these frequencies were encoded in ancient Gregorian chants and later suppressed or lost — does not hold up. A fact-check by Science Feedback finds no evidence for their use in ancient chants and reports that they were apparently derived in the 1970s by the herbalist Joseph Puleo from a pattern of verse numbers in the Bible’s Book of Numbers. What is genuinely old is the set of syllables ut, re, mi, fa, sol and la. In the 11th century they were taken from the opening syllables of the lines of the hymn Ut queant laxis, a method credited to the music teacher Guido of Arezzo. They are names for notes, and no frequencies are attached to them. This doesn't necessarily make the tones unpleasant or useless to listen to — it simply means the \"rediscovered ancient secret\" framing is not historically accurate.",
     },
     {
       type: 'callout',
       tone: 'warning',
       title: 'No scientific evidence for the specific healing claims',
       text:
-        "No peer-reviewed, controlled study has demonstrated that a specific Hz frequency produces a specific claimed effect like \"releasing fear\" or \"repairing DNA.\" Sound and music do have measurable effects on mood and relaxation broadly, but the precise claims attached to individual Solfeggio frequencies go well beyond what current research supports.",
+        "Fact-checkers report no scientific or clinical evidence that a specific Hz frequency produces a specific claimed effect like \"releasing fear\" or \"repairing DNA.\" Some studies report effects of sound practices on mood and relaxation more broadly, but the precise claims attached to individual Solfeggio frequencies go well beyond what current research supports.",
     },
     { type: 'cta-tool', toolSlug: 'soundbath', label: 'Experience a Guided Sound Bath Free' },
     { type: 'heading', level: 2, text: 'What Sound Actually Does, Honestly' },
     {
       type: 'paragraph',
       text:
-        "Setting the specific frequency claims aside, there is genuine, well-documented research on sound and relaxation more broadly: slow, low-pitched, non-jarring sound (singing bowls, chanting, ambient drones) reliably supports a calmer nervous system state for many listeners, similar to how slow music generally lowers heart rate and perceived stress compared to fast, jarring sound. This is a real effect — it just isn't specific to any particular Hz number carrying a unique \"healing code.\"",
+        "Setting the specific frequency claims aside, there is some research on sound and relaxation more broadly. A 2025 systematic review of 14 studies of Tibetan singing bowls found that controlled studies reported lower anxiety, with mixed results for depressive symptoms and some reports of better well-being, but the studies were small and varied, and the authors call for better-designed controlled trials. None of this research tests a particular Hz number carrying a unique \"healing code.\"",
     },
     {
       type: 'paragraph',
       text:
-        "This means you can enjoy chakra-labeled sound healing tracks for exactly what they reliably deliver — a calming, focus-supporting soundscape for meditation — without needing to believe the more specific numerological claims for the practice to be worthwhile. Many practitioners treat the chakra-frequency pairing as a helpful organising structure for a meditation session (this track for grounding, that one for the heart) rather than a literal scientific tuning mechanism.",
+        "This means you can enjoy chakra-labeled sound healing tracks for what many listeners report finding in them — a calming soundscape for meditation — without needing to believe the more specific numerological claims for the practice to be worthwhile. Many practitioners treat the chakra-frequency pairing as a helpful organising structure for a meditation session (this track for grounding, that one for the heart) rather than a literal scientific tuning mechanism.",
     },
     {
       type: 'internal-link',
@@ -76,7 +77,7 @@ export default {
       tone: 'info',
       title: 'A relaxation aid, not a verified medical technology',
       text:
-        "Sound healing and Solfeggio-labeled meditation tracks are a traditional and modern wellness practice for relaxation and focus. They are not a scientifically verified medical treatment, do not repair DNA or cure disease, and should never replace professional medical or psychological care.",
+        "Sound healing and Solfeggio-labeled meditation tracks are a popular modern wellness practice for relaxation and focus. They are not a scientifically verified medical treatment, do not repair DNA or cure disease, and should never replace professional medical or psychological care.",
     },
     { type: 'cta-tool', toolSlug: 'chakra-frequency-player', label: "Try the free Chakra Frequency Player" },
     { type: 'internal-link', postSlug: 'chakra-meditation-guided-script-seven-centers', label: "Use the tones with a guided chakra meditation script" },
@@ -87,7 +88,7 @@ export default {
       id: 'chakra-sound-healing-faq-1',
       header: 'Are Solfeggio frequencies really ancient?',
       body:
-        "The popular claim that they come from ancient Gregorian chants doesn't hold up under historical scrutiny. Most historians trace the modern Solfeggio frequency movement to a 20th-century numerological reconstruction rather than an unbroken ancient musical tradition.",
+        "The popular claim that they come from ancient Gregorian chants does not hold up. A fact-check traces them to a 1970s numerological reading of the Book of Numbers, not to an unbroken ancient musical tradition. Only the note names ut, re, mi, fa, sol and la are medieval, and they carry no frequencies.",
     },
     {
       id: 'chakra-sound-healing-faq-2',
@@ -99,7 +100,7 @@ export default {
       id: 'chakra-sound-healing-faq-3',
       header: 'Does sound healing have any real benefit at all?',
       body:
-        "Yes, in a more general sense — slow, calming sound (singing bowls, chanting, ambient music) is well documented to support relaxation and a calmer nervous system state for many listeners. The specific claims tied to individual Solfeggio Hz numbers are not scientifically supported, but sound-based relaxation itself is a genuine, broadly useful practice.",
+        "Possibly, in a more general sense. Some small studies of slow, calming sound such as singing bowls report lower anxiety and better well-being, though reviews call the evidence limited. The specific claims tied to individual Solfeggio Hz numbers are not scientifically supported, but many people simply find sound-based relaxation pleasant and settling.",
     },
     {
       id: 'chakra-sound-healing-faq-4',
@@ -111,7 +112,33 @@ export default {
       id: 'chakra-sound-healing-faq-5',
       header: 'Can I use regular music instead of Solfeggio tracks for meditation?',
       body:
-        "Yes. Any slow, calming, non-jarring sound can support a meditation practice in the same general way. Solfeggio-labeled tracks are simply one popular option among many; the underlying relaxation benefit doesn't require that specific labeling to work for you.",
+        "Yes. Any slow, calming, non-jarring sound can accompany a meditation practice. Solfeggio-labeled tracks are simply one popular option among many; nothing in the research cited here suggests that the labelling matters.",
+    },
+  ],
+  sources: [
+    {
+      title: 'No evidence to support claim that Solfeggio frequencies remove toxins from body',
+      by: 'Science Feedback, 30 September 2022',
+      note: 'A fact-check. The frequencies were apparently derived from a pattern of verse numbers in the Bible’s Book of Numbers by the herbalist Joseph Puleo in the 1970s; there is no evidence of the frequencies in ancient Gregorian chant, and the solfège syllables are otherwise unrelated to them; and there is no scientific or clinical evidence for the Solfeggio frequencies. It does not discuss 528 Hz or DNA, so the DNA point rests on the lack of any evidence for the frequencies in general.',
+      url: 'https://science.feedback.org/review/no-evidence-support-claim-solfeggio-frequencies-remove-toxins-from-body/',
+    },
+    {
+      title: 'Solfège',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Guido of Arezzo named the six notes of the hexachord from the opening syllables of the hymn Ut queant laxis, giving ut, re, mi, fa, sol, la.',
+      url: 'https://en.wikipedia.org/wiki/Solf%C3%A8ge',
+    },
+    {
+      title: 'Ut queant laxis',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The syllables come from the first syllables of the hymn’s half-lines, a naming usually attributed to Guido of Arezzo; the article does not mention Solfeggio frequencies.',
+      url: 'https://en.wikipedia.org/wiki/Ut_queant_laxis',
+    },
+    {
+      title: 'Effects of Tibetan Singing Bowl Intervention on Psychological and Physiological Health in Adults: A Systematic Review',
+      by: 'Lin F-W, Yang Y-H, Wang J-Y; Healthcare (Basel) 2025',
+      note: 'Fourteen quantitative studies; controlled studies reported lower anxiety, results for depressive symptoms were mixed, and some reported better well-being. No meta-analysis was possible, the studies were small and varied, and the authors recommend rigorously designed controlled trials.',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12385955/',
     },
   ],
 } satisfies BlogPost;

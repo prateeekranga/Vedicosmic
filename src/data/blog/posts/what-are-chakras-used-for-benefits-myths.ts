@@ -11,9 +11,10 @@ export default {
   tags: ['what are chakras', 'chakra myths', 'chakra benefits', 'chakra misconceptions', 'chakras'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'Chakras are traditionally used as a reflective framework — a lens for noticing recurring emotional or behavioural patterns.',
-    'Reported benefits (calm, focus, self-awareness) generally come from the accompanying practices — breathwork, meditation, movement — not from the chakra concept alone.',
+    'Reported benefits (calm, focus, self-awareness) are more plausibly linked to the accompanying practices — breathwork, meditation, movement — than to the chakra concept itself.',
     'Common myths include that a "blocked" chakra is a medical diagnosis, that the system is scientifically proven, or that it belongs to one single religion.',
     'Chakra work is a complementary wellness practice, not a treatment, and should never replace qualified medical or mental health care.',
   ],
@@ -62,7 +63,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        'Most of the genuine, felt benefit people report from chakra work comes from the accompanying practices themselves — slow breathing, gentle movement, quiet meditation and honest self-reflection — all of which have well-documented calming effects, rather than from the chakra concept being a literal, verified anatomical fact. The chakra framework provides structure and a shared language for those practices; it does not need to be scientifically proven to be a genuinely useful reflective tool.',
+        'Most of the genuine, felt benefit people report from chakra work comes from the accompanying practices themselves — slow breathing, gentle movement, quiet meditation and honest self-reflection — which some studies link to calmer mood and relaxation, rather than from the chakra concept being a literal, verified anatomical fact. That research is mixed: the NIH’s NCCIH (a US government health agency) calls much of it preliminary, and it says meditation should not replace conventional care. The chakra framework provides structure and a shared language for those practices; it does not need to be scientifically proven to be a genuinely useful reflective tool.',
     },
     {
       type: 'quote',
@@ -102,7 +103,7 @@ export default {
       id: 'what-are-chakras-used-for-faq-4',
       header: 'Why do some people feel real effects from chakra practices if they are not scientifically proven?',
       body:
-        'Much of the felt benefit comes from the accompanying practices themselves — slow breathing, gentle movement, and quiet meditation all have well-documented calming effects on the nervous system, independent of whether the chakra concept itself is scientifically verified.',
+        'Much of the felt benefit comes from the accompanying practices themselves — slow breathing and quiet meditation have been studied for calming effects, with mixed and sometimes preliminary results, independent of whether the chakra concept itself is scientifically verified.',
     },
     {
       id: 'what-are-chakras-used-for-faq-5',
@@ -111,4 +112,31 @@ export default {
         'Chakra-like concepts appear in both Hindu tantric traditions and Vajrayana Buddhist tantra. The widely-taught seven-chakra model draws mainly from Hindu tantric and Hatha Yoga sources, but the broader idea is not confined to a single religion.',
     },
   ],
+  sources: [
+    {
+      title: 'Chakra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The statement that there is no scientific evidence that chakras exist, and the sections on Hindu and Tibetan Buddhist tantra, where chakra-like centres appear in both with different numbers (generally four in Tibetan Buddhism).',
+      url: 'https://en.wikipedia.org/wiki/Chakra',
+    },
+    {
+      title: 'Meditation and Mindfulness: Effectiveness and Safety',
+      by: 'NCCIH, a US National Institutes of Health agency',
+      note: 'For the benefits section: mindfulness-based approaches did better than no treatment for anxiety and depression in a 2018 analysis of over 12,000 people, a 2021 analysis found mixed short-term results, much research has been preliminary, and meditation should not replace conventional care.',
+      url: 'https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety',
+    },
+    {
+      title: 'How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing',
+      by: 'Zaccaro and colleagues, Frontiers in Human Neuroscience, 2018',
+      note: 'A review of 15 studies of slow breathing in healthy people that reports links with increased parasympathetic activity, markers of emotional control and psychological well-being.',
+      url: 'https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00353/full',
+    },
+    {
+      title: 'The Serpent Power: Being the Sat-Chakra-Nirupana and Paduka-Panchaka',
+      by: 'Arthur Avalon (Sir John Woodroffe), translator and commentator',
+      note: 'The seven-chakra model as laid out in a Hindu tantric text: lotuses, elements and seed sounds, with the thousand-petalled lotus above six centres. Cited for the origin of the model, not for any benefit.',
+      url: 'https://archive.org/details/TheSerpentPowerByArthurAvalon',
+    },
+  ],
+  topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
 } satisfies BlogPost;

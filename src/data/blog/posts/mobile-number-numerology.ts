@@ -18,7 +18,7 @@ export default {
   ],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
-  updatedAt: '2026-11-14',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     "A mobile number's numerological reading comes from reducing every digit in it to a single root number, using the same digit-sum method as a Life Path number.",
     'Repeating digit pairs and patterns within the number are traditionally read as amplifying — or, in some combinations, unsettling — the energy of the digits involved.',
@@ -149,4 +149,20 @@ export default {
       body: "No. It is a traditional, symbolic framework extended from older numerology practices, not a scientifically validated system, and there is no peer-reviewed evidence linking the digits in a phone number to real-world outcomes. It's best approached as a reflective, pattern-based curiosity rather than an evidence-based method.",
     },
   ],
+  sources: [
+    {
+      title: 'Numerology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Defines numerology as a belief in an occult, divine or mystical relationship between a number and metaphysical phenomena or ideas. It says nothing about phone numbers; the mobile-number practice described here is teachers’ custom, and the article says so.',
+      url: 'https://en.wikipedia.org/wiki/Numerology',
+    },
+    {
+      title: 'A Test of Numerology: Birth Numbers Do Not Predict Nobel Prize Winners',
+      by: 'Jeremy E. C. Genovese, Journal of Articles in Support of the Null Hypothesis, 2017',
+      note: 'A published test of a digit-sum claim: Nobel Prize winners’ birth numbers from 1901 to 2010 were spread no differently from chance. It did not test phone numbers; it is cited as the nearest published test of the same digit-reduction method, behind the article’s statement that it is a symbolic tradition.',
+      url: 'https://facultyprofile.csuohio.edu/en/publications/a-test-of-numerology-birth-numbers-do-not-predict-nobel-prize-win/',
+    },
+  ],
+  method: 'numerology-relations',
+  topic: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
 } satisfies BlogPost;

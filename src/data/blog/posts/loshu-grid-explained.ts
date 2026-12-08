@@ -11,7 +11,7 @@ export default {
   tags: ['lo shu grid', 'numerology', 'magic square', 'birth date numbers', 'vedic numerology'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
-  updatedAt: '2026-11-14',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'The Lo Shu Grid is a 3×3 magic square where every row, column and diagonal sums to 15.',
     'String your birth date\'s digits together, drop any zeros, then plot each digit into its fixed home cell.',
@@ -30,7 +30,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "The Lo Shu Grid is one of the oldest surviving mathematical patterns in the world: a 3×3 magic square in which every row, column and diagonal — eight lines in total — adds up to exactly 15. Chinese legend traces it back thousands of years to a turtle that emerged from the Luo River bearing this pattern on its shell, witnessed by Emperor Yu during a great flood. That image gave the square its name, Luo Shu — \"the writing of the Luo River\" — and its long-standing place at the root of Chinese cosmology, feng shui and the Ba Gua of the I Ching.",
+        "The Lo Shu Grid is an old Chinese magic square: a 3×3 grid in which every row, column and diagonal — eight lines in total — adds up to exactly 15. Chinese legend tells of a turtle that emerged from the Luo River during a great flood, bearing this pattern on its shell, and links the story with Emperor Yu. That image gave the square its name, Luo Shu — \"the writing of the Luo River\" — and the square is an important emblem in feng shui, where the eight trigrams of the Ba Gua can be set around its outer cells. Clear written references to it appear about 2,000 years ago, so the legend is older than the evidence.",
     },
     {
       type: 'paragraph',
@@ -155,7 +155,7 @@ export default {
       id: 'loshu-grid-explained-faq-3',
       header: "Is the Lo Shu Grid the same as Chinese Feng Shui's Lo Shu square?",
       body:
-        "They share the same root. The Lo Shu square is a genuinely ancient Chinese diagram tied to feng shui, the Ba Gua and the I Ching, traditionally linked to the legend of Emperor Yu and the river turtle. Numerology later adapted that same 3×3 arrangement of the digits 1–9 — where every line still sums to 15 — and repurposed it to plot birth-date digits for personal readings. It's an adaptation of a much older structure, not a separate invention.",
+        "They share the same root. The Lo Shu square is an old Chinese diagram tied to feng shui and the Ba Gua, and part of the Chinese tradition of mathematics and divination that includes the I Ching. It is traditionally linked to the legend of Emperor Yu and the river turtle. Numerology later adapted that same 3×3 arrangement of the digits 1–9 — where every line still sums to 15 — and repurposed it to plot birth-date digits for personal readings. It's an adaptation of a much older structure, not a separate invention.",
     },
     {
       id: 'loshu-grid-explained-faq-4',
@@ -170,4 +170,26 @@ export default {
         "Repetition happens naturally, since a date of birth often reuses the same digits — a birth year full of 9s, for instance, or a day and month that share a digit. When a number appears two or more times, that cell's planetary quality is traditionally read as amplified, giving you more of that trait to draw on. Very high repetition (four times or more) is still read as a strength, but one worth channelling consciously so it doesn't tip into excess.",
     },
   ],
+  sources: [
+    {
+      title: 'Luoshu Square',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading, and the main outside support for the history here. The turtle legend from the Luo river in a great flood, the link with Emperor Yu, the 3×3 square whose rows, columns and diagonals each sum to 15, the earliest clear references (an ambiguous mention about 650 BCE, a clear magic square by 80 CE), and its place in feng shui and beside the Ba Gua. Its references include work by Schuyler Cammann on the magic square in Chinese thought.',
+      url: 'https://en.wikipedia.org/wiki/Luoshu_Square',
+    },
+    {
+      title: 'Numerology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Defines numerology as a belief in an occult, divine or mystical relationship between a number and metaphysical phenomena or ideas. It does not cover the Indian Lo Shu method of plotting birth-date digits, which rests on teachers’ practice and on our method page.',
+      url: 'https://en.wikipedia.org/wiki/Numerology',
+    },
+    {
+      title: 'A Test of Numerology: Birth Numbers Do Not Predict Nobel Prize Winners',
+      by: 'Jeremy E. C. Genovese, Journal of Articles in Support of the Null Hypothesis, 2017',
+      note: 'A published test of a birth-date number claim: the birth numbers of Nobel Prize winners from 1901 to 2010 were spread no differently from chance. It is one narrow test of a different numerology method, and is cited to support reading the grid as reflection, not as a forecast.',
+      url: 'https://facultyprofile.csuohio.edu/en/publications/a-test-of-numerology-birth-numbers-do-not-predict-nobel-prize-win/',
+    },
+  ],
+  method: 'numerology-loshu',
+  topic: { name: 'Luoshu Square', sameAs: 'https://en.wikipedia.org/wiki/Luoshu_Square' },
 } satisfies BlogPost;

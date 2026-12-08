@@ -11,7 +11,7 @@ export default {
   tags: ['master number', 'numerology', 'life path number', 'master numbers 11 22 33', 'numerology calculator'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-28',
-  updatedAt: '2026-11-14',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'A Master Number (11, 22 or 33) appears when a stage of digit-sum reduction lands exactly on one of those three totals.',
     'The rule is simple: if a sum equals 11, 22 or 33, stop reducing and keep it whole — do not reduce it further to 2, 4 or 6.',
@@ -29,7 +29,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "In numerology, a Master Number is one of three totals — 11, 22 or 33 — that the tradition says should never be reduced to a single digit. If, at any stage of a calculation, you land exactly on one of these three sums, the rule is simple: stop there and keep it whole. This guide covers only what is special to these three numbers: how to spot one, what each is read as, and the most common mistake. The full Life Path working, month by month, is in the Life Path guide.",
+        "In numerology, a Master Number is one of three totals — 11, 22 or 33 — that the tradition says should never be reduced to a single digit. Numerology is a tradition of symbolic reading and has no scientific support, so what follows is how the tradition works, not a measurement of anything. If, at any stage of a calculation, you land exactly on one of these three sums, the rule is simple: stop there and keep it whole. This guide covers only what is special to these three numbers: how to spot one, what each is read as, and the most common mistake. The full Life Path working, month by month, is in the Life Path guide.",
     },
     {
       type: 'internal-link',
@@ -131,4 +131,20 @@ export default {
         "The core calculation rule — stop at 11, 22 or 33 rather than reducing further — is consistent across nearly every numerology school. Interpretation of what each Master Number means in a personal reading varies more between practitioners and traditions, similar to how astrologers can emphasise different aspects of the same chart.",
     },
   ],
+  sources: [
+    {
+      title: 'Numerology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Defines numerology as a belief in an occult, divine or mystical relationship between a number and metaphysical phenomena or ideas. It has no section on Master Numbers; the 11, 22 and 33 rule and their readings here are the tradition’s common teaching.',
+      url: 'https://en.wikipedia.org/wiki/Numerology',
+    },
+    {
+      title: 'A Test of Numerology: Birth Numbers Do Not Predict Nobel Prize Winners',
+      by: 'Jeremy E. C. Genovese, Journal of Articles in Support of the Null Hypothesis, 2017',
+      note: 'A published test of the claim that a birth date reduced to one digit says something about a person: for Nobel Prize winners from 1901 to 2010 the birth numbers were spread no differently from chance. It is one narrow test, cited for the lack of evidence behind the readings of Master Numbers.',
+      url: 'https://facultyprofile.csuohio.edu/en/publications/a-test-of-numerology-birth-numbers-do-not-predict-nobel-prize-win/',
+    },
+  ],
+  method: 'numerology-western',
+  topic: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
 } satisfies BlogPost;

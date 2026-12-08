@@ -11,6 +11,7 @@ export default {
   tags: ['yantra', 'sri yantra', 'sacred geometry', 'meditation', 'tantra', 'symbolism'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'A yantra is a geometric diagram used as a focus for meditation and worship in Tantric and Vedic traditions — related to, but distinct from, a mandala.',
     'The Sri Yantra, the most famous example, is built from nine interlocking triangles — four upward "Shiva" triangles and five downward "Shakti" triangles — around a central point, the bindu.',
@@ -49,12 +50,12 @@ export default {
     {
       type: 'paragraph',
       text:
-        "This is where a yantra stops being simple ornamentation and starts being a genuine construction problem. Drawing a Sri Yantra correctly is not a freehand sketch — traditional construction manuals (some dating back centuries) specify exact angles for each of the nine triangles and precise rules for how they must intersect, so that the whole figure stays symmetrical around the bindu and none of the smaller triangles distort or overlap incorrectly. Get one angle slightly wrong and the entire lattice of 43 triangles fails to close up cleanly — which is part of why generations of geometers, artists and mathematicians have found the design genuinely difficult to reconstruct with total precision by hand.",
+        "This is where a yantra stops being simple ornamentation and starts being a genuine construction problem. Drawing a Sri Yantra correctly is not a freehand sketch. The nine triangles must intersect so that the whole figure stays symmetrical around the bindu and none of the smaller triangles distort or overlap incorrectly. Get one angle slightly wrong and the lattice of 43 triangles fails to close up cleanly. A 2021 mathematics paper calls the construction an elementary but non-trivial problem and gives a straightedge-and-compass method for it.",
     },
     {
       type: 'paragraph',
       text:
-        "This precision has invited comparison to other famous ratios in mathematics. Some scholars and practitioners have pointed out apparent relationships between certain triangle proportions in the Sri Yantra and the **golden ratio** (phi, roughly 1.618), the same proportion found in nautilus shells and classical architecture. **It's worth being precise about what this claim is and isn't.** It is a traditional and interpretive reading, championed by some researchers and contested by others who argue the resemblance is approximate rather than exact, and that historical construction texts describe the proportions in their own terms rather than in reference to phi. Treat the golden-ratio connection as a fascinating lens some interpreters bring to the design — not as a settled, uncontested mathematical fact about how the Sri Yantra was originally conceived.",
+        "This precision has invited comparison to other famous ratios in mathematics. Some scholars and practitioners have pointed out apparent relationships between certain triangle proportions in the Sri Yantra and the **golden ratio** (phi, roughly 1.618), the same proportion found in nautilus shells and classical architecture. **It's worth being precise about what this claim is and isn't.** It is a traditional and interpretive reading, championed by some researchers and contested by others who argue the resemblance is approximate rather than exact. Treat the golden-ratio connection as a fascinating lens some interpreters bring to the design — not as a settled, uncontested mathematical fact about how the Sri Yantra was originally conceived.",
     },
     {
       type: 'callout',
@@ -95,7 +96,7 @@ export default {
       tone: 'warning',
       title: 'A spiritual practice, not a scientific or medical claim',
       text:
-        "Yantras carry centuries of traditional meaning within Tantric and Vedic practice, and many people find real value in sitting with one. But their traditionally described effects — on consciousness, energy, or life circumstances — are a matter of spiritual interpretation and personal practice, not scientifically demonstrated outcomes. Approach them as a contemplative tool worth exploring on their own terms, not as a substitute for medical, psychological or financial guidance.",
+        "Yantras carry centuries of traditional meaning within Tantric and Vedic practice, and many people find real value in sitting with one. But their traditionally described effects — on consciousness, energy, or life circumstances — are a matter of spiritual interpretation and personal practice, not scientifically demonstrated outcomes. Approach them as a contemplative tool worth exploring on their own terms, not as a substitute for medical, psychological or financial guidance. Steady gazing can tire the eyes and sitting still for long can cause stiffness: take breaks, stop if you feel eye strain, headache or dizziness, and ask a doctor or eye specialist first if you have an eye condition.",
     },
     { type: 'cta-tool', toolSlug: 'tratak', label: "Gaze at a yantra with the free Trataka timer" },
     { type: 'internal-link', postSlug: 'chakra-visualization-meditation-techniques', label: "Another focus for the inner eye: chakra visualisation" },
@@ -112,7 +113,7 @@ export default {
       id: 'what-is-a-yantra-sacred-geometry-faq-2',
       header: 'Is the Sri Yantra really based on the golden ratio?',
       body:
-        "Some interpreters and researchers have identified proportions in the Sri Yantra's triangles that approximate the golden ratio (phi), and this connection is often repeated in popular writing. However, it isn't an uncontested mathematical fact — other scholars argue the resemblance is approximate, and traditional construction texts describe the design's proportions in their own terms rather than by reference to phi. It's best understood as one traditional interpretive lens among several, not a settled historical claim.",
+        "Some interpreters and researchers have identified proportions in the Sri Yantra's triangles that approximate the golden ratio (phi), and this connection is often repeated in popular writing. However, it isn't an uncontested mathematical fact — other scholars argue the resemblance is approximate rather than exact. It's best understood as one traditional interpretive lens among several, not a settled historical claim.",
     },
     {
       id: 'what-is-a-yantra-sacred-geometry-faq-3',
@@ -130,7 +131,28 @@ export default {
       id: 'what-is-a-yantra-sacred-geometry-faq-5',
       header: 'Do yantras have proven effects on wellbeing or life outcomes?',
       body:
-        "There is no scientific evidence that a yantra itself produces specific outcomes in a person's life, health or circumstances. What it can reliably offer is a steady, symmetrical visual focus that many people find useful for settling a restless mind during meditation — a real, if modest, contemplative benefit. Its deeper traditional meanings belong to the realm of spiritual practice and interpretation, and should be approached in that spirit rather than as a medical, financial or scientific claim.",
+        "There is no scientific evidence that a yantra itself produces specific outcomes in a person's life, health or circumstances. What it can offer is a steady, symmetrical visual focus that many people report finding useful for settling a restless mind during meditation. Its deeper traditional meanings belong to the realm of spiritual practice and interpretation, and should be approached in that spirit rather than as a medical, financial or scientific claim.",
     },
   ],
+  sources: [
+    {
+      title: 'Sri Yantra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Nine triangles that intersect to form 43 smaller triangles, four upward linked with Shiva and five downward with Shakti; the central bindu; two rings of 8 and 16 lotus petals; the square bhupura with four openings; and the link to the goddess Tripurasundari. It says nothing about the golden ratio or construction manuals.',
+      url: 'https://en.wikipedia.org/wiki/Sri_Yantra',
+    },
+    {
+      title: 'Yantra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Yantra from the root yam, to sustain or support; a geometrical diagram from the Tantric traditions used in worship and meditation; usually smaller and less coloured than a mandala; geometric forms radiate from the bindu. It offers no scientific evidence for any effect.',
+      url: 'https://en.wikipedia.org/wiki/Yantra',
+    },
+    {
+      title: 'On the construction of the Sri Yantra',
+      by: 'Alessandro Chiodo, Comptes Rendus Mathematique, volume 359, issue 4 (2021)',
+      note: 'The abstract calls the construction of the Sri Yantra an elementary and non-trivial problem in mathematics and gives a straightedge-and-compass method for constructing concurrent models of the Sri Yantra, a question the abstract says is equivalent to the circle-line-point problem of Apollonius. The page does not mention the golden ratio, so the golden-ratio section of this article rests on a statement that it is contested, not on this source.',
+      url: 'https://comptes-rendus.academie-sciences.fr/mathematique/articles/10.5802/crmath.163/',
+    },
+  ],
+  topic: { name: 'Sri Yantra', sameAs: 'https://en.wikipedia.org/wiki/Sri_Yantra' },
 } satisfies BlogPost;

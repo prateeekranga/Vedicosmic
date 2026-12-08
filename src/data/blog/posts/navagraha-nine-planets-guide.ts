@@ -10,7 +10,7 @@ export default {
   tags: ['navagraha', 'nine planets', 'vedic astrology', 'rahu and ketu', 'jyotish', 'grahas'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'The Navagraha are the nine grahas of Vedic astrology: Surya, Chandra, Mangal, Budha, Guru, Shukra, and Shani, plus the lunar nodes Rahu and Ketu.',
     'Rahu and Ketu are not physical bodies but mathematically calculated points where the Moon\'s orbit crosses the ecliptic — yet Jyotish treats them as full "shadow planets," or Chhaya Grahas.',
@@ -29,7 +29,7 @@ export default {
     },
     {
       type: 'paragraph',
-      text: 'It also helps to notice what the Navagraha are *not*. Classical Jyotish never included Uranus, Neptune, or Pluto, since none of the seven visible grahas plus the two nodes needed supplementing to make the system work — those outer bodies simply weren\'t observable until telescopes existed, long after the Navagraha framework had already matured. Some modern practitioners reference them in a secondary role today, but the nine-graha core has remained essentially unchanged for well over two thousand years.',
+      text: 'It also helps to notice what the Navagraha are *not*. Classical Jyotish never included Uranus, Neptune, or Pluto, since none of the seven visible grahas plus the two nodes needed supplementing to make the system work — those outer bodies simply weren\'t observable until telescopes existed, long after the Navagraha framework had already matured. Some modern practitioners reference them in a secondary role today, but the nine-graha core has remained essentially unchanged for more than a thousand years.',
     },
     { type: 'cta-tool', toolSlug: 'planet-mandala', label: 'Spin the free interactive Navagraha Mandala' },
     { type: 'heading', level: 2, text: 'Meet the Nine Grahas' },
@@ -60,7 +60,7 @@ export default {
     },
     {
       type: 'paragraph',
-      text: 'Despite having no physical mass, Rahu and Ketu are treated in Jyotish as full grahas with real interpretive weight — classified as **Chhaya Grahas**, or "shadow planets." The reasoning is rooted in classical mythology: the story of the demon Svarbhanu, beheaded by Vishnu after tricking his way into a sip of the gods\' nectar of immortality, with the severed head becoming Rahu and the body becoming Ketu. Because both halves had already tasted immortality, neither could truly die — they persist in the sky as points, forever tied to eclipses, since an eclipse occurs precisely when the Sun or Moon crosses paths with one of these two nodes. That mythic origin is also why Rahu and Ketu are so strongly associated with karma, destiny, and unfinished business: a story about desire, deception, and a fate that could not be undone.',
+      text: 'Despite having no physical mass, Rahu and Ketu are treated in Jyotish as full grahas with real interpretive weight — classified as **Chhaya Grahas**, or "shadow planets." The reasoning is rooted in classical mythology: the story of the demon Svarbhanu, beheaded by Vishnu after tricking his way into a sip of the gods\' nectar of immortality, with the severed head becoming Rahu and the body becoming Ketu. Because both halves had already tasted immortality, neither could truly die — they persist in the sky as points, forever tied to eclipses, since an eclipse can happen only at a new or full moon close to one of these two nodes. That mythic origin is also why Rahu and Ketu are so strongly associated with karma, destiny, and unfinished business: a story about desire, deception, and a fate that could not be undone.',
     },
     {
       type: 'callout',
@@ -115,4 +115,32 @@ export default {
       body: 'The Vimshottari Dasha is a 120-year cycle of planetary periods used to time events in a Vedic birth chart, calculated from the Moon\'s Nakshatra at birth. Each of the nine grahas is assigned a fixed number of years within that 120-year total — for example, Jupiter gets 16 years and Ketu gets 7 — and the sequence then repeats in smaller sub-periods. It is, in effect, the nine grahas mapped directly onto a personal timeline.',
     },
   ],
+  sources: [
+    {
+      title: 'Brihat Parashara Hora Shastra, volume 1',
+      by: 'Translated by R. Santhanam, Ranjan Publications',
+      note: 'Chapter 3 names the nine planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu), says the Moon is the mind, gives the planetary cabinet (Sun and Moon royal, Mars army chief, Mercury prince, Jupiter and Venus ministers, Saturn servant) and the presiding deities, with Subrahmanya, Lord Shiva’s son, for Mars.',
+      url: 'https://archive.org/stream/BPHSEnglish/BPHS%20-%201%20RSanthanam_djvu.txt',
+    },
+    {
+      title: 'Brihat Parashara Hora Shastra, volume 2',
+      by: 'Translated by R. Santhanam, Ranjan Publications',
+      note: 'Chapter 46, verses 12 to 15 on the Vimshottari Dasha: the lords run Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, Ketu, Venus with 6, 10, 7, 18, 16, 19, 17, 7 and 20 years, and 120 years is taken as the natural human life span in the Kali age.',
+      url: 'https://archive.org/stream/BPHSEnglish/BPHS%20-%202%20RSanthanam_djvu.txt',
+    },
+    {
+      title: 'Navagraha',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Graha as seizing or laying hold of, the nine as the Sun, Moon, five visible planets and the two lunar nodes, Rahu and Ketu as shadow planets (chaya grahas) with no physical body, the article’s statement, citing a scholarly study, that the Chandogya Upanishad names Rahu as responsible for eclipses, Rahu and Ketu firmly established as chaya grahas by the 8th to 9th centuries CE, and the weekday rulers.',
+      url: 'https://en.wikipedia.org/wiki/Navagraha',
+    },
+    {
+      title: 'Hindu astrology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Rahu and Ketu as the lunar nodes, 180 degrees apart and always retrograde, used mainly for eclipses; Hindu astrology usually disregards Uranus, Neptune and Pluto; the scientific community regards astrology as lacking evidence.',
+      url: 'https://en.wikipedia.org/wiki/Hindu_astrology',
+    },
+  ],
+  method: 'grahas',
+  topic: { name: 'Navagraha', sameAs: 'https://en.wikipedia.org/wiki/Navagraha' },
 } satisfies BlogPost;

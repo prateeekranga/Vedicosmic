@@ -10,7 +10,7 @@ export default {
   tags: ['nakshatra', 'birth star', 'vedic astrology', 'lunar mansion', 'jyotish', 'moon sign'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-23',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'A Nakshatra is one of 27 lunar mansions the Moon passes through, each 13°20′ wide — far more precise than your 30-degree Moon sign (Rashi).',
     'The Moon moves through roughly one Nakshatra per day, making your birth Nakshatra a sharp, personal marker.',
@@ -68,7 +68,7 @@ export default {
     { type: 'heading', level: 2, text: 'What Is a Pada?' },
     {
       type: 'paragraph',
-      text: 'Each Nakshatra is further divided into four equal quarters called **Padas**, each spanning 3°20′ of sky. This matters for two reasons. First, the four Padas of a Nakshatra are traditionally linked to the four aims of life recognised in Vedic thought — dharma (purpose), artha (resource), kama (desire), and moksha (liberation) — with each Pada carrying a flavor of that particular aim. Second, and more practically, each Pada falls within a specific Navamsha (D9, or ninth-harmonic sign), a finer subdivision used elsewhere in the chart. So knowing your Pada, not just your Nakshatra, sharpens the reading even further — 27 Nakshatras times 4 Padas gives 108 total divisions across the zodiac, a number with its own long resonance in Vedic and yogic tradition.',
+      text: 'Each Nakshatra is further divided into four equal quarters called **Padas**, each spanning 3°20′ of sky. This matters for two reasons. First, many modern teachers link the four Padas of a Nakshatra to the four aims of life recognised in Vedic thought — dharma (purpose), artha (resource), kama (desire), and moksha (liberation), in that order. This is a popular association, and we did not find it in the classical text we checked. Second, and more practically, each Pada falls within a specific Navamsha (D9, or ninth-harmonic sign), a finer subdivision used elsewhere in the chart. So knowing your Pada, not just your Nakshatra, sharpens the reading even further — 27 Nakshatras times 4 Padas gives 108 total divisions across the zodiac, a number with its own long resonance in Vedic and yogic tradition.',
     },
     {
       type: 'paragraph',
@@ -80,7 +80,7 @@ export default {
     },
     {
       type: 'paragraph',
-      text: 'You may come across the term **Gandmool** (or Gand Mool) Nakshatra — a name given to six of the 27 mansions (Ashwini, Ashlesha, Magha, Jyeshtha, Mula, and Revati) that sit at the junction points where one zodiac sign hands off to the next. Some older folk traditions treat a birth under these Nakshatras with extra caution and recommend a simple shanti (peace-making) ritual, often performed by a family elder or priest in the child\'s early weeks. Modern Jyotish teaching tends to frame this calmly: it is a traditional point of astrological transition, worth being aware of, not a mark of misfortune, and countless people born under these six Nakshatras live full, ordinary, thriving lives.',
+      text: 'You may come across the term **Gandmool** (or Gand Mool) Nakshatra — a name given to six of the 27 mansions (Ashwini, Ashlesha, Magha, Jyeshtha, Mula, and Revati) that sit at the junction points where one zodiac sign hands off to the next. The classical text, Brihat Parashara Hora Shastra (chapter 92), names only the stretch where one of these Nakshatras ends and the next begins, which it calls Nakshatra Gandanta; popular practice often extends the name to the whole of each of the six. Some older folk traditions treat a birth under these Nakshatras with extra caution and recommend a simple shanti (peace-making) ritual, often performed by a family elder or priest in the child\'s early weeks. Modern Jyotish teaching tends to frame this calmly: it is a traditional point of astrological transition, worth being aware of, not a mark of misfortune, and countless people born under these six Nakshatras live full, ordinary, thriving lives.',
     },
     {
       type: 'divider',
@@ -117,7 +117,35 @@ export default {
     {
       id: 'nakshatras-explained-27-lunar-mansions-faq-5',
       header: 'What is a Pada, and why does it matter?',
-      body: 'A Pada is one of four equal quarters within a single Nakshatra, each spanning 3°20′. Padas are traditionally linked to the four aims of life (dharma, artha, kama, and moksha) and each one corresponds to a specific Navamsha sign used in deeper chart analysis. Knowing your Pada, not just your Nakshatra, gives a more precise picture within the tradition\'s framework — two people sharing a Nakshatra but different Padas are considered to express its symbolism somewhat differently.',
+      body: 'A Pada is one of four equal quarters within a single Nakshatra, each spanning 3°20′. Many modern teachers link the Padas to the four aims of life (dharma, artha, kama, and moksha), a popular association rather than a classical rule, and each one corresponds to a specific Navamsha sign used in deeper chart analysis. Knowing your Pada, not just your Nakshatra, gives a more precise picture within the tradition\'s framework — two people sharing a Nakshatra but different Padas are considered to express its symbolism somewhat differently.',
     },
   ],
+  sources: [
+    {
+      title: 'Brihat Parashara Hora Shastra, volume 1',
+      by: 'Translated by R. Santhanam, Ranjan Publications',
+      note: 'Chapter 3 says the zodiac comprises 27 asterisms commencing from Ashwini and lists their names. A table of presiding deities in the translator’s notes gives, among others, Ashwini Kumara for Ashwini, Yama for Bharani, Brahma for Rohini, Jupiter for Pushya and Pusha for Revati. It says nothing about padas or the four aims of life.',
+      url: 'https://archive.org/stream/BPHSEnglish/BPHS%20-%201%20RSanthanam_djvu.txt',
+    },
+    {
+      title: 'Brihat Parashara Hora Shastra, volume 2',
+      by: 'Translated by R. Santhanam, Ranjan Publications',
+      note: 'Chapter 92 on birth in Gandanta defines Nakshatra Gandanta as the last two ghatikas of Revati, Ashlesha and Jyeshtha and the first two of Ashwini, Magha and Moola, and prescribes religious rites as relief. This is the classical basis for the Gandmool section; the text is far more severe in tone than this article.',
+      url: 'https://archive.org/stream/BPHSEnglish/BPHS%20-%202%20RSanthanam_djvu.txt',
+    },
+    {
+      title: 'Nakshatra',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The 27 equal sectors of 13°20′, four padas of 3°20′, a deity and a ruler for each, Ashvini’s ruler Ketu, Abhijit as the extra mansion of the 28-nakshatra system, and 27.3 days as the modern sidereal period of the Moon.',
+      url: 'https://en.wikipedia.org/wiki/Nakshatra',
+    },
+    {
+      title: 'Hindu astrology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. Describes the nakshatras as 27 equal divisions of the sky of 13°20′ with padas of 3°20′, names Abhijit as the missing 28th, and notes that the scientific community regards astrology as lacking evidence.',
+      url: 'https://en.wikipedia.org/wiki/Hindu_astrology',
+    },
+  ],
+  method: 'ayanamsa',
+  topic: { name: 'Nakshatra', sameAs: 'https://en.wikipedia.org/wiki/Nakshatra' },
 } satisfies BlogPost;

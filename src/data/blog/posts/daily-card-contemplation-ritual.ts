@@ -11,6 +11,7 @@ export default {
   tags: ['daily reflection', 'contemplation card', 'journaling practice', 'mindfulness ritual', 'self-reflection', 'spiritual practice'],
   authorId: 'parikshiva',
   publishedAt: '2026-07-26',
+  updatedAt: '2026-12-08',
   keyTakeaways: [
     'A daily contemplation card is a reflective journaling prompt, not a fortune-telling device — it points a small mirror at your inner state rather than predicting your future.',
     'A randomly-drawn prompt works the same way a chakra assessment or a Lo Shu grid missing number does: as a lens for noticing what’s already present in your mind, not a forecast of what’s to come.',
@@ -26,7 +27,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "It's worth being direct about this from the start: this is **not tarot as fortune-telling**, and it isn't meant to predict outcomes, diagnose problems, or replace real decision-making. Traditional tarot decks are often used for divination, but a daily contemplation card borrows only the format — one card, one prompt — and repurposes it as a **reflective journaling tool**. The card asks a question; you supply the answer, from your own life, in your own words.",
+        "It's worth being direct about this from the start: this is **not tarot as fortune-telling**, and it isn't meant to predict outcomes, diagnose problems, or replace real decision-making. Tarot cards began as a playing-card game in 15th-century northern Italy, and the first documented decks date from the 1440s. Their use for divination came later: scholars find no significant evidence of it before the late 18th century, when French occultists began making claims about the cards that the evidence does not support. A daily contemplation card borrows only the format — one card, one prompt — and repurposes it as a **reflective journaling tool**. The card asks a question; you supply the answer, from your own life, in your own words.",
     },
     { type: 'heading', level: 2, text: 'Why a Random Prompt Can Be Such a Useful Mirror' },
     {
@@ -71,7 +72,7 @@ export default {
     {
       type: 'paragraph',
       text:
-        "It bears repeating plainly: a daily contemplation card is a **reflection tool, not a prediction tool**. It cannot tell you whether a relationship will work out, whether a job offer is the right one, or what's going to happen next month — and treating it that way misuses what it's actually good at, which is simply helping you notice your own thoughts more clearly. If a prompt happens to feel eerily accurate on a given day, that's the projective effect at work, not evidence of anything supernatural about the card itself.",
+        "It bears repeating plainly: a daily contemplation card is a **reflection tool, not a prediction tool**. It cannot tell you whether a relationship will work out, whether a job offer is the right one, or what's going to happen next month — and treating it that way misuses what it's actually good at, which is simply helping you notice your own thoughts more clearly. If a prompt happens to feel eerily accurate on a given day, that is a familiar quirk of how people read general statements (the Barnum effect), not evidence of anything supernatural about the card itself.",
     },
     {
       type: 'callout',
@@ -127,4 +128,19 @@ export default {
         "Not at all — keep whatever feels useful. Many people find real value in revisiting entries every week or month, since patterns tend to show up across several days that a single entry never reveals on its own. But there's no rule requiring you to keep an archive; the ritual works even if you simply write and let each day's reflection go.",
     },
   ],
+  sources: [
+    {
+      title: 'Tarot',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'The main support for the history here, because no better source could be opened. Tarot (tarocchi) first appeared in Ferrara and Milan in northern Italy, with the first documented decks dating from 1440 to 1450; the oldest surviving cards are the mid-15th-century Visconti-Sforza decks; there is no historical evidence of significant use for divination until the late 18th century, when French occultists made claims it calls unsubstantiated; Etteilla made the first deck designed for occult use around 1789.',
+      url: 'https://en.wikipedia.org/wiki/Tarot',
+    },
+    {
+      title: 'Barnum effect',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. People tend to rate vague, general descriptions as highly accurate for themselves, which is the effect the post names when a prompt feels uncannily accurate. It mentions tarot cards only in passing, among props used to exploit the effect.',
+      url: 'https://en.wikipedia.org/wiki/Barnum_effect',
+    },
+  ],
+  topic: { name: 'Tarot', sameAs: 'https://en.wikipedia.org/wiki/Tarot' },
 } satisfies BlogPost;

@@ -86,6 +86,7 @@ export default {
       type: 'paragraph',
       text: "Life Path comparison is a useful, portable framework, but it isn't the tradition's deepest tool for relationship matching. Vedic astrology developed **Ashtakoot Guna Milan** specifically for this purpose: a 36-point system that compares two birth charts across eight kootas — including temperament, mutual attraction and long-term compatibility — based on each person's Moon nakshatra at birth. It considers far more astronomical detail than a single reduced number ever could, which is why Kundali matching and numerology compatibility are best read as two honest lenses on the same relationship, not competing verdicts.",
     },
+    { type: 'internal-link', postSlug: 'guna-milan-ashtakoot-explained', label: 'How the 36 points of guna milan are scored' },
     { type: 'internal-link', postSlug: 'nakshatras-explained-27-lunar-mansions', label: "The Moon nakshatra behind Ashtakoot matching" },
     { type: 'divider' },
     {

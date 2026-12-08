@@ -7,6 +7,7 @@ function textOf(block: BlogContentBlock): string {
     case 'paragraph': return block.text;
     case 'quote': return block.text;
     case 'list': return block.items.join(' ');
+    case 'table': return [block.caption, ...block.head, ...block.rows.flat()].join(' ');
     default: return '';
   }
 }

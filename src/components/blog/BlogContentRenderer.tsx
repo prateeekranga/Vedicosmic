@@ -27,6 +27,9 @@ function renderInlineBold(text: string) {
   });
 }
 
+/** Minimum widths for tables of four columns or more, the same steps as the reference pages use. */
+const TABLE_MIN: Record<number, string> = { 4: 'min-w-[30rem]', 5: 'min-w-[36rem]', 6: 'min-w-[42rem]', 7: 'min-w-[48rem]' };
+
 const CALLOUT_STYLE: Record<'info' | 'tip' | 'warning', { box: string; Icon: typeof Info }> = {
   info: { box: 'border-brand-cyan/30 bg-brand-cyan/8 text-brand-cyan-soft', Icon: Info },
   tip: { box: 'border-gold-soft/30 bg-gold-bright/8 text-gold-pale', Icon: Lightbulb },
@@ -149,6 +152,35 @@ function Block({ block, headingId }: { block: BlogContentBlock; headingId: strin
           <Diagram className="mx-auto h-56 w-56" />
           {block.caption && <figcaption className="mt-3 text-center text-xs text-white/60">{block.caption}</figcaption>}
         </figure>
+      );
+    }
+
+    case 'table': {
+      // The same table as the reference pages: a wide one keeps its columns readable and scrolls
+      // sideways inside its own box on a phone, which keyboard users can reach and scroll.
+      const wide = block.head.length > 3;
+      return (
+        <div className="overflow-x-auto rounded-xl border border-white/10" {...(wide ? { tabIndex: 0, role: 'region', 'aria-label': block.caption } : {})}>
+          <table className={`w-full border-collapse text-left text-sm ${TABLE_MIN[Math.min(block.head.length, 7)] ?? ''}`}>
+            <caption className="border-b border-white/10 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-white/55">{block.caption}</caption>
+            <thead>
+              <tr>
+                {block.head.map((h, c) => (
+                  <th key={c} scope="col" className="border-b border-white/10 px-4 py-2.5 text-xs font-semibold text-gold-pale">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/8">
+              {block.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, c) => (c === 0
+                    ? <th key={c} scope="row" className="px-4 py-2.5 align-top font-medium text-white/90">{renderInlineBold(cell)}</th>
+                    : <td key={c} className="px-4 py-2.5 align-top leading-relaxed text-white/70">{renderInlineBold(cell)}</td>))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     }
 

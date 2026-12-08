@@ -54,6 +54,7 @@ export default {
       text:
         "Classical Vedic tradition names a specific window — Brahma Muhurta, roughly the last 48 minutes before sunrise — as the most favourable time for meditation and spiritual practice. The traditional reasoning holds that the mind is naturally quieter in these hours, before the world's noise and one's own daily concerns have fully woken up, and that this stillness is easier to access than to manufacture later in a busy day.",
     },
+    { type: 'internal-link', postSlug: 'brahma-muhurta-time-and-meaning', label: 'Brahma Muhurta times for your city, and how to wake for it' },
     {
       type: 'internal-link',
       postSlug: 'panchang-101-tithi-nakshatra',

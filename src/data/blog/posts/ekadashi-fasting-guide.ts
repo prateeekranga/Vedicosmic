@@ -77,11 +77,13 @@ export default {
       text:
         "Ekadashi is best understood as one well-known example of a much broader Hindu concept: the **vrat**, a vow or religious observance voluntarily undertaken for a specific period — a day, a set of days, or sometimes far longer — in pursuit of spiritual merit, gratitude, or a particular personal intention. Vrats can involve fasting, but not always; some involve dietary changes, some involve specific prayers or charitable acts, and some combine several elements together.",
     },
+    { type: 'internal-link', postSlug: 'sankashti-chaturthi-guide', label: 'Sankashti Chaturthi: the monthly fast kept until moonrise' },
     {
       type: 'paragraph',
       text:
         "Other well-known vrats include Karva Chauth, Navratri fasting, Pradosh Vrat, and the Monday fasts associated with Lord Shiva — each with its own deity, story and customary practice, but all sharing the same underlying idea as Ekadashi: a voluntarily chosen period of discipline, undertaken with sincere intention, as an offering and a form of spiritual practice.",
     },
+    { type: 'internal-link', postSlug: 'pradosh-vrat-guide', label: 'Pradosh vrat: the twice monthly evening fast for Shiva' },
     { type: 'cta-tool', toolSlug: 'puja-aarti', label: 'Explore Puja & Aarti Rituals for Ekadashi' },
     {
       type: 'quote',

@@ -11,6 +11,7 @@ function textOf(block: BlogContentBlock): string {
     case 'callout': return block.text;
     case 'image': return block.caption ?? '';
     case 'diagram': return block.caption ?? '';
+    case 'table': return [block.caption, ...block.head, ...block.rows.flat()].join(' ');
     case 'cta-tool': case 'internal-link': case 'internal-page': case 'divider': return '';
   }
 }

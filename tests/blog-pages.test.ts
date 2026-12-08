@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { BlogContentRenderer } from '@/components/blog/BlogContentRenderer';
+import { BlogSources } from '@/components/blog/BlogSources';
 import { BLOG_POSTS } from '@/data/blog';
 import { BLOG_CATEGORIES } from '@/data/blogCategories';
 import { formatPostDate } from '@/lib/postDate';
@@ -60,6 +65,20 @@ describe('related posts', () => {
     expect(slugs).not.toContain('me');
     expect(slugs).toHaveLength(3);
   });
+  it('spreads unrelated fill-ins over a batch published on the same day', () => {
+    // Each lonely post already links its only peers in its body, so all three of its slots are unrelated posts.
+    const lonely = ['l1', 'l2', 'l3', 'l4', 'l5', 'l6'];
+    const batch = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'];
+    const all = [
+      ...lonely.map((s) => mk(s, 'numerology', [], '2025-01-01', lonely.filter((x) => x !== s))),
+      ...batch.map((s) => mk(s, 'astrology', ['batch'], '2026-12-08')),
+    ];
+    const map = relatedMap(all);
+    const picks = lonely.flatMap((s) => map.get(s) ?? []);
+    expect(picks).toHaveLength(18);
+    const counts = batch.map((s) => picks.filter((x) => x === s).length);
+    expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
+  });
   it('is deterministic for a given list', () => {
     const a = JSON.stringify([...relatedMap(BLOG_POSTS)]);
     const b = JSON.stringify([...relatedMap([...BLOG_POSTS].reverse())]);
@@ -108,6 +127,28 @@ describe('structured data', () => {
       noUndefined(s);
     }
   });
+  it('a BlogPosting cites its sources and names its topic, and says nothing of either when the post has none', () => {
+    const post: BlogPost = {
+      id: 'x', slug: 'x', title: 'X', excerpt: 'x', category: 'cosmology', tags: ['a'], publishedAt: '2026-12-08',
+      content: [{ type: 'paragraph', text: 'one two three' }],
+      topic: { name: 'Rahukaalam', sameAs: 'https://en.wikipedia.org/wiki/Rahukaalam' },
+      sources: [
+        { title: 'A work with an address', by: 'An author', url: 'https://example.org/work' },
+        { title: 'A printed work', note: 'chapter 2' },
+      ],
+    };
+    const s = blogPostingSchema(post) as Rec;
+    expect(s.about).toEqual({ '@type': 'Thing', name: 'Rahukaalam', sameAs: 'https://en.wikipedia.org/wiki/Rahukaalam' });
+    expect(s.citation).toEqual([
+      { '@type': 'CreativeWork', name: 'A work with an address', creditText: 'An author', url: 'https://example.org/work' },
+      { '@type': 'CreativeWork', name: 'A printed work' },
+    ]);
+    noUndefined(s);
+    const bare = blogPostingSchema({ ...post, topic: undefined, sources: [] }) as Rec;
+    expect(bare).not.toHaveProperty('about');
+    expect(bare).not.toHaveProperty('citation');
+  });
+
   it('dateModified is never earlier than datePublished', () => {
     expect(laterDate('2026-05-01', '2026-01-01')).toBe('2026-05-01');
     expect(laterDate('2026-05-01', '2026-06-01')).toBe('2026-06-01');
@@ -166,5 +207,41 @@ describe('RSS feed', () => {
     expect((xml.match(/<item>/g) ?? []).length).toBe(Math.min(30, BLOG_POSTS.length));
     expect(rfc822('2026-01-15')).toMatch(/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/);
     expect(escapeXml("a&b'")).toBe('a&amp;b&apos;');
+  });
+});
+
+describe('article blocks on the page', () => {
+  const html = (el: Parameters<typeof renderToStaticMarkup>[0]) => renderToStaticMarkup(createElement(MemoryRouter, null, el));
+
+  it('draws a table with its caption, column headings and a heading cell for each row', () => {
+    const out = html(createElement(BlogContentRenderer, { blocks: [
+      { type: 'table', caption: 'Rahu Kaal in New Delhi, IST', head: ['Weekday', 'Part', 'Time'], rows: [['Monday', '2nd', '**7:30** to 9:00 am']] },
+    ] }));
+    expect(out).toContain('<caption');
+    expect(out).toContain('Rahu Kaal in New Delhi, IST</caption>');
+    expect(out.match(/<th scope="col"/g)).toHaveLength(3);
+    expect(out).toMatch(/<th scope="row"[^>]*>Monday<\/th>/);
+    expect(out).toContain('<strong class="font-semibold text-white">7:30</strong> to 9:00 am');
+    // Three columns fit a phone: no scrolling region is needed.
+    expect(out).not.toContain('role="region"');
+    const wide = html(createElement(BlogContentRenderer, { blocks: [
+      { type: 'table', caption: 'Wide', head: ['a', 'b', 'c', 'd', 'e'], rows: [['1', '2', '3', '4', '5']] },
+    ] }));
+    expect(wide).toContain('role="region"');
+    expect(wide).toContain('aria-label="Wide"');
+    expect(wide).toContain('min-w-[36rem]');
+  });
+
+  it('lists the sources, opens outside addresses in a new tab and links the method section', () => {
+    const out = html(createElement(BlogSources, { method: 'panchang', sources: [
+      { title: 'A work with an address', by: 'An author et al.', note: 'chapter 2', url: 'https://example.org/work' },
+      { title: 'A printed work', note: 'on the eighth part of the day' },
+    ] }));
+    expect(out).toContain('id="sources"');
+    expect(out).toContain('href="/how-we-calculate#panchang"');
+    expect(out).toContain('href="https://example.org/work" target="_blank" rel="noopener noreferrer"');
+    expect(out).toContain('An author et al. chapter 2');
+    expect(out).toContain('A printed work</cite>. on the eighth part of the day');
+    expect(renderToStaticMarkup(createElement(BlogSources, { sources: [] }))).toBe('');
   });
 });

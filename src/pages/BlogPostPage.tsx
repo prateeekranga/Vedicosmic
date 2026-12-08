@@ -17,6 +17,7 @@ import { KeyTakeaways } from '@/components/blog/KeyTakeaways';
 import { TableOfContents, tocEntries } from '@/components/blog/TableOfContents';
 import { OnThisPage, type OnThisPageItem } from '@/components/ui/OnThisPage';
 import { AuthorBio } from '@/components/blog/AuthorBio';
+import { BlogSources } from '@/components/blog/BlogSources';
 import { EditorialDisclaimer } from '@/components/blog/EditorialDisclaimer';
 import { ShareBar } from '@/components/ShareBar';
 import { Accordion } from '@/components/ui/Accordion';
@@ -90,6 +91,7 @@ function BlogPostBody({ post }: { post: BlogPost }) {
   const toc = tocEntries(post.content);
   const menu: OnThisPageItem[] = [
     ...toc.map((e) => ({ id: e.id, label: e.text, level: e.level })),
+    ...(post.sources?.length || post.method ? [{ id: 'sources', label: 'Sources' }] : []),
     ...(post.faqs && post.faqs.length > 0 ? [{ id: 'faq', label: 'Frequently asked' }] : []),
   ];
 
@@ -142,6 +144,12 @@ function BlogPostBody({ post }: { post: BlogPost }) {
         )}
 
         <BlogContentRenderer blocks={post.content} />
+
+        {(post.sources?.length || post.method) && (
+          <div className="mt-8 sm:mt-10">
+            <BlogSources sources={post.sources ?? []} method={post.method} />
+          </div>
+        )}
 
         {author && (
           <div className="mt-8 sm:mt-10">

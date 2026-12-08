@@ -12,8 +12,12 @@ export interface EditableBlockRow {
 
 const BLOCK_TYPES: BlogContentBlock['type'][] = [
   'heading', 'paragraph', 'list', 'image', 'quote', 'callout',
-  'cta-tool', 'internal-link', 'internal-page', 'diagram', 'divider',
+  'cta-tool', 'internal-link', 'internal-page', 'diagram', 'table', 'divider',
 ];
+
+/** A table is edited as text: one row per line, cells split by " | ". */
+const tableLine = (cells: string[]) => cells.join(' | ');
+const tableCells = (line: string) => line.split('|').map((c) => c.trim());
 
 const DIAGRAM_IDS: Extract<BlogContentBlock, { type: 'diagram' }>['id'][] = ['loshu-grid', 'nakshatra-wheel', 'chakra-column'];
 
@@ -29,6 +33,7 @@ function blankBlockOfType(type: BlogContentBlock['type']): BlogContentBlock {
     case 'internal-link': return { type, postSlug: '' };
     case 'internal-page': return { type, path: '/', label: '', description: '' };
     case 'diagram': return { type, id: 'loshu-grid' };
+    case 'table': return { type, caption: '', head: ['', ''], rows: [['', '']] };
     case 'divider': return { type };
   }
 }
@@ -141,6 +146,16 @@ export function BlogBlockFieldsEditor({
             {DIAGRAM_IDS.map((id) => <option key={id} value={id}>{id}</option>)}
           </Select>
           <Input label="Caption (optional)" value={block.caption ?? ''} onChange={(e) => updateBlock({ caption: e.target.value })} />
+        </>
+      )}
+
+      {block.type === 'table' && (
+        <>
+          <Input label="Caption (what the table shows)" value={block.caption} onChange={(e) => updateBlock({ caption: e.target.value })} />
+          <Input label="Column headings (split by |)" value={tableLine(block.head)} onChange={(e) => updateBlock({ head: tableCells(e.target.value) })} />
+          <Textarea label="Rows (one per line, cells split by |; the first cell heads the row)" rows={5}
+            value={block.rows.map(tableLine).join('\n')}
+            onChange={(e) => updateBlock({ rows: e.target.value.split('\n').map(tableCells) })} />
         </>
       )}
 

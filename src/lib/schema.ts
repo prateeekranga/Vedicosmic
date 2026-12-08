@@ -188,6 +188,13 @@ export function blogPostingSchema(post: BlogPost) {
     wordCount: estimateWordCount(post.content),
     inLanguage: 'en-IN',
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '[data-speakable]'] },
+    // What the article is about, and the works it draws on: the same list as its "Sources and further reading".
+    ...(post.topic ? { about: { '@type': 'Thing', name: post.topic.name, ...(post.topic.sameAs ? { sameAs: post.topic.sameAs } : {}) } } : {}),
+    ...(post.sources?.length ? {
+      citation: post.sources.map((s) => ({
+        '@type': 'CreativeWork', name: s.title, ...(s.by ? { creditText: s.by } : {}), ...(s.url ? { url: s.url } : {}),
+      })),
+    } : {}),
   };
 }
 

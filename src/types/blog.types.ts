@@ -16,7 +16,28 @@ export type BlogContentBlock =
   /** A card to a fixed reference page of the site (numerology or calendar), which is not a blog post or a tool. */
   | { type: 'internal-page'; path: string; label: string; description: string }
   | { type: 'diagram'; id: 'loshu-grid' | 'nakshatra-wheel' | 'chakra-column'; caption?: string }
+  /**
+   * A table, drawn like the tables of the reference pages: the first column is each row's heading,
+   * and every row has one cell per column of `head`. Cells may use **bold**. The caption says what
+   * the table shows (for example the place and date a set of timings was calculated for).
+   */
+  | { type: 'table'; caption: string; head: string[]; rows: string[][] }
   | { type: 'divider' };
+
+/**
+ * A work an article draws on. Listed under "Sources and further reading" at the end of the article and
+ * given as the BlogPosting's `citation`. Cite only a work that exists and says what the article takes from it.
+ */
+export interface BlogSource {
+  /** The work's title as published, e.g. 'Muhurta Chintamani'. */
+  title: string;
+  /** Who wrote, translated or published it, as the work credits them, e.g. 'Vagbhata; tr. K. R. Srikantha Murthy'. */
+  by?: string;
+  /** What the article takes from it: a chapter or verse, or the point it supports. */
+  note?: string;
+  /** A stable public https address for the work or the page cited. Left out rather than guessed. */
+  url?: string;
+}
 
 export interface BlogPost {
   /** Always equal to `slug` — mirrors ToolMeta's id/slug convention. */
@@ -51,6 +72,16 @@ export interface BlogPost {
   howToSteps?: { name: string; text: string }[];
   /** Name of the HowTo when it differs from the post title (e.g. a post whose steps cover one technique of several). */
   howToName?: string;
+  /** Works the article draws on: shown under "Sources and further reading" and given as the BlogPosting's citation. */
+  sources?: BlogSource[];
+  /**
+   * The section of /how-we-calculate (a key of METHOD_SECTIONS, e.g. 'panchang') that explains how the
+   * article's own worked examples were calculated. Set it only when the article shows figures the site's
+   * engine calculated; the article then links to that section.
+   */
+  method?: string;
+  /** What the article is about, for structured data: a name and, when there is one, its Wikipedia address. */
+  topic?: { name: string; sameAs?: string };
 }
 
 /**

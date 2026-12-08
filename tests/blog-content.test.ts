@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { BLOG_POSTS } from '@/data/blog';
 import { TOOLS } from '@/content/routes';
 import { REDIRECTS } from '@/content/redirects';
+import { METHOD_SECTIONS } from '@/content/methodSections';
 import type { BlogContentBlock, BlogPost } from '@/types/blog.types';
 
 /** Posts merged into another in December 2026. Their old addresses are 301s; nothing may link to them. */
@@ -51,12 +52,15 @@ function visibleText(post: BlogPost): string[] {
       case 'diagram': out.push(b.caption ?? ''); break;
       case 'cta-tool': case 'internal-link': out.push(b.label ?? ''); break;
       case 'internal-page': out.push(b.label, b.description); break;
+      case 'table': out.push(b.caption, ...b.head, ...b.rows.flat()); break;
       case 'divider': break;
     }
   }
   for (const f of post.faqs ?? []) out.push(f.header, f.body);
   for (const s of post.howToSteps ?? []) out.push(s.name, s.text);
   if (post.howToName) out.push(post.howToName);
+  // A source's title and credit are given as published; only our own note about it is our text.
+  for (const s of post.sources ?? []) out.push(s.note ?? '');
   return out.filter(Boolean);
 }
 
@@ -159,6 +163,60 @@ describe('search result text', () => {
   it('gives every merged survivor the December 2026 update date', () => {
     for (const slug of ['seven-chakras-beginners-guide', 'seven-chakras-chart-colors-symbols-mantras']) {
       expect(BLOG_POSTS.find((p) => p.slug === slug)!.updatedAt).toBe('2026-12-07');
+    }
+  });
+});
+
+/** Posts from the December 2026 batch on are held to the full checklist; older posts keep their own shape. */
+const CHECKLIST_FROM = '2026-12-08';
+/** Letters the heading font cannot draw (its transliteration subset was cut for the posts before December 2026). */
+const NOT_IN_HEADING_FONT = /[\u0100-\u024F\u1E00-\u1EFF]|\p{M}|\p{Script=Devanagari}/u;
+
+describe('trust and structure', () => {
+  it('tables have a caption, two or more columns and one cell per column in every row', () => {
+    for (const p of BLOG_POSTS) {
+      for (const b of blocksOf(p)) {
+        if (b.type !== 'table') continue;
+        expect(b.caption.trim(), `${p.slug}: a table has no caption`).not.toBe('');
+        expect(b.head.length, `${p.slug}: ${b.caption}`).toBeGreaterThanOrEqual(2);
+        expect(b.rows.length, `${p.slug}: ${b.caption}`).toBeGreaterThan(0);
+        for (const row of b.rows) expect(row.length, `${p.slug}: ${b.caption}: ${row[0]}`).toBe(b.head.length);
+      }
+    }
+  });
+
+  it('sources name a work, give only https addresses and are listed once', () => {
+    for (const p of BLOG_POSTS) {
+      const seen = new Set<string>();
+      for (const src of p.sources ?? []) {
+        expect(src.title.trim(), `${p.slug}: a source has no title`).not.toBe('');
+        const key = `${src.title}|${src.note ?? ''}`;
+        expect(seen.has(key), `${p.slug}: ${src.title} is listed twice`).toBe(false);
+        seen.add(key);
+        if (src.url !== undefined) expect(new URL(src.url).protocol, `${p.slug}: ${src.url}`).toBe('https:');
+      }
+    }
+  });
+
+  it('a method link names a section of /how-we-calculate, and a topic names its Wikipedia article', () => {
+    for (const p of BLOG_POSTS) {
+      if (p.method !== undefined) expect(Object.keys(METHOD_SECTIONS), `${p.slug}: method ${p.method}`).toContain(p.method);
+      if (p.topic?.sameAs) expect(p.topic.sameAs, p.slug).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\/\S+$/);
+    }
+  });
+
+  it(`posts published from ${CHECKLIST_FROM} carry key takeaways, sources, questions and a search title`, () => {
+    const recent = BLOG_POSTS.filter((p) => p.publishedAt >= CHECKLIST_FROM);
+    for (const p of recent) {
+      expect(p.seoTitle, `${p.slug} has no seoTitle`).toBeDefined();
+      expect(p.keyTakeaways?.length ?? 0, `${p.slug} key takeaways`).toBeGreaterThanOrEqual(3);
+      expect(p.sources?.length ?? 0, `${p.slug} sources`).toBeGreaterThanOrEqual(2);
+      expect(p.faqs?.length ?? 0, `${p.slug} questions`).toBeGreaterThanOrEqual(3);
+      const headings = blocksOf(p).flatMap((b) => (b.type === 'heading' ? [b.text] : []));
+      const labels = blocksOf(p).flatMap((b) => (b.type === 'internal-link' || b.type === 'cta-tool' ? [b.label ?? ''] : b.type === 'internal-page' ? [b.label] : []));
+      for (const text of [p.title, p.seoTitle ?? '', ...headings, ...labels]) {
+        expect(text, `${p.slug}: "${text}" has a letter the heading font cannot draw`).not.toMatch(NOT_IN_HEADING_FONT);
+      }
     }
   });
 });

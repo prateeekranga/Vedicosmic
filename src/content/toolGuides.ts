@@ -20,13 +20,20 @@ export const TOOL_GUIDES: Record<string, ToolGuide[]> = {
   ],
   'kundali-matching': [
     { slug: 'numerology-compatibility-life-path', title: 'Numerology Compatibility: How Life Path Numbers Affect Relationships' },
+    { slug: 'guna-milan-ashtakoot-explained', title: 'Guna Milan Explained: The 36 Points of Ashtakoot Milan' },
+    { slug: 'manglik-dosha-explained', title: 'Manglik Dosha Explained: Meaning, Houses and Cancellation' },
   ],
   astrology: [
     { slug: 'vedic-vs-western-astrology', title: 'Vedic vs Western Astrology: Why Your Moon Sign Might Be Different' },
     { slug: 'vedic-chakras-jyotish-navagraha-connection', title: 'Vedic Chakras: How the Chakra System Connects to Jyotish and the Navagraha' },
+    { slug: 'vimshottari-dasha-explained', title: 'Vimshottari Dasha Explained: Mahadasha Order, Years and Balance' },
+    { slug: '12-houses-in-vedic-astrology', title: '12 Houses in Vedic Astrology: Bhavas, Meanings and Groups' },
+    { slug: 'manglik-dosha-explained', title: 'Manglik Dosha Explained: Meaning, Houses and Cancellation' },
   ],
   nakshatra: [
     { slug: 'nakshatras-explained-27-lunar-mansions', title: 'Nakshatras Explained: The 27 Lunar Mansions of Vedic Astrology' },
+    { slug: 'guna-milan-ashtakoot-explained', title: 'Guna Milan Explained: The 36 Points of Ashtakoot Milan' },
+    { slug: 'vimshottari-dasha-explained', title: 'Vimshottari Dasha Explained: Mahadasha Order, Years and Balance' },
   ],
   'chakra-assessment': [
     { slug: 'seven-chakras-beginners-guide', title: "The 7 Chakras: A Beginner's Guide to Your Body's Energy Centres" },
@@ -63,17 +70,29 @@ export const TOOL_GUIDES: Record<string, ToolGuide[]> = {
   panchang: [
     { slug: 'panchang-101-tithi-nakshatra', title: 'Panchang 101: Tithi, Nakshatra, Yoga & Karana Explained' },
     { slug: 'best-time-to-meditate-morning-vs-evening', title: 'Best Time to Meditate: Morning vs Evening Practice' },
+    { slug: 'rahu-kaal-explained', title: 'Rahu Kaal Explained: Timings, Calculation and What to Avoid' },
+    { slug: 'choghadiya-explained', title: 'Choghadiya Explained: Table, Meaning and How It Is Calculated' },
+    { slug: 'brahma-muhurta-time-and-meaning', title: 'Brahma Muhurta: Time, Meaning and What to Do in It' },
+    { slug: 'hindu-calendar-months-amanta-purnimanta', title: 'Hindu Calendar Months: Names, Amanta and Purnimanta, Adhik Maas' },
+    { slug: 'pradosh-vrat-guide', title: 'Pradosh Vrat: Pradosh Kaal, Date Rules and How It Is Kept' },
+    { slug: 'sankashti-chaturthi-guide', title: 'Sankashti Chaturthi: Moonrise Time, Date Rule and Angarki Chaturthi' },
   ],
   'vrat-calendar': [
     { slug: 'panchang-101-tithi-nakshatra', title: 'Panchang 101: Tithi, Nakshatra, Yoga & Karana Explained' },
     { slug: 'ekadashi-fasting-guide', title: 'Ekadashi Fasting Guide: Dates, Rules & the Spiritual Meaning of Vrat' },
+    { slug: 'hindu-calendar-months-amanta-purnimanta', title: 'Hindu Calendar Months: Names, Amanta and Purnimanta, Adhik Maas' },
+    { slug: 'pradosh-vrat-guide', title: 'Pradosh Vrat: Pradosh Kaal, Date Rules and How It Is Kept' },
+    { slug: 'sankashti-chaturthi-guide', title: 'Sankashti Chaturthi: Moonrise Time, Date Rule and Angarki Chaturthi' },
   ],
   'planetary-hours': [
     { slug: 'panchang-101-tithi-nakshatra', title: 'Panchang 101: Tithi, Nakshatra, Yoga & Karana Explained' },
+    { slug: 'rahu-kaal-explained', title: 'Rahu Kaal Explained: Timings, Calculation and What to Avoid' },
+    { slug: 'choghadiya-explained', title: 'Choghadiya Explained: Table, Meaning and How It Is Calculated' },
   ],
   sadhana: [
     { slug: 'start-daily-spiritual-practice-sadhana', title: 'How to Start a Daily Spiritual Practice (Sadhana) That Actually Sticks' },
     { slug: 'best-time-to-meditate-morning-vs-evening', title: 'Best Time to Meditate: Morning vs Evening Practice' },
+    { slug: 'brahma-muhurta-time-and-meaning', title: 'Brahma Muhurta: Time, Meaning and What to Do in It' },
   ],
   'mantra-timer': [
     { slug: 'start-daily-spiritual-practice-sadhana', title: 'How to Start a Daily Spiritual Practice (Sadhana) That Actually Sticks' },
@@ -82,6 +101,7 @@ export const TOOL_GUIDES: Record<string, ToolGuide[]> = {
     { slug: 'chakra-meditation-guided-script-seven-centers', title: 'Chakra Meditation for Beginners: A Guided Script for All 7 Centres' },
     { slug: 'best-time-to-meditate-morning-vs-evening', title: 'Best Time to Meditate: Morning vs Evening Practice' },
     { slug: 'chakra-sound-healing-solfeggio-frequencies', title: 'Chakra Sound Healing: Do Solfeggio Frequencies Really Work?' },
+    { slug: 'brahma-muhurta-time-and-meaning', title: 'Brahma Muhurta: Time, Meaning and What to Do in It' },
   ],
   'puja-aarti': [
     { slug: 'ekadashi-fasting-guide', title: 'Ekadashi Fasting Guide: Dates, Rules & the Spiritual Meaning of Vrat' },

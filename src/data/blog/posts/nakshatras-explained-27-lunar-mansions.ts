@@ -90,6 +90,7 @@ export default {
       text: 'Your Nakshatra is best understood as one more layer of symbolic self-knowledge in the larger Jyotish system — a companion to your Rashi and Ascendant, not a replacement for them. Read together, they offer a richly textured, traditional lens for reflection, not a fixed script for how your life must unfold.',
     },
     { type: 'cta-tool', toolSlug: 'astrology', label: "Make a free kundli to see your Moon nakshatra and pada" },
+    { type: 'internal-link', postSlug: 'vimshottari-dasha-explained', label: 'How your Moon nakshatra starts the Vimshottari dasha' },
   ],
   relatedToolSlugs: ['nakshatra'],
   faqs: [

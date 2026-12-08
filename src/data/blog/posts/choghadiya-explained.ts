@@ -1,0 +1,246 @@
+import type { BlogPost } from '@/types/blog.types';
+
+export default {
+  id: 'choghadiya-explained',
+  slug: 'choghadiya-explained',
+  title: 'Choghadiya Explained: Table, Meaning and How It Is Calculated',
+  seoTitle: 'Choghadiya: Meaning, Table and How It Is Calculated',
+  excerpt: 'Choghadiya divides the day and the night into eight parts and names each one Amrit, Shubh, Labh, Char, Udveg, Kaal or Rog. See the rule and a full table.',
+  category: 'cosmology',
+  tags: ['choghadiya', 'amrit choghadiya', 'muhurta', 'panchang', 'rahu kaal', 'daily timings'],
+  authorId: 'parikshiva',
+  publishedAt: '2026-12-08',
+  keyTakeaways: [
+    'Choghadiya divides the daytime and the night into eight equal parts each, and every part carries one of seven names: Udveg, Char, Labh, Amrit, Kaal, Shubh and Rog.',
+    'Our engine classes Amrit, Shubh and Labh as good, Char as neutral, and Udveg, Kaal and Rog as avoided for beginnings. Sources differ on Char.',
+    'The first daytime part is named for the weekday’s ruler: Amrit on Monday, Rog on Tuesday, Labh on Wednesday, and so on. The night starts with the name of the sixth daytime part.',
+    'The name suggests 96 minutes, but the real parts are not fixed. In Ahmedabad in 2027 a daytime part lasts from 80 minutes on 22 December to 102 minutes on 21 June.',
+    'Rahu Kaal always coincides exactly with one daytime Choghadiya part. On Tuesdays that part is Shubh and on Thursdays it is Amrit, and tradition gives no single rule for the clash.',
+  ],
+  content: [
+    {
+      type: 'paragraph',
+      text: 'Choghadiya is a traditional way of dividing the daytime and the night into eight parts each and naming every part, so that you can see at a glance which stretches are favourable and which are avoided for beginning something. There are seven names: Amrit, Shubh and Labh are good, Char is neutral, and Udveg, Kaal and Rog are avoided.',
+    },
+    {
+      type: 'paragraph',
+      text: 'This article explains the name, the weekday rule that fixes the order, and a full day and night table for Ahmedabad on a 2027 date. It then covers how people use it, how it differs from Hora and Rahu Kaal, and why the lengths change with the seasons. It is for anyone who has met a Choghadiya table on a panchang and wants to know how it is made. The timings here come from the same calculation as our Panchang page.',
+    },
+    { type: 'heading', level: 2, text: 'What does Choghadiya mean?' },
+    {
+      type: 'paragraph',
+      text: 'The word is usually explained as chau (four) and ghadi. A ghadi, or ghatika, is a traditional unit of 24 minutes, so four ghadis make 96 minutes. Drik Panchang also gives the older name Chaturshtika Muhurta, and the spellings Chaughadia and Chogadia are common. The sources we opened give no classical text for the system and describe it only as traditional.',
+    },
+    {
+      type: 'paragraph',
+      text: 'The 96 minutes is a nominal figure. Eight parts of 96 minutes would take 12 hours 48 minutes, more than a typical daytime. In practice the daytime from sunrise to sunset is divided into eight equal parts, and the night from sunset to the next sunrise into another eight. Each part is therefore an eighth of whatever the day or night actually is, and our Panchang page works it out that way.',
+    },
+    { type: 'heading', level: 2, text: 'What are the seven Choghadiya and which are good?' },
+    {
+      type: 'paragraph',
+      text: 'The seven names are each linked to one of the seven visible planets. The pairing below is the one on the Drik Panchang page we opened, and it matches the order in our engine. The class is the one our Panchang page uses. Drik Panchang calls Char benefic and its table labels it neutral, and Wikipedia’s short article calls Chal good, so sources differ on Char.',
+    },
+    {
+      type: 'table',
+      caption: 'The seven Choghadiya, their planets and the class used by the site’s Panchang page. The last column is what Drik Panchang’s page pairs with each good part and with Char.',
+      head: ['Choghadiya', 'Planet', 'Class', 'Use named by Drik Panchang'],
+      rows: [
+        ['Amrit', 'Moon', 'Good', 'All kinds of work'],
+        ['Shubh', 'Jupiter', 'Good', 'Ceremonies, especially weddings'],
+        ['Labh', 'Mercury', 'Good', 'Starting education, learning new skills'],
+        ['Char (Chal)', 'Venus', 'Neutral', 'Travel'],
+        ['Udveg', 'Sun', 'Avoided', 'Not used for ordinary beginnings'],
+        ['Kaal', 'Saturn', 'Avoided', 'Not used for ordinary beginnings'],
+        ['Rog', 'Mars', 'Avoided', 'Not used for ordinary beginnings'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Drik Panchang adds that a bad Choghadiya can be appropriate for particular work, and gives Udveg and government-related work as an example. So the classes describe a general preference for beginnings, not a verdict on the hour. For the planets themselves, see our guide to the nine grahas.',
+    },
+    { type: 'internal-link', postSlug: 'navagraha-nine-planets-guide', label: 'The nine grahas and their natures' },
+    { type: 'heading', level: 2, text: 'How is the Choghadiya order decided?' },
+    {
+      type: 'paragraph',
+      text: 'The first daytime part belongs to the weekday’s ruler: Sunday has Udveg (Sun), Monday Amrit (Moon), Tuesday Rog (Mars), Wednesday Labh (Mercury), Thursday Shubh (Jupiter), Friday Char (Venus) and Saturday Kaal (Saturn). The day then runs through a fixed cycle of seven names: Udveg, Char, Labh, Amrit, Kaal, Shubh, Rog. These are the planets in the order Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars. With eight parts and seven names, the eighth part repeats the first.',
+    },
+    {
+      type: 'paragraph',
+      text: 'The night uses a different fixed cycle: Shubh, Amrit, Char, Rog, Kaal, Labh, Udveg. It begins with the name that held the sixth daytime part, which is five names on from the first. So on a Monday, whose sixth daytime part is Char, the night starts with Char and then runs Rog, Kaal, Labh, Udveg, Shubh, Amrit and Char again. The table shows where each weekday starts.',
+    },
+    {
+      type: 'table',
+      caption: 'The first Choghadiya of the daytime and of the night on each weekday, from the site’s engine.',
+      head: ['Weekday', 'First daytime part', 'First night part'],
+      rows: [
+        ['Sunday', 'Udveg', 'Shubh'],
+        ['Monday', 'Amrit', 'Char'],
+        ['Tuesday', 'Rog', 'Kaal'],
+        ['Wednesday', 'Labh', 'Udveg'],
+        ['Thursday', 'Shubh', 'Amrit'],
+        ['Friday', 'Char', 'Rog'],
+        ['Saturday', 'Kaal', 'Labh'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'We checked the engine against Drik Panchang for New Delhi on Tuesday 8 December 2026. All sixteen names agree, day and night, and every start and end time agrees to the minute except one boundary that differs by a minute. A guide we opened gives the same night cycle and says the night starts with the name from five weekdays on, for example Char on a Monday night. We found no source that states the night rule in one line, so the description above is what our engine implements and what those tables show.',
+    },
+    { type: 'heading', level: 2, text: 'What is the Choghadiya table for a full day and night?' },
+    {
+      type: 'paragraph',
+      text: 'We chose Ahmedabad because a guide we opened places Choghadiya most strongly in Gujarat and Rajasthan, and Ahmedabad is a major city there. The date is Monday 18 October 2027. Sunrise is at 6:38 am and sunset at 6:12 pm, so the daytime is 11 hours 34 minutes and each daytime part is about 87 minutes. The night to the next sunrise is 12 hours 26 minutes, so each night part is about 93 minutes.',
+    },
+    {
+      type: 'table',
+      caption: 'Day Choghadiya, Ahmedabad, Monday 18 October 2027, sunrise 6:38 am to sunset 6:12 pm, in IST.',
+      head: ['Part', 'Time', 'Choghadiya', 'Class'],
+      rows: [
+        ['1', '6:38 to 8:04 am', 'Amrit', 'Good'],
+        ['2', '8:04 to 9:31 am', 'Kaal', 'Avoided'],
+        ['3', '9:31 to 10:58 am', 'Shubh', 'Good'],
+        ['4', '10:58 am to 12:25 pm', 'Rog', 'Avoided'],
+        ['5', '12:25 to 1:52 pm', 'Udveg', 'Avoided'],
+        ['6', '1:52 to 3:18 pm', 'Char', 'Neutral'],
+        ['7', '3:18 to 4:45 pm', 'Labh', 'Good'],
+        ['8', '4:45 to 6:12 pm', 'Amrit', 'Good'],
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'Night Choghadiya, Ahmedabad, from sunset on Monday 18 October 2027 at 6:12 pm to sunrise on Tuesday at 6:38 am, in IST.',
+      head: ['Part', 'Time', 'Choghadiya', 'Class'],
+      rows: [
+        ['1', '6:12 to 7:45 pm', 'Char', 'Neutral'],
+        ['2', '7:45 to 9:18 pm', 'Rog', 'Avoided'],
+        ['3', '9:18 to 10:52 pm', 'Kaal', 'Avoided'],
+        ['4', '10:52 pm to 12:25 am', 'Labh', 'Good'],
+        ['5', '12:25 to 1:58 am', 'Udveg', 'Avoided'],
+        ['6', '1:58 to 3:31 am', 'Shubh', 'Good'],
+        ['7', '3:31 to 5:05 am', 'Amrit', 'Good'],
+        ['8', '5:05 to 6:38 am', 'Char', 'Neutral'],
+      ],
+    },
+    {
+      type: 'cta-tool',
+      toolSlug: 'panchang',
+      label: 'See the day and night Choghadiya for your city',
+    },
+    { type: 'heading', level: 2, text: 'How do people use Choghadiya?' },
+    {
+      type: 'paragraph',
+      text: 'One guide we opened says it is especially popular in Gujarat and Rajasthan, and among Gujarati and Marwari business communities elsewhere. Drik Panchang says it is more popular in North India and notes that South India has a similar scheme called Gowri Panchangam. People consult it before opening a shop, signing a deal, buying something of value or setting out on a journey. Amrit, Shubh and Labh are the parts usually sought for important beginnings.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Char, the Venus part, is the one tied to travel. Drik Panchang says it is considered most appropriate for travelling because of Venus’s moving nature, and a guide we opened calls Char neutral but commonly used for travel and movement. Wikipedia’s article does not mention this link, so the support is almanac-side. As with all of this, it is traditional guidance about when to begin, not a prediction. Nothing in the sources says a journey started in a Kaal part will go badly.',
+    },
+    { type: 'heading', level: 2, text: 'Choghadiya, Hora and Rahu Kaal: what is the difference?' },
+    {
+      type: 'paragraph',
+      text: 'All three divide the same day from the same sunrise and sunset. Choghadiya has eight parts of the day and eight of the night, with the seven names above. Hora has twelve parts of each, ruled in turn by the planets in the order Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars, starting with the weekday’s ruler (see the planetary hours tool). Rahu Kaal is a single eighth of the daytime, chosen by weekday and avoided for beginnings.',
+    },
+    {
+      type: 'paragraph',
+      text: 'On Monday 18 October 2027 in Ahmedabad the first Hora is the Moon’s, from 6:38 to 7:35 am, and the first Choghadiya is Amrit, also the Moon’s. After that they drift apart, because twelve parts of about 58 minutes do not line up with eight of about 87. The Labh part from 3:18 to 4:45 pm covers Jupiter’s Hora and the first half of Mars’s.',
+    },
+    {
+      type: 'cta-tool',
+      toolSlug: 'planetary-hours',
+      label: 'See the planetary hours of the same day',
+    },
+    {
+      type: 'paragraph',
+      text: 'Rahu Kaal and Choghadiya use the same eighths of the daytime, so Rahu Kaal always falls exactly on one Choghadiya part. In our engine that part is Udveg on Sunday, Kaal on Monday, Shubh on Tuesday, Rog on Wednesday, Amrit on Thursday, Kaal on Friday and Rog on Saturday. On Monday 18 October 2027 Rahu Kaal is 8:04 to 9:31 am, the Kaal part, so the two agree. The clash comes on Tuesdays and Thursdays, when Rahu Kaal sits on Shubh or Amrit.',
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'When they disagree',
+      text: 'Tradition gives no single rule. Drik Panchang says it is always better to give up an auspicious Choghadiya that overlaps Rahu Kaal. Another guide says the two systems are independent, so a Labh part can overlap Rahu Kalam. It adds that Gujarat, Rajasthan and much of North and West India more often use Choghadiya, while South Indian panchangs carry Rahu Kalam. If an event matters, ask the family’s priest or almanac.',
+    },
+    { type: 'internal-link', postSlug: 'rahu-kaal-explained', label: 'Rahu Kaal: timings, calculation and what to avoid' },
+    { type: 'heading', level: 2, text: 'Why does Choghadiya change length with the season?' },
+    {
+      type: 'paragraph',
+      text: 'Because the parts are eighths of the real day and night, they stretch and shrink with sunrise and sunset. In summer the day is long and each daytime part is longer than the night part. In winter it is the reverse. At the equinoxes the two are nearly equal. The 96 minutes of the name is only an average.',
+    },
+    {
+      type: 'table',
+      caption: 'Length of one daytime and one night Choghadiya in Ahmedabad on four dates in 2027, in IST.',
+      head: ['Date', 'Sunrise', 'Sunset', 'Daytime part', 'Night part'],
+      rows: [
+        ['21 March', '6:43 am', '6:51 pm', '91 minutes', '89 minutes'],
+        ['21 June', '5:55 am', '7:28 pm', '102 minutes', '78 minutes'],
+        ['23 September', '6:29 am', '6:35 pm', '91 minutes', '89 minutes'],
+        ['22 December', '7:16 am', '6:00 pm', '80 minutes', '100 minutes'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'A Choghadiya time printed for one date is wrong on another, and one printed for one city is wrong in another. The same holds for Rahu Kaal, as our timing tables there show. The limits are those of any panchang: our sunrise and sunset are for a sea-level horizon, other panchangs can differ by a minute or two, and some regional almanacs use their own conventions.',
+    },
+    { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: 'The five limbs of the panchang explained' },
+  ],
+  relatedToolSlugs: ['panchang', 'planetary-hours'],
+  faqs: [
+    {
+      id: 'choghadiya-explained-faq-1',
+      header: 'Which Choghadiya is best for travel?',
+      body: 'Char, the Venus part, is the one traditionally tied to travel. Drik Panchang calls it most appropriate for journeys, and another guide calls it neutral but commonly used for travel. For other beginnings people look to Amrit, Shubh or Labh. If you cannot choose the hour, such as with a fixed train or flight, tradition does not ask you to change it.',
+    },
+    {
+      id: 'choghadiya-explained-faq-2',
+      header: 'Is Char Choghadiya good or neutral?',
+      body: 'Sources differ. Wikipedia’s short article calls Chal good, Drik Panchang lists it among the benefic parts while labelling it neutral in its table, and another guide calls it neutral but good for movement. Our Panchang page classes it as neutral. In every source it is far less avoided than Udveg, Kaal or Rog.',
+    },
+    {
+      id: 'choghadiya-explained-faq-3',
+      header: 'Can a bad Choghadiya ever be used?',
+      body: 'Drik Panchang says a bad Choghadiya can be appropriate depending on the work to be done, and gives Udveg with government-related work as an example. This is a minority use. For ordinary new beginnings such as a purchase, a journey or a business, people choose the good parts where they can.',
+    },
+    {
+      id: 'choghadiya-explained-faq-4',
+      header: 'Does Choghadiya apply at night too?',
+      body: 'Yes. The night from sunset to the next sunrise has its own eight parts and its own cycle, shown in the second table above. People use the night table in the same way as the day table, for example when a journey starts late in the evening. The Panchang page shows both, with the part now running marked on today’s date.',
+    },
+    {
+      id: 'choghadiya-explained-faq-5',
+      header: 'Why do two websites show different Choghadiya times?',
+      body: 'The usual reasons are the ones that affect every timing from sunrise: how sunrise is defined, which place is used and a minute or two of rounding. Sites can also classify Char differently. Check that both pages use your city and the same date, because a table made for another city will be off by many minutes.',
+    },
+    {
+      id: 'choghadiya-explained-faq-6',
+      header: 'Is Choghadiya mentioned in the classical texts?',
+      body: 'We could not confirm that. The Drik Panchang pages, the guides and Wikipedia that we opened present Choghadiya as a traditional scheme and cite no classical verse for it. We therefore describe it as almanac practice, strongest in western and northern India, and do not attribute it to a named text.',
+    },
+  ],
+  sources: [
+    {
+      title: 'Choghadiya',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Further reading. The meaning of four ghadi, the seven names and eight parts of the day and of the night. A short article that carries maintenance notes about its citations.',
+      url: 'https://en.wikipedia.org/wiki/Choghadiya',
+    },
+    {
+      title: 'Choghadiya',
+      by: 'Drik Panchang',
+      note: 'A published panchang, also used as a cross-check of our timings on 8 December 2026 (all sixteen names agree). The names and planets, the benefic and malefic parts, the first part ruled by the weekday’s lord, the uses assigned, Char for travel, and the advice on overlap with Rahu Kala.',
+      url: 'https://www.drikpanchang.com/muhurat/choghadiya.html',
+    },
+    {
+      title: 'Choghadiya Muhurat',
+      by: 'Drik Panchang tutorial',
+      note: 'Eight equal parts of day and night, the Chaturshtika Muhurta name, the Sunday cycle, more popular in North India, and Gowri Panchangam in the South.',
+      url: 'https://www.drikpanchang.com/tutorials/muhurat/daily/choghadiya-muhurat.html',
+    },
+    {
+      title: 'Choghadiya Muhurat Explained: How to Read the Day and Night Choghadiya Table',
+      by: 'Hindutone',
+      note: 'A commercial explainer, used only for the night cycle and where it starts, the popularity in Gujarat and Rajasthan, Char as neutral but used for travel, and that Choghadiya and Rahu Kalam are independent. It names no classical source.',
+      url: 'https://hindutone.com/astrology/choghadiya-muhurat-explained-how-to-read/',
+    },
+  ],
+  method: 'panchang',
+  topic: { name: 'Choghadiya', sameAs: 'https://en.wikipedia.org/wiki/Choghadiya' },
+} satisfies BlogPost;

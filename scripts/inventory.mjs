@@ -38,6 +38,7 @@ function blockText(b) {
     case 'heading': case 'paragraph': case 'quote': return b.text;
     case 'callout': return `${b.title ?? ''} ${b.text}`;
     case 'list': return b.items.join(' ');
+    case 'table': return [b.caption, ...b.head, ...b.rows.flat()].join(' ');
     default: return '';
   }
 }

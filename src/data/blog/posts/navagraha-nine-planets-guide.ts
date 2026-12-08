@@ -68,12 +68,14 @@ export default {
       title: 'Why include non-physical points as "planets" at all?',
       text: 'It can feel inconsistent to place mathematical points alongside the Sun, Moon, and five visible planets. Classical Jyotish resolves this by defining a graha functionally rather than physically: anything that measurably influences the character of time and the individual chart qualifies, whether or not it has mass. Rahu and Ketu meet that bar so consistently in traditional practice that dropping them would leave major chart-timing and karmic themes unaccounted for — which is exactly why they were folded into the Navagraha rather than treated as a separate footnote.',
     },
+    { type: 'internal-link', postSlug: 'rahu-kaal-explained', label: 'Rahu Kaal, the daily period named after Rahu' },
     { type: 'heading', level: 2, text: 'How the Navagraha Shape Timing: Planetary Hours and Dashas' },
     {
       type: 'paragraph',
       text: 'The Navagraha aren\'t only about personality and mythology — they\'re the literal scaffolding behind two of the most-used timing systems in Jyotish. The first is day-rulership: each day of the seven-day week is assigned to one of the seven visible grahas (Sunday to the Sun, Monday to the Moon, Tuesday to Mars, and so on), and that same logic extends further into **planetary hours**, where each daylight and nighttime hour cycles through a fixed sequence of graha rulers. This is the same Vara concept covered in our guide to the Panchang, where the weekday\'s ruling planet is treated as one of the five limbs that colour a given day.',
     },
     { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: 'Read the full Panchang 101 guide to Tithi, Vara, Nakshatra, Yoga and Karana' },
+    { type: 'internal-link', postSlug: 'choghadiya-explained', label: 'Choghadiya: the eight parts of the day and their planets' },
     {
       type: 'paragraph',
       text: 'The second, larger-scale system is the **Vimshottari Dasha** — a fixed 120-year sequence of planetary periods, calculated from the Moon\'s Nakshatra at birth, that assigns each of the nine grahas a distinct span of years to "rule" a person\'s life. Jupiter\'s Dasha runs 16 years, Saturn\'s 19, Rahu\'s 18, Ketu\'s just 7, and so on, all nine adding up to 120 years total. Within each major Dasha, sub-periods (Antardashas) cycle through all nine grahas again in miniature, which is how Jyotish practitioners narrow a broad life theme down to a specific window of months or years. None of this would work without the Navagraha as a defined, ordered set — the Dasha system is, in effect, the nine grahas translated directly into a timeline.',

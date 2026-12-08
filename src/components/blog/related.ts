@@ -32,24 +32,28 @@ function candidates<T extends Relatable>(post: Relatable, all: T[]): Scored<T>[]
 }
 
 /**
- * The related posts of every post, as slugs. Each post takes its best match by `candidates`,
- * then fills the other slots from its related candidates (same category or a shared tag) with the
- * fewest inbound links so far, so older posts are linked too instead of the same newest few collecting
- * every link. Posts are visited in slug order, so the result depends only on the list given:
- * the server and the browser agree. Pure: no clock, no randomness.
+ * The related posts of every post, as slugs. Each post takes its best match by `candidates` when
+ * that match is related (same category or a shared tag), then fills the other slots from its related
+ * candidates with the fewest inbound links so far, so older posts are linked too instead of the same
+ * newest few collecting every link. When no related candidate is left, a slot takes the unrelated
+ * post with the fewest inbound links: newest-first would hand every such slot to one post of a batch
+ * published on the same day. Posts are visited in slug order, so the result depends only on the list
+ * given: the server and the browser agree. Pure: no clock, no randomness.
  */
 export function relatedMap(all: Relatable[], limit = 3): Map<string, string[]> {
   const inbound = new Map<string, number>(all.map((p) => [p.slug, 0]));
   const out = new Map<string, string[]>();
   const order = [...all].sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
+  const related = (c: Scored<Relatable>) => c.shared > 0 || c.same > 0;
+  // Stable: ties keep ranking order.
+  const fewestInbound = (list: Scored<Relatable>[]) =>
+    [...list].sort((a, b) => (inbound.get(a.p.slug) ?? 0) - (inbound.get(b.p.slug) ?? 0))[0];
   for (const post of order) {
     const ranked = candidates(post, all);
-    const picked = ranked.slice(0, Math.min(1, limit));
-    // The other slots: related candidates with the fewest inbound links so far (stable: ties keep ranking order).
+    const picked = ranked.slice(0, Math.min(1, limit)).filter(related);
     while (picked.length < limit) {
-      const rest = ranked.filter((c) => !picked.includes(c) && (c.shared > 0 || c.same > 0));
-      const least = [...rest].sort((a, b) => (inbound.get(a.p.slug) ?? 0) - (inbound.get(b.p.slug) ?? 0))[0];
-      const next = least ?? ranked.find((c) => !picked.includes(c));
+      const rest = ranked.filter((c) => !picked.includes(c));
+      const next = fewestInbound(rest.filter(related)) ?? fewestInbound(rest);
       if (!next) break;
       picked.push(next);
     }

@@ -73,10 +73,12 @@ export default {
       text: 'Once all five limbs are known for a given day and place, a Vedic astrologer can assess how favourable that window of time is for a particular kind of activity. This practice is called **Muhurta** — the art of selecting an auspicious moment. Traditionally, a wedding, a housewarming (Griha Pravesh), the start of a new business, or a first day of travel is not simply scheduled whenever convenient; the Panchang is consulted so the Tithi, Vara, Nakshatra, Yoga, and Karana of the chosen moment are aligned as favourably as possible for the intention behind the event.',
     },
     { type: 'internal-page', path: '/calendar', label: 'Hindu calendar for 2027, month by month', description: 'Open the 2027 Hindu calendar, with the vrat dates of the year and a tithi table for each month.' },
+    { type: 'internal-link', postSlug: 'hindu-calendar-months-amanta-purnimanta', label: 'How the Hindu months are named, and when an extra month is added' },
     {
       type: 'paragraph',
       text: 'It is worth being direct about how this practice is best understood. Muhurta is a **traditional cultural and spiritual framework**, refined and passed down across generations of Jyotish practice — it is not a scientifically validated predictor of outcomes, and no serious teacher of the tradition claims it guarantees a result. What it offers is something the tradition itself values highly: a considered, intentional beginning, chosen with care rather than left to chance, in keeping with a worldview where time itself has texture and quality worth honouring.',
     },
+    { type: 'internal-link', postSlug: 'rahu-kaal-explained', label: 'How Rahu Kaal is worked out from your sunrise and sunset' },
     {
       type: 'cta-tool',
       toolSlug: 'panchang',

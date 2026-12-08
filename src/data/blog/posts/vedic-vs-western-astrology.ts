@@ -56,8 +56,10 @@ export default {
       type: 'paragraph',
       text: 'The two traditions also part ways on how they time events in a life. Western astrology leans heavily on **transits** and **progressions** — tracking where the planets are moving right now against your natal chart. Vedic astrology instead uses **Dashas**: a fixed sequence of planetary periods, calculated from your Moon\'s Nakshatra at birth, that unfolds in the same order for everyone but at a personal starting point and pace. The most widely used is the **Vimshottari Dasha**, a 120-year cycle divided unevenly among the nine grahas (planets and lunar nodes). It\'s a structured, calculable framework for asking "what phase of life am I in," distinct from — not better or worse than — the transit-based approach Western astrology favours.',
     },
+    { type: 'internal-link', postSlug: 'vimshottari-dasha-explained', label: 'How Vimshottari dasha periods are calculated' },
     { type: 'internal-link', postSlug: 'navagraha-nine-planets-guide', label: "The nine grahas that Jyotish reads" },
     { type: 'cta-tool', toolSlug: 'astrology', label: 'Calculate your free sidereal Vedic birth chart' },
+    { type: 'internal-link', postSlug: '12-houses-in-vedic-astrology', label: 'Then read the 12 houses of your chart' },
     { type: 'heading', level: 2, text: 'So Which System Is "More Accurate"?' },
     {
       type: 'paragraph',

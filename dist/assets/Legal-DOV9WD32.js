@@ -1,1 +1,0 @@
-import{j as o}from"./react-core-BCvt4tDc.js";import t from"./NotFound-UUkmWt1K.js";import"./index-DuXMY_JK.js";import"./router-Bl1h8OYV.js";import"./useSEO-CREnSDDG.js";import"./motion-BTpMd3pZ.js";import"./icons-d6-8oDbO.js";import"./vendor-Czzfvp5N.js";function a(){return o.jsx(t,{})}export{a as default};

@@ -223,6 +223,11 @@ export default {
       label: 'The 12 houses of a Vedic chart',
     },
     {
+      type: 'internal-link',
+      postSlug: 'sade-sati-explained',
+      label: 'Sade Sati: Saturn over the Moon sign',
+    },
+    {
       type: 'callout',
       tone: 'info',
       title: 'A framework for reflection, not a verdict',

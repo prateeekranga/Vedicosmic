@@ -53,6 +53,7 @@ export default {
       text:
         'Many teachers warn against forcing kundalini energy or attempting intense practices without guidance. A slow, steady approach — simple breathwork and meditation, built up gradually — is the usual advice, especially for beginners. Keep breathing practices gentle, and stop if you feel dizzy, distressed or unwell. Ask a doctor first if you have a heart, lung or blood-pressure condition, and see a doctor if distress persists.',
     },
+    { type: 'internal-link', postSlug: 'kundalini-awakening-safety-guide', label: 'Kundalini awakening: a safety guide' },
     { type: 'heading', level: 2, text: 'Subtle Body vs. Physical Nervous System' },
     {
       type: 'paragraph',

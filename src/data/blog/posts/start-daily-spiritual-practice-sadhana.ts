@@ -84,6 +84,7 @@ export default {
       toolSlug: 'mantra-timer',
       label: 'Count your japa mala with the free counter',
     },
+    { type: 'internal-link', postSlug: 'japa-mala-108-mantra-counting', label: 'Japa with a mala: counting 108' },
     { type: 'heading', level: 2, text: 'When You Miss a Day (And You Will)' },
     {
       type: 'paragraph',

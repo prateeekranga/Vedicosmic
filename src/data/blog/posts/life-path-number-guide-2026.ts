@@ -112,6 +112,7 @@ export default {
     },
     { type: 'internal-page', path: '/numerology/personal-year-2027', label: 'Your Personal Year number for 2027', description: 'Find the Personal Year number for 2027 and read what it is traditionally taken to mean.' },
     { type: 'internal-link', postSlug: 'numerology-compatibility-life-path', label: "Comparing two Life Path numbers: numerology compatibility" },
+    { type: 'internal-link', postSlug: 'personal-year-number-2027', label: 'Your personal year number for 2027' },
     { type: 'heading', level: 2, text: 'Understanding Master Numbers 11, 22 and 33' },
     {
       type: 'paragraph',

@@ -160,6 +160,7 @@ export default {
       text: 'Tradition gives no single rule. Drik Panchang says it is always better to give up an auspicious Choghadiya that overlaps Rahu Kaal. Another guide says the two systems are independent, so a Labh part can overlap Rahu Kalam. It adds that Gujarat, Rajasthan and much of North and West India more often use Choghadiya, while South Indian panchangs carry Rahu Kalam. If an event matters, ask the family’s priest or almanac.',
     },
     { type: 'internal-link', postSlug: 'rahu-kaal-explained', label: 'Rahu Kaal: timings, calculation and what to avoid' },
+    { type: 'internal-link', postSlug: 'hora-planetary-hours-explained', label: 'Hora: the planetary hours of the day' },
     { type: 'heading', level: 2, text: 'Why does Choghadiya change length with the season?' },
     {
       type: 'paragraph',

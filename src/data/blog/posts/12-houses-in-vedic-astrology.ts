@@ -186,6 +186,7 @@ export default {
       postSlug: 'vimshottari-dasha-explained',
       label: 'How the Moon sets the dasha dates',
     },
+    { type: 'internal-link', postSlug: 'lagna-ascendant-vedic-astrology', label: 'The Lagna: the sign rising at birth' },
     { type: 'heading', level: 2, text: 'What is a chart counted from the Moon (Chandra lagna)?' },
     {
       type: 'paragraph',

@@ -96,6 +96,8 @@ export default {
       toolSlug: 'vrat-calendar',
       label: 'Check upcoming Vrat and festival dates',
     },
+    { type: 'internal-link', postSlug: 'yoga-and-karana-in-panchang', label: 'Yoga and karana, the other two limbs' },
+    { type: 'internal-link', postSlug: 'amavasya-purnima-guide', label: 'Amavasya and Purnima dates for 2027' },
     { type: 'heading', level: 2, text: 'One Panchang, or Several?' },
     {
       type: 'paragraph',

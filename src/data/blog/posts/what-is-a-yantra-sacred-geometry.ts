@@ -64,6 +64,7 @@ export default {
       text:
         "The mathematical elegance of the Sri Yantra is real in the sense that its construction rules are exacting and its symmetry is genuine. But specific claims — such as a precise golden-ratio encoding — come from particular interpretive traditions and modern enthusiasts, not from a single agreed-upon historical source. Both the geometry and its meaning are best approached with curiosity rather than certainty.",
     },
+    { type: 'internal-link', postSlug: 'trataka-candle-gazing-meditation', label: 'Trataka: steady gazing as a practice' },
     { type: 'heading', level: 2, text: 'How Yantras Are Traditionally Used' },
     {
       type: 'paragraph',

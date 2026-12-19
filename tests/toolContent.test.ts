@@ -234,9 +234,9 @@ describe('hubs, featured tools and guides', () => {
   });
 
   it('list exactly the guides that name each tool', () => {
-    const expected: Record<string, { slug: string; title: string }[]> = {};
+    const expected: Record<string, string[]> = {};
     for (const post of BLOG_POSTS) {
-      for (const slug of post.relatedToolSlugs ?? []) (expected[slug] ??= []).push({ slug: post.slug, title: post.title });
+      for (const slug of post.relatedToolSlugs ?? []) (expected[slug] ??= []).push(post.slug);
     }
     expect(TOOL_GUIDES).toEqual(expected);
   });

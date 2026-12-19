@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { BlogContentRenderer } from '@/components/blog/BlogContentRenderer';
 import { BlogSources } from '@/components/blog/BlogSources';
-import { BLOG_POSTS } from '@/data/blog';
+import { PUBLISHED_BLOG_POSTS } from '@/data/blog';
 import { BLOG_CATEGORIES } from '@/data/blogCategories';
 import { formatPostDate } from '@/lib/postDate';
 import { rankRelated, relatedMap, linkedSlugs } from '@/components/blog/related';
@@ -17,6 +17,10 @@ import { HOW_WE_CALCULATE_JSON_LD } from '@/pages/HowWeCalculate';
 // @ts-expect-error plain ES module without types
 import { buildFeedXml, rfc822, escapeXml } from '../scripts/generate-feed.mjs';
 import type { BlogPost } from '@/types/blog.types';
+
+// These tests are about public pages and lists, so they read the posts that are public on the build's date;
+// scheduled posts are checked by tests/blog-content.test.ts and tests/blog-schedule.test.ts.
+const BLOG_POSTS = PUBLISHED_BLOG_POSTS;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Rec = Record<string, any>;

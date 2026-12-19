@@ -60,6 +60,7 @@ export default {
       text:
         "Mudras are hand gestures, and some teachers pair one with each chakra during meditation. The pairings differ a good deal between schools, so this is one common modern set rather than a rule. **Gyan Mudra** (the tips of the thumb and index finger touching) is often given for the Root, resting in the lap, and for the Third Eye, held at eyebrow height. **Rudra Mudra** (the thumb touching the tips of the index and ring fingers) is often given for the Solar Plexus. For the Crown, many teachers use no gesture at all: the hands rest open, palms up, in stillness. Other gestures are named for the remaining centres, but their descriptions vary so much between sources that they are left out here rather than guessed.",
     },
+    { type: 'internal-link', postSlug: 'bija-mantras-for-chakras', label: 'The bija mantras of the chakras' },
     { type: 'heading', level: 2, text: 'How These Symbols Are Traditionally Used' },
     {
       type: 'paragraph',

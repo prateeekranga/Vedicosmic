@@ -69,6 +69,7 @@ export default {
       text: 'It can feel inconsistent to place mathematical points alongside the Sun, Moon, and five visible planets. Classical Jyotish resolves this by defining a graha functionally rather than physically: anything that measurably influences the character of time and the individual chart qualifies, whether or not it has mass. Rahu and Ketu meet that bar so consistently in traditional practice that dropping them would leave major chart-timing and karmic themes unaccounted for — which is exactly why they were folded into the Navagraha rather than treated as a separate footnote.',
     },
     { type: 'internal-link', postSlug: 'rahu-kaal-explained', label: 'Rahu Kaal, the daily period named after Rahu' },
+    { type: 'internal-link', postSlug: 'eclipses-2027-grahan-sutak', label: 'The eclipses of 2027 and sutak' },
     { type: 'heading', level: 2, text: 'How the Navagraha Shape Timing: Planetary Hours and Dashas' },
     {
       type: 'paragraph',

@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BLOG_POSTS, getBlogPost } from '@/data/blog';
+import { BLOG_POSTS, PUBLISHED_BLOG_POSTS, getBlogPost } from '@/data/blog';
 import { BLOG_POST_META, getBlogPostMeta } from '@/data/blog/meta';
 import { POST_SLUGS } from '@/data/blog/order';
 import { STATIC_POST_SLUGS, postLoader, preloadBlogPost, readBlogPost } from '@/data/blog/loader';
@@ -51,8 +51,9 @@ describe('the list of posts', () => {
 
 describe('list records', () => {
   it('are the same posts in the same order, each made by toMeta', () => {
-    expect(BLOG_POST_META.map((m) => m.slug)).toEqual(POST_SLUGS);
-    expect(JSON.stringify(BLOG_POST_META)).toBe(JSON.stringify(BLOG_POSTS.map(toMeta)));
+    // Lists hold the posts that are public on the build's date; a scheduled post has no record (tests/blog-schedule.test.ts).
+    expect(BLOG_POST_META.map((m) => m.slug)).toEqual(PUBLISHED_BLOG_POSTS.map((p) => p.slug));
+    expect(JSON.stringify(BLOG_POST_META)).toBe(JSON.stringify(PUBLISHED_BLOG_POSTS.map(toMeta)));
   });
 
   it('carry no article text', () => {
@@ -66,11 +67,11 @@ describe('list records', () => {
       for (const f of p.faqs ?? []) expect(records.includes(JSON.stringify(f.header).slice(1, -1)), `${p.slug}: ${f.header}`).toBe(false);
     }
     // 34 posts are about 20,000 characters of records against 350,000 of articles.
-    expect(records.length).toBeLessThan(BLOG_POSTS.length * 1200);
+    expect(records.length).toBeLessThan(PUBLISHED_BLOG_POSTS.length * 1200);
   });
 
   it('state the reading time the article page shows', () => {
-    for (const p of BLOG_POSTS) {
+    for (const p of PUBLISHED_BLOG_POSTS) {
       const m = getBlogPostMeta(p.slug)!;
       expect(m.readingTimeMin, p.slug).toBe(p.readingTimeMin ?? estimateReadingTime(p.content));
       expect(m.readingTimeMin, p.slug).toBeGreaterThanOrEqual(1);
@@ -84,15 +85,15 @@ describe('list records', () => {
   });
 
   it('are listed newest first, posts of the same day in the order they were added', () => {
-    const expected = [...BLOG_POSTS].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)).map((p) => p.slug);
+    const expected = [...PUBLISHED_BLOG_POSTS].sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)).map((p) => p.slug);
     expect(visibleBlogPosts().map((p) => p.slug)).toEqual(expected);
   });
 
   it('give every post the same related articles as the full posts do', () => {
-    expect([...relatedMap(BLOG_POST_META)]).toEqual([...relatedMap(BLOG_POSTS)]);
-    for (const p of BLOG_POSTS) {
+    expect([...relatedMap(BLOG_POST_META)]).toEqual([...relatedMap(PUBLISHED_BLOG_POSTS)]);
+    for (const p of PUBLISHED_BLOG_POSTS) {
       const fromRecords = rankRelated(p, BLOG_POST_META).map((r) => r.slug);
-      expect(fromRecords, p.slug).toEqual(rankRelated(p, BLOG_POSTS).map((r) => r.slug));
+      expect(fromRecords, p.slug).toEqual(rankRelated(p, PUBLISHED_BLOG_POSTS).map((r) => r.slug));
       expect(fromRecords, p.slug).toEqual(rankRelated(toMeta(p), BLOG_POST_META).map((r) => r.slug));
     }
   });
@@ -179,9 +180,10 @@ describe('who may import the whole blog', () => {
   });
 
   it('the build can load its helpers before the "@/" alias exists', () => {
-    for (const file of ['src/lib/blogMeta.ts', 'src/lib/blogUtils.ts']) {
+    for (const file of ['src/lib/blogMeta.ts', 'src/lib/blogUtils.ts', 'src/lib/blogSchedule.ts']) {
       for (const line of importLines(file)) expect(line, file).toMatch(/^import type |from '\.\.?\//);
     }
     expect(fs.readFileSync('vite.config.ts', 'utf8')).toContain("from './src/lib/blogMeta'");
+    expect(fs.readFileSync('vite.config.ts', 'utf8')).toContain("from './src/lib/blogSchedule'");
   });
 });

@@ -24,14 +24,17 @@ export function rfc822(iso) {
 }
 
 /**
- * posts: [{ slug, title, excerpt, category, publishedAt }]; categories: [{ id, label }].
+ * posts: [{ slug, title, excerpt, category, publishedAt }]; categories: [{ id, label }]; today: YYYY-MM-DD,
+ * when given, leaves out posts dated after it.
  * Returns the feed as an XML string. No clock is read: lastBuildDate is the newest post's date.
  */
-export function buildFeedXml(posts, { siteUrl, siteName, description, categories = [], limit = FEED_LIMIT }) {
+export function buildFeedXml(posts, { siteUrl, siteName, description, categories = [], limit = FEED_LIMIT, today }) {
   const base = siteUrl.replace(/\/$/, '');
   const label = (id) => categories.find((c) => c.id === id)?.label ?? id;
   const newest = [...posts]
     .filter((p) => rfc822(p.publishedAt))
+    // A post dated after `today` is scheduled (src/lib/blogSchedule.ts) and not yet public.
+    .filter((p) => !today || p.publishedAt.slice(0, 10) <= today)
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || (a.slug < b.slug ? -1 : 1))
     .slice(0, limit);
   const items = newest.map((p) => {
@@ -74,11 +77,11 @@ async function main() {
     server: { middlewareMode: true },
     appType: 'custom',
   });
-  const { BLOG_POSTS } = await vite.ssrLoadModule('/src/data/blog/index.ts');
+  const { PUBLISHED_BLOG_POSTS } = await vite.ssrLoadModule('/src/data/blog/index.ts');
   const { BLOG_CATEGORIES } = await vite.ssrLoadModule('/src/data/blogCategories.ts');
   const { SITE_URL, SITE_NAME, SITE_DESCRIPTION } = await vite.ssrLoadModule('/src/config/site.ts');
   await vite.close();
-  const posts = [...BLOG_POSTS, ...(await fetchDbPosts())];
+  const posts = [...PUBLISHED_BLOG_POSTS, ...(await fetchDbPosts())];
   const xml = buildFeedXml(posts, { siteUrl: SITE_URL, siteName: SITE_NAME, description: SITE_DESCRIPTION, categories: BLOG_CATEGORIES });
   const distDir = path.join(root, 'dist');
   await fs.mkdir(distDir, { recursive: true });

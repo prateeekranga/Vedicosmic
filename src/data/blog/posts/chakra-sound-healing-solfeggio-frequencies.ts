@@ -51,6 +51,7 @@ export default {
         "Fact-checkers report no scientific or clinical evidence that a specific Hz frequency produces a specific claimed effect like \"releasing fear\" or \"repairing DNA.\" Some studies report effects of sound practices on mood and relaxation more broadly, but the precise claims attached to individual Solfeggio frequencies go well beyond what current research supports.",
     },
     { type: 'cta-tool', toolSlug: 'soundbath', label: 'Experience a Guided Sound Bath Free' },
+    { type: 'internal-link', postSlug: 'sound-bath-what-to-expect', label: 'A sound bath: what to expect' },
     { type: 'heading', level: 2, text: 'What Sound Actually Does, Honestly' },
     {
       type: 'paragraph',

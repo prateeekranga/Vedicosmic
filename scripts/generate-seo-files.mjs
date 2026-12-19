@@ -15,7 +15,8 @@ async function loadData() {
     appType: 'custom',
   });
   const { TOOLS, STATIC_ROUTES } = await vite.ssrLoadModule('/src/content/routes.ts');
-  const { BLOG_POSTS } = await vite.ssrLoadModule('/src/data/blog/index.ts');
+  // Only posts already public (src/lib/blogSchedule.ts): a scheduled post is in neither llms.txt nor a sitemap.
+  const { PUBLISHED_BLOG_POSTS: BLOG_POSTS } = await vite.ssrLoadModule('/src/data/blog/index.ts');
   const { BLOG_CATEGORIES } = await vite.ssrLoadModule('/src/data/blogCategories.ts');
   const { TOOL_HUBS } = await vite.ssrLoadModule('/src/content/toolHubs.ts');
   const { SITE_URL, SITE_NAME, SITE_DESCRIPTION } = await vite.ssrLoadModule('/src/config/site.ts');

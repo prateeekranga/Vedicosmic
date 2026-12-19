@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Settings as SettingsIcon, Lock, LogOut, ShieldCheck, ShieldAlert, Wrench, Newspaper,
 } from 'lucide-react';
 import { TOOLS, TOOL_CATEGORIES, liveTools } from '@/content/routes';
-import { BLOG_POSTS } from '@/data/blog';
+import { PUBLISHED_BLOG_POSTS } from '@/data/blog';
 import {
   getAdminAccess, onAdminAuthChange, adminLogin, adminLogout, changeAdminPassword, getAdminEmail, type AdminAccess,
 } from '@/lib/adminAuth';
@@ -188,7 +188,7 @@ function Dashboard() {
       <h1 className="font-heading text-h3 text-white">At a Glance</h1>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Tools live" value={`${live.length}`} sub={`${TOOLS.length - live.length} coming soon`} Icon={Wrench} />
-        <StatCard label="Posts live" value={postsLoading ? '…' : `${allPosts.length}`} sub={`${BLOG_POSTS.length} static + database`} Icon={Newspaper} />
+        <StatCard label="Posts live" value={postsLoading ? '…' : `${allPosts.length}`} sub={`${PUBLISHED_BLOG_POSTS.length} static + database`} Icon={Newspaper} />
       </div>
 
       <div className="rounded-2xl border border-white/10 bg-cosmic-light/40 p-5 lg:max-w-xl">

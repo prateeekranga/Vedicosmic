@@ -13,6 +13,7 @@ import { STATIC_ROUTES, TOOLS, TOOL_CATEGORIES } from '@/content/routes';
 import { TOOL_HUBS } from '@/content/toolHubs';
 import { getToolContent } from '@/content/toolContent';
 import { BLOG_POSTS, getBlogPost } from '@/data/blog';
+import { BUILD_TODAY, publishedOnly } from '@/lib/blogSchedule';
 import { BLOG_CATEGORIES } from '@/data/blogCategories';
 import { REFERENCE_ENTRIES, getRefPage, hasOwnCard } from '@/content/reference';
 import { RefDataContext } from '@/lib/refData';
@@ -83,8 +84,11 @@ function newestReview(category: string): string | undefined {
   return dates[dates.length - 1];
 }
 
-/** Every URL the static build writes, in sitemap groups, with the label its share card carries. */
-export function routesToRender() {
+/**
+ * Every URL the static build writes, in sitemap groups, with the label its share card carries. A post
+ * scheduled after `today` (src/lib/blogSchedule.ts) has no page, so it is in no sitemap either.
+ */
+export function routesToRender(today: string = BUILD_TODAY) {
   return {
     pages: STATIC_ROUTES.map((r) => ({ path: r.path, indexable: r.indexable, eyebrow: PAGE_EYEBROW[r.path] ?? 'VediCosmic' })),
     tools: [
@@ -98,7 +102,7 @@ export function routesToRender() {
       })),
     ],
     blog: [
-      ...BLOG_POSTS.map((p) => ({
+      ...publishedOnly(BLOG_POSTS, today).map((p) => ({
         path: `/blog/${p.slug}`, indexable: true, lastmod: p.updatedAt ?? p.publishedAt, eyebrow: `Article · ${blogCategory(p.category)}`,
       })),
       ...BLOG_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({ path: `/blog/category/${c.id}`, indexable: true, eyebrow: 'Articles' })),

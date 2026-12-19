@@ -39,6 +39,7 @@ export default {
         "In yogic thought, breath and mind are treated as two expressions of the same underlying current — when the breath is shallow and agitated, the mind tends to follow; when the breath is slow, steady, and full, the mind settles with it. This is why pranayama sits at the centre of almost every yogic path, not as a warm-up but as a practice in its own right — used to calm an anxious mind before meditation, to build energy and focus before demanding effort, or simply to return to the present moment. Some small studies suggest that slow breathing may help with stress, but reviews describe the evidence as limited, and most of it comes from healthy adults. The five techniques below are widely taught to beginners because they are simple to learn, safe for most healthy adults when practised gently, and cover the full range of what pranayama can offer — from deeply calming to genuinely energising.",
     },
     { type: 'internal-link', postSlug: 'best-time-to-meditate-morning-vs-evening', label: "When to practise: morning or evening" },
+    { type: 'internal-link', postSlug: 'nadi-shodhana-alternate-nostril-breathing', label: 'Nadi Shodhana, step by step' },
     { type: 'heading', level: 2, text: '5 Pranayama Techniques for Beginners' },
     { type: 'heading', level: 3, text: '1. Nadi Shodhana — Alternate Nostril Breathing' },
     {

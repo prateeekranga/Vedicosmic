@@ -183,6 +183,7 @@ export default {
       text: 'Some panchangs also mark one. Drik Panchang says the night version is found by dividing the time from sunset to the next sunrise by eight, and calls it less popular. A second guide says most families follow only the daytime periods. The Panchang page shows the daytime Rahu Kaal, Yamaganda and Gulika Kaal, and we have not tried to cover the night-time ones.',
     },
     { type: 'internal-link', postSlug: 'choghadiya-explained', label: 'Choghadiya: the eight good and bad parts of the day' },
+    { type: 'internal-link', postSlug: 'muhurta-choosing-auspicious-time', label: 'Muhurta: choosing an auspicious time' },
     { type: 'heading', level: 2, text: 'Where does the Rahu Kaal rule come from?' },
     {
       type: 'paragraph',

@@ -179,6 +179,7 @@ export default {
       postSlug: 'ekadashi-fasting-guide',
       label: 'How the tithi decides the Ekadashi fast',
     },
+    { type: 'internal-link', postSlug: 'makar-sankranti-2027-uttarayan', label: 'Makar Sankranti 2027 and Uttarayan' },
     { type: 'heading', level: 2, text: 'How do Vikram Samvat, Shaka and the solar calendars count years?' },
     {
       type: 'paragraph',

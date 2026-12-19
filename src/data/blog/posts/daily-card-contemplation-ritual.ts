@@ -81,6 +81,7 @@ export default {
       text:
         "If a prompt keeps surfacing something heavy — persistent anxiety, grief, a relationship or health concern that isn't easing with reflection — that's a signal to talk with a qualified counselor, doctor, or trusted professional. A journaling ritual is a wonderful companion to real support; it isn't a replacement for it.",
     },
+    { type: 'internal-link', postSlug: 'tarot-major-arcana-meanings', label: 'The 22 Major Arcana and their meanings' },
     { type: 'heading', level: 2, text: 'Weaving It Into a Larger Practice' },
     {
       type: 'paragraph',

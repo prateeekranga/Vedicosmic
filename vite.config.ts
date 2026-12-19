@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { toMeta } from './src/lib/blogMeta';
+import { blogToday, isPublished } from './src/lib/blogSchedule';
 
 /**
  * Answers `src/data/blog/posts/<slug>.ts?meta` with that post's list record (toMeta) and nothing
@@ -12,18 +13,27 @@ import { toMeta } from './src/lib/blogMeta';
  * The post file is read and run here, while building. It can be run on its own because a post file
  * is plain data whose only import is a type (tests/blog-data.test.ts checks that).
  */
-function blogPostMeta(): Plugin {
+function blogPostMeta(today: string): Plugin {
   const POST_FILE = /\/src\/data\/blog\/posts\/[^/]+\.ts$/;
+  let building = false;
   return {
     name: 'vc-blog-post-meta',
     enforce: 'pre',
+    configResolved(config) { building = config.command === 'build'; },
     async load(id) {
       const [file, query = ''] = id.split('?');
-      if (!POST_FILE.test(file) || !new URLSearchParams(query).has('meta')) return null;
+      if (!POST_FILE.test(file)) return null;
+      const isMeta = new URLSearchParams(query).has('meta');
+      // Only the plain file and its list record are answered here; any other query is Vite's own.
+      if ((query && !isMeta) || (!isMeta && !building)) return null;
       this.addWatchFile(file); // an edit to the post rebuilds its record
       const { code } = await transformWithEsbuild(await fs.readFile(file, 'utf8'), file, { loader: 'ts', sourcemap: false });
       const post = (await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)).default;
-      return `export default ${JSON.stringify(toMeta(post))};`;
+      // A scheduled post (src/lib/blogSchedule.ts) is left out of a production build altogether: neither
+      // its text nor its title may sit in a public script file before its day. The lists skip the
+      // empty entry (src/data/blog/meta.ts, index.ts). Dev server and tests keep every post in full.
+      if (building && !isPublished(post, today)) return 'export default undefined;';
+      return isMeta ? `export default ${JSON.stringify(toMeta(post))};` : null;
     },
   };
 }
@@ -42,8 +52,12 @@ const CHART_PACKAGES = new Set([
   'tiny-invariant', 'react-is', 'prop-types', 'internmap', 'react-transition-group', 'dom-helpers',
 ]);
 
+// Fixed once per build (BLOG_TODAY overrides it): see src/lib/blogSchedule.ts.
+const BLOG_TODAY = blogToday();
+
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [blogPostMeta(), react()],
+  define: { __BLOG_TODAY__: JSON.stringify(BLOG_TODAY) },
+  plugins: [blogPostMeta(BLOG_TODAY), react()],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },

@@ -64,14 +64,29 @@ async function main() {
       }
     }
   }
+  // Blog posts scheduled for a later day (src/lib/blogSchedule.ts) are not in dist/ yet, so the scan
+  // above would first see them in the nightly build of their publish day, and a hit then would stop
+  // every deploy from that night on. Scan every post's source as well, so a push catches them today.
+  const postsDir = path.resolve(__dirname, '..', 'src', 'data', 'blog', 'posts');
+  const postFiles = (await fs.readdir(postsDir)).filter((name) => name.endsWith('.ts'));
+  for (const name of postFiles) {
+    const text = await fs.readFile(path.join(postsDir, name), 'utf8');
+    for (const { re, why } of BANNED) {
+      const m = text.match(re);
+      if (m) {
+        const i = m.index ?? 0;
+        hits.push(`  src/data/blog/posts/${name}: ${why} — "…${text.slice(Math.max(0, i - 40), i + m[0].length + 40).replace(/\s+/g, ' ')}…"`);
+      }
+    }
+  }
   if (hits.length) {
-    console.error(`[check-claims] ${hits.length} banned claim(s) or owner marker(s) found in dist/:`);
+    console.error(`[check-claims] ${hits.length} banned claim(s) or owner marker(s) found in dist/ or the blog post sources:`);
     console.error(hits.join('\n'));
     console.error('[check-claims] Remove the claim, or fill in the owner detail. See docs/claims-removed.md.');
     process.exitCode = 1;
     return;
   }
-  console.log(`[check-claims] OK — scanned ${files.length} files, no banned claims or owner markers.`);
+  console.log(`[check-claims] OK — scanned ${files.length} files and ${postFiles.length} blog post sources, no banned claims or owner markers.`);
 }
 
 main().catch((err) => { console.error(err); process.exitCode = 1; });

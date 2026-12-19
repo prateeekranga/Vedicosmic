@@ -90,6 +90,7 @@ export default {
         '**9 — Mars (Mangal):** Energy and courage. Action, drive, protectiveness and raw vitality.',
       ],
     },
+    { type: 'internal-link', postSlug: 'mulank-bhagyank-numerology', label: 'Mulank and Bhagyank: the two key numbers' },
     { type: 'heading', level: 2, text: 'Reading Arrows of Strength and Weakness' },
     {
       type: 'paragraph',

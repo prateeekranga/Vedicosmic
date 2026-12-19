@@ -1,0 +1,293 @@
+import type { BlogPost } from '@/types/blog.types';
+
+export default {
+  id: 'muhurta-choosing-auspicious-time',
+  slug: 'muhurta-choosing-auspicious-time',
+  title: 'Muhurta: How an Auspicious Time Is Chosen, Factor by Factor',
+  seoTitle: 'Muhurta: How to Choose an Auspicious Time',
+  excerpt: 'What a muhurta is and the factors almanacs weigh: tithi, weekday, nakshatra, Rahu Kaal, Choghadiya, Abhijit. A worked day for New Delhi, and the limits.',
+  category: 'cosmology',
+  tags: ['muhurta', 'auspicious time', 'shubh muhurat', 'panchang', 'rahu kaal', 'choghadiya', 'abhijit muhurta', 'electional astrology'],
+  authorId: 'parikshiva',
+  publishedAt: '2027-01-06',
+  keyTakeaways: [
+    'Muhurta has two meanings: a unit of time, one thirtieth of a day or 48 minutes, and the quality of a stretch of time for starting something. Choosing a good one is called electional astrology, and the sources we opened say it is practised differently in each tradition.',
+    'Almanacs read many factors at once: the tithi, weekday, nakshatra, yoga and karana of the day, then the windows inside it, such as Rahu Kaal, Choghadiya, Abhijit and the planetary hours. The coarser the unit, the more weight tradition usually gives it.',
+    'On Friday 15 January 2027 in New Delhi, the engine finds only two good-graded Choghadiya windows that clear every other rule we could source: 9:53 to 11:12 am (Amrit) and 12:30 to 1:49 pm (Shubh). The narrow overlap of Shubh, Abhijit and a Rahu Kaal that has just ended is 12:30 to 12:51 pm.',
+    'The same weekday rules change a day’s verdict: on Wednesday 20 January 2027 Abhijit is set aside (ePandit, citing Muhurta Chintamani), and on Thursday 21 January the whole daytime falls in Chaturdashi, a tithi that almanac explainers advise avoiding for beginnings.',
+    'Several of these rules come from almanac practice, and we found no verse for some of them. Muhurta is a custom about choosing a considered moment, and not something a calculator can prove.',
+  ],
+  content: [
+    {
+      type: 'paragraph',
+      text: 'A muhurta is a chosen time. Before a wedding, a housewarming, the purchase of a vehicle or the start of a business, many Hindu families ask which hour of which day is considered favourable, and a panchang is opened to answer. The question is old, and the answer is a set of rules that look more complicated than they are, once you see the order in which they are read.',
+    },
+    {
+      type: 'paragraph',
+      text: 'This article explains what a muhurta is and which factors almanacs weigh, then works one real day through them for New Delhi using the same engine as our Panchang page, so that you can see how the factors combine and where they disagree. It is for anyone who has seen “shubh muhurat” on a calendar and wondered how that time was found. It does not predict anything, and it says where the rules come from and where we could not find a source.',
+    },
+    { type: 'heading', level: 2, text: 'What is a muhurta?' },
+    {
+      type: 'paragraph',
+      text: 'The word carries two meanings, and Wikipedia’s article on it gives both. In the Brahmanas a muhurta is one thirtieth of a day, a period of 48 minutes. The Rigveda uses the word only to mean a moment. The second meaning is the quality of a stretch of time: it is common practice among Hindus to start, or to avoid starting, significant tasks such as religious ceremonies according to whether the time is considered auspicious. The article adds that astrologers are often hired to calculate the muhurta for a wedding, and carries a notice that it needs more citations.',
+    },
+    {
+      type: 'paragraph',
+      text: 'The practice of choosing is a branch of what Wikipedia calls electional astrology: a practitioner decides the most appropriate time for an event from the astrological auspiciousness of that time. Early Vedic astrologers used a form of it, called Muhurta, to choose the start of yajnas, travel, marriage and other undertakings. The article is plain that practice depends on the tradition the astrologer follows, so there is no single rulebook.',
+    },
+    { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: 'The five limbs of the panchang explained' },
+    { type: 'heading', level: 2, text: 'Which factors go into choosing a muhurta?' },
+    {
+      type: 'paragraph',
+      text: 'Wikipedia’s article on the panchangam says its basic purpose is to check festivals and auspicious times, and that for choosing a moment the purification of the panchang (panchanga shuddhi) is fundamental. The five limbs are the tithi, nakshatra, yoga, karana and the weekday (vara). It adds that astrologers also weigh favourable transits, a purified ascendant, the absence of malefic yogas and favourable dasha periods, which means the full practice reaches well beyond a daily almanac.',
+    },
+    {
+      type: 'paragraph',
+      text: 'A daily almanac works with a smaller set. The table lists the factors that the Panchang page of this site computes, what the sources we opened say about each, and how sure we are.',
+    },
+    {
+      type: 'table',
+      caption: 'The factors on the Panchang page and what the sources we opened say about each. “Almanac practice” means we found it on published almanac or explainer pages that cite no classical verse.',
+      head: ['Factor', 'What it is', 'What the sources say'],
+      rows: [
+        ['Tithi', 'The lunar day, one of 30 in a month', 'Wikipedia says there are auspicious and inauspicious tithis, and that tithi and nakshatra play an important role in selecting the muhurta. The fourth, ninth and fourteenth of each fortnight (Rikta) and Amavasya are listed as avoided for beginnings on an almanac explainer that cites no text, which also says some traditions use them for tasks of ending or removing.'],
+        ['Weekday', 'Vara, set by sunrise', 'Fixes the three daily windows (Rahu Kaal, Yamaganda, Gulika Kaal) and the first Choghadiya and hora of the day.'],
+        ['Nakshatra', 'The Moon’s lunar mansion', 'Counted with the tithi as the heaviest factors by one almanac explainer. We found no list of favoured nakshatras in the pages we could open, so the engine reports the nakshatra and does not grade it.'],
+        ['Yoga and karana', 'Sun plus Moon, and half a tithi', 'Bhadra (Vishti karana) is avoided for marriage, housewarming, pilgrimage and starting a business, according to Drik Panchang. We found no verse for a list of good and bad yogas, so we give none.'],
+        ['Rahu Kaal', 'One eighth of the daytime', 'Avoided for new beginnings and not for work already under way (Drik Panchang). Drik’s Choghadiya page adds that many muhurta texts do not mention it, though it still advises avoiding the overlap.'],
+        ['Choghadiya', 'Eight parts of day and night', 'Used to check an auspicious time to begin new work. Drik Panchang calls Amrit, Shubh, Labh and Char good and says Rog, Kaal and Udveg are to be avoided; our engine counts Char as neutral.'],
+        ['Abhijit', 'The eighth of 15 daytime muhurtas, around local noon', 'ePandit, citing Muhurta Chintamani, says auspicious work is not held in it on Wednesdays.'],
+        ['Hora', 'Planetary hours, 24 a day', 'A finer division, used by some practitioners as a tie-breaker. The sources we opened do not set a rule for it, so the engine only reports it.'],
+      ],
+    },
+    { type: 'internal-link', postSlug: 'rahu-kaal-explained', label: 'Rahu Kaal: timings, calculation and what to avoid' },
+    {
+      type: 'paragraph',
+      text: 'Two pieces of that table matter for the rest of the article. First, the weekday windows are different in each city, because they are fractions of that city’s own sunrise-to-sunset day. Second, the factors do not all point the same way, and almanac pages give a few rules for what to do when they conflict.',
+    },
+    { type: 'heading', level: 2, text: 'How do the factors combine?' },
+    {
+      type: 'paragraph',
+      text: 'The sources we opened give a few rules and no complete procedure. Drik Panchang advises that it is always better to abandon an auspicious Choghadiya that overlaps Rahu Kaal, so the bad window beats the good one. It also says it is important to consider Rahu Kaal before starting any new work. One almanac explainer, a commercial page that names no classical text, says practice weighs the inputs roughly in this order: tithi and nakshatra first, then the weekday, then yoga and karana, mainly to rule things out, then the windows within the day, and the hora last as a tie-breaker. It sums this up as “the coarser the division, the more weight it carries”.',
+    },
+    {
+      type: 'paragraph',
+      text: 'We use that order as a way to work, and we call it ours: it is a reasonable reading of those pages, not a rule from a text. First choose the day with the tithi, the nakshatra and the weekday. Then strike off the poor windows within it. Then, from what remains, take the part where the most factors agree. A priest or a family almanac will often weigh these differently, especially for a wedding.',
+    },
+    { type: 'internal-link', postSlug: 'choghadiya-explained', label: 'Choghadiya: the eight good and bad parts of the day' },
+    { type: 'heading', level: 2, text: 'What does a worked example look like on a real day?' },
+    {
+      type: 'paragraph',
+      text: 'Take Friday 15 January 2027 in New Delhi, and suppose you want to begin something new in the daytime, such as signing a lease or opening a shop. The first table lists what the engine calculates for the day.',
+    },
+    {
+      type: 'table',
+      caption: 'Friday 15 January 2027, New Delhi: the factors from the site’s engine, in IST. Sunrise is at 7:15 am and sunset at 5:46 pm, a daytime of 10 hours 31 minutes.',
+      head: ['Factor', 'On the day', 'Changes at'],
+      rows: [
+        ['Weekday', 'Friday (Shukravara)', 'Next sunrise'],
+        ['Tithi', 'Shukla Saptami, then Shukla Ashtami', '2:14 pm (Ashtami to 1:43 pm on 16 January)'],
+        ['Nakshatra', 'Revati', '11:51 pm'],
+        ['Yoga', 'Shiva, then Siddha', '4:18 pm'],
+        ['Karana', 'Vanija, then **Vishti (Bhadra)**', '2:14 pm (Vishti to 2:04 am on 16 January)'],
+        ['Rahu Kaal', '11:12 am to 12:30 pm', 'Fourth eighth of the day'],
+        ['Yamaganda', '3:08 to 4:27 pm', 'Seventh eighth'],
+        ['Gulika Kaal', '8:34 to 9:53 am', 'Second eighth'],
+        ['Abhijit', '12:09 to 12:51 pm', 'Eighth of 15 muhurtas'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'The tithi on the day is Saptami and then Ashtami, which are not in the avoided list. The nakshatra is Revati, which we do not grade. One thing does change in the afternoon: the Vishti karana begins at 2:14 pm, when Saptami ends, so Bhadra runs from then until 2:04 am. Drik Panchang lists Bhadra among times to avoid for a new business and says it is troublesome only when it resides in Prithvi Loka. We have not worked out where it resides on this day, so we take the cautious reading and treat the late afternoon as out for a new beginning. Everything before 2:14 pm is outside it.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Now the windows inside the day. Choghadiya gives the first grading, and the weekday windows and the karana then strike off some of the good parts.',
+    },
+    {
+      type: 'table',
+      caption: 'Friday 15 January 2027, New Delhi, IST: the daytime Choghadiya, the planetary hour that runs through most of each, and what overlaps it.',
+      head: ['Choghadiya', 'Time', 'Grade', 'Overlaps', 'Verdict'],
+      rows: [
+        ['Char', '7:15 to 8:34 am', 'Neutral', 'None', 'Usable in some lists, not preferred'],
+        ['Labh', '8:34 to 9:53 am', 'Good', 'Gulika Kaal, all of it', 'Struck off if you avoid Gulika'],
+        ['**Amrit**', '**9:53 to 11:12 am**', 'Good', 'None', '**Clear**'],
+        ['Kaal', '11:12 am to 12:30 pm', 'Avoid', 'Rahu Kaal, all of it', 'Out'],
+        ['**Shubh**', '**12:30 to 1:49 pm**', 'Good', 'Abhijit, 12:30 to 12:51 pm', '**Clear**'],
+        ['Rog', '1:49 to 3:08 pm', 'Avoid', 'Vishti from 2:14 pm', 'Out'],
+        ['Udveg', '3:08 to 4:27 pm', 'Avoid', 'Yamaganda, all of it; Vishti', 'Out'],
+        ['Char', '4:27 to 5:46 pm', 'Neutral', 'Vishti', 'Out for a Bhadra-minded reader'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Reading the table, the first thing to notice is how much disappears. Of the three good parts, Labh coincides exactly with Gulika Kaal, so it stays only for a family that does not avoid Gulika (Gulika practice varies, as our Rahu Kaal article notes). The Amrit part from 9:53 to 11:12 am ends the minute Rahu Kaal starts. The Shubh part from 12:30 to 1:49 pm starts the minute Rahu Kaal ends and finishes before Bhadra begins at 2:14 pm. These two are the clear windows.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Abhijit shows how the pieces interact. On Fridays it is used, and it runs from 12:09 to 12:51 pm, around local noon. But its first 21 minutes lie inside Rahu Kaal and Kaal Choghadiya, and only the last 21 minutes, 12:30 to 12:51, fall in Shubh with Rahu Kaal over. That narrow stretch is where the most factors agree: a good Choghadiya, Abhijit, the Saptami tithi, no Bhadra and no Rahu Kaal. We do not know which of these a given tradition ranks above the rest, and the sources we opened do not settle whether Abhijit outranks Rahu Kaal.',
+    },
+    {
+      type: 'paragraph',
+      text: 'If you also use the planetary hours as a tie-breaker, the clear Amrit window runs through Saturn’s hour (9:53 to 10:45 am) and then Jupiter’s (10:45 to 11:38 am, of which the part to 11:12 is inside Amrit). The clear Shubh window runs through the Sun’s hour (12:30 to 1:23 pm) and the first part of Venus’s hour, the weekday’s own, which runs 1:23 to 2:16 pm (Shubh ends at 1:49). We do not grade the hours here, because the pages we opened do not give a rule for it. Our article on the horas explains the order.',
+    },
+    {
+      type: 'cta-tool',
+      toolSlug: 'panchang',
+      label: 'See every factor above for your own city and date',
+    },
+    { type: 'heading', level: 2, text: 'How do two other days compare?' },
+    {
+      type: 'paragraph',
+      text: 'The same method gives very different verdicts on neighbouring days, which is the point of the exercise. The next table sets Friday beside the Wednesday and the Thursday of the following week, all for New Delhi.',
+    },
+    {
+      type: 'table',
+      caption: 'Three days in January 2027 for New Delhi, from the site’s engine, in IST, checked against the rules named in the table.',
+      head: ['Day', 'Tithi in the daytime', 'Abhijit', 'Bhadra (Vishti)', 'Result'],
+      rows: [
+        ['Friday 15 January', 'Saptami, then Ashtami at 2:14 pm', 'Used, 12:09 to 12:51 pm', 'From 2:14 pm', 'Two clear Choghadiya windows before Bhadra'],
+        ['Wednesday 20 January', 'Trayodashi until 1:12 am on 21 January', 'Set aside on Wednesday (per ePandit)', 'None in the daytime', 'Clear on tithi; Abhijit unavailable, so the choice rests on Choghadiya and Rahu Kaal (12:32 to 1:52 pm)'],
+        ['Thursday 21 January', 'Chaturdashi until 9:30 pm', 'Used, 12:11 to 12:54 pm', 'From 9:30 pm', 'A Rikta tithi all day: almanac explainers advise another day for a beginning'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'On the Thursday, every daytime Choghadiya could be fine and still the tithi rules the day out for a fresh start, because Chaturdashi is the fourteenth, and the weakness is the one the almanac explainer names. Treat that as practice for choosing among days, not a prediction about what happens on one. People who must act on that Thursday simply do; an appointment or a fixed contract is not what the custom is about.',
+    },
+    { type: 'heading', level: 2, text: 'What are the limits of a calculated muhurta?' },
+    {
+      type: 'paragraph',
+      text: 'There are four, and they matter more than any individual rule.',
+    },
+    {
+      type: 'list',
+      style: 'number',
+      items: [
+        'The engine covers the day’s factors, and not the person’s. A full muhurta for a wedding or a housewarming also looks at the couple’s or the owner’s chart, favourable transits, the ascendant at the chosen minute and the dasha running. Wikipedia’s panchangam article lists these among the other factors weighed. Our Panchang page does none of them.',
+        'The rules are practice, and the practice is not uniform. Sources disagree about Char, about Gulika, about whether Abhijit outranks a bad window, and about the order of precedence. The pages we opened cite few verses, and the ones that do cite Muhurta Chintamani, which we have not read in the Sanskrit.',
+        'Every window is a fraction of local sunrise and sunset. A table printed for one city is wrong in another, and sunrise conventions differ by a minute or two between almanacs. For a fixed wedding, a priest’s almanac decides.',
+        'There is no scientific support. The Wikipedia article on electional astrology says that empirical investigation has shown predictions and recommendations based on such systems to be inaccurate, and that astrology is classed as a pseudoscience. The sunrise and the windows are astronomy; the belief that a beginning in one hour fares differently from another is a cultural and spiritual custom.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'A way of choosing, not a verdict',
+      text: 'If a muhurta is useful to you, it is as a prompt to choose a calm, considered moment for an important beginning, and to tell the family when it will be. Do not delay medical care, a legal deadline, a safety repair or a booked flight for an auspicious hour, and do not read a poor window as a warning about the outcome.',
+    },
+    { type: 'internal-link', postSlug: 'yoga-and-karana-in-panchang', label: 'Yoga and karana: the two lesser-known limbs' },
+    { type: 'heading', level: 2, text: 'How can you use this in practice?' },
+    {
+      type: 'paragraph',
+      text: 'Start with the activity and the date it must happen by. Choose among the days you have using the tithi and the weekday. Open the Panchang page for your city and look at the day’s windows: the Choghadiya, Rahu Kaal, Abhijit and, if you use it, Bhadra. Mark the parts that clear what your family follows, then choose by convenience. If the days are fixed, such as an exam, a train or a ceremony date, you are only choosing the hour, and for work already begun the custom does not ask you to stop.',
+    },
+    {
+      type: 'cta-tool',
+      toolSlug: 'planetary-hours',
+      label: 'Check the planetary hours for the same day',
+    },
+    { type: 'internal-link', postSlug: 'hora-planetary-hours-explained', label: 'Hora: planetary hours and the Chaldean order' },
+    {
+      type: 'paragraph',
+      text: 'Before a major event, ask your priest or consult a regional almanac, and treat this article’s figures as a second opinion on the clock times, not as the authority.',
+    },
+  ],
+  relatedToolSlugs: ['panchang', 'planetary-hours'],
+  faqs: [
+    {
+      id: 'muhurta-choosing-auspicious-time-faq-1',
+      header: 'Is a muhurta the same as 48 minutes?',
+      body: 'Only in one of its two senses. As a unit of time a muhurta is one thirtieth of a day, 48 minutes for a day of 24 hours. As an auspicious time it means a stretch chosen for a beginning, and it can be longer or shorter than 48 minutes. Abhijit is the eighth of 15 daytime muhurtas, so it is a fifteenth of the daytime and lasts 42 minutes on 15 January 2027 in New Delhi.',
+    },
+    {
+      id: 'muhurta-choosing-auspicious-time-faq-2',
+      header: 'Which factor matters most when they disagree?',
+      body: 'Sources differ. Drik Panchang advises giving up an auspicious Choghadiya that overlaps Rahu Kaal. One almanac explainer says tithi and nakshatra carry the most weight and the hora the least. For a major event, a priest or family almanac decides the order, and our worked example only shows where factors agree.',
+    },
+    {
+      id: 'muhurta-choosing-auspicious-time-faq-3',
+      header: 'What supports the Wednesday exception for Abhijit?',
+      body: 'ePandit, citing the Muhurta Chintamani, says that for Wednesday Abhijit is among the muhurtas in which auspicious work is not held. The reasons that sites give for it vary and we did not find a classical explanation, so we report the rule only. The engine marks Abhijit as set aside on Wednesdays.',
+    },
+    {
+      id: 'muhurta-choosing-auspicious-time-faq-4',
+      header: 'Can I use the same muhurta in any city?',
+      body: 'No for the clock time, yes for the method. Tithi, nakshatra, yoga and karana are sky events with the same ending moment everywhere, though the day they fall on depends on local sunrise. Rahu Kaal, Choghadiya, Abhijit and the horas are fractions of local sunrise and sunset, so they differ between cities. Choose your own city on the Panchang page.',
+    },
+    {
+      id: 'muhurta-choosing-auspicious-time-faq-5',
+      header: 'Do I need a muhurta to start something new?',
+      body: 'No. It is a custom, kept by many families and ignored by many others, and nothing we read claims that an unselected time causes harm. If it helps you pause and pick a considered moment, it has done its job. If a deadline or an emergency fixes the time, you act when you must.',
+    },
+    {
+      id: 'muhurta-choosing-auspicious-time-faq-6',
+      header: 'Is muhurta scientifically proven?',
+      body: 'No. The times are astronomy, and sunrise, sunset and the Moon’s position can be calculated exactly. The idea that an undertaking fares differently at different hours has no scientific support, and Wikipedia’s article on electional astrology reports that empirical studies have found such predictions inaccurate. It is a cultural and devotional practice.',
+    },
+  ],
+  sources: [
+    {
+      title: 'Muhurta',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'The two senses of the word (one thirtieth of a day, 48 minutes; and the auspiciousness of a time), the practice of starting or avoiding tasks by it and of hiring astrologers to calculate wedding muhurtas. Carries a notice that it needs more citations, so we used it for the definition only.',
+      url: 'https://en.wikipedia.org/wiki/Muhurta',
+    },
+    {
+      title: 'Electional astrology',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'Electional astrology as deciding the most appropriate time for an event, Muhurta as its Indian form, that practice depends on the astrologer’s tradition, and the statement that empirical investigation has found its predictions inaccurate.',
+      url: 'https://en.wikipedia.org/wiki/Electional_astrology',
+    },
+    {
+      title: 'Panchangam',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'The five limbs, the purpose of the panchang in choosing a muhurta (panchanga shuddhi as fundamental), and the other factors a full election weighs: transits, ascendant, malefic yogas and dasha periods.',
+      url: 'https://en.wikipedia.org/wiki/Panchangam',
+    },
+    {
+      title: 'Tithi',
+      by: 'Wikipedia, the free encyclopedia',
+      note: 'That there are auspicious and inauspicious tithis and that tithi and nakshatra play an important role in selecting the muhurta. The page we read gives no list of which tithis are which.',
+      url: 'https://en.wikipedia.org/wiki/Tithi',
+    },
+    {
+      title: 'Rahu Kaal',
+      by: 'Drik Panchang',
+      note: 'A published panchang, used as a cross-check and not as the authority for the rules. Rahu Kaal as one eighth of the daytime, the activities avoided in it, that work already started can be continued, and that it should be considered before starting new work.',
+      url: 'https://www.drikpanchang.com/panchang/rahu-kaal.html',
+    },
+    {
+      title: 'Choghadiya',
+      by: 'Drik Panchang',
+      note: 'Choghadiya as used to check an auspicious time to start new work, Rog, Kaal and Udveg as the ones to avoid, Char listed with the good ones, the advice to abandon an auspicious Choghadiya that overlaps Rahu Kaal, and the remark that some classical muhurta texts do not mention Rahu Kaal.',
+      url: 'https://www.drikpanchang.com/muhurat/choghadiya.html',
+    },
+    {
+      title: 'Bhadra Vasa',
+      by: 'Drik Panchang',
+      note: 'That Bhadra is also known as Vishti Karana and that mundan, marriage, housewarming, pilgrimage and starting a new business are forbidden during it, with the view that it is troublesome only when it resides in Prithvi Loka.',
+      url: 'https://www.drikpanchang.com/panchang/info/bhadravasa/bhadravasa.html',
+    },
+    {
+      title: 'Abhijit Muhurat',
+      by: 'ePandit',
+      note: 'A commercial explainer, used only for Abhijit as the eighth of 15 daytime muhurtas about local noon and for its citation of Muhurta Chintamani (Vivaha-prakarana 54) that Abhijit is among the muhurtas in which auspicious work is not held on Wednesday. We have not checked the Sanskrit.',
+      url: 'https://epandit.in/en/learn/panchang/abhijit-muhurat',
+    },
+    {
+      title: 'Tithis to Avoid for Auspicious Work: Rikta Tithis and Amavasya',
+      by: 'Astromedha',
+      note: 'A commercial explainer, used only for the fourth, ninth and fourteenth tithis (Rikta) and Amavasya as avoided for beginnings, and that some traditions use them for tasks of ending or removing. It cites no text, so we treat the rule as almanac practice.',
+      url: 'https://astromedha.in/insights/vedic/tithis-to-avoid-for-auspicious-work',
+    },
+    {
+      title: 'Auspicious and Inauspicious Days: Reading Five Limbs',
+      by: 'Mahadasha',
+      note: 'A commercial explainer, used only for one view of the order of precedence (tithi and nakshatra first, hora last, “the coarser the division, the more weight it carries”). It names no classical text and we do not present the order as tradition’s own.',
+      url: 'https://mahadasha.com/auspicious-and-inauspicious-days',
+    },
+  ],
+  method: 'panchang',
+  topic: { name: 'Muhurta', sameAs: 'https://en.wikipedia.org/wiki/Muhurta' },
+} satisfies BlogPost;

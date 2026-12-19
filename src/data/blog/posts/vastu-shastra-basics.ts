@@ -84,6 +84,7 @@ export default {
       text: 'Vastu does not ask you to fight your floor plan — it asks you to notice which corner of it is already doing quiet work, and build with that in mind.',
       attribution: 'Traditional Vastu teaching',
     },
+    { type: 'internal-link', postSlug: 'vastu-main-entrance-direction', label: 'Which way should the main door face?' },
     { type: 'heading', level: 2, text: 'A Traditional Philosophy, Not a Guarantee' },
     {
       type: 'paragraph',

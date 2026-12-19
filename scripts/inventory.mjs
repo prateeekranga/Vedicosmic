@@ -17,7 +17,7 @@ async function loadData() {
     appType: 'custom',
   });
   const { TOOLS, STATIC_ROUTES } = await vite.ssrLoadModule('/src/content/routes.ts');
-  const { BLOG_POSTS } = await vite.ssrLoadModule('/src/data/blog/index.ts');
+  const { PUBLISHED_BLOG_POSTS: BLOG_POSTS } = await vite.ssrLoadModule('/src/data/blog/index.ts');
   const { BLOG_CATEGORIES } = await vite.ssrLoadModule('/src/data/blogCategories.ts');
   await vite.close();
   return { TOOLS, STATIC_ROUTES, BLOG_POSTS, BLOG_CATEGORIES };

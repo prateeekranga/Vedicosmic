@@ -240,6 +240,7 @@ export default {
       type: 'paragraph',
       text: 'There is a second reason for care. A record may be rounded to the nearest five or fifteen minutes, and what was written down (the time labour began, the delivery, or something else) is not always clear. Our engine takes the time you give it as the instant of birth and cannot tell which moment that was, so ask whoever made the record what the time refers to.',
     },
+    { type: 'internal-link', postSlug: 'navamsa-d9-chart-explained', label: 'The Navamsa (D9) chart explained' },
     { type: 'heading', level: 2, text: 'What can you do if the birth time is uncertain?' },
     {
       type: 'list',

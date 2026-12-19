@@ -8,15 +8,21 @@
  */
 import type { BlogPostMeta } from '@/types/blog.types';
 import { POST_SLUGS } from './order';
+import { publishedOnly } from '@/lib/blogSchedule';
 
 const FILES = import.meta.glob<BlogPostMeta>('./posts/*.ts', { eager: true, query: '?meta', import: 'default' });
 
-/** In the order of ./order.ts, the same as BLOG_POSTS in ./index.ts. */
-export const BLOG_POST_META: BlogPostMeta[] = POST_SLUGS.map((slug) => {
-  const meta = FILES[`./posts/${slug}.ts`];
-  if (!meta) throw new Error(`src/data/blog/order.ts lists "${slug}", but src/data/blog/posts/${slug}.ts does not exist.`);
-  return meta;
-});
+/**
+ * In the order of ./order.ts, the same as PUBLISHED_BLOG_POSTS in ./index.ts. A post scheduled for a
+ * later day (src/lib/blogSchedule.ts) is not here: every list, related-articles line, link card and
+ * tool-page guide reads this, so none of them shows it before its day. A production build does not
+ * even carry its record (vite.config.ts); the dev server and the tests do, and this filters it out.
+ */
+export const BLOG_POST_META: BlogPostMeta[] = publishedOnly(POST_SLUGS.flatMap((slug) => {
+  const key = `./posts/${slug}.ts`;
+  if (!(key in FILES)) throw new Error(`src/data/blog/order.ts lists "${slug}", but src/data/blog/posts/${slug}.ts does not exist.`);
+  return FILES[key] ? [FILES[key]] : [];
+}));
 
 const BY_SLUG = new Map(BLOG_POST_META.map((p) => [p.slug, p]));
 

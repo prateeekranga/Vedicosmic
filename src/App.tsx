@@ -23,6 +23,7 @@ const TermsOfService = lazyRetry(() => import('@/pages/legal/TermsOfService'));
 const RefundPolicy = lazyRetry(() => import('@/pages/legal/RefundPolicy'));
 const Disclaimer = lazyRetry(() => import('@/pages/legal/Disclaimer'));
 const Legal = lazyRetry(() => import('@/pages/legal/Legal'));
+const EditorialPolicy = lazyRetry(() => import('@/pages/legal/EditorialPolicy'));
 
 /**
  * Every page and the address pattern it answers. A new page goes here, before the last entry.
@@ -44,11 +45,16 @@ const PAGES = [
   ['/numerology/:slug', ReferencePage],
   ['/calendar', ReferencePage],
   ['/calendar/:slug', ReferencePage],
+  ['/panchang', ReferencePage],
+  ['/panchang/:slug', ReferencePage],
+  ['/nakshatra', ReferencePage],
+  ['/nakshatra/:slug', ReferencePage],
   ['/contact', Contact],
   ['/privacy-policy', PrivacyPolicy],
   ['/terms', TermsOfService],
   ['/refund-policy', RefundPolicy],
   ['/disclaimer', Disclaimer],
+  ['/editorial-policy', EditorialPolicy],
   ['/legal', Legal],
   ['/vc-portal-x7', Admin],
   ['*', NotFound],

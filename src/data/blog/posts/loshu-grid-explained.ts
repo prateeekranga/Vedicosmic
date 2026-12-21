@@ -68,7 +68,7 @@ export default {
         "With those added, our example gains two 6s and a second 8, so only 2, 3, 4 and 7 remain missing. One exception is widely taught: when the birth day is 1 to 9, 10, 20 or 30, the Driver is not written again, because that day has already put its digit in the grid. Our calculator follows this fuller method and has a switch to show the date digits alone, so you can see both.",
     },
     { type: 'diagram', id: 'loshu-grid', caption: 'The Lo Shu Grid\'s fixed layout — top row 4, 9, 2; middle row 3, 5, 7; bottom row 8, 1, 6.' },
-    { type: 'cta-tool', toolSlug: 'loshu-grid', label: 'Build Your Lo Shu Grid Instantly' },
+    { type: 'cta-tool', toolSlug: 'numerology', label: 'Build Your Lo Shu Grid Instantly' },
     { type: 'heading', level: 2, text: 'What Each Number Means' },
     {
       type: 'paragraph',
@@ -138,7 +138,7 @@ export default {
     { type: 'internal-link', postSlug: 'life-path-number-guide-2026', label: "Compare with the Western method: the Life Path number guide" },
     { type: 'internal-link', postSlug: 'mobile-number-numerology', label: "Check a phone number against your birth numbers" },
   ],
-  relatedToolSlugs: ['loshu-grid'],
+  relatedToolSlugs: ['numerology'],
   faqs: [
     {
       id: 'loshu-grid-explained-faq-1',

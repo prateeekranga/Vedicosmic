@@ -1,4 +1,5 @@
 import type { FAQItem } from '@/types/content.types';
+import type { BlogSource } from '@/types/blog.types';
 
 /** A link to another page of the site, with an optional line saying what is there. */
 export interface RefLink { to: string; label: string; note?: string }
@@ -69,10 +70,21 @@ export interface RefPage {
   faqs: FAQItem[];
   /** Where the page's method and wording come from, shown at its foot. */
   source: string;
+  /**
+   * The published works `source` names, listed under it with a link where one is known. Only an
+   * address already checked; left out rather than guessed.
+   */
+  sources?: BlogSource[];
   crumbs: { name: string; path: string }[];
   related: RefLink[];
   /** What the page is about, for structured data. */
   about?: { name: string; sameAs?: string };
+  /**
+   * Set only on a page that is true for one day (the panchang of a city). `date` is the day the page
+   * was worked out for, `zone` the page's time zone, `to` where today's version is. The browser
+   * shows a notice when that day is no longer today in that zone; the static HTML never does.
+   */
+  dated?: { date: string; zone: string; to: string; label: string };
 }
 
 /** One page of a family, listed by its address and built only when it is asked for. */

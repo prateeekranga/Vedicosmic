@@ -1,7 +1,7 @@
 /**
  * Reference pages for each number of the Lo Shu grid: what it means when the number is missing,
  * and what it means when the grid holds it more than once. Every reading and remedy comes from
- * the data the Lo Shu calculator itself shows, so the page and the tool always say the same thing.
+ * the data the Numerology Calculator itself shows, so the page and the tool always say the same thing.
  */
 import {
   AREA_IDS, DIGITS, LOSHU_LAYOUT, LOSHU_LINES, NUMBER_DIRECTION, PLANET_OF, type Digit,
@@ -19,6 +19,9 @@ import {
   HOME_CRUMB, HUB_CRUMB, PATHS, REVIEWED, TOOL, ThePlanet, badgeOf, dayList, listOf, lower, planets, thePlanet, weekdayOf,
 } from './common';
 import { GRID_STATS, STATS_RANGES, percent, type StatsRange } from './gridStats';
+
+/** The data's label says "swap"; this site sells nothing and asks for no purchase, so the page says "use". */
+const ITEMS_LABEL = 'Items to use';
 
 const linesOf = (n: Digit) => LOSHU_LINES.filter((l) => l.cells.includes(n));
 const lineLabel = (cells: readonly Digit[]) => cells.join('-');
@@ -119,6 +122,10 @@ export function missingNumberPage(n: Digit): RefPage {
           label: `${LINE_TEXT[l.id].name} (${lineLabel(l.cells)})`,
           value: `About ${LINE_TEXT[l.id].theme}. It needs ${listOf(l.cells.filter((c) => c !== n))} beside the ${n}.`,
         })) },
+        { kind: 'links', items: [
+          { to: PATHS.planes, label: 'The six planes of the grid', note: 'Rows and columns, with the reading of each' },
+          ...(linesOf(n).some((l) => l.kind === 'diagonal') ? [{ to: PATHS.yogs, label: 'The two Raj Yogs', note: `The diagonals ${n} belongs to` }] : []),
+        ] },
       ],
     },
     {
@@ -142,9 +149,9 @@ export function missingNumberPage(n: Digit): RefPage {
           { label: MISSING_LABEL.numbers, value: missingNumbersAdvice(n) },
           { label: MISSING_LABEL.home, value: `The square gives ${n} to ${place.direction} of a home or a room. Teachers read a missing number as the point to keep clear, clean and well lit.` },
         ] },
-        { kind: 'p', text: 'Five everyday things to buy or swap in, in the order teachers give them: a watch, a pen, a bottle or cup, a wallet or bag, and a phone cover.' },
+        { kind: 'p', text: 'Five everyday things to use, in the order teachers give them: a watch, a pen, a bottle or cup, a wallet or bag, and a phone cover. Use what you already own; nothing here needs buying.' },
         { kind: 'list', items: [...remedy.items] },
-        { kind: 'note', text: `${REMEDY_PROVENANCE} Each is a custom to try, not a promise.` },
+        { kind: 'note', text: `${REMEDY_PROVENANCE} Each is a custom to try, not a promise. Nothing here needs buying.` },
       ],
     },
     {
@@ -174,7 +181,7 @@ export function missingNumberPage(n: Digit): RefPage {
     h1: `Missing Number ${n} in the Lo Shu Grid`,
     eyebrow: 'Lo Shu grid · Missing numbers',
     sub: `${info.planet} · ${info.keyword}`,
-    lede: `${missing.meaning} The number ${n} belongs to ${thePlanet(n)} and stands for ${lower(info.keyword)}. When no ${n} appears in a Lo Shu grid, the tradition treats that quality as one to build on purpose, and gives daily habits, colours and customs for doing so.`,
+    lede: `${missing.meaning} The number ${n} belongs to ${thePlanet(n)} and stands for ${lower(info.keyword)}. When no ${n} appears in a Lo Shu grid (लो शू ग्रिड), the tradition treats that quality as one to build on purpose, and gives daily habits, colours and customs for doing so.`,
     lastReviewed: REVIEWED,
     badge: badgeOf(n),
     glance: [
@@ -196,16 +203,16 @@ export function missingNumberPage(n: Digit): RefPage {
       { id: `mn${n}-lines`, header: `Which lines of the Lo Shu grid need the number ${n}?`, body: `${n} belongs to ${listOf(lineNames)}. None of these lines can be complete without a ${n}, whichever of their other numbers the grid holds.` },
       { id: `mn${n}-planet`, header: `Which planet rules the number ${n} in the Lo Shu grid?`, body: `${planetLine(n)}. Its weekday is ${weekdayOf(n)}, its colours are ${lower(listOf(info.colours))}, and its mantra is ${info.mantra}. The remedies for a missing ${n} are built around these.` },
     ],
-    source: `Readings and remedies are the ones the Lo Shu Grid Calculator shows. ${REMEDY_PROVENANCE}`,
+    source: `Readings and remedies are the ones the Numerology Calculator shows. ${REMEDY_PROVENANCE}`,
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: `Missing number ${n}`, path: PATHS.missing(n) }],
     related: [
-      { to: TOOL.loshu, label: 'Lo Shu Grid Calculator', note: 'Your grid, lines and remedies from your date of birth' },
+      { to: TOOL.loshu, label: 'Numerology Calculator', note: 'Your grid, lines and remedies from your date of birth' },
       { to: PATHS.repeated(n), label: `Number ${n} repeated in the grid`, note: 'What two, three or four of it mean' },
       { to: PATHS.mulank(n), label: `Mulank ${n}`, note: `Ruled by ${thePlanet(n)}` },
       { to: PATHS.kua, label: 'Kua number by year of birth', note: 'The number the method adds to the grid' },
       { to: '/blog/loshu-grid-explained', label: 'The Lo Shu grid explained', note: 'How the square is built and read' },
     ],
-    about: { name: 'Lo Shu Square', sameAs: 'https://en.wikipedia.org/wiki/Lo_Shu_Square' },
+    about: { name: `Lo Shu grid: missing number ${n}` },
   };
 }
 
@@ -260,7 +267,7 @@ export function repeatedNumberPage(n: Digit): RefPage {
         { kind: 'facts', rows: [
           { label: EXCESS_LABEL.balance, value: excess.balance.join(' ') },
           { label: EXCESS_LABEL.colour, value: excess.colour },
-          { label: EXCESS_LABEL.items, value: excess.items.join(' ') },
+          { label: ITEMS_LABEL, value: excess.items.join(' ') },
           { label: EXCESS_LABEL.wallpaper, value: excess.wallpaper },
           { label: EXCESS_LABEL.give, value: excess.give },
           { label: EXCESS_LABEL.speak, value: excess.speak },
@@ -285,6 +292,7 @@ export function repeatedNumberPage(n: Digit): RefPage {
         { kind: 'links', items: [
           { to: PATHS.missing(n), label: `Missing number ${n}`, note: 'Meaning and remedies' },
           { to: PATHS.mulank(n), label: `Mulank ${n}`, note: `Born on the ${dayList(n)}` },
+          { to: PATHS.planes, label: 'Planes of the Lo Shu grid', note: 'The rows and columns a number sits on' },
           ...otherRepeated(n),
         ] },
       ],
@@ -299,7 +307,7 @@ export function repeatedNumberPage(n: Digit): RefPage {
     h1: `Number ${n} Repeated in the Lo Shu Grid`,
     eyebrow: 'Lo Shu grid · Repeated numbers',
     sub: `${two}, ${three} and ${four}: readings and balance`,
-    lede: `A ${n} that appears twice in a Lo Shu grid is usually read as a strength; three or more are read as ${planets(n)} influence running strong enough to need balancing. ${texts[1]}`,
+    lede: `A ${n} that appears twice in a Lo Shu grid (लो शू ग्रिड) is usually read as a strength; three or more are read as ${planets(n)} influence running strong enough to need balancing. ${texts[1]}`,
     lastReviewed: REVIEWED,
     badge: badgeOf(n, two),
     glance: [
@@ -320,16 +328,16 @@ export function repeatedNumberPage(n: Digit): RefPage {
       { id: `rn${n}-good`, header: `Is a repeated ${n} good or bad?`, body: `Neither by itself. One or two ${n}s are read as ${planets(n)} qualities in good supply. Three or more are read as the same qualities overdone. ${excess.signs}` },
       { id: `rn${n}-how`, header: `How does a date of birth get more than one ${n}?`, body: howEnters },
     ],
-    source: `Readings and balancing customs are the ones the Lo Shu Grid Calculator shows. ${REMEDY_PROVENANCE}`,
+    source: `Readings and balancing customs are the ones the Numerology Calculator shows. ${REMEDY_PROVENANCE}`,
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: `Repeated number ${n}`, path: PATHS.repeated(n) }],
     related: [
-      { to: TOOL.loshu, label: 'Lo Shu Grid Calculator', note: 'Your grid, lines and remedies from your date of birth' },
+      { to: TOOL.loshu, label: 'Numerology Calculator', note: 'Your grid, lines and remedies from your date of birth' },
       { to: PATHS.missing(n), label: `Missing number ${n}`, note: 'Meaning and remedies' },
       { to: PATHS.mulank(n), label: `Mulank ${n}`, note: `Ruled by ${thePlanet(n)}` },
       { to: PATHS.kua, label: 'Kua number by year of birth', note: 'The number the method adds to the grid' },
       { to: '/blog/loshu-grid-explained', label: 'The Lo Shu grid explained', note: 'How the square is built and read' },
     ],
-    about: { name: 'Lo Shu Square', sameAs: 'https://en.wikipedia.org/wiki/Lo_Shu_Square' },
+    about: { name: `Lo Shu grid: number ${n} repeated` },
   };
 }
 

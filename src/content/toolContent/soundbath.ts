@@ -2,7 +2,7 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'soundbath',
-  lastReviewed: '2026-12-06',
+  lastReviewed: '2026-12-20',
   lede: 'Mix your own sound bath from six layers: a tanpura drone, singing bowls, a low Om pad, rain, wind chimes and a deep hum. Pick a preset or move the sliders while it plays. Every sound is generated in your browser, and nothing is saved.',
   toolHeading: 'Your sound bath mixer',
   about: {
@@ -17,9 +17,9 @@ const content: ToolContent = {
     heading: 'How to run a sound bath here',
     steps: [
       { name: 'Choose a starting mix', text: 'Select Temple Rain, Deep Space or Morning Sadhana. The page opens on Temple Rain, and each preset simply sets all six sliders at once.' },
-      { name: 'Press Begin sound bath', text: 'The sound fades in over about two and a half seconds. Site background music is paused while the bath plays and returns when you stop.' },
+      { name: 'Press Begin sound bath', text: 'Turn your device volume down first. The sound fades in over about two and a half seconds. Site background music is paused while the bath plays and returns when you stop.' },
       { name: 'Balance the layers', text: 'Move any slider from 0 to 100 while the sound plays. Changes glide in over a fraction of a second, so you can shape the mix without clicks.' },
-      { name: 'Set the overall level', text: 'The master slider beside the button starts at 70. Keep it low enough that you could fall asleep to it, and press Stop when you are done.' },
+      { name: 'Set the overall level', text: 'The master slider beside the button starts at 70. Keep it low enough that you could fall asleep to it, and press Stop when you are done. Do not play it while driving, and stop if it causes ringing in the ears or discomfort.' },
     ],
   },
   howToRead: {
@@ -41,7 +41,7 @@ const content: ToolContent = {
     ],
     limits: [
       'This is a synthesised imitation. A real tanpura, bowl or chime has overtones and a room around it that oscillators only approximate, and a real tanpura is plucked in a different string order.',
-      'There is no timer, so the sound runs until you press Stop or leave the page. Headphones bring out the low layers.',
+      'There is no timer, so the sound runs until you press Stop or leave the page. Headphones bring out the low layers; keep the volume low in them, since the master slider starts at 70.',
     ],
   },
   faq: {

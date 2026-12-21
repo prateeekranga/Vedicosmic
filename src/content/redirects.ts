@@ -8,6 +8,8 @@ export const REDIRECTS: { from: string; to: string }[] = [
   { from: '/tools/category', to: '/tools' },
   // The Rahu Kaal and Muhurat Finder became part of the Panchang page (tools round 2, November 2026).
   { from: '/tools/muhurta', to: '/tools/panchang' },
+  // The Lo Shu Grid Calculator became part of the Numerology Calculator (merged tool, December 2026).
+  { from: '/tools/loshu-grid', to: '/tools/numerology' },
   // Three near-identical chakra overviews were merged into one guide each (blog round, December 2026).
   { from: '/blog/chakras-101-complete-guide', to: '/blog/seven-chakras-beginners-guide' },
   { from: '/blog/what-are-the-7-chakras-simple-definitions', to: '/blog/seven-chakras-beginners-guide' },

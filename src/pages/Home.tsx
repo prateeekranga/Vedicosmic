@@ -14,7 +14,7 @@ import { liveTools } from '@/content/routes';
 import { HOME_CONTENT } from '@/data/homeContent';
 import { useAllBlogPosts } from '@/hooks/useAllBlogPosts';
 import { useSEO } from '@/hooks/useSEO';
-import { faqPageSchema } from '@/lib/schema';
+import { faqPageSchema, webPageSchema } from '@/lib/schema';
 import { SITE_DESCRIPTION } from '@/config/site';
 import { enter } from '@/lib/hydration';
 
@@ -45,11 +45,17 @@ const PATHS = [
   { Icon: Flower2, title: 'Energy & Meditation', text: 'Chakras, mantra japa, Trataka gaze & crystal guidance.', tone: 'violet' as const, to: '/tools/category/energy' },
 ];
 
+const HOME_TITLE = 'Free Vedic Astrology, Panchang & Numerology · VediCosmic';
+
 export default function Home() {
   const content = HOME_CONTENT;
   useSEO({
-    key: '/', path: '/', title: 'Free Vedic Astrology, Panchang & Numerology · VediCosmic', description: SITE_DESCRIPTION,
-    jsonLd: faqPageSchema(content.faqs),
+    key: '/', path: '/', title: HOME_TITLE, description: SITE_DESCRIPTION,
+    // The home page is the top of the trail, so it has no breadcrumb of its own.
+    jsonLd: [
+      webPageSchema({ path: '/', name: HOME_TITLE, description: SITE_DESCRIPTION, aboutOrganization: true }),
+      faqPageSchema(content.faqs),
+    ],
   });
   const tools = liveTools();
   const featuredTools = tools.filter((t) => t.isNew).slice(0, 3);

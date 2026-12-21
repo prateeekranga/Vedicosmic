@@ -13,7 +13,7 @@ import { DEFAULT_PLACE } from '@/lib/places';
 import { TOOLS } from '@/content/routes';
 import { BLOG_POSTS } from '@/data/blog';
 import type { RefPage, RefBlock } from '@/types/reference.types';
-import { CAL_PATHS, ALL_CAL_PATHS } from '@/content/reference/calendar/common';
+import { CAL_PATHS, ALL_CAL_PATHS, withDeva } from '@/content/reference/calendar/common';
 import { EKADASHI_MONTHS, ekadashiName } from '@/data/ekadashiNames';
 import { vratTitle } from '@/lib/vratTitle';
 import { CALENDAR_ENTRIES } from '@/content/reference/calendar/hub';
@@ -219,7 +219,7 @@ describe('calendar 2027: month pages equal the engine', () => {
       for (const [k, word] of [['ekadashi', 'Ekadashi'], ['purnima', 'Purnima'], ['amavasya', 'Amavasya']] as const) {
         const days = inMonth(k);
         const list = days.length === 1 ? String(days[0]) : `${days.slice(0, -1).join(', ')} and ${days[days.length - 1]}`;
-        expect(page.lede, `${word} in ${MONTHS[m - 1]}`).toContain(`${word}${k === 'ekadashi' ? ' falls' : ''} on ${list} ${MONTHS[m - 1]}`);
+        expect(page.lede, `${word} in ${MONTHS[m - 1]}`).toContain(`${withDeva(word)}${k === 'ekadashi' ? ' falls' : ''} on ${list} ${MONTHS[m - 1]}`);
       }
       const withVrat = new Set(vrats.filter((v) => Number(v.date.slice(5, 7)) === m).map((v) => v.date)).size;
       expect(page.glance!.find((g) => g.label === 'Vrat days')!.value).toBe(String(withVrat));
@@ -420,7 +420,7 @@ describe('calendar 2027: the hub', () => {
       const n = tableOf(byPath.get(path)!).rows.length;
       expect(n).toBe(vrats.filter((v) => v.kind === kind).length);
       const word = { ekadashi: 'Ekadashi', purnima: 'Purnima', amavasya: 'Amavasya', pradosh: 'Pradosh', chaturthi: 'Sankashti Chaturthi', ashtami: 'Durga Ashtami' }[kind];
-      expect(hub().lede).toContain(`${n} ${word}`);
+      expect(hub().lede).toContain(`${n} ${withDeva(word)}`);
     }
     const table = tableOf(hub());
     expect(table.rows).toHaveLength(12);

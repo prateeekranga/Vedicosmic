@@ -8,7 +8,7 @@ import { MONTH_ENTRIES } from './months';
 import { VRAT_ENTRIES } from './vrats';
 import {
   CAL_PATHS, HOME_CRUMB, MONTH_NAMES, PLACE, PLACE_NAME, REVIEWED, SOURCE, TOOL, YEAR,
-  dayMonth, listOf, longDate, monthOf, yearData,
+  dayMonth, listOf, longDate, monthOf, withDeva, yearData,
 } from './common';
 import { VRAT_KINDS, specOf } from './vrats';
 
@@ -22,7 +22,7 @@ export function hubPage(): RefPage {
   const dayOfMonth = (k: (typeof VRAT_KINDS)[number], m: number): string =>
     rows[k].filter((r) => monthOf(r.vrat.date) === m).map((r) => Number(r.vrat.date.slice(8))).join(', ');
 
-  const lede = `The Hindu calendar for ${YEAR} lists ${count('ekadashi')} Ekadashi, ${count('purnima')} Purnima, ${count('amavasya')} Amavasya, ${count('pradosh')} Pradosh, ${count('chaturthi')} Sankashti Chaturthi and ${count('ashtami')} Durga Ashtami dates for ${PLACE_NAME}, with a tithi table for every day of every month. All dates and times come from the site’s panchang engine, in Indian Standard Time.`;
+  const lede = `The Hindu calendar for ${YEAR} lists ${count('ekadashi')} ${withDeva('Ekadashi')}, ${count('purnima')} ${withDeva('Purnima')}, ${count('amavasya')} ${withDeva('Amavasya')}, ${count('pradosh')} ${withDeva('Pradosh')}, ${count('chaturthi')} ${withDeva('Sankashti Chaturthi')} and ${count('ashtami')} Durga Ashtami dates for ${PLACE_NAME}, with a tithi table for every day of every month. All dates and times come from the site’s ${withDeva('Panchang').replace('Panchang', 'panchang')} engine, in Indian Standard Time.`;
 
   return {
     path: CAL_PATHS.hub,

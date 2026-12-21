@@ -1,5 +1,5 @@
 /**
- * Links that reopen a tool with a result, e.g. /tools/loshu-grid#dob=1990-08-15&g=f.
+ * Links that reopen a tool with a result, e.g. /tools/numerology#dob=1990-08-15&g=f.
  *
  * The details travel in the URL fragment (the part after "#"), which browsers never send to a
  * server, so they do not reach our host's logs or a "referrer" header. A link is built only when

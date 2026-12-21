@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
@@ -16,12 +17,16 @@ import { AstroNote } from '@/components/astro/AstroNote';
 import { ClockNote } from '@/components/astro/ClockNote';
 import { MethodLine } from '@/components/astro/MethodLine';
 import { birthInstant } from '@/lib/birthTime';
+import { DEFAULT_DAY_ZONE, nakshatrasOfDay, type DayStars } from '@/lib/dayNakshatra';
 import type { ChosenPlace } from '@/lib/places';
 import { trackEvent } from '@/lib/analytics';
 
 const rad = Math.PI / 180;
 
 const SEG = 360 / 27;
+/** The page for a nakshatra: /nakshatra/purva-phalguni. */
+const starPath = (name: string): string => `/nakshatra/${name.toLowerCase().replace(/ /g, '-')}`;
+const dayLabel = (date: string): string => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 const HALF_HOUR = 30 * 60000;
 
 interface Result {
@@ -36,6 +41,14 @@ interface Result {
   time: string;
 }
 
+/** What a date with no birth time gives: the star or stars the Moon crossed that civil day. */
+interface DayResult {
+  date: string;
+  day: DayStars;
+  /** The place the day was taken in, or null when the visitor gave none and it is Indian Standard Time. */
+  placeName: string | null;
+}
+
 export default function NakshatraTool() {
   const [sel, setSel] = useState(0);
   const [dob, setDob] = useState('');
@@ -43,6 +56,9 @@ export default function NakshatraTool() {
   const [place, setPlace] = useState<ChosenPlace | null>(null);
   const [useLater, setUseLater] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  /** "I don't know the time": the date alone is used, and a place is optional. */
+  const [noTime, setNoTime] = useState(false);
+  const [dayResult, setDayResult] = useState<DayResult | null>(null);
 
   const compute = (later: boolean) => {
     if (!dob || !time || !place) return;
@@ -55,14 +71,36 @@ export default function NakshatraTool() {
     setSel(pos.nakshatra);
   };
 
+  const computeDay = () => {
+    if (!dob) return;
+    const day = nakshatrasOfDay(dob, { zone: place?.zone ?? DEFAULT_DAY_ZONE, offsetMinutes: place?.offsetMinutes });
+    if (day.stars.length === 0) return;
+    setDayResult({ date: dob, day, placeName: place?.label ?? null });
+    setSel(day.stars[0].nakshatra);
+  };
+
   const find = () => {
     setUseLater(false);
+    if (noTime) {
+      setResult(null);
+      computeDay();
+      trackEvent('chart_created', { tool: 'nakshatra', time: 'unknown' });
+      return;
+    }
+    setDayResult(null);
     compute(false);
     trackEvent('chart_created', { tool: 'nakshatra' });
   };
 
   const nak = NAKS[sel];
-  useShareResult(result ? `My Moon Nakshatra is ${NAKS[result.idx].name} (${NAKS[result.idx].dev}), pada ${result.pada} 🌙` : null);
+  const dayNames = dayResult ? dayResult.day.stars.map((d) => NAKS[d.nakshatra]) : [];
+  useShareResult(result
+    ? `My Moon Nakshatra is ${NAKS[result.idx].name} (${NAKS[result.idx].dev}), pada ${result.pada} 🌙`
+    : dayResult
+      ? (dayNames.length === 1
+        ? `My Moon Nakshatra is ${dayNames[0].name} (${dayNames[0].dev}) 🌙`
+        : `The Moon was in ${dayNames.map((n) => n.name).join(' and ')} on my birth date 🌙`)
+      : null);
 
   /* wheel geometry */
   const C = 150, R1 = 96, R2 = 138;
@@ -88,20 +126,29 @@ export default function NakshatraTool() {
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <DateSelect value={dob} onChange={setDob} />
-          <label className="text-sm text-white/70">Birth time
-            <input type="time" value={time} onChange={(e) => setTime(e.target.value)}
-              className="mt-1.5 block w-full rounded-xl border border-white/12 bg-cosmic-darker/60 px-4 py-3 text-white outline-none focus:border-brand-cyan" />
-          </label>
-          <PlaceSearch id="nak-place" label="Place of birth" value={place} onChange={setPlace} allowOffsetOverride className="sm:col-span-2" />
+          <div>
+            <label className="text-sm text-white/70">Birth time
+              <input type="time" value={time} onChange={(e) => setTime(e.target.value)} disabled={noTime}
+                className="mt-1.5 block w-full rounded-xl border border-white/12 bg-cosmic-darker/60 px-4 py-3 text-white outline-none focus:border-brand-cyan disabled:opacity-40" />
+            </label>
+            <label className="mt-2 flex items-center gap-2 text-sm text-white/70">
+              <input type="checkbox" checked={noTime} onChange={(e) => { setNoTime(e.target.checked); setResult(null); setDayResult(null); }}
+                className="h-4 w-4 accent-brand-cyan" />
+              I don’t know the time
+            </label>
+          </div>
+          <PlaceSearch id="nak-place" label={noTime ? 'Place of birth (optional)' : 'Place of birth'} value={place} onChange={setPlace} allowOffsetOverride className="sm:col-span-2" />
         </div>
-        <Button className="mt-5" onClick={find} disabled={!dob || !time || !place}><Star className="mr-2 h-4 w-4" /> Find my star</Button>
+        <Button className="mt-5" onClick={find} disabled={!dob || (!noTime && (!time || !place))}><Star className="mr-2 h-4 w-4" /> Find my star</Button>
         {result && (
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-white/75">
             <Sparkles className="mr-1 inline h-4 w-4 text-gold-300" />
             Your janma nakshatra is <b className="text-gold-300">{NAKS[result.idx].name} · {NAKS[result.idx].dev}</b>, pada {result.pada}
             <span className="text-white/60"> (sidereal Moon {result.lon.toFixed(2)}°)</span>
+            {' '}<Link to={starPath(NAKS[result.idx].name)} className="text-brand-cyan underline underline-offset-2">Read about {NAKS[result.idx].name}</Link>
           </motion.p>
         )}
+        {dayResult && <DayStarsResult r={dayResult} />}
         {result && (
           <div className="mt-3 space-y-2">
             <ClockNote resolved={result.resolved} time={result.time} zone={result.zone} useLater={useLater}
@@ -169,6 +216,7 @@ export default function NakshatraTool() {
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-heading text-h3 text-white">{nak.name} <span className="font-sacred text-gold-300">{nak.dev}</span></h3>
                 {result && result.idx === sel && <Badge tone="gold">Your star</Badge>}
+                {dayResult && dayNames.some((n) => n.n === nak.n) && <Badge tone="gold">{dayNames.length === 1 ? 'Your star' : 'One of the day’s stars'}</Badge>}
               </div>
               <div className="grid gap-3 text-sm sm:grid-cols-2">
                 <div className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
@@ -204,5 +252,47 @@ export default function NakshatraTool() {
         </AnimatePresence>
       </div>
     </div>
+  );
+}
+
+/** The result of a date with no time: one star, or each star in turn with the clock time of the change. */
+function DayStarsResult({ r }: { r: DayResult }) {
+  const { stars } = r.day;
+  const names = stars.map((d) => NAKS[d.nakshatra]);
+  const where = r.placeName ? `the clock of ${r.placeName}` : 'Indian Standard Time (UTC+5:30), as no place was given';
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 space-y-3 text-sm text-white/75">
+      {stars.length === 1 ? (
+        <p>
+          <Sparkles className="mr-1 inline h-4 w-4 text-gold-300" />
+          Your janma nakshatra is <b className="text-gold-300">{names[0].name} · {names[0].dev}</b>. The Moon stayed in it for the whole of
+          {' '}{dayLabel(r.date)}, so the birth time was not needed. The pada does need the time.
+        </p>
+      ) : (
+        <>
+          <p>
+            <Sparkles className="mr-1 inline h-4 w-4 text-gold-300" />
+            On {dayLabel(r.date)} the Moon was in {stars.length === 2 ? 'two' : 'three'} nakshatras, so the date alone does not name one.
+            Which applies depends on the birth time:
+          </p>
+          <ul className="space-y-1.5">
+            {stars.map((d, i) => (
+              <li key={d.nakshatra} className="rounded-xl border border-white/8 bg-white/[0.02] px-4 py-2.5">
+                <b className="text-gold-300">{names[i].name} · {names[i].dev}</b>
+                <span className="text-white/65">
+                  {i === 0 ? ` for a birth before ${d.toClock}` : i === stars.length - 1 ? ` for a birth from ${d.fromClock}` : ` for a birth from ${d.fromClock} to ${d.toClock}`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className="text-xs text-white/60">The day is taken from midnight to midnight on {where}.</p>
+      <p className="flex flex-wrap gap-x-4 gap-y-1">
+        {names.map((n) => (
+          <Link key={n.n} to={starPath(n.name)} className="text-brand-cyan underline underline-offset-2">Read about {n.name}</Link>
+        ))}
+      </p>
+    </motion.div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { CHAKRAS, chakraReading, chakraScores, chakraStatus } from '@/data/chakras';
@@ -167,6 +168,11 @@ export default function ChakraAssessmentTool() {
                       <div className="mt-3 text-xs text-white/60">
                         <span className="text-white/60">Restore with:</span> {ch.yoga.slice(0, 2).join(', ')} · crystals: {ch.crystals.slice(0, 2).join(', ')}
                       </div>
+                      {/* The player opens on this chakra's tone, ready and silent; the ids are the player's own fragments. */}
+                      <Link to={`/tools/chakra-frequency-player#${ch.id}`}
+                        className="mt-3 inline-flex min-h-[44px] items-center text-sm text-brand-cyan-soft underline underline-offset-2 hover:text-white">
+                        Listen to the {ch.name} tone<span className="sr-only"> in the Chakra Frequency Player</span>
+                      </Link>
                     </Card>
                   </motion.div>
                 );

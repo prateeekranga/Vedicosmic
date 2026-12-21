@@ -11,11 +11,12 @@ export const METHOD_SECTIONS: Readonly<Record<string, readonly string[]>> = {
   panchang: ['panchang', 'planetary-hours', 'sadhana'],
   'vrat-dates': ['vrat-calendar', 'sadhana'],
   'vimshottari-dasha': ['astrology'],
-  numerology: ['loshu-grid', 'life-path', 'numerology', 'chaldean', 'mobile-numerology'],
-  'numerology-loshu': ['loshu-grid', 'numerology', 'life-path'],
+  numerology: ['life-path', 'numerology', 'chaldean', 'mobile-numerology'],
+  'numerology-loshu': ['numerology', 'life-path'],
   'numerology-western': ['life-path', 'numerology'],
   'numerology-names': ['chaldean', 'numerology'],
-  'numerology-relations': ['mobile-numerology', 'loshu-grid', 'life-path'],
+  'numerology-relations': ['mobile-numerology', 'numerology', 'life-path'],
+  'numerology-tables': ['numerology', 'kundali-matching'],
 };
 
 export type MethodSectionId = keyof typeof METHOD_SECTIONS;

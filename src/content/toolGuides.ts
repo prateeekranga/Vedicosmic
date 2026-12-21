@@ -17,13 +17,10 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   ],
   numerology: [
     'life-path-number-guide-2026',
+    'loshu-grid-explained',
     'how-to-calculate-master-number',
     'name-numerology-expression-number',
     'personal-year-number-2027',
-    'mulank-bhagyank-numerology',
-  ],
-  'loshu-grid': [
-    'loshu-grid-explained',
     'mulank-bhagyank-numerology',
   ],
   'kundali-matching': [

@@ -14,6 +14,7 @@ export const OTHER_SAVED: readonly { key: string; label: string }[] = [
   { key: 'vc:place:v1', label: 'the city you chose' },
   { key: 'vc:print:v1', label: 'print preferences' },
   { key: 'vc.music', label: 'the sound setting' },
+  { key: 'vc.chakra.v1', label: 'your chakra player tone, volume and options' },
 ];
 
 /**

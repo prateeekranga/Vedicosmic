@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'pranayama',
-  lastReviewed: '2026-12-06',
+  lastReviewed: '2026-12-20',
   lede: 'Pick a breathing pattern, box breathing, 4-7-8, alternate-nostril, bellows or slow belly breath, and follow a glowing orb that grows on the inhale and shrinks on the exhale, with optional spoken cues in English or Hindi and a round counter.',
   toolHeading: 'Choose a breathing pattern',
   about: {
     heading: 'What pranayama is',
     paragraphs: [
-      'Pranayama is the yogic discipline of regulating the breath, usually by controlling the length of the inhalation, the retention and the exhalation. The word is commonly translated as extension or control of prana, the vital force. Patanjali’s Yoga Sutras name it the fourth limb of ashtanga yoga, after posture.',
+      'Pranayama (प्राणायाम) is the yogic discipline of regulating the breath, usually by controlling the length of the inhalation, the retention and the exhalation. The word is commonly translated as extension or control of prana, the vital force. Patanjali’s Yoga Sutras name it the fourth limb of ashtanga yoga, after posture.',
       'Techniques differ in tempo and aim. Some slow the breath, some alternate the nostrils, and bhastrika is rapid and followed by a retention. The Hatha Yoga Pradipika describes eight retentions, bhastrika among them, and treats alternate-nostril breathing as a cleansing practice of the subtle channels.',
       'Box breathing and 4-7-8 are modern counted patterns, not classical ones. The 4-7-8 pattern was popularised by the physician Andrew Weil, who has said he adapted it from pranayama. They sit beside the traditional techniques here because people practise them together.',
     ],
@@ -75,6 +75,9 @@ const content: ToolContent = {
     'Safety notice for bhastrika',
   ],
   appCategory: 'LifestyleApplication',
+  sources: [
+    { title: 'Hatha Yoga Pradipika, chapter 2 (On Pranayama)', by: 'Svatmarama; English translation of 1914 as given on wisdomlib', note: 'The eight retentions, bhastrika among them, and alternate-nostril breathing as a cleansing of the subtle channels, as the copy describes them.', url: 'https://www.wisdomlib.org/hinduism/book/hatha-yoga-pradipika-english/d/doc7975.html' },
+  ],
   topic: { name: 'Pranayama', sameAs: 'https://en.wikipedia.org/wiki/Pranayama' },
   aliases: ['Breathing Exercise Timer', 'Box Breathing Timer', '4-7-8 Breathing Timer', 'Nadi Shodhana Timer', 'Anulom Vilom Timer'],
   frame: 'tall',

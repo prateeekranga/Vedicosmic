@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
       eyebrow="Privacy"
       title="Privacy Policy"
       seoTitle="Privacy Policy: What Stays on Your Device · VediCosmic"
-      updated="23 October 2026"
+      updated="20 December 2026"
       intro="What VediCosmic collects, what stays on your device, and which outside services your browser talks to — in plain language."
       sections={[
         {
@@ -89,12 +89,14 @@ export default function PrivacyPolicy() {
                 (such as IP address and browser type) to run and protect the service.
               </p>
               <p>
-                <strong>Fonts.</strong> Typefaces are loaded from Google Fonts, so Google receives your IP address
-                when the page loads.
+                <strong>Fonts.</strong> Typefaces are served from this site itself, so loading them sends nothing to
+                Google or any other font service.
               </p>
               <p>
-                <strong>Blog articles.</strong> Some articles are loaded from our database at Supabase. No personal
-                information is sent with that request.
+                <strong>Blog articles.</strong> The home page, the blog and each article ask our database at Supabase
+                for the list of published articles, and an article written in our admin is fetched from there when you
+                open it. The request carries only our public key and the question being asked, never anything you
+                typed. Like any request it reaches Supabase with your IP address and browser type.
               </p>
               <p>
                 <strong>Video.</strong> The guided Kundalini video is embedded from YouTube’s privacy-enhanced
@@ -135,7 +137,7 @@ export default function PrivacyPolicy() {
           body: (
             <p>
               We will update the date at the top when this policy changes. Questions about privacy can be sent to{' '}
-              <a href="mailto:hello@vedicosmic.com" className="text-brand-cyan-soft hover:underline">
+              <a href="mailto:hello@vedicosmic.com" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">
                 hello@vedicosmic.com
               </a>.
             </p>

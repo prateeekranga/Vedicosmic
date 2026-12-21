@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'chakra-assessment',
-  lastReviewed: '2026-12-06',
+  lastReviewed: '2026-12-20',
   lede: 'Answer 21 short statements about your daily life and feelings, three for each of the seven chakras. You get a radar chart, a Blocked, Partially Open or Balanced label for each chakra, and a reading with two practices. It is a reflection exercise, not a diagnosis.',
   toolHeading: 'Take the 21-question test',
   about: {
     heading: 'What a chakra test is',
     paragraphs: [
-      'A chakra test is a self-rating questionnaire that links statements about your emotions and habits to the seven chakras of yoga tradition, so that you can compare them. The word chakra means wheel, and the seven centres run from the base of the spine to the crown of the head.',
+      'A chakra (चक्र) test is a self-rating questionnaire that links statements about your emotions and habits to the seven chakras of yoga tradition, so that you can compare them. The word chakra means wheel, and the seven centres run from the base of the spine to the crown of the head.',
       'Each centre is associated with a theme: safety for the Root, emotion and creativity for the Sacral, confidence for the Solar Plexus, love for the Heart, expression for the Throat, insight for the Third Eye and meaning for the Crown. The statements in this test are written from those themes.',
       'The result is a prompt for thought. Chakras are a concept from yogic tradition and not an anatomical finding, so the test describes how you feel about your life this month, not the state of an organ or an energy field.',
     ],
@@ -30,6 +30,7 @@ const content: ToolContent = {
       { term: 'Partially Open', text: 'A total of 7 to 10. The statements felt true some of the time. The reading names signs that the area may be tightening.' },
       { term: 'Balanced', text: 'A total of 11 or 12. The statements felt true often or almost always, and the reading describes that settled state.' },
       { term: 'Bar and reading', text: 'The bar shows the total as a percentage of the maximum, starting at 25 per cent. Below it is a sentence matched to the label.' },
+      { term: 'Listen to the tone', text: 'Each card ends with a link to that chakra’s tone in the Chakra Frequency Player. The player opens on that chakra, ready and silent, and plays only when you press play.' },
       { term: 'Practices and stones', text: 'Each card lists two yoga practices and two crystals that tradition pairs with that chakra. They are suggestions to try, not prescriptions.' },
     ],
   },
@@ -48,7 +49,8 @@ const content: ToolContent = {
   faq: {
     heading: 'Chakra test: questions people ask',
     items: [
-      { id: 'ct-which', header: 'Which chakra is blocked, according to this test?', body: 'Any chakra with a total of 3 to 6 is labelled Blocked, and the card gives a sentence on what that can feel like. Read the label as meaning that those statements feel true only rarely at present, not as evidence that something is wrong.' },
+      { id: 'ct-which', header: 'How do I know which chakra is blocked?', body: 'Take the test and look for the cards labelled Blocked: a chakra with a total of 3 to 6 out of 12 gets that label, and its card says what that can feel like. In this tradition a blocked chakra is a way of speaking about a theme that feels held back. The label means those statements feel true only rarely at present, not that something is wrong with you.' },
+      { id: 'ct-accurate', header: 'Is a chakra test accurate?', body: 'It is a self-rating, so it is only as accurate as your own sense of the last few weeks. Three statements per chakra is a short sample, the cut-offs are this site’s own and not a validated scale, and chakras are a concept from yoga tradition, not something a questionnaire can measure. Use it to start a reflection, not to settle one.' },
       { id: 'ct-time', header: 'How long does the 7 chakras test take?', body: 'There are 21 statements and one tap each, so most people finish in a few minutes. The test advances by itself after each answer. There is no time limit, and you can take it again whenever you like.' },
       { id: 'ct-free', header: 'Is the chakra test free, and do I need an account?', body: 'It is free and needs no account or email. Your answers stay in the browser. If you press Save assessment, a one-line summary is stored on your device only after you agree, and you can delete it from the Daily Sādhana page.' },
       { id: 'ct-retake', header: 'How often should I retake a chakra balance test?', body: 'There is no correct interval. Because the statements concern recent weeks, retaking after a month or two of regular practice, or after a big change in your life, gives a fairer comparison than taking it daily. Saved summaries let you compare.' },
@@ -71,7 +73,7 @@ const content: ToolContent = {
   ],
   appCategory: 'LifestyleApplication',
   topic: { name: 'Chakra', sameAs: 'https://en.wikipedia.org/wiki/Chakra' },
-  aliases: ['Chakra Quiz', 'Chakra Balance Test', '7 Chakras Test'],
+  aliases: ['Chakra Quiz', 'Chakra Balance Test', '7 Chakras Test', 'Which Chakra Is Blocked Quiz'],
   frame: 'standard',
   keywords: { primary: 'chakra test', secondary: ['chakra quiz', 'which chakra is blocked', 'chakra balance test', '7 chakras test free'] },
 };

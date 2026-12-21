@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export interface TabItem {
@@ -31,6 +31,16 @@ export function Tabs({
   className?: string;
 }) {
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const list = useRef<HTMLDivElement>(null);
+
+  // A bar that scrolls sideways (ten tabs on a phone) brings the chosen tab into view, whether it was picked by touch, by keys or by a link in the page.
+  useEffect(() => {
+    const bar = list.current;
+    const tab = refs.current[value];
+    if (variant !== 'bar' || !bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
+    const left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+    bar.scrollTo({ left: Math.max(0, left), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [value, variant]);
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     // Move from the tab that has focus, which is the selected one in normal use.
@@ -47,8 +57,8 @@ export function Tabs({
   };
 
   return (
-    <div role="tablist" aria-label={label}
-      className={cn(variant === 'bar' ? 'flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03] p-1' : 'grid gap-3 sm:grid-cols-3', className)}>
+    <div role="tablist" aria-label={label} ref={list}
+      className={cn(variant === 'bar' ? 'relative flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03] p-1' : 'grid gap-3 sm:grid-cols-3', className)}>
       {items.map((t) => {
         const on = t.id === value;
         return (

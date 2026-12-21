@@ -6,7 +6,7 @@
 import type { RefEntry, RefLink, RefPage, RefSection } from '@/types/reference.types';
 import {
   CAL_PATHS, HOME_CRUMB, HUB_CRUMB, MONTH_NAMES, PLACE_NAME, REVIEWED, SOURCE, TOOL, YEAR,
-  clock, countWord, dayMonth, listOf, panchangFor, shortDate, vratTitle, yearData, type DayRow,
+  clock, countWord, dayMonth, listOf, panchangFor, shortDate, vratTitle, withDeva, yearData, type DayRow,
 } from './common';
 import { VRAT_KINDS, specOf } from './vrats';
 
@@ -40,8 +40,8 @@ export function monthPage(m: number): RefPage {
   const days = yearData().byMonth[m - 1];
   const count = days.length;
 
-  const sentence = (kind: (typeof VRAT_KINDS)[number]) => `${specOf(kind).name} falls on ${vratDates(days, kind, month)}`;
-  const short = (kind: (typeof VRAT_KINDS)[number]) => `${specOf(kind).name} on ${vratDates(days, kind, month)}`;
+  const sentence = (kind: (typeof VRAT_KINDS)[number]) => `${withDeva(specOf(kind).name)} falls on ${vratDates(days, kind, month)}`;
+  const short = (kind: (typeof VRAT_KINDS)[number]) => `${withDeva(specOf(kind).name)} on ${vratDates(days, kind, month)}`;
   const lede = `In ${month} ${YEAR}, for ${PLACE_NAME}, ${sentence('ekadashi')}, ${short('purnima')} and ${short('amavasya')}. ${sentence('pradosh')}, ${short('chaturthi')} and ${short('ashtami')}. The table gives the tithi and nakshatra at sunrise for all ${count} days.`;
 
   const amanta = monthRuns(days, (d) => label(d.day.month.amanta));
@@ -172,6 +172,7 @@ export function monthPage(m: number): RefPage {
       { to: CAL_PATHS.amavasya, label: `Amavasya ${YEAR}`, note: 'Every date of the year' },
       { to: TOOL.vrat, label: 'Vrat Calendar', note: 'Your own city' },
     ].slice(0, 6),
+    about: { name: `Hindu calendar, ${month} ${YEAR}` },
   };
 }
 

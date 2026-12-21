@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadServerBundle } from './lib/load-ssr.mjs';
+import { MIME_LINES, headerLines } from './lib/htaccess-headers.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(root, 'dist');
@@ -51,19 +52,8 @@ const lines = [
   '  SetEnvIf Request_URI "^/[^/]+\\.(png|jpe?g|webp|gif|svg|ico)$" VC_MEDIA',
   '  SetEnvIf Request_URI "^/vc-portal-x7" VC_ADMIN',
   '</IfModule>',
-  '<IfModule mod_headers.c>',
-  '  Header always set X-Content-Type-Options "nosniff"',
-  '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
-  '  Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=(), geolocation=(self)"',
-  '  # Pages for a few minutes; images, share cards, place files and root images for a day; files in',
-  '  # /assets/ and /fonts/, whose names change with their content, for a year. Later lines override earlier ones.',
-  '  Header set Cache-Control "public, max-age=300"',
-  '  Header set Cache-Control "public, max-age=86400" env=VC_MEDIA',
-  '  Header set Cache-Control "public, max-age=31536000, immutable" env=VC_HASHED',
-  '  Header always set X-Robots-Tag "noindex, nofollow" env=VC_ADMIN',
-  '  Header always set X-Robots-Tag "noindex, nofollow" env=REDIRECT_VC_ADMIN',
-  ...(staging ? ['  # Staging: never indexed.', '  Header always set X-Robots-Tag "noindex, nofollow"'] : []),
-  '</IfModule>',
+  ...MIME_LINES,
+  ...headerLines(staging),
   '',
 ];
 

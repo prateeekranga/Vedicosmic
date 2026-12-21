@@ -2,6 +2,7 @@ import { Download, Loader2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { useChakraPlayer } from '@/hooks/useChakraPlayer';
+import { OVERTONES_ON } from '@/lib/chakraPlayerCore';
 import { getPreset, PRESETS } from '@/data/chakraPresets';
 
 /** The honest reframing of the reference image's file-metadata panel: no fake Duration,
@@ -9,10 +10,10 @@ import { getPreset, PRESETS } from '@/data/chakraPresets';
  *  optional record-and-download feature is folded in here as the panel's action row. */
 export function TrackInfoPanel() {
   const player = useChakraPlayer();
-  const active = getPreset(player.activePreset) ?? PRESETS[0];
+  const active = getPreset(player.selectedPreset) ?? PRESETS[0];
 
   return (
-    <Card className="p-6">
+    <Card className="p-5 sm:p-6">
       <p className="eyebrow mb-4">Track Information</p>
       <dl className="space-y-2 text-sm">
         <div className="flex justify-between gap-3">
@@ -33,22 +34,24 @@ export function TrackInfoPanel() {
         </div>
       </dl>
       <p className="mt-3 text-xs leading-relaxed text-white/60">
-        Nothing here is a recording — every tone is generated fresh in your browser, so there&apos;s no file, format
-        or license to speak of.
+        Nothing here is a recording: every tone is generated fresh in your browser, so there&apos;s no file, format
+        or license to speak of.{OVERTONES_ON
+          ? ' The frequency shown is the fundamental. Alongside it the single tones carry two very quiet overtones, and the binaural pair is left as clean sines.'
+          : ' The frequency shown is a plain sine.'}
       </p>
 
       {player.recordingSupported && (
         <div className="mt-5 border-t border-white/10 pt-5">
           <p className="text-sm font-medium text-white">Record a clip</p>
-          <p className="mt-1 text-xs text-white/60">Capture up to 10 minutes of the current tone as a downloadable file.</p>
+          <p className="mt-1 text-xs text-white/60">Capture up to 10 minutes of the current tone as a downloadable audio file.</p>
           <div className="mt-3">
             {!player.isRecording ? (
-              <Button variant="outline" size="sm" disabled={!player.isPlaying} onClick={player.startRecording}>
+              <Button variant="outline" size="sm" className="min-h-11" disabled={!player.isPlaying} onClick={player.startRecording}>
                 <Download className="mr-2 h-4 w-4" /> Start recording
               </Button>
             ) : (
-              <Button variant="outline" size="sm" onClick={player.stopRecording}>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Stop &amp; download
+              <Button variant="outline" size="sm" className="min-h-11" onClick={player.stopRecording}>
+                <Loader2 className="mr-2 h-4 w-4 motion-safe:animate-spin" aria-hidden /> Stop &amp; download
               </Button>
             )}
           </div>

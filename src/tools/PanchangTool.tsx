@@ -5,6 +5,9 @@ import { dayOverview } from '@/engine/day';
 import { addDays } from '@/engine/panchang';
 import { dateInZone } from '@/engine/time';
 import { usePreferredPlace } from '@/hooks/usePreferredPlace';
+import type { ChosenPlace } from '@/lib/places';
+import { runningNowLine } from '@/lib/panchangNow';
+import { cityBySlug, cityPlace } from '@/content/reference/panchang/cities';
 import { Card } from '@/components/ui/Card';
 import { PlaceSearch } from '@/components/astro/PlaceSearch';
 import { PanchangView } from '@/components/astro/PanchangView';
@@ -21,12 +24,17 @@ function validDate(value: string | null): string | null {
 }
 
 export default function PanchangTool() {
-  const [place, setPlace] = usePreferredPlace();
+  const [saved, setPlace] = usePreferredPlace();
   const [params, setParams] = useSearchParams();
   const [now, setNow] = useState(() => Date.now());
   const [locNote, setLocNote] = useState('');
 
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 30000); return () => window.clearInterval(id); }, []);
+
+  // A link such as /tools/panchang?city=delhi (from the city pages) opens on that city. It is a view only:
+  // the place saved on this device is left as it is, and choosing a place here drops the city from the address.
+  const city = cityBySlug(params.get('city'));
+  const place: ChosenPlace = useMemo(() => (city ? cityPlace(city) : saved), [city, saved]);
 
   const today = dateInZone(now, place.zone);
   // The address holds the chosen day; with none, the day is today in the chosen place, so it moves on at midnight
@@ -36,7 +44,16 @@ export default function PanchangTool() {
 
   /** Shows a date and keeps it in the address, so a particular day can be bookmarked or shared. Today has no parameter. */
   const show = (date: string) => {
-    setParams(date === today ? {} : { date }, { replace: true });
+    const next: Record<string, string> = {};
+    if (city) next.city = city.slug;
+    if (date !== today) next.date = date;
+    setParams(next, { replace: true });
+  };
+
+  /** Choosing a place is the visitor's own choice: it is saved, and replaces a city asked for by the address. */
+  const choosePlace = (p: ChosenPlace) => {
+    setPlace(p);
+    if (city) setParams(dateStr === today ? {} : { date: dateStr }, { replace: true });
   };
 
   const useMyLocation = () => {
@@ -45,7 +62,7 @@ export default function PanchangTool() {
       (p) => {
         // A device's own position goes with the device's own time zone.
         const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        setPlace({ label: 'Your location', lat: Number(p.coords.latitude.toFixed(4)), lon: Number(p.coords.longitude.toFixed(4)), zone });
+        choosePlace({ label: 'Your location', lat: Number(p.coords.latitude.toFixed(4)), lon: Number(p.coords.longitude.toFixed(4)), zone });
         setLocNote('');
       },
       () => setLocNote('Location unavailable. Search for your town instead.'),
@@ -53,6 +70,12 @@ export default function PanchangTool() {
   };
 
   const day = useMemo(() => dayOverview(dateStr, place), [dateStr, place]);
+  // The days either side, worked out only for today's line: before sunrise the part running is last night's,
+  // and the next good part can be tomorrow's.
+  const around = useMemo(() => (isToday
+    ? { before: dayOverview(addDays(dateStr, -1), place), after: dayOverview(addDays(dateStr, 1), place) }
+    : null), [isToday, dateStr, place]);
+  const nowLine = day && around ? runningNowLine(day, around.before, around.after, now, place.zone) : null;
 
   return (
     <div className="space-y-10">
@@ -75,7 +98,7 @@ export default function PanchangTool() {
               </button>
             </div>
           </div>
-          <PlaceSearch id="panchang-place" label="Place" value={place} onChange={setPlace} />
+          <PlaceSearch id="panchang-place" label="Place" value={place} onChange={choosePlace} />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" onClick={useMyLocation} className={NAV}>
@@ -87,7 +110,10 @@ export default function PanchangTool() {
       </Card>
 
       {day ? (
-        <PanchangView day={day} place={place} now={isToday ? now : null} />
+        <div className="space-y-6">
+          {nowLine && <p data-testid="panchang-now" className="border-l-2 border-gold-soft/60 pl-4 text-sm leading-relaxed text-white/85">{nowLine}</p>}
+          <PanchangView day={day} place={place} now={isToday ? now : null} citySlug={city?.slug} />
+        </div>
       ) : (
         <Card className="p-6 text-sm leading-relaxed text-white/70">
           The Sun does not rise and set at this place on this date, so a sunrise-to-sunrise panchang cannot be drawn up for it. Try another date or a place further from the pole.

@@ -2,21 +2,21 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'vrat-calendar',
-  lastReviewed: '2026-11-15',
+  lastReviewed: '2026-12-20',
   lede: 'See the dates of the next Ekadashi, Pradosh, Purnima, Amavasya, Sankashti Chaturthi and Durga Ashtami for your city over the coming 45 days. Each date is worked out from the tithi at your local sunrise, sunset or moonrise, by the rule its tradition follows.',
   toolHeading: 'Vrat dates for your city',
   about: {
     heading: 'What the vrat calendar shows',
     paragraphs: [
-      'A vrat is a religious observance, most often a fast, tied to a tithi of the lunar month. Because a tithi is not a calendar day, the date of a vrat has to be worked out afresh each month, and it can differ by a day between two cities.',
-      'This page lists six observances that return every lunar month: the two Ekadashis, the two Pradosh days, Purnima, Amavasya, Sankashti Chaturthi and Durga Ashtami. It does not list the annual festivals.',
+      'A vrat (व्रत) is a religious observance, most often a fast, tied to a tithi of the lunar month. Because a tithi is not a calendar day, the date of a vrat has to be worked out afresh each month, and it can differ by a day between two cities.',
+      'This page lists six observances that return every lunar month: the two Ekadashis (एकादशी), the two Pradosh days, Purnima, Amavasya, Sankashti Chaturthi and Durga Ashtami. It does not list the annual festivals.',
     ],
   },
   howToUse: {
     heading: 'How to use the vrat calendar',
     steps: [
       { name: 'Choose your place', text: 'Search for your town. Dates are calculated for that place and shown in its local calendar.' },
-      { name: 'See what comes next', text: 'The first card names the next observance and how many days away it is.' },
+      { name: 'See what comes next', text: 'The card under the place field names the next observance and how many days away it is.' },
       { name: 'Scan the list', text: 'Every observance in the next 45 days is listed in order, with its date and a line on what it is kept for.' },
       { name: 'Mark the ones you keep', text: 'The bell beside a date marks it while the page is open. It does not send a notification.' },
     ],
@@ -29,7 +29,7 @@ const content: ToolContent = {
       { term: 'Purnima and Amavasya', text: 'The full moon and the new moon, each on the day whose sunrise falls in that tithi.' },
       { term: 'Sankashti Chaturthi', text: 'The fourth tithi of the dark fortnight, kept for Ganesha until the Moon is seen. It is shown on the day when Chaturthi is in force at moonrise.' },
       { term: 'Durga Ashtami', text: 'The eighth tithi of the bright fortnight, kept for the Goddess.' },
-      { term: 'The sky now', text: 'The card at the top gives the tithi, the Moon’s nakshatra and the Moon’s phase at this moment.' },
+      { term: 'The sky now', text: 'The sky card below it gives the tithi, the Moon’s nakshatra and the Moon’s phase at this moment.' },
     ],
   },
   method: {
@@ -53,7 +53,7 @@ const content: ToolContent = {
       { id: 'vrat-pradosh', header: 'How is the date of Pradosh decided?', body: 'By the tithi at dusk, not at sunrise. Pradosh is kept on the day when Trayodashi, the thirteenth tithi, is in force during the 2 hours 24 minutes after sunset. That is why it sometimes falls on a day whose sunrise is still in Dwadashi.' },
       { id: 'vrat-sankashti', header: 'When does the Sankashti Chaturthi fast end?', body: 'Traditionally at moonrise, once the Moon has been seen. The calendar places the vrat on the day when the fourth tithi of the dark fortnight is in force at moonrise. The panchang page gives the time of moonrise for your city.' },
       { id: 'vrat-bell', header: 'Will the bell send me a reminder?', body: 'No. The bell only marks a date while this page is open. The site has no accounts and sends no notifications, so add the date to your own calendar if you want an alert.' },
-      { id: 'vrat-rule', header: 'Does this calendar follow Smarta or Vaishnava rules?', body: 'It uses the sunrise rule, which is the common Smarta practice: Ekadashi is the day whose sunrise falls in that tithi. Vaishnava calendars sometimes place the fast a day later. Important fasts are best confirmed with the panchang of your own tradition.' },
+      { id: 'vrat-rule', header: 'Why do Smarta and Vaishnava Ekadashi dates differ, and which does this calendar follow?', body: 'This calendar uses the sunrise rule, which is the common Smarta practice: Ekadashi is the day whose sunrise falls in that tithi. Vaishnava calendars sometimes place the fast a day later, which is why two printed calendars can differ. Important fasts are best confirmed with the panchang of your own tradition.' },
     ],
   },
   relatedTools: [

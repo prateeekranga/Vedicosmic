@@ -1,10 +1,12 @@
 import { useChakraPlayer } from '@/hooks/useChakraPlayer';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useAnalyserBars } from './useAnalyserBars';
 
-/** Tiny 4-bar indicator for the active row in the sidebar, real analyser-driven. */
+/** Tiny 4-bar indicator for the active row in the sidebar, real analyser-driven. Still under reduced motion. */
 export function MiniWaveformBars({ active, color }: { active: boolean; color: string }) {
   const { getAnalyserNode } = useChakraPlayer();
-  const containerRef = useAnalyserBars(getAnalyserNode, 4, active);
+  const reducedMotion = usePrefersReducedMotion();
+  const containerRef = useAnalyserBars(getAnalyserNode, 4, active && !reducedMotion);
   return (
     <div ref={containerRef} aria-hidden className="flex h-3 shrink-0 items-center gap-[2px]">
       {Array.from({ length: 4 }).map((_, i) => (

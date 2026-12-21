@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { SriYantra } from '@/components/effects/SriYantra';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -17,11 +18,13 @@ export default function About() {
   useSEO({
     key: '/about', path: '/about', title: 'About VediCosmic: Free Vedic Tools, No Ads',
     description: 'Who runs VediCosmic, what it is for, and how its free Vedic astrology, panchang and practice tools work.',
-    jsonLd: webPageSchema({
-      path: '/about', type: 'AboutPage', name: 'About VediCosmic: Free Vedic Tools, No Ads',
-      description: 'Who runs VediCosmic, what it is for, and how its free Vedic astrology, panchang and practice tools work.',
-      mainEntityId: ORGANIZATION_ID,
-    }),
+    jsonLd: [
+      webPageSchema({
+        path: '/about', type: 'AboutPage', name: 'About VediCosmic: Free Vedic Tools, No Ads',
+        description: 'Who runs VediCosmic, what it is for, and how its free Vedic astrology, panchang and practice tools work.',
+        mainEntityId: ORGANIZATION_ID,
+      }),
+    ],
   });
   return (
     <div className="pb-24">
@@ -47,6 +50,10 @@ export default function About() {
           <Card className="h-full p-8">
             <h2 className="eyebrow">Our method</h2>
             <p className="mt-4 text-lg leading-relaxed text-white/75">{content.methodText}</p>
+            <p className="mt-4 text-sm text-white/60">
+              Read <Link to="/how-we-calculate" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">how we calculate</Link>{' '}
+              and our <Link to="/editorial-policy" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">editorial policy</Link>.
+            </p>
           </Card>
         </RevealItem>
       </RevealStagger>

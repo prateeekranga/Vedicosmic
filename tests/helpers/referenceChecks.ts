@@ -9,6 +9,15 @@ import { claimHits } from './claims';
 
 const NINE = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+/**
+ * The fourth sign of the zodiac shares its English name with a disease, a word the claims list rejects.
+ * Named as a sign it is astronomy and says nothing about a person, so exactly two forms are let through
+ * before the claims check: the pair "Karka (Cancer)" and a degree written before the sign, as in
+ * "3°20′ to 16°40′ Cancer". Every other use of the word still fails.
+ */
+const SIGN_NAME = /\bKarka \(Cancer\)|(?<=\d°\d{2}′ )Cancer\b/g;
+export const withoutSignName = (text: string): string => text.replace(SIGN_NAME, 'Karka');
+
 /** The strings of one block a visitor reads. */
 export function blockStrings(b: RefBlock): string[] {
   switch (b.kind) {
@@ -118,7 +127,7 @@ export function checkPage(page: RefPage): void {
     expect(BROKEN.test(s), `${at}: broken text "${s}"`).toBe(false);
     expect(AMERICAN.exec(s)?.[0], `${at}: American spelling in "${s}"`).toBeUndefined();
   }
-  expect(claimHits(strings), `${at}: claims`).toEqual([]);
+  expect(claimHits(strings.map(withoutSignName)), `${at}: claims`).toEqual([]);
   const words = wordCount(bodyStrings(page));
   expect(words, `${at}: only ${words} words`).toBeGreaterThanOrEqual(300);
 }

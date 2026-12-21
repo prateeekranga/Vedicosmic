@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'chaldean',
-  lastReviewed: '2026-11-14',
+  lastReviewed: '2026-12-20',
   lede: 'Type a name to get its Chaldean compound number and root number, with the letter values shown one by one. You can enter a second spelling beside it to see what a change of letters does to the total.',
   toolHeading: 'Check a name',
   about: {
     heading: 'What Chaldean numerology is',
     paragraphs: [
-      'Chaldean numerology is the older of the two letter systems in common use. It gives each letter a value from 1 to 8 according to its sound, and gives no letter the value 9, which it treats as set apart. In India it is the system most numerologists use for names, including business names and changes of spelling.',
+      'Chaldean numerology is the older of the two letter systems in common use. It gives each letter a value from 1 to 8 according to its sound, and gives no letter the value 9, which it treats as set apart. In India it is the system most numerologists use for names, where the name number is called the Namank (नामांक), including business names and changes of spelling.',
       'A name has two numbers here. The compound number is the full total, for example 23 or 41, and carries its own reading. The root is that total added down to a single digit, and it links the name to one of the nine planets.',
     ],
   },
@@ -38,7 +38,7 @@ const content: ToolContent = {
       'The page uses the letter values printed by Cheiro and repeated by almost every later writer. It adds the whole name to get the compound number, which is the usual method, and also shows the other one, in which each word is reduced first; the two always reach the same root.',
       'The compound readings are restated in plain words from Cheiro’s book. Where he gave a stern warning, the page keeps the caution about conduct and leaves out the forecast.',
     ],
-    example: 'For the name Narendra Modi: NARENDRA is 5 + 1 + 2 + 5 + 5 + 4 + 2 + 1 = 25 and MODI is 4 + 7 + 4 + 1 = 16. The compound number is 25 + 16 = 41, and 4 + 1 gives the root 5.',
+    example: 'For the name Meera: M is 4, E is 5, E is 5, R is 2 and A is 1. The compound number is 4 + 5 + 5 + 2 + 1 = 17, and 1 + 7 gives the root 8.',
     limits: [
       'The values exist only for the English alphabet.',
       'A name number is a tradition’s reading of a spelling. It is not evidence that changing a spelling changes anything else.',
@@ -56,8 +56,8 @@ const content: ToolContent = {
     ],
   },
   relatedTools: [
-    { slug: 'numerology', why: 'See the Western name numbers worked out from the same name.' },
-    { slug: 'loshu-grid', why: 'Find your Mulank and Bhagyank, which name numbers are usually compared with.' },
+    { slug: 'numerology', why: 'See the Western name numbers, and the Mulank and Bhagyank that name totals are compared with.' },
+    { slug: 'life-path', why: 'Work out your Life Path and personal year from the same date of birth.' },
     { slug: 'mobile-numerology', why: 'Read a phone number through the same nine planets.' },
   ],
   features: [
@@ -68,8 +68,11 @@ const content: ToolContent = {
     'Works for business names',
   ],
   appCategory: 'LifestyleApplication',
+  sources: [
+    { title: 'Cheiros Book Of Numbers', by: 'Cheiro (Count Louis Hamon), Herbert Jenkins, London; a scan on the Internet Archive from the Digital Library of India collection', note: 'The Chaldean letter table, the reason no letter has the value 9, and the readings of the compound numbers from 10 to 52 that this page restates in plain words.', url: 'https://archive.org/stream/in.ernet.dli.2015.70770/2015.70770.Cheiros-Book-Of-Numbers_djvu.txt' },
+  ],
   topic: { name: 'Chaldean numerology' },
-  aliases: ['Name Number Calculator', 'Chaldean Name Numerology Calculator'],
+  aliases: ['Name Number Calculator', 'Chaldean Name Numerology Calculator', 'Namank Calculator'],
   frame: 'compact',
   keywords: { primary: 'chaldean numerology calculator', secondary: ['name number calculator', 'compound number', 'name numerology', 'business name numerology'] },
 };

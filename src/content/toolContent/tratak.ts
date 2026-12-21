@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'tratak',
-  lastReviewed: '2026-12-06',
+  lastReviewed: '2026-12-20',
   lede: 'Choose a steady point to gaze at, a candle flame, a glowing dot, the Om sign or the Sri Yantra, set a time from one to fifteen minutes, and sit in a full-screen timer with optional spoken guidance. Finished sessions count towards your practice streak.',
   toolHeading: 'Set up a gazing session',
   about: {
     heading: 'What trataka is',
     paragraphs: [
-      'Trataka is a yogic practice of holding a steady, unblinking gaze on one point, traditionally a candle flame, until the eyes water, and then closing the eyes to rest attention on the afterimage. The Hatha Yoga Pradipika lists it among the six shatkarmas, the cleansing practices of hatha yoga.',
+      'Trataka (त्राटक) is a yogic practice of holding a steady, unblinking gaze on one point, traditionally a candle flame, until the eyes water, and then closing the eyes to rest attention on the afterimage. The Hatha Yoga Pradipika lists it among the six shatkarmas, the cleansing practices of hatha yoga.',
       'Teachers describe it as a preparation for meditation rather than meditation itself. Fixing the eyes gives a restless mind one thing to do, and the practice is used to build the held concentration that yoga calls dharana. Common forms are jyoti trataka on a flame, bindu trataka on a small dot, and gazing at a symbol such as Om or at a yantra.',
       'Some hatha texts credit trataka with benefits for the eyes as well. This page makes no claim of that kind and treats it as a concentration exercise.',
     ],
@@ -74,6 +74,9 @@ const content: ToolContent = {
     'Completed sessions added to a streak on your device',
   ],
   appCategory: 'LifestyleApplication',
+  sources: [
+    { title: 'Hatha Yoga Pradipika, chapter 2 (On Pranayama)', by: 'Svatmarama; English translation of 1914 as given on wisdomlib', note: 'The chapter that lists trataka among the six cleansing practices, the shatkarmas, as the copy says.', url: 'https://www.wisdomlib.org/hinduism/book/hatha-yoga-pradipika-english/d/doc7975.html' },
+  ],
   topic: { name: 'Trataka', sameAs: 'https://en.wikipedia.org/wiki/Trataka' },
   aliases: ['Candle Gazing Meditation', 'Tratak Kriya', 'Trataka Timer', 'Bindu Trataka'],
   frame: 'tall',

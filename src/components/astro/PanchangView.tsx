@@ -35,10 +35,12 @@ function statusOf(w: Window, now: number | null): 'now' | 'upcoming' | 'passed' 
  * One day's panchang, drawn from a DayOverview. Pure: everything it shows comes from its props,
  * and `now` is passed in only when the page is showing today, to mark what is running.
  */
-export function PanchangView({ day, place, now }: {
+export function PanchangView({ day, place, now, citySlug }: {
   day: DayOverview;
   place: { label: string; zone: string };
   now: number | null;
+  /** Set when the page is showing a listed city asked for by the address, so links onward keep that city. */
+  citySlug?: string;
 }) {
   const p = day.panchang;
   const clock = (ms: number) => clockLabelOn(ms, place.zone, day.date);
@@ -165,7 +167,7 @@ export function PanchangView({ day, place, now }: {
         <h3 className={H3}>More for this day</h3>
         <ul className="grid gap-3 sm:grid-cols-2">
           <li>
-            <Link to={`/tools/planetary-hours?date=${day.date}`} className="flex h-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-white transition-colors hover:border-gold-soft/50">
+            <Link to={`/tools/planetary-hours?${citySlug ? `city=${citySlug}&` : ''}date=${day.date}`} className="flex h-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-white transition-colors hover:border-gold-soft/50">
               <span><span className="block font-medium">Hora for this day</span><span className="block text-xs text-white/65">The 24 planetary hours, counted from the same sunrise.</span></span>
               <ArrowRight className="h-4 w-4 flex-none text-gold-pale" aria-hidden="true" />
             </Link>

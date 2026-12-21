@@ -13,7 +13,6 @@ import { buildHead, headToHtml, INDEX_ROBOTS } from '@/lib/seoHead';
 import { SITE_SCHEMA } from '@/components/seo/SiteJsonLd';
 import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID } from '@/config/site';
 import { CONTACT_CONTENT } from '@/data/contactContent';
-import { HOW_WE_CALCULATE_JSON_LD } from '@/pages/HowWeCalculate';
 // @ts-expect-error plain ES module without types
 import { buildFeedXml, rfc822, escapeXml } from '../scripts/generate-feed.mjs';
 import type { BlogPost } from '@/types/blog.types';
@@ -113,6 +112,7 @@ describe('structured data', () => {
     expect(org['@id']).toBe(SITE_URL + '/#organization');
     expect(org.logo).toEqual({ '@type': 'ImageObject', url: SITE_URL + '/icon-512.png', width: 512, height: 512 });
     expect(org.contactPoint.email).toBe(CONTACT_CONTENT.email);
+    expect(org.url).toBe(SITE_URL + '/');
     expect(org.founder).toMatchObject({ '@type': 'Person', '@id': SITE_URL + '/#parikshiva', name: 'Parikshiva', url: SITE_URL + '/about' });
     expect((SITE_SCHEMA[1] as Rec)['@id']).toBe(WEBSITE_ID);
     noUndefined(SITE_SCHEMA);
@@ -122,10 +122,11 @@ describe('structured data', () => {
       const s = blogPostingSchema(p) as Rec;
       expect(s.image).toBe(`${SITE_URL}/og/blog/${p.slug}.jpg`);
       expect(s.inLanguage).toBe('en-IN');
-      expect(s.publisher).toEqual({ '@id': ORGANIZATION_ID });
+      expect(s.publisher).toMatchObject({ '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'VediCosmic', logo: { '@type': 'ImageObject', width: 512, height: 512 } });
       expect(s.isPartOf).toEqual({ '@id': WEBSITE_ID });
       expect(s.mainEntityOfPage['@id']).toBe(`${SITE_URL}/blog/${p.slug}`);
       expect(Date.parse(s.dateModified)).toBeGreaterThanOrEqual(Date.parse(s.datePublished));
+      expect(s.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}T00:00:00\+05:30$/);
       expect(s.wordCount).toBeGreaterThan(0);
       if (p.authorId === 'parikshiva') expect(s.author['@id']).toBe(SITE_URL + '/#parikshiva');
       noUndefined(s);
@@ -165,7 +166,6 @@ describe('structured data', () => {
     expect(c.mainEntity.itemListElement[0].url).toBe(`${SITE_URL}/blog/${BLOG_POSTS[0].slug}`);
     noUndefined(c);
     expect((webPageSchema({ path: '/about', type: 'AboutPage', name: 'n', description: 'd' }) as Rec)['@type']).toBe('AboutPage');
-    expect((HOW_WE_CALCULATE_JSON_LD as Rec).dateModified).toBe('2026-11-14');
   });
 });
 
@@ -206,9 +206,9 @@ describe('RSS feed', () => {
     const opens = (xml.match(/<item>/g) ?? []).length;
     expect(opens).toBe((xml.match(/<\/item>/g) ?? []).length);
   });
-  it('lists at most 30 posts and works for the real posts', () => {
+  it('lists every post and works for the real posts', () => {
     const xml: string = buildFeedXml(BLOG_POSTS, opts);
-    expect((xml.match(/<item>/g) ?? []).length).toBe(Math.min(30, BLOG_POSTS.length));
+    expect((xml.match(/<item>/g) ?? []).length).toBe(BLOG_POSTS.length);
     expect(rfc822('2026-01-15')).toMatch(/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/);
     expect(escapeXml("a&b'")).toBe('a&amp;b&apos;');
   });

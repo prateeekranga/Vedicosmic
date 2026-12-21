@@ -23,17 +23,16 @@ export const TOOL_HUBS: ToolHub[] = [
     ...hubLink('numerology'),
     h1: 'Numerology Calculators',
     title: 'Numerology Calculators: Name, Date of Birth & Lo Shu Grid',
-    description: 'Five free numerology calculators: Life Path and name numbers, Mulank and Bhagyank, the Lo Shu grid, Chaldean name numbers and mobile number numerology.',
+    description: 'Four free numerology calculators: the Numerology Calculator with Lo Shu grid, Life Path, Chaldean name numbers and mobile number numerology.',
     intro: [
       'Numerology reads meaning into numbers taken from a date of birth and a name. Two traditions are in everyday use in India, and these calculators keep them apart so you always know which one produced a number. The Indian practice works from your Mulank (the Driver, from the day you were born), your Bhagyank (the Conductor, from the whole date) and the Lo Shu grid. The Western, or Pythagorean, practice works from the Life Path and the numbers held in the letters of your name.',
-      'Each calculator shows its working step by step, so you can check the arithmetic yourself, and all five share one method: the same date gives the same Mulank and Bhagyank on every page. Nothing you type is sent to us.',
+      'Each calculator shows its working step by step, so you can check the arithmetic yourself, and all four share one method: the same date gives the same Mulank and Bhagyank on every page. Nothing you type is sent to us.',
     ],
     guide: {
       heading: 'Which numerology calculator do you need?',
       items: [
-        { question: 'What are my Mulank, Bhagyank and Kua numbers?', toolSlug: 'loshu-grid', answer: 'The Lo Shu grid places your birth-date digits in the 3×3 square and shows the missing and repeated numbers, the planes and all three numbers.' },
+        { question: 'What are my Mulank, Bhagyank and Kua numbers?', toolSlug: 'numerology', answer: 'The numerology calculator places your birth-date digits in the 3×3 Lo Shu square and shows the missing and repeated numbers, the planes and all three numbers.' },
         { question: 'What is my Life Path number, and what does this year ask of me?', toolSlug: 'life-path', answer: 'The Life Path report gives the number with its working, then your personal year, month and day and the four life-stage cycles.' },
-        { question: 'Can I get one full reading from my name and date of birth?', toolSlug: 'numerology', answer: 'The numerology calculator puts the Western name numbers beside the Indian summary on a single page you can print.' },
         { question: 'What number does a name or a business name add up to?', toolSlug: 'chaldean', answer: 'The Chaldean calculator gives the compound and root numbers with a letter-by-letter working, and lets you compare a second spelling.' },
         { question: 'Does my mobile number sit well with my birth numbers?', toolSlug: 'mobile-numerology', answer: 'The mobile number calculator reads the root, the repeated digits and the two-digit pairs, then compares them with your Mulank and Bhagyank.' },
       ],
@@ -110,10 +109,10 @@ export const TOOLS_INDEX = {
   path: '/tools',
   h1: 'Free Vedic Astrology and Numerology Tools',
   title: 'Free Vedic Astrology, Numerology & Daily Practice Tools',
-  description: 'Kundli, nakshatra, Rahu Kaal, hora, numerology and Lo Shu calculators, plus breathing and meditation tools. Free, no sign-up, calculated in your browser.',
+  description: 'Kundli, nakshatra, Rahu Kaal, hora, numerology and Lo Shu grid calculators, plus breathing and meditation tools. Free, no sign-up, calculated in your browser.',
   intro: [
     'Every tool on this page is free and works without an account. The astrology and calendar tools calculate real positions of the Sun, Moon and planets for the date and place you give them; the numerology calculators show each step of their arithmetic; the practice tools simply keep time while you sit. Whatever you enter stays in your browser.',
-    'The tools are grouped by tradition below. If you are new here, the Lo Shu grid, the birth chart and the daily sādhana page are the usual places to start.',
+    'The tools are grouped by tradition below. If you are new here, the numerology calculator, the birth chart and the daily sādhana page are the usual places to start.',
   ],
   faqHeading: 'Using the tools',
   faqs: [

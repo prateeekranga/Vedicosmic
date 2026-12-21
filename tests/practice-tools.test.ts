@@ -10,7 +10,7 @@ import { calendarDaysAlive } from '@/tools/BiorhythmTool';
 import { phaseAtElapsed } from '@/tools/PranayamaTool';
 import { daysBetween, normaliseStore, phaseAtElapsed as sosStepAt } from '@/tools/UrdhvaTool';
 import { DIRS, ROOMS } from '@/tools/VastuTool';
-import { addCount, clearCount, normaliseSitting } from '@/tools/MantraTimerTool';
+import { addCount, cleanOwn, clearCount, normaliseSitting, roundOf, OWN_ID, OWN_MAX, TARGETS } from '@/tools/MantraTimerTool';
 import { stepBack, withAnswer } from '@/tools/ChakraAssessmentTool';
 
 describe('what the practice tools offer', () => {
@@ -184,11 +184,47 @@ describe('japa counter keeps a count for each mantra', () => {
     expect(t[ids[1]].count).toBe(1);
   });
   it('restores what was saved, and repairs damaged data', () => {
-    const saved = { idx: 2, tallies: { [ids[2]]: { count: 130, logged: 108 } } };
+    const saved = { idx: 2, tallies: { [ids[2]]: { count: 130, logged: 108 } }, target: 108, own: '' };
     expect(normaliseSitting(JSON.parse(JSON.stringify(saved)), ids)).toEqual(saved);
-    expect(normaliseSitting(null, ids)).toEqual({ idx: 0, tallies: {} });
+    expect(normaliseSitting(null, ids)).toEqual({ idx: 0, tallies: {}, target: 108, own: '' });
     const bad = normaliseSitting({ idx: 99, tallies: { [ids[0]]: { count: 5, logged: 50 }, ghost: { count: 9 }, [ids[1]]: { count: 'x' } } }, ids);
-    expect(bad).toEqual({ idx: 0, tallies: { [ids[0]]: { count: 5, logged: 5 } } });
+    expect(bad).toEqual({ idx: 0, tallies: { [ids[0]]: { count: 5, logged: 5 } }, target: 108, own: '' });
+  });
+  it('counts rounds for each target, and 108 gives the numbers it always did', () => {
+    expect([...TARGETS]).toEqual([27, 54, 108, 1008]);
+    for (const t of TARGETS) {
+      expect(roundOf(t - 1, t)).toEqual({ rounds: 0, inRound: t - 1 });
+      expect(roundOf(t, t)).toEqual({ rounds: 1, inRound: 0 });
+      expect(roundOf(2 * t + 5, t)).toEqual({ rounds: 2, inRound: 5 });
+    }
+    expect(roundOf(130, 108)).toEqual({ rounds: 1, inRound: 22 });
+  });
+  it('reads a count saved before the target existed as rounds of 108, and repairs a bad target', () => {
+    const old = { idx: 1, tallies: { [ids[1]]: { count: 216, logged: 108 } } };
+    const n = normaliseSitting(old, ids);
+    expect(n.target).toBe(108);
+    expect(n.own).toBe('');
+    expect(n.tallies[ids[1]]).toEqual({ count: 216, logged: 108 });
+    expect(roundOf(n.tallies[ids[1]].count, n.target).rounds).toBe(2);
+    expect(normaliseSitting({ target: 100 }, ids).target).toBe(108);
+    expect(normaliseSitting({ target: '27' }, ids).target).toBe(108);
+    expect(normaliseSitting({ target: 27 }, ids).target).toBe(27);
+  });
+  it('keeps an own mantra as plain text of limited length, with its own count', () => {
+    const ids9 = [...ids, OWN_ID];
+    const s = normaliseSitting({ idx: ids.length, own: 'Radha\nRadha', tallies: { [OWN_ID]: { count: 54, logged: 0 } }, target: 54 }, ids9);
+    expect(s.idx).toBe(ids.length);
+    expect(s.own).toBe('Radha Radha');
+    expect(s.tallies[OWN_ID].count).toBe(54);
+    expect(roundOf(54, s.target)).toEqual({ rounds: 1, inRound: 0 });
+    expect(cleanOwn('x'.repeat(100))).toHaveLength(OWN_MAX);
+    expect(cleanOwn(42)).toBe('');
+    // A character written as two code units is kept whole or left out whole, and half of one is dropped.
+    expect(cleanOwn('x'.repeat(OWN_MAX - 1) + '\u{1F64F}')).toBe('x'.repeat(OWN_MAX - 1));
+    expect(cleanOwn('\u{1F64F}'.repeat(30))).toBe('\u{1F64F}'.repeat(OWN_MAX / 2));
+    expect(cleanOwn('Ram\uD83D')).toBe('Ram');
+    expect(cleanOwn('राधे राधे')).toBe('राधे राधे');
+    expect(normaliseSitting({ idx: ids.length }, ids).idx).toBe(0);   // own is unknown when its id is not offered
   });
   it('logs a finished mala once: only the repetitions since the last log are pending', () => {
     let t = {};
@@ -220,5 +256,11 @@ describe('chakra test: going back', () => {
   });
   it('bounds the totals at the extremes', () => {
     for (const v of [1, 4]) for (const t of chakraScores(toList(full(v)))) expect(t.raw).toBe(v * 3);
+  });
+});
+
+describe('chakra test links each chakra to its tone in the player', () => {
+  it('uses the fragments the player understands, in chakra order', () => {
+    expect(CHAKRAS.map((c) => c.id)).toEqual(['root', 'sacral', 'solar', 'heart', 'throat', 'third-eye', 'crown']);
   });
 });

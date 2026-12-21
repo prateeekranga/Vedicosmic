@@ -2,15 +2,15 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'panchang',
-  lastReviewed: '2026-11-15',
+  lastReviewed: '2026-12-20',
   lede: 'See today’s panchang for your city: tithi, nakshatra, yoga and karana with the times they end, sunrise, sunset, moonrise and moonset, the lunar month, Rahu Kaal, Abhijit and Brahma muhurta, and the day and night Choghadiya. Choose any date and any place.',
   toolHeading: 'Panchang for a date and place',
   about: {
     heading: 'What a panchang is',
     paragraphs: [
-      'Panchang means five limbs. It is the Hindu almanac for a single day, and its five parts are the vara (weekday), the tithi (lunar day), the nakshatra (the Moon’s mansion), the yoga and the karana. Each one measures where the Sun and Moon are, so each can be calculated for any date.',
+      'Panchang (पंचांग) means five limbs. It is the Hindu almanac for a single day, and its five parts are the vara (weekday), the tithi (lunar day), the nakshatra (the Moon’s mansion), the yoga and the karana. Each one measures where the Sun and Moon are, so each can be calculated for any date.',
       'A panchang is always made for a place. Its day begins at sunrise, and the Sun rises over an hour earlier in Guwahati than in Ahmedabad, so the tithi at sunrise can differ between two cities on the same date. That is why this page asks for your city, and why a printed panchang names the city it was made for.',
-      'Beside the five limbs the page gives the timings people look up most: Rahu Kaal, Yamaganda and Gulika Kaal, the Abhijit and Brahma muhurtas, and the Choghadiya table that is popular in western and northern India.',
+      'Beside the five limbs the page gives the timings people look up most: Rahu Kaal (राहु काल, also written Rahu Kalam), Yamaganda and Gulika Kaal, the Abhijit and Brahma muhurtas, and the Choghadiya (चौघड़िया) table that is popular in western and northern India.',
     ],
   },
   howToUse: {
@@ -19,7 +19,7 @@ const content: ToolContent = {
       { name: 'Choose your place', text: 'Type the name of your town and pick it from the list, or press “Use my location”. The place is remembered on your device for next time.' },
       { name: 'Choose the date', text: 'The page opens on today. Use the arrows to move a day at a time, or pick any date from 1900 to 2100.' },
       { name: 'Read the five limbs', text: 'Each card shows the value at sunrise and when it ends. If another value begins before the next sunrise, it is listed underneath.' },
-      { name: 'Check the timings', text: 'The dial and the list give Rahu Kaal and the muhurtas, and the two tables give the Choghadiya of the day and of the night. On today’s date the part running now is marked.' },
+      { name: 'Check the timings', text: 'The dial and the list give Rahu Kaal and the muhurtas, and the two tables give the Choghadiya of the day and of the night. On today’s date a line above the result names the Choghadiya running now, says whether Rahu Kaal is running and when the next good part starts, and the part running now is marked.' },
     ],
   },
   howToRead: {
@@ -40,7 +40,7 @@ const content: ToolContent = {
     anchor: 'panchang',
     paragraphs: [
       'Everything is worked out in your browser from the positions of the Sun and Moon, with the Lahiri ayanamsa for the nakshatra, the yoga and the lunar month. Sunrise and sunset are the moments the Sun’s upper edge meets a sea-level horizon, allowing for the bending of light by the air. Some panchangs use the centre of the Sun’s disc instead, which moves sunrise by a minute or so.',
-      'The lunar month runs from new moon to new moon and is named after the sign the Sun enters during it. When the Sun enters no sign in a month, that month is adhika. Rahu Kaal, Yamaganda and Gulika are each one of eight equal parts of the daytime, chosen by weekday, and Abhijit is the eighth of fifteen parts.',
+      'The lunar month runs from new moon to new moon and is named after the sign the Sun enters during it. When the Sun enters no sign in a month, that month is adhika. Rahu Kaal, Yamaganda and Gulika are each one of eight equal parts of the daytime, chosen by weekday, and Abhijit is the eighth of fifteen parts. The daytime here runs from the real sunrise to the real sunset of your city, so a source that counts a fixed 6 am to 6 pm day, or takes a different sunrise, will print a different Rahu Kaal for the same date.',
       'The results are checked against an independent calculation from NASA JPL data: sunrise and sunset to within a minute, and moonrise, moonset and the ends of the tithi, nakshatra, yoga and karana to within two minutes.',
     ],
     example: 'On 15 November 2026 in New Delhi, sunrise is at 6:44 am and sunset at 5:28 pm. The tithi at sunrise is Shukla Shashthi of Kartika, which lasts until 2:02 am on the 16th. It is a Sunday, so Rahu Kaal is the last eighth of the daytime, from 4:07 pm to 5:28 pm.',
@@ -73,12 +73,12 @@ const content: ToolContent = {
     'Sunrise, sunset, moonrise and moonset',
     'Lunar month in the amanta and purnimanta counts',
     'Rahu Kaal, Yamaganda, Gulika, Abhijit and Brahma muhurta',
-    'Day and night Choghadiya',
+    'Day and night Choghadiya, and what is running now',
     'Any date and any city',
   ],
   appCategory: 'LifestyleApplication',
   topic: { name: 'Panchangam', sameAs: 'https://en.wikipedia.org/wiki/Panchangam' },
-  aliases: ['Daily Panchang', 'Hindu Calendar Today', 'Rahu Kaal Calculator', 'Choghadiya Today'],
+  aliases: ['Daily Panchang', 'Hindu Calendar Today', 'Rahu Kaal Calculator', 'Rahu Kalam Today', 'Choghadiya Today'],
   frame: 'tall',
   keywords: { primary: 'today panchang', secondary: ['aaj ka panchang', 'rahu kaal today', 'choghadiya today', 'tithi today', 'abhijit muhurat today', 'moonrise time today'] },
 };

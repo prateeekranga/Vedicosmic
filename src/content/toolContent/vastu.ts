@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'vastu',
-  lastReviewed: '2026-12-06',
+  lastReviewed: '2026-12-20',
   lede: 'Pick a room of the home, such as the kitchen, bedroom or pooja room, and see which of the eight directions Vastu texts give it, with the element and guardian of each direction. You can also tap a direction to see what suits it and what to keep out.',
   toolHeading: 'Find a room’s direction',
   about: {
     heading: 'What Vastu Shastra is',
     paragraphs: [
-      'Vastu Shastra is the traditional Indian code of design for buildings and sites. It sets out which parts of a plot or home suit which uses, according to the eight directions, the five elements and a grid called the Vastu Purusha Mandala. It is a design tradition, not a science of measured effects.',
+      'Vastu (वास्तु) Shastra is the traditional Indian code of design for buildings and sites. It sets out which parts of a plot or home suit which uses, according to the eight directions, the five elements and a grid called the Vastu Purusha Mandala. It is a design tradition, not a science of measured effects.',
       'The mandala imagines the plot as the body of the Vastu Purusha, lying face down with his head in the north-east and his feet in the south-west. The plot is divided into a grid of 81 or 64 squares, each ruled by a deity, and the centre, the Brahmasthan, is kept open. Each of the eight directions also has a guardian, the Dikpala.',
       'Common placements follow from this scheme: the kitchen in the south-east, the quarter of Agni, the pooja room in the north-east, the most sacred corner, and the master bedroom in the south-west, the heavy corner. This page lists them for thirteen rooms.',
     ],

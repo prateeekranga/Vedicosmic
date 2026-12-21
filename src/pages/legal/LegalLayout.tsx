@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 import { getTool } from '@/content/routes';
 import { LEGAL } from '@/content/legal';
 import { Badge } from '@/components/ui/Badge';
@@ -10,6 +11,8 @@ import { RevealStagger, RevealItem } from '@/components/motion/Reveal';
 import { useSEO } from '@/hooks/useSEO';
 import { slugify } from '@/lib/blogUtils';
 import { enter } from '@/lib/hydration';
+import { webPageSchema } from '@/lib/schema';
+import { DateTag, dayFromLongDate } from '@/components/blog/DateTag';
 
 export interface LegalSection {
   heading: string;
@@ -23,12 +26,16 @@ export interface LegalSection {
 /** The site's policy and method pages, listed beside each of them on wide screens. */
 const RELATED_PAGES: [string, string][] = [
   ['How we calculate', '/how-we-calculate'],
+  ['Editorial policy', '/editorial-policy'],
   ['Privacy Policy', '/privacy-policy'],
   ['Terms & Conditions', '/terms'],
   ['Refund Policy', '/refund-policy'],
   ['Disclaimer', '/disclaimer'],
   ...(LEGAL ? [['Legal & grievance officer', '/legal'] as [string, string]] : []),
 ];
+
+/** From this many sections up, a phone gets a folded list of them above the text (wide screens have the side menu). */
+export const CONTENTS_FROM = 5;
 
 /** Every section gets an anchor for the page menu: its own id, or one made from its heading. */
 function sectionIds(sections: LegalSection[]): string[] {
@@ -52,16 +59,22 @@ export function LegalLayout({
   updated: string; intro: string; sections: LegalSection[];
 }) {
   const { pathname } = useLocation();
-  useSEO({ key: pathname, path: pathname, title: seoTitle ?? `${title} · VediCosmic`, description: intro });
+  const day = dayFromLongDate(updated);
+  useSEO({
+    key: pathname, path: pathname, title: seoTitle ?? `${title} · VediCosmic`, description: intro,
+    // No BreadcrumbList: these pages show no trail, and the markup only says what the page shows.
+    jsonLd: [webPageSchema({ path: pathname, name: seoTitle ?? `${title} · VediCosmic`, description: intro, dateModified: day })],
+  });
   const ids = sectionIds(sections);
   return (
     <div className="pb-24">
-      <section className="relative overflow-hidden py-16 sm:py-24">
+      {/* On a phone the label sat tight against the fixed header; the extra space above clears it. */}
+      <section className="relative overflow-hidden pb-16 pt-24 sm:py-24">
         <div className="container-vc relative text-center">
           <motion.div initial={enter({ opacity: 0, y: 20 })} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <Badge tone="cyan">{eyebrow}</Badge>
             <h1 className="mt-5 font-display text-h1 text-white">{title}</h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60">Last updated {updated}</p>
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60">Last updated {day ? <DateTag iso={day}>{updated}</DateTag> : updated}</p>
             <p className="mx-auto mt-6 max-w-2xl text-body leading-relaxed text-white/65">{intro}</p>
           </motion.div>
         </div>
@@ -73,14 +86,31 @@ export function LegalLayout({
           <OnThisPage items={sections.map((s, i) => ({ id: ids[i], label: s.heading }))} className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-4" />
         </div>
 
+        {sections.length >= CONTENTS_FROM && (
+          <nav aria-label="On this page" data-testid="page-contents" className="mx-auto mb-5 max-w-3xl lg:hidden">
+            <details className="group rounded-2xl border border-white/10 bg-cosmic-light/20">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 text-sm font-medium text-white/90 [&::-webkit-details-marker]:hidden">
+                <span>On this page <span className="font-normal text-white/60">· {sections.length} sections</span></span>
+                <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-gold-soft transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <ol className="border-t border-white/10 px-5 py-2 text-sm">
+                {sections.map((s, i) => (
+                  <li key={ids[i]}><a href={`#${ids[i]}`} className="block py-2 leading-snug text-white/70 hover:text-gold-pale">{s.heading}</a></li>
+                ))}
+              </ol>
+            </details>
+          </nav>
+        )}
+
         <RevealStagger className="mx-auto min-w-0 max-w-3xl space-y-5 pb-4 lg:mx-0 lg:max-w-none">
           {sections.map((s, i) => (
             <RevealItem key={s.heading}>
               <Card className="p-7 sm:p-8">
-                <h2 id={ids[i]} className="scroll-mt-24 font-heading text-h4 text-gold-pale">
-                  <span className="mr-2 text-white/60">{String(i + 1).padStart(2, '0')}</span>
-                  {s.heading}
-                </h2>
+                {/* The number is a sibling, so the heading's own text is only the words. */}
+                <div className="flex items-baseline gap-2 font-heading text-h4">
+                  <span aria-hidden className="text-white/60">{String(i + 1).padStart(2, '0')}</span>
+                  <h2 id={ids[i]} className="scroll-mt-24 text-gold-pale">{s.heading}</h2>
+                </div>
                 <div className="mt-3 space-y-3 text-sm leading-relaxed text-white/65">{s.body}</div>
                 {s.tools && s.tools.length > 0 && (
                   <p className="mt-4 text-xs leading-relaxed text-white/60">

@@ -11,7 +11,7 @@ import { COMPOUND_SOURCE, compoundReading, type CompoundReading } from '@/data/n
 import { PAIR_TIPS } from '@/data/numerology/pairTips';
 import type { RefBlock, RefEntry, RefLink, RefPage, RefSection } from '@/types/reference.types';
 import {
-  COMPOUNDS, COMPOUND_FROM, COMPOUND_TO, HOME_CRUMB, HUB_CRUMB, PATHS, REVIEWED, TOOL, ThePlanet, badgeOf, listOf, lower, planets, reduceSteps, thePlanet,
+  CHEIRO_SOURCE, COMPOUNDS, COMPOUND_FROM, COMPOUND_TO, HOME_CRUMB, HUB_CRUMB, PATHS, REVIEWED, TOOL, ThePlanet, badgeOf, listOf, lower, planets, reduceSteps, thePlanet,
 } from './common';
 import { namesAdding } from './exampleNames';
 
@@ -175,6 +175,7 @@ export function compoundChartPage(): RefPage {
       { id: 'cc-source', header: 'Where do the compound number readings come from?', body: `They come from Cheiro’s Book of Numbers (1926), restated in plain words. His sterner warnings are given as cautions about conduct, not as forecasts. The Chaldean calculator on this site shows the same readings, so a page and the tool never differ.` },
     ],
     source: `${COMPOUND_SOURCE} Letter values are Cheiro’s, 1 to 8 with no letter valued 9, as the Chaldean Numerology Calculator uses them.`,
+    sources: [CHEIRO_SOURCE],
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: 'Chaldean compound numbers', path: PATHS.compoundChart }],
     related: [
       { to: TOOL.chaldean, label: 'Chaldean Numerology Calculator', note: 'Your name’s compound, root and reading' },
@@ -251,18 +252,16 @@ export function nameNumberPage(n: number): RefPage {
         { kind: 'links', items: [{ to: PATHS.compoundChart, label: 'Chaldean letter values and the compound chart', note: 'How a name is totalled' }] },
       ],
     },
-    {
+    // Only when a pair lists the number: a page with nothing to list says so in its answers and glance, not in an empty section.
+    ...(listed.length ? [{
       id: 'pairs', heading: `Mulank and Bhagyank pairs that list ${n}`, menu: 'Pair tables',
-      blocks: listed.length ? [
-        { kind: 'p', text: `${n} is on the pair tables’ name list for ${listed.length} of the 81 Mulank and Bhagyank pairs.` },
-        { kind: 'facts', rows: pairRows(listed) },
-        { kind: 'p', text: `${best.length ? `For ${listOf(best.map(pairName))} the tables pick out ${n} as the best name total. ` : ''}${rootListed.length ? `The single digit ${root} on its own, a name that adds straight to ${root}, is on the list for ${rootListed.length} pairs.` : `The lists never give the single digit ${root} on its own as a name total.`}` },
-        { kind: 'links', items: spread(listed, 4).map(([m, b]) => ({ to: PATHS.pair(m, b), label: pairName([m, b]), note: `${PAIR_TIPS[m][b].names.length} name totals listed` })) },
-      ] : [
-        { kind: 'p', text: `${n} is on the pair tables’ name list for none of the 81 pairs. ${rootListed.length ? `The single digit ${root} on its own, a name that adds straight to ${root}, is on the list for ${rootListed.length} pairs.` : `The lists never give the single digit ${root} on its own either.`}` },
-        { kind: 'p', text: `That says something about those lists and nothing about the number: the reading of ${n} stands whatever a pair’s list says.` },
+      blocks: [
+        { kind: 'p' as const, text: `${n} is on the pair tables’ name list for ${listed.length} of the 81 Mulank and Bhagyank pairs.` },
+        { kind: 'facts' as const, rows: pairRows(listed) },
+        { kind: 'p' as const, text: `${best.length ? `For ${listOf(best.map(pairName))} the tables pick out ${n} as the best name total. ` : ''}${rootListed.length ? `The single digit ${root} on its own, a name that adds straight to ${root}, is on the list for ${rootListed.length} pairs.` : `The lists never give the single digit ${root} on its own as a name total.`}` },
+        { kind: 'links' as const, items: spread(listed, 4).map(([m, b]) => ({ to: PATHS.pair(m, b), label: pairName([m, b]), note: `${PAIR_TIPS[m][b].names.length} name totals listed` })) },
       ],
-    },
+    }] : []),
     ...(names.length ? [{
       id: 'names', heading: `First names that add up to ${n}`, menu: 'Names',
       blocks: [
@@ -298,7 +297,9 @@ export function nameNumberPage(n: number): RefPage {
     h1: `Name Number ${n} in Chaldean Numerology`,
     eyebrow: 'Chaldean numerology · Name numbers',
     sub: `${r.sameAs ? `Read as ${r.sameAs}` : symbolName ?? `Compound ${n}`} · root ${root}, ${info.planet}`,
-    lede: `${r.sameAs ? `Cheiro reads ${n} as ${r.sameAs}${symbolName ? `, ${symbolName}` : ''}. ` : symbolName ? `Cheiro calls the compound number ${n} ${symbolName}. ` : ''}${r.text} It adds down to ${root}, ${planets(root)} number.`,
+    lede: `${r.sameAs
+      ? `In Chaldean numerology the name number (Namank नामांक) ${n} has no reading of its own in Cheiro’s list and takes that of ${r.sameAs}${symbolName ? `, ${symbolName}` : ''}. It is ${lower(r.text)}`
+      : `In Chaldean numerology the name number (Namank नामांक) ${n}${symbolName ? `, which Cheiro calls ${symbolName},` : ''} is ${lower(r.text)}`} It adds down to ${root}, ${planets(root)} number.`,
     lastReviewed: REVIEWED,
     badge: badgeOf(root, String(n)),
     glance: [
@@ -312,7 +313,7 @@ export function nameNumberPage(n: number): RefPage {
     sections,
     faqHeading: `Name number ${n}: questions people ask`,
     faqs: [
-      { id: `nn${n}-mean`, header: `What does the name number ${n} mean in Chaldean numerology?`, body: `${r.sameAs ? `Cheiro reads ${n} as ${r.sameAs}. ` : symbolName ? `Cheiro’s symbol for ${n} is ${symbolName}. ` : ''}${r.text}` },
+      { id: `nn${n}-mean`, header: `What does the name number ${n} mean in Chaldean numerology?`, body: `${r.sameAs ? `Cheiro reads ${n} as ${r.sameAs}. ` : symbolName ? `Cheiro’s symbol for ${n} is ${symbolName}. ` : ''}It is ${lower(r.text)}` },
       { id: `nn${n}-good`, header: `Is ${n} a good name number?`, body: `The tradition does not sort numbers into good and bad in one word, and the reading of ${n} is for reflection, not a forecast. ${listed.length ? `The pair tables list ${n} as a name total for ${listed.length} of the 81 pairs, among them ${pairName(listed[0])}.` : `The pair tables list ${n} for none of the 81 pairs, which says nothing about the number itself.`}` },
       { id: `nn${n}-planet`, header: `Which planet rules the name number ${n}?`, body: `${n} adds down to ${root} (${reduceSteps(n)}), and ${root} belongs to ${thePlanet(root)}, called ${info.sanskrit} in Sanskrit. ${ThePlanet(root)}’s number stands for ${lower(info.keyword)}.` },
       { id: `nn${n}-pairs`, header: `Which Mulank and Bhagyank pairs list ${n} as a name total?`, body: pairAnswer },
@@ -321,6 +322,7 @@ export function nameNumberPage(n: number): RefPage {
         : { id: `nn${n}-root`, header: `Which numbers share the root ${root} with ${n}?`, body: `The other compound numbers that add down to ${root} are ${listOf(roots)}. They share ${thePlanet(root)} as the planet of the root, and each has its own reading in Cheiro’s list.` },
     ],
     source: `Readings are Cheiro’s, from Book of Numbers (1926), restated in plain words as the Chaldean Numerology Calculator shows them, and offered for reflection, not as forecasts. ${PAIR_TABLES_SOURCE}`,
+    sources: [CHEIRO_SOURCE],
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: `Name number ${n}`, path: PATHS.nameNumber(n) }],
     related: [
       { to: TOOL.chaldean, label: 'Chaldean Numerology Calculator', note: 'Your name’s compound, root and reading' },
@@ -329,7 +331,7 @@ export function nameNumberPage(n: number): RefPage {
       ...(next !== null ? [{ to: PATHS.nameNumber(next), label: `Name number ${next}` }] : []),
       { to: BLOG_CHALDEAN, label: 'Chaldean numerology explained', note: 'How the system differs from the Western one' },
     ],
-    about: { name: 'Chaldean numerology', sameAs: 'https://en.wikipedia.org/wiki/Chaldean_numerology' },
+    about: { name: `Chaldean name number ${n} (compound number ${n}, root ${root})` },
   };
 }
 

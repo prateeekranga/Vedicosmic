@@ -9,9 +9,11 @@ import { getPerson } from '@/content/people';
 import { getTool } from '@/content/routes';
 import { estimateReadingTime } from '@/lib/blogUtils';
 import { useSEO } from '@/hooks/useSEO';
-import { breadcrumbList, blogPostingSchema, faqPageSchema, howToSchema } from '@/lib/schema';
+import { breadcrumbList, blogPostingSchema, faqPageSchema } from '@/lib/schema';
 import { BlogContentRenderer } from '@/components/blog/BlogContentRenderer';
 import { BlogPostCard } from '@/components/blog/BlogPostCard';
+import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs';
+import { DateTag } from '@/components/blog/DateTag';
 import { BlogHero } from '@/components/blog/BlogHero';
 import { KeyTakeaways } from '@/components/blog/KeyTakeaways';
 import { TableOfContents, tocEntries } from '@/components/blog/TableOfContents';
@@ -32,6 +34,17 @@ import { formatPostDate } from '@/lib/postDate';
 import { rankRelated } from '@/components/blog/related';
 import NotFound from '@/pages/NotFound';
 
+/** The trail, for the page and for its BreadcrumbList, so the two cannot differ. */
+function postCrumbs(post: BlogPost): Crumb[] {
+  const category = getBlogCategory(post.category);
+  return [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    ...(category ? [{ name: category.label, path: `/blog/category/${category.id}` }] : []),
+    { name: post.title, path: `/blog/${post.slug}` },
+  ];
+}
+
 /**
  * A slug that is neither a static post nor a database post is a real 404 at the server, and the
  * browser shows the same page. A database post is fetched in the browser, so an unknown slug shows
@@ -45,8 +58,6 @@ export default function BlogPostPage() {
 }
 
 function PostView({ slug, post, loading }: { slug: string | undefined; post: BlogPost | undefined; loading: boolean }) {
-  const category = post ? getBlogCategory(post.category) : undefined;
-
   useSEO({
     key: `blog:${slug}`,
     path: `/blog/${slug}`,
@@ -55,14 +66,8 @@ function PostView({ slug, post, loading }: { slug: string | undefined; post: Blo
     type: 'article',
     ready: !loading,
     jsonLd: post ? [
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Blog', path: '/blog' },
-        ...(category ? [{ name: category.label, path: `/blog/category/${category.id}` }] : []),
-        { name: post.title, path: `/blog/${post.slug}` },
-      ]),
+      breadcrumbList(postCrumbs(post)),
       blogPostingSchema(post),
-      ...(post.howToSteps?.length ? [howToSchema(post)] : []),
       ...(post.faqs?.length ? [faqPageSchema(post.faqs)] : []),
     ] : undefined,
   });
@@ -88,6 +93,7 @@ function BlogPostBody({ post }: { post: BlogPost }) {
   const updatedDate = post.updatedAt && post.updatedAt !== post.publishedAt ? formatPostDate(post.updatedAt, 'long') : undefined;
   const { posts: allPosts } = useAllBlogPosts();
   const more = useMemo(() => rankRelated(post, allPosts), [post, allPosts]);
+  const crumbs = postCrumbs(post);
   const toc = tocEntries(post.content);
   const menu: OnThisPageItem[] = [
     ...toc.map((e) => ({ id: e.id, label: e.text, level: e.level })),
@@ -103,12 +109,7 @@ function BlogPostBody({ post }: { post: BlogPost }) {
     // on wide screens the grid places the menu in the left column and the text under the title.
     <div className="xl:grid xl:grid-cols-[12rem_minmax(0,1fr)_18rem] xl:items-start xl:gap-x-10 2xl:grid-cols-[14rem_minmax(0,1fr)_21rem] 2xl:gap-x-14">
       <motion.div initial={enter({ opacity: 0, y: 16 })} animate={{ opacity: 1, y: 0 }} className="mx-auto min-w-0 max-w-3xl xl:col-start-2 xl:row-start-1 xl:mx-0 xl:max-w-none">
-        <div className="mb-6 flex items-center gap-x-2 text-sm text-white/60">
-          <Link to="/" className="shrink-0 hover:text-white/70">Home</Link><span className="shrink-0">/</span>
-          <Link to="/blog" className="shrink-0 hover:text-white/70">Blog</Link><span className="shrink-0">/</span>
-          {category && <><Link to={`/blog/category/${category.id}`} className="shrink-0 hover:text-white/70">{category.label}</Link><span className="shrink-0">/</span></>}
-          <span className="min-w-0 flex-1 truncate text-white/70">{post.title}</span>
-        </div>
+        <Breadcrumbs items={crumbs} className="mb-6" />
 
         <BlogHero category={post.category} heroImage={post.heroImage} title={post.title} />
         <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -121,12 +122,22 @@ function BlogPostBody({ post }: { post: BlogPost }) {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-white/60">
             {author && <span>{author.name}</span>}
-            <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Published {publishedDate}</span>
-            {updatedDate && <span className="inline-flex items-center gap-1.5"><RefreshCw className="h-3.5 w-3.5" /> Updated {updatedDate}</span>}
+            <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Published <DateTag iso={post.publishedAt}>{publishedDate}</DateTag></span>
+            {updatedDate && <span className="inline-flex items-center gap-1.5"><RefreshCw className="h-3.5 w-3.5" /> Updated <DateTag iso={post.updatedAt!}>{updatedDate}</DateTag></span>}
             <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {readingTime} min read</span>
           </div>
           <ShareBar url={shareUrl} title={post.title} text={post.excerpt} />
         </div>
+        {/* How the page was made, on one row: the sources list (when there is one) and the policy. */}
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-white/60">
+          {post.sources && post.sources.length > 0 && (
+            <>
+              <a href="#sources" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">{post.sources.length} {post.sources.length === 1 ? 'source' : 'sources'} listed</a>
+              <span aria-hidden>·</span>
+            </>
+          )}
+          <Link to="/editorial-policy" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">Editorial policy</Link>
+        </p>
 
       </motion.div>
 

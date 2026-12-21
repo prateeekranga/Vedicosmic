@@ -4,7 +4,8 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Accordion } from '@/components/ui/Accordion';
 import { CONTACT_CONTENT } from '@/data/contactContent';
 import { useSEO } from '@/hooks/useSEO';
-import { faqPageSchema } from '@/lib/schema';
+import { faqPageSchema, webPageSchema } from '@/lib/schema';
+import { ORGANIZATION_ID } from '@/config/site';
 
 /** Email only: the site has no form backend, so it does not pretend to have one. */
 export default function Contact() {
@@ -12,7 +13,14 @@ export default function Contact() {
   useSEO({
     key: '/contact', path: '/contact', title: 'Contact VediCosmic: Questions and Corrections',
     description: 'Questions, corrections or feedback about VediCosmic’s tools and articles: write to hello@vedicosmic.com.',
-    jsonLd: faqPageSchema(content.faqs),
+    jsonLd: [
+      webPageSchema({
+        path: '/contact', type: 'ContactPage', name: 'Contact VediCosmic: Questions and Corrections',
+        description: 'Questions, corrections or feedback about VediCosmic’s tools and articles: write to hello@vedicosmic.com.',
+        mainEntityId: ORGANIZATION_ID,
+      }),
+      faqPageSchema(content.faqs),
+    ],
   });
 
   return (
@@ -30,9 +38,13 @@ export default function Contact() {
               {content.email}
             </a>
             <p className="mt-4 text-sm text-white/55">
-              Corrections are especially welcome: if a result looks wrong for your birth details, tell us the date,
-              time and place and what you expected.
+              Corrections are especially welcome. Please include:
             </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-white/55">
+              <li>the address of the page you are writing about;</li>
+              <li>for a calculation, the date, time and place you used, and what you expected;</li>
+              <li>the line or figure you think is wrong.</li>
+            </ul>
           </Card>
           <Card className="p-7">
             <p lang="sa" className="font-sacred text-h5 text-gradient-gold">ॐ शान्तिः</p>

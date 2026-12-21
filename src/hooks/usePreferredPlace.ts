@@ -6,15 +6,21 @@ import { DEVICE_CLEARED_EVENT } from '@/lib/deviceKeys';
 
 const KEY = 'vc:place:v1';
 
-/** A stored place is trusted only when every field the tools rely on is sane; otherwise null. */
+/**
+ * A stored place is trusted only when every field the tools rely on is sane; otherwise null.
+ * The name of the place is its `label`, the field a chosen place is saved with. (This check once looked for
+ * `name`, which a saved place never had, so the chosen city was forgotten on every visit.) What comes back is
+ * built from the checked fields only, so nothing else that was in storage travels on into the tools.
+ */
 export function validPlace(p: unknown): ChosenPlace | null {
   if (!p || typeof p !== 'object') return null;
   const o = p as Record<string, unknown>;
-  if (typeof o.name !== 'string') return null;
+  const label = typeof o.label === 'string' ? o.label.trim() : '';
+  if (!label || label.length > 200) return null;
   if (typeof o.lat !== 'number' || !Number.isFinite(o.lat) || Math.abs(o.lat) > 90) return null;
   if (typeof o.lon !== 'number' || !Number.isFinite(o.lon) || Math.abs(o.lon) > 180) return null;
   if (typeof o.zone !== 'string' || !isValidZone(o.zone)) return null;
-  return p as ChosenPlace;
+  return { label, lat: o.lat, lon: o.lon, zone: o.zone, offsetMinutes: null };
 }
 
 function read(): ChosenPlace {

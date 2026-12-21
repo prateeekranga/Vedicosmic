@@ -60,7 +60,7 @@ export function Footer() {
         </RevealItem>
 
         <RevealItem>
-          <FooterCol title="Explore" links={[['Blog', '/blog'], ['How we calculate', '/how-we-calculate'], ['About', '/about'], ['Contact', '/contact']]} />
+          <FooterCol title="Explore" links={[['Blog', '/blog'], ['How we calculate', '/how-we-calculate'], ['Editorial policy', '/editorial-policy'], ['About', '/about'], ['Contact', '/contact']]} />
         </RevealItem>
         <RevealItem>
           <FooterCol title="Tools" links={[['All tools', '/tools'], ...HUB_LINKS.map((h): [string, string] => [`${h.label} tools`, h.path])]} />
@@ -69,15 +69,17 @@ export function Footer() {
           <FooterCol title="Popular" links={FEATURED_TOOLS.map((t): [string, string] => [t.label, `/tools/${t.slug}`])} />
         </RevealItem>
         <RevealItem>
-          <FooterCol title="Learn" links={[['Numerology numbers', '/numerology'], ['Hindu calendar 2027', '/calendar'], ['Astrology articles', '/blog/category/astrology'], ['Numerology articles', '/blog/category/numerology'], ['Meditation & yoga', '/blog/category/meditation-yoga'], ['Rituals & festivals', '/blog/category/rituals-festivals']]} />
+          <FooterCol title="Learn" links={[['Numerology numbers', '/numerology'], ['Hindu calendar 2027', '/calendar'], ['The 27 nakshatras', '/nakshatra'], ['Panchang by city', '/panchang'], ['Astrology articles', '/blog/category/astrology'], ['Numerology articles', '/blog/category/numerology'], ['Meditation & yoga', '/blog/category/meditation-yoga'], ['Rituals & festivals', '/blog/category/rituals-festivals']]} />
         </RevealItem>
         <RevealItem>
           <FooterCol title="Legal" links={LEGAL_LINKS} />
         </RevealItem>
       </RevealStagger>
 
-      <div className="border-t border-white/8 py-5">
-        <div className="container-vc flex flex-col items-center justify-between gap-3 text-xs text-white/60 sm:flex-row">
+      {/* Room is left for the round "Back to top" button, which is fixed over this corner: below the last
+          line on a phone, to its right on wider screens. */}
+      <div className="border-t border-white/8 pb-20 pt-5 sm:pb-5">
+        <div className="container-vc flex flex-col items-center justify-between gap-3 text-xs text-white/60 sm:flex-row sm:pr-24">
           <p>© <span data-copyright-year>{year}</span> VediCosmic — vedicosmic.com. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <Link to="/privacy-policy" className="transition-colors hover:text-white/70">Privacy</Link>

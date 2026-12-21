@@ -4,10 +4,23 @@
  */
 import { DIGITS, PLANET_OF, digitSum, loShu, rootOf, type Digit, type YMD } from '@/engine/numerology';
 import { NUMBERS } from '@/data/numerology/numbers';
+import type { BlogSource } from '@/types/blog.types';
 import type { RefLink } from '@/types/reference.types';
 
 /** The day this family's data and wording were last checked against the calculators. */
 export const REVIEWED = '2026-12-06';
+
+/**
+ * The one printed work the Chaldean readings come from. The address is the scan the blog's Chaldean
+ * article already cites, so it has been checked; the scan's text is partly garbled, which is why the
+ * note claims only the compound numbers and not the whole letter table.
+ */
+export const CHEIRO_SOURCE: BlogSource = {
+  title: 'Cheiro’s Book of Numbers',
+  by: 'Cheiro (Count Louis Hamon), Herbert Jenkins, London, 1926; a scan on the Internet Archive',
+  note: 'Describes the compound numbers up to 52. The readings on this site restate them in plain words.',
+  url: 'https://archive.org/stream/in.ernet.dli.2015.70770/2015.70770.Cheiros-Book-Of-Numbers_djvu.txt',
+};
 
 export const NUM_BASE = '/numerology';
 export const HOME_CRUMB = { name: 'Home', path: '/' };
@@ -31,11 +44,13 @@ export const PATHS = {
   compatibility: `${NUM_BASE}/number-compatibility-chart`,
   personalYear: `${NUM_BASE}/personal-year-2027`,
   kua: `${NUM_BASE}/kua-number`,
+  planes: `${NUM_BASE}/lo-shu-grid-planes`,
+  yogs: `${NUM_BASE}/lo-shu-grid-raj-yogs`,
 } as const;
 
 /** The calculators these pages point to. */
 export const TOOL = {
-  loshu: '/tools/loshu-grid',
+  loshu: '/tools/numerology', // the Numerology Calculator draws the Lo Shu grid
   numerology: '/tools/numerology',
   chaldean: '/tools/chaldean',
   mobile: '/tools/mobile-numerology',

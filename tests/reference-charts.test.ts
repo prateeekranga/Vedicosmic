@@ -58,7 +58,7 @@ describe('the chart pages as a set', () => {
   });
 
   it('links only to the family’s own addresses, to tools that exist and to posts that exist', () => {
-    const NUM = /^\/numerology(\/(missing-number-[1-9]|repeated-number-[1-9]|mulank-[1-9]|bhagyank-[1-9]|mulank-[1-9]-bhagyank-[1-9]|chaldean-compound-numbers|name-number-(1[0-9]|[2-4][0-9]|5[0-2])|mobile-number-pair-chart|number-compatibility-chart|personal-year-2027|kua-number))?$/;
+    const NUM = /^\/numerology(\/(missing-number-[1-9]|repeated-number-[1-9]|mulank-[1-9]|bhagyank-[1-9]|mulank-[1-9]-bhagyank-[1-9]|chaldean-compound-numbers|lo-shu-grid-planes|lo-shu-grid-raj-yogs|name-number-(1[0-9]|[2-4][0-9]|5[0-2])|mobile-number-pair-chart|number-compatibility-chart|personal-year-2027|kua-number))?$/;
     for (const p of pages) {
       for (const to of new Set(linksOf(p))) {
         if (to === '/') continue;
@@ -140,7 +140,10 @@ describe('the name-number pages', () => {
     for (const n of COMPOUNDS) {
       const p = byPath.get(PATHS.nameNumber(n))!;
       const r = compoundReading(n)!;
-      expect(p.lede).toContain(r.text);
+      // A whole sentence that answers the question at once: it opens with the name number, ends in a full stop and carries the reading.
+      expect(p.lede).toMatch(/^In Chaldean numerology the name number \(Namank नामांक\) \d+/);
+      expect(p.lede.endsWith('.')).toBe(true);
+      expect(p.lede.toLowerCase()).toContain(r.text.toLowerCase());
       expect(p.lede).toContain(`adds down to ${rootOf(n)}`);
       expect(p.glance!.find((g) => g.label === 'Root')!.value).toBe(`${rootOf(n)}, ${PLANET_OF[rootOf(n)]}`);
       expect(p.faqs.every((f) => f.id.startsWith(`nn${n}-`) && f.header.includes(String(n)))).toBe(true);
@@ -155,9 +158,11 @@ describe('the name-number pages', () => {
       expect(pairsListing(n)).toEqual(brute);
       const p = byPath.get(PATHS.nameNumber(n))!;
       expect(p.glance!.find((g) => g.label === 'Pairs that list it')!.value).toBe(`${brute.length} of 81`);
-      const section = p.sections.find((s) => s.id === 'pairs')!;
-      const facts = section.blocks.find((b) => b.kind === 'facts') as Extract<RefBlock, { kind: 'facts' }> | undefined;
-      if (brute.length) {
+      const section = p.sections.find((s) => s.id === 'pairs');
+      // A number no pair lists gets no empty "pairs that list" section; the glance and the questions say so.
+      if (!brute.length) { expect(section, `name number ${n}`).toBeUndefined(); continue; }
+      const facts = section!.blocks.find((b) => b.kind === 'facts') as Extract<RefBlock, { kind: 'facts' }> | undefined;
+      {
         const rows = facts!.rows.map((r) => r.label + ' ' + r.value);
         const flat = rows.join(' ');
         for (const [m, b] of brute) {
@@ -165,12 +170,12 @@ describe('the name-number pages', () => {
           expect(row.value.replace(/^Bhagyank /, '').split(/, | and /).map(Number)).toContain(b);
         }
         expect(flat.length).toBeGreaterThan(0);
-        const links = section.blocks.find((b) => b.kind === 'links') as Extract<RefBlock, { kind: 'links' }>;
+        const links = section!.blocks.find((b) => b.kind === 'links') as Extract<RefBlock, { kind: 'links' }>;
         for (const l of links.items) {
           const [, m, b] = /mulank-(\d)-bhagyank-(\d)$/.exec(l.to)!;
           expect(PAIR_TIPS[Number(m) as Digit][Number(b) as Digit].names).toContain(n);
         }
-      } else expect(facts).toBeUndefined();
+      }
     }
   });
 
@@ -206,8 +211,8 @@ describe('the name-number pages', () => {
 
   it('describe the numbers read as another with that number’s reading', () => {
     const p = nameNumberPage(46);
-    expect(p.lede).toContain('Cheiro reads 46 as 37');
-    expect(p.lede).toContain(compoundReading(37)!.text);
+    expect(p.lede).toContain('has no reading of its own in Cheiro’s list and takes that of 37');
+    expect(p.lede.toLowerCase()).toContain(compoundReading(37)!.text.toLowerCase());
     expect(nameNumberPage(23).sub).toContain('The Royal Star of the Lion');
   });
 });
@@ -353,7 +358,7 @@ describe('the hub', () => {
       ...DIGITS.flatMap((m) => DIGITS.map((b) => PATHS.pair(m, b))),
       PATHS.compoundChart, ...COMPOUNDS.map((n) => PATHS.nameNumber(n)),
       PATHS.mobilePairs, PATHS.compatibility, PATHS.personalYear, PATHS.kua,
-      '/tools/loshu-grid', '/tools/numerology', '/tools/chaldean', '/tools/mobile-numerology', '/tools/life-path',
+      '/tools/numerology', '/tools/chaldean', '/tools/mobile-numerology', '/tools/life-path',
     ];
     for (const to of expected) expect(links.has(to), to).toBe(true);
     for (const p of pages.filter((x) => x.path !== PATHS.hub)) expect(links.has(p.path), p.path).toBe(true);

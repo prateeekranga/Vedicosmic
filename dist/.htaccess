@@ -16,6 +16,8 @@ RewriteRule ^tools/category/?$ /tools [R=301,L]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^tools/muhurta/?$ /tools/panchang [R=301,L]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^tools/loshu-grid/?$ /tools/numerology [R=301,L]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^blog/chakras-101-complete-guide/?$ /blog/seven-chakras-beginners-guide [R=301,L]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^blog/what-are-the-7-chakras-simple-definitions/?$ /blog/seven-chakras-beginners-guide [R=301,L]
@@ -44,9 +46,18 @@ RewriteRule ^(.+)$ $1/index.html [L]
   SetEnvIf Request_URI "^/[^/]+\.(png|jpe?g|webp|gif|svg|ico)$" VC_MEDIA
   SetEnvIf Request_URI "^/vc-portal-x7" VC_ADMIN
 </IfModule>
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Nobody else frames this site (it frames only YouTube, in the other direction), so SAMEORIGIN is safe.
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # A year of HTTPS-only, for this host alone: no includeSubDomains and no preload, because the other
+  # subdomains of the domain are not known to be HTTPS. Sent on every response: Hostinger's edge turns http://
+  # into https:// before a request reaches this server, and a browser ignores the header on plain HTTP anyway.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=(), geolocation=(self)"
   # Pages for a few minutes; images, share cards, place files and root images for a day; files in
   # /assets/ and /fonts/, whose names change with their content, for a year. Later lines override earlier ones.

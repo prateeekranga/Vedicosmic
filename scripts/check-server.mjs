@@ -3,12 +3,14 @@
 // Made-up URLs return 404 with the branded page; trailing slashes and /index.html get one 301;
 // retired courses return 410; every redirect in src/content/redirects.ts is a single 301 to a live
 // page; security and cache headers are set; key pages carry exactly one h1 in their raw HTML.
-// Uses a crawler user-agent, because Hostinger's CDN challenges automated browser-like requests.
+// Says plainly what it is in its user-agent. It must not pretend to be Googlebot: the server checks that
+// claim against the caller's address and answers 403, to this script and for a moment to whatever
+// follows it on the same connection. CHECK_UA sets another user-agent if a host ever needs one.
 import { loadServerBundle } from './lib/load-ssr.mjs';
 
 const BASE = (process.argv[2] ?? 'https://vedicosmic.com').replace(/\/$/, '');
 const { REDIRECTS } = await loadServerBundle();
-const UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+const UA = process.env.CHECK_UA || 'site-release-check/1.0';
 
 const results = [];
 const check = (name, ok, detail = '') => results.push({ name, ok, detail });
@@ -59,6 +61,8 @@ for (const { from, to } of REDIRECTS) {
   check('nosniff header', h('x-content-type-options') === 'nosniff', h('x-content-type-options'));
   check('Referrer-Policy header', h('referrer-policy') === 'strict-origin-when-cross-origin', h('referrer-policy'));
   check('Permissions-Policy header', /camera=\(\)/.test(h('permissions-policy')), h('permissions-policy'));
+  check('Strict-Transport-Security header: a year, this host only', /^max-age=31536000$/.test(h('strict-transport-security')), h('strict-transport-security'));
+  check('X-Frame-Options header', h('x-frame-options').toUpperCase() === 'SAMEORIGIN', h('x-frame-options'));
   check('pages cached for minutes', /max-age=300\b/.test(h('cache-control')), h('cache-control'));
   const html = await r.text();
   const asset = html.match(/\/assets\/[\w.-]+\.js/)?.[0];

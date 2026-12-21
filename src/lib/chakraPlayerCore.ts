@@ -335,6 +335,13 @@ export function serializePrefs(p: StoredPrefs): string {
   return JSON.stringify(p);
 }
 
+/** True when two sets of settings say the same thing, field by field. */
+export function samePrefs(a: StoredPrefs, b: StoredPrefs): boolean {
+  return a.preset === b.preset && a.volume === b.volume && a.keepAwake === b.keepAwake && a.mediaRoute === b.mediaRoute
+    && a.options.binauralOn === b.options.binauralOn && a.options.beatHz === b.options.beatHz
+    && a.options.isochronicOn === b.options.isochronicOn && a.options.pulseHz === b.options.pulseHz;
+}
+
 // ---------------------------------------------------------------------------------------------
 // Recording
 // ---------------------------------------------------------------------------------------------

@@ -5,7 +5,7 @@ import { PRESETS, formatMmSs as formatFromPresets } from '@/data/chakraPresets';
 import {
   DEFAULT_OPTIONS, DEFAULT_PREFS, OVERTONES_ON, OVERTONE_LEVELS, overtonePlan, ListenClock, PRESET_BRIEF, PRESET_FREQUENCIES, PRESET_IDS, REFERENCE_GAIN, SleepTimer,
   equalLoudnessSpl, extensionForMime, formatMmSs, isPresetId, keyAction, loudnessGain, parsePrefs, parseToneHash,
-  pickRecordMime, recordingFileName, serializePrefs, timerSeconds, toneHash, volumeToGain,
+  pickRecordMime, recordingFileName, samePrefs, serializePrefs, timerSeconds, toneHash, volumeToGain, type StoredPrefs,
 } from '@/lib/chakraPlayerCore';
 
 describe('chakra player presets', () => {
@@ -243,6 +243,31 @@ describe('remembered settings', () => {
     expect(parsePrefs({ volume: 'loud', options: { beatHz: Number.NaN } }).volume).toBe(DEFAULT_PREFS.volume);
     expect(parsePrefs({ options: { beatHz: 5.3 } }).options.beatHz).toBe(5.5); // snaps to the slider's half-hertz step
     expect(parsePrefs({ options: 'x' }).options).toEqual(DEFAULT_OPTIONS);
+  });
+
+  it('tells settings that match from settings that differ in any one field', () => {
+    const base = parsePrefs(null);
+    // What a first visit holds matches the defaults, so nothing is written for it.
+    expect(samePrefs(base, DEFAULT_PREFS)).toBe(true);
+    expect(samePrefs(parsePrefs(serializePrefs(base)), base)).toBe(true);
+    // The order the fields were written in does not matter.
+    expect(samePrefs(parsePrefs('{"mediaRoute":null,"keepAwake":false,"options":{"pulseHz":5,"isochronicOn":false,"beatHz":6,"binauralOn":false},"volume":0.7,"preset":"root"}'), base)).toBe(true);
+    const changes: StoredPrefs[] = [
+      { ...base, preset: 'heart' },
+      { ...base, volume: 0.65 },
+      { ...base, keepAwake: true },
+      { ...base, mediaRoute: false },
+      { ...base, mediaRoute: true },
+      { ...base, options: { ...base.options, binauralOn: true } },
+      { ...base, options: { ...base.options, beatHz: 6.5 } },
+      { ...base, options: { ...base.options, isochronicOn: true } },
+      { ...base, options: { ...base.options, pulseHz: 4.5 } },
+    ];
+    for (const changed of changes) {
+      expect(samePrefs(changed, base), JSON.stringify(changed)).toBe(false);
+      expect(samePrefs(base, changed), JSON.stringify(changed)).toBe(false);
+      expect(samePrefs(changed, { ...changed, options: { ...changed.options } })).toBe(true);
+    }
   });
 
   it('does not share the default options object between calls', () => {

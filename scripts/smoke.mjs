@@ -75,6 +75,25 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   await p2.close();
 }
 
+// 2a2. A visitor who only opens pages: nothing is left in the browser's storage and no cookie is set. Whatever is
+//      saved (a streak, a city, a setting) is saved by the visitor's own action. The Chakra player once wrote its
+//      default settings on every page, so "Saved on this device" listed them for everyone, and they came back
+//      after "Delete everything on this device".
+{
+  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p2 = await fresh.newPage();
+  for (const path of ['/', '/blog', '/tools/numerology', '/tools/chakra-frequency-player', '/tools/sadhana']) {
+    await open(p2, path);
+    await p2.waitForTimeout(700);
+    const left = await p2.evaluate(() => ({ keys: Object.keys(localStorage), cookie: document.cookie }));
+    check(`${path}: opening it saves nothing in the browser`, left.keys.length === 0 && left.cookie === '', `${left.keys.join(', ')} ${left.cookie}`);
+  }
+  await p2.waitForSelector('h2:has-text("Saved on this device")', { timeout: 15000 }).catch(() => {});
+  const card = await p2.locator('h2:has-text("Saved on this device")').locator('xpath=..').innerText().catch(() => '');
+  check('/tools/sadhana: a visitor who has saved nothing is told so', /Nothing is saved yet/.test(card), card.replace(/\s+/g, ' ').slice(0, 160));
+  await fresh.close();
+}
+
 // 2b. A made-up URL gets a real 404 status and the branded page.
 {
   const response = await open(page, '/this-page-does-not-exist');

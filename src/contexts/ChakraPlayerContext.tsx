@@ -3,7 +3,7 @@ import {
 } from 'react';
 import {
   DEFAULT_OPTIONS, DEFAULT_PREFS, PRESET_BRIEF, PRESET_FREQUENCIES, PRESET_IDS, RECORD_MAX_SECONDS, parsePrefs, pickRecordMime, recordingFileName,
-  serializePrefs, type PlayerOptions, type PresetId, type SleepMinutes,
+  samePrefs, serializePrefs, type PlayerOptions, type PresetId, type SleepMinutes, type StoredPrefs,
 } from '@/lib/chakraPlayerCore';
 import type { ChakraPlayerEngine } from '@/lib/chakraPlayerEngine';
 import { useSound } from '@/contexts/SoundContext';
@@ -167,6 +167,8 @@ export function ChakraPlayerProvider({ children }: { children: ReactNode }) {
   // Counts play requests and whatever cancels one (pause, close), so a start that had to wait for the
   // engine's code to download does nothing if the visitor has changed their mind in the meantime.
   const playSeq = useRef(0);
+  // The settings as this browser holds them (the defaults when it holds none), so that only a change is written.
+  const storedPrefs = useRef<StoredPrefs>(DEFAULT_PREFS);
 
   // The latest values, for callbacks that must keep one identity.
   const live = useRef({ isPlaying, activePreset, selectedPreset, masterVolume, options, sleepTimerMinutes, mediaRoute });
@@ -195,6 +197,7 @@ export function ChakraPlayerProvider({ children }: { children: ReactNode }) {
     let raw: string | null = null;
     try { raw = localStorage.getItem(CHAKRA_PREFS_KEY); } catch { /* storage unavailable */ }
     const prefs = parsePrefs(raw);
+    storedPrefs.current = prefs;
     startTransition(() => {
       setSupported(supportedNow);
       setWakeLockSupported(wakeLock);
@@ -211,13 +214,15 @@ export function ChakraPlayerProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  // Saved only when a setting differs from what this browser already holds. This provider runs on every
+  // page, so writing the settings as soon as they are read would leave the defaults in the browser of a
+  // visitor who never opened the player, and put them back after "Delete everything on this device".
   useEffect(() => {
     if (!prefsReady) return;
-    try {
-      localStorage.setItem(CHAKRA_PREFS_KEY, serializePrefs({
-        preset: selectedPreset, volume: masterVolume, options, keepAwake, mediaRoute: mediaRouteChosen,
-      }));
-    } catch { /* storage unavailable */ }
+    const now: StoredPrefs = { preset: selectedPreset, volume: masterVolume, options, keepAwake, mediaRoute: mediaRouteChosen };
+    if (samePrefs(now, storedPrefs.current)) return;
+    storedPrefs.current = now;
+    try { localStorage.setItem(CHAKRA_PREFS_KEY, serializePrefs(now)); } catch { /* storage unavailable */ }
   }, [prefsReady, selectedPreset, masterVolume, options, keepAwake, mediaRouteChosen]);
 
   useWakeLock(keepAwake && isPlaying);

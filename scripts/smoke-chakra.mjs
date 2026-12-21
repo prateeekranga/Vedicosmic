@@ -93,6 +93,7 @@ const saved = (page) => page.evaluate(() => { try { return JSON.parse(localStora
   await open(page);
   check('opens with a play button and no AudioContext yet', (await labelIs(page, 'Play')) && (await chakraCtxs(page)) === 0);
   check('opens on the Root tone', (await pressedIs(page, 'Root')));
+  check('opening the player saves nothing in the browser', (await saved(page)) === null, JSON.stringify(await saved(page)));
   check('no console errors or warnings on load', page.messages.length === 0, page.messages.slice(0, 2).join(' | '));
 
   // ---- 2. play, pause --------------------------------------------------------------------
@@ -107,6 +108,7 @@ const saved = (page) => page.evaluate(() => { try { return JSON.parse(localStora
   const p2 = await peak(page);
   check('pause: the button becomes Play and the sound really stops', (await labelIs(page, 'Play')) && p2 < 0.005, `peak ${p2.toFixed(5)}`);
   check('pause: the audio context is suspended to save battery', await page.evaluate(() => (window.__ctxs || []).filter((c) => c.__chakra).every((c) => c.state === 'suspended')));
+  check('playing and pausing change no setting, so nothing is saved yet', (await saved(page)) === null, JSON.stringify(await saved(page)));
 
   // ---- 3. next, previous -----------------------------------------------------------------
   await page.getByRole('button', { name: 'Next tone' }).click();
@@ -200,6 +202,45 @@ const saved = (page) => page.evaluate(() => { try { return JSON.parse(localStora
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('[aria-labelledby="chakra-tone-list"]');
   check('preferences: a damaged saved value falls back to the defaults', (await pressedIs(page, 'Root')) && page.messages.length === 0, page.messages.slice(0, 1).join(''));
+  await chip(page, 'Heart').click();
+  await settle(page, 400);
+  check('preferences: the next change replaces a damaged saved value', (await saved(page))?.preset === 'heart', JSON.stringify(await saved(page)));
+  await page.close();
+}
+
+// ---- 7a. what the player leaves in the browser --------------------------------------------
+// The player's settings are read on every page (the mini player can appear anywhere), but they are written
+// only when the visitor changes one. So someone who never touched the player has nothing of it saved, and
+// "Delete everything on this device" is not undone by the next page they open.
+{
+  const page = await newPage();
+  const card = page.locator('h2:has-text("Saved on this device")').locator('xpath=..');
+  const openSadhana = async () => {
+    await page.goto(BASE + '/tools/sadhana', { waitUntil: 'networkidle' });
+    await card.waitFor({ timeout: 15000 });
+    await page.waitForTimeout(600);
+  };
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(800);
+  await openSadhana();
+  check('saved: a visitor who only opens pages has no player settings kept', (await saved(page)) === null && !/chakra player/i.test(await card.innerText()),
+    JSON.stringify(await saved(page)));
+  await open(page);
+  await chip(page, 'Heart').click();
+  await settle(page, 400);
+  await openSadhana();
+  check('saved: a changed setting is kept and listed under "Saved on this device"',
+    (await saved(page))?.preset === 'heart' && /chakra player tone, volume and options/.test(await card.innerText()), JSON.stringify(await saved(page)));
+  await page.getByRole('button', { name: /Delete everything on this device/ }).click();
+  await page.getByRole('button', { name: 'Yes, delete everything' }).click();
+  await page.waitForTimeout(400);
+  await page.reload({ waitUntil: 'networkidle' });
+  await card.waitFor({ timeout: 15000 });
+  await page.waitForTimeout(800);
+  check('saved: "Delete everything" removes the settings and the next page does not put them back',
+    (await saved(page)) === null && !/chakra player/i.test(await card.innerText()), JSON.stringify(await saved(page)));
+  await open(page);
+  check('saved: after deleting, the player opens on its defaults and still saves nothing', (await pressedIs(page, 'Root')) && (await saved(page)) === null);
   await page.close();
 }
 

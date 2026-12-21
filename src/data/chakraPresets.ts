@@ -1,5 +1,7 @@
 import { CHAKRAS, type Chakra } from '@/data/chakras';
-import { PRESET_FREQUENCIES, type PresetId } from '@/lib/chakraPlayerEngine';
+import { PRESET_FREQUENCIES, formatMmSs, type PresetId } from '@/lib/chakraPlayerCore';
+
+export { formatMmSs };
 
 /**
  * Shared preset lookup for the Chakra Player — one source of truth consumed by
@@ -46,11 +48,4 @@ export const PRESETS: PresetInfo[] = [
 export function getPreset(id: PresetId | null): PresetInfo | null {
   if (!id) return null;
   return PRESETS.find((p) => p.id === id) ?? null;
-}
-
-export function formatMmSs(ms: number): string {
-  const totalSec = Math.max(0, Math.round(ms / 1000));
-  const m = Math.floor(totalSec / 60);
-  const s = totalSec % 60;
-  return `${m}:${s.toString().padStart(2, '0')}`;
 }

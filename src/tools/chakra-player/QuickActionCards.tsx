@@ -18,16 +18,16 @@ const ACTIONS: { Icon: typeof HeartPulse; title: string; text: string; presetId:
 ];
 
 export function QuickActionCards() {
-  const { activePreset, play } = useChakraPlayer();
+  const { selectedPreset, play } = useChakraPlayer();
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {ACTIONS.map(({ Icon, title, text, presetId, accent }) => {
         const preset = getPreset(presetId);
-        const isActive = activePreset === presetId;
+        const isActive = selectedPreset === presetId;
         return (
           <motion.div key={title} whileHover={{ y: -2 }}>
-            <button type="button" onClick={() => play(presetId)} className="block w-full text-left">
+            <button type="button" onClick={() => play(presetId)} className="block w-full rounded-2xl text-left">
               <Card hover accent={accent} className={`h-full p-5 ${isActive ? 'border-white/25' : ''}`}>
                 <span className="grid h-11 w-11 place-items-center rounded-xl"
                   style={{ background: `${preset?.color}1A`, color: preset?.color }}>

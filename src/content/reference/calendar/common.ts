@@ -65,6 +65,13 @@ export const SOURCE = `Dates and times come from the site's own panchang engine,
 
 export const NOTE_FLAG = '*';
 
+/** Devanagari spellings readers search for; written once, in brackets, after a term's first use in a page's opening lines. */
+const DEVANAGARI: Readonly<Record<string, string>> = {
+  Ekadashi: 'एकादशी', Pradosh: 'प्रदोष', Purnima: 'पूर्णिमा', Amavasya: 'अमावस्या', 'Sankashti Chaturthi': 'संकष्टी चतुर्थी', Panchang: 'पंचांग',
+};
+/** "Ekadashi (एकादशी)"; a term with no spelling on the list is returned as it is. */
+export const withDeva = (term: string): string => (DEVANAGARI[term] ? `${term} (${DEVANAGARI[term]})` : term);
+
 // ---------------------------------------------------------------------------------------------
 // The year, worked out once
 // ---------------------------------------------------------------------------------------------

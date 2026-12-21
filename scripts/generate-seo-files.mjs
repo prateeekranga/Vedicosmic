@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { fetchDbPosts } from './lib/fetchDbPosts.mjs';
+import { buildLlms, parseHead } from './lib/llms.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -41,43 +42,11 @@ function sitemapIndex(SITE_URL) {
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...items, '</sitemapindex>', ''].join('\n');
 }
 
-/** Pages made from one pattern, one per number: llms.txt names the pattern instead of listing each. */
-const PER_NUMBER = /^\/numerology\/((missing-number|repeated-number|mulank|bhagyank|name-number)-\d+|mulank-\d-bhagyank-\d)$/;
-
-function buildLlmsTxt({ SITE_NAME, SITE_DESCRIPTION, SITE_URL, tools, TOOL_HUBS, BLOG_POSTS, pages, reference }) {
-  // Tools grouped by category, each group headed by its hub page.
-  const toolLines = TOOL_HUBS.map((hub) => [
-    `### [${hub.h1}](${SITE_URL}${hub.path})`,
-    '',
-    ...tools.filter((t) => t.category === hub.id).map((t) => `- [${t.name}](${SITE_URL}/tools/${t.slug}): ${t.metaDescription ?? t.description}`),
-  ].join('\n')).join('\n\n') + `\n\nMethods and reference checks: ${SITE_URL}/how-we-calculate`;
-  const blogLines = BLOG_POSTS.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`).join('\n');
-  const pageLines = pages.map((r) => `- [${r.seoLabel}](${SITE_URL}${r.path})`).join('\n');
-  // Reference pages: the indexes, charts and dated lists by name; the per-number pages by their address pattern.
-  const listed = reference.filter((p) => !PER_NUMBER.test(p.path));
-  const perNumber = reference.length - listed.length;
-  const referenceBlock = reference.length === 0 ? '' : [
-    '## Reference',
-    '',
-    'Fixed reference pages built from the same data and engines as the tools.',
-    '',
-    ...listed.map((p) => `- [${p.h1}](${SITE_URL}${p.path})`),
-    ...(perNumber > 0 ? [
-      '',
-      `One page per number (${perNumber} pages): ${SITE_URL}/numerology/mulank-1 to mulank-9, /numerology/bhagyank-1 to bhagyank-9, /numerology/mulank-M-bhagyank-B for every pair of 1 to 9, /numerology/missing-number-1 to 9, /numerology/repeated-number-1 to 9, /numerology/name-number-10 to 52.`,
-    ] : []),
-    '',
-    '',
-  ].join('\n');
-  return `# ${SITE_NAME}\n\n> ${SITE_DESCRIPTION}\n\nVediCosmic is a free Vedic astrology, panchang, numerology and practice website. Every tool runs its calculations in the visitor's browser.\n\n## Tools\n\n${toolLines}\n\n${referenceBlock}## Blog\n\n${blogLines}\n\n## Pages\n\n${pageLines}\n`;
-}
-
 async function main() {
   const data = await loadData();
   const dbPosts = await fetchDbPosts();
-  data.BLOG_POSTS = [...data.BLOG_POSTS, ...dbPosts]; // merge so buildLlmsTxt's blogLines picks them up too
-  // Only live, indexable pages: noindex pages (coming-soon tools, /courses) stay out.
-  const pages = data.STATIC_ROUTES.filter((r) => r.indexable);
+  data.BLOG_POSTS = [...data.BLOG_POSTS, ...dbPosts]; // merge so llms.txt lists them too
+  // Only live, indexable tools: coming-soon tools stay out.
   const tools = data.TOOLS.filter((t) => t.indexable && t.status === 'live');
   // Sitemaps list exactly the pages the static build wrote that are live and indexable.
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'dist-ssr', 'pages.json'), 'utf8'));
@@ -90,9 +59,25 @@ async function main() {
     await fs.writeFile(path.join(distDir, file), urlset(entries, data.SITE_URL));
   }
   await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemapIndex(data.SITE_URL));
-  const reference = manifest.filter((p) => p.group === 'reference' && p.indexable);
-  await fs.writeFile(path.join(distDir, 'llms.txt'), buildLlmsTxt({ ...data, tools, pages, reference }));
-  console.log(`[seo] wrote sitemap.xml (index of ${Object.keys(SITEMAPS).length}, ${count} urls) and llms.txt to dist/`);
+  // llms.txt and llms-full.txt: built from the data and checked against the manifest (scripts/lib/llms.mjs).
+  // A page's title and description are read from the page the build just wrote, so they are what search engines see.
+  const heads = new Map();
+  for (const p of manifest) {
+    const file = path.join(distDir, p.path === '/' ? '' : p.path.slice(1), 'index.html');
+    heads.set(p.path, await fs.readFile(file, 'utf8').then(parseHead, () => null));
+  }
+  const { llms, full } = buildLlms({
+    siteUrl: data.SITE_URL, siteName: data.SITE_NAME, siteDescription: data.SITE_DESCRIPTION,
+    manifest, info: (p) => heads.get(p), tools, hubs: data.TOOL_HUBS, posts: data.BLOG_POSTS, categories: data.BLOG_CATEGORIES,
+    files: [
+      { name: 'Sitemap', path: '/sitemap.xml', description: 'Every indexable page, in four sitemaps.' },
+      { name: 'RSS feed', path: '/feed.xml', description: 'Every published article.' },
+      { name: 'Full page list', path: '/llms-full.txt', description: 'Every indexable page with its title and description.' },
+    ],
+  });
+  await fs.writeFile(path.join(distDir, 'llms.txt'), llms);
+  await fs.writeFile(path.join(distDir, 'llms-full.txt'), full);
+  console.log(`[seo] wrote sitemap.xml (index of ${Object.keys(SITEMAPS).length}, ${count} urls), llms.txt and llms-full.txt to dist/`);
 }
 
 main().catch((err) => { console.error(err); process.exitCode = 1; });

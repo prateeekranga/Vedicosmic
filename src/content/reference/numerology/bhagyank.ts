@@ -1,6 +1,6 @@
 /**
  * Reference pages for each Bhagyank, the number of the whole date of birth added down to one digit
- * (the Conductor on the Lo Shu calculator). The readings, the pair tables and the working all come
+ * (the Conductor on the Numerology Calculator). The readings, the pair tables and the working all come
  * from the same data and engine functions the calculator uses.
  */
 import { DIGITS, PLANET_OF, loShu, pairRelation, type Digit, type YMD } from '@/engine/numerology';
@@ -150,7 +150,7 @@ export function bhagyankPage(n: Digit): RefPage {
     h1: `Bhagyank ${n}: ${planets(n)} number from the whole date`,
     eyebrow: 'Numerology · Bhagyank',
     sub: `${info.planet} · ${info.keyword}`,
-    lede: `Bhagyank ${n} is the number you get by adding every digit of a full date of birth down to one digit, and getting ${n}. It is also called the Conductor or destiny number, and ${thePlanet(n)} rules it. ${info.strength}`,
+    lede: `Bhagyank ${n} (भाग्यांक) is the number you get by adding every digit of a full date of birth down to one digit, and getting ${n}. It is also called the Conductor or destiny number, and ${thePlanet(n)} rules it. ${info.strength}`,
     lastReviewed: REVIEWED,
     badge: badgeOf(n),
     glance: [
@@ -175,14 +175,14 @@ export function bhagyankPage(n: Digit): RefPage {
     source: `The planet, colours, stone and mantra come from the site’s table of the nine numbers, and the Life Path reading from its Western texts. The work lines are from the pair tables of a lineage teaching passed to VediCosmic’s founder by a spiritual guru.`,
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: `Bhagyank ${n}`, path: PATHS.bhagyank(n) }],
     related: [
-      { to: TOOL.loshu, label: 'Lo Shu Grid Calculator', note: 'Your Mulank, Bhagyank and grid from your date of birth' },
+      { to: TOOL.loshu, label: 'Numerology Calculator', note: 'Your Mulank, Bhagyank and grid from your date of birth' },
       { to: TOOL.lifePath, label: 'Life Path Number Calculator', note: 'The Western Life Path for a date' },
       { to: PATHS.mulank(n), label: `Mulank ${n}`, note: 'The same number from the day of birth' },
       { to: PATHS.pair(n, n), label: `Mulank ${n} with Bhagyank ${n}`, note: 'The same number twice' },
       { to: PATHS.personalYear, label: 'Personal Year 2027', note: 'The number of the year, by birthday' },
       { to: '/blog/life-path-number-guide-2026', label: 'Life Path number guide', note: 'How the Western number is worked out' },
     ],
-    about: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
+    about: { name: `Bhagyank ${n} (destiny or conductor number in Indian numerology)` },
   };
 }
 

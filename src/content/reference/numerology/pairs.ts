@@ -1,30 +1,37 @@
 /**
  * Reference pages for the 81 Mulank and Bhagyank pairs (Driver with Conductor). Each page is built
  * from the pair's own row of the pair tables, from the planetary friendship table and from the
- * same engine functions the Lo Shu calculator uses, so the page and the tool cannot disagree.
+ * same engine functions the Numerology Calculator uses, so the page and the tool cannot disagree.
  */
 import {
-  DIGITS, PLANET_OF, carefulNumbers, pairRelation, rootOf, type Digit, type Relation, type YMD,
+  DIGITS, PLANET_OF, carefulNumbers, pairRelation, relationsOf, rootOf, type Digit, type Relation,
 } from '@/engine/numerology';
 import { NUMBERS } from '@/data/numerology/numbers';
 import { RELATION_TEXT } from '@/data/numerology/loshuText';
 import {
   CAREFUL_NONE, CAREFUL_TIER_TEXT, GEM_NOTE, weekdaysOf,
 } from '@/data/numerology/lifeAreaText';
-import { MARRIAGE_SOURCE, marriageRule, nameBest } from '@/data/numerology/extrasText';
+import { LINEAGE, nameBest } from '@/data/numerology/extrasText';
 import {
   PAIR_INTRO, PAIR_LABEL, PAIR_NONE, nameRoots, numbersWithPlanets, pairTips,
 } from '@/data/numerology/pairTips';
-import type { RefEntry, RefLink, RefPage, RefSection } from '@/types/reference.types';
+import type { RefBlock, RefEntry, RefLink, RefPage, RefSection } from '@/types/reference.types';
 import {
-  HOME_CRUMB, HUB_CRUMB, PATHS, REVIEWED, TOOL, ThePlanet, badgeOf, bhagyankWorking, dayList, exampleDates, listOf, longDate,
-  lower, mulankWorking, planets, thePlanet,
+  HOME_CRUMB, HUB_CRUMB, PATHS, REVIEWED, TOOL, ThePlanet, badgeOf, bhagyankWorking, dayList, listOf, longDate,
+  lower, mulankWorking, ordinal, planets, thePlanet,
 } from './common';
+import { STATS_RANGES, pairKey, pairStats } from './gridStats';
 import { mutualText, relationWord } from './mulank';
 
-/** Short beside the stones; the full note is in the page's source line. */
-const STONE_NOTE = 'Stones are listed as the tables give them. Ask a qualified astrologer before wearing one, most of all blue sapphire, cat’s eye, hessonite or red coral.';
-const MARRIAGE_NOTE = 'This is a lineage teaching, not a classical text, and a favourable year is an opening, not a promise.';
+const MARRIAGE_NOTE = 'A favourable year is an opening, not a promise: a marriage rests on two people, their families and their choices.';
+/** The fixed attribution sentence the pages carry for a lineage teaching, worded as the Mulank page has it. */
+const ATTRIBUTION = `This method is ${LINEAGE}, used here exactly as taught; it is not from a classical text.`;
+
+/** Said once on each page, so the questions below it do not each repeat it. */
+const FAVOUR_NOTE = 'These show what the tradition favours, not a limit on any choice.';
+
+/** One decimal place: a pair is about 1 date in 81, so whole percentages would all read 1%. */
+const pct = (part: number, whole: number): string => `${((part / whole) * 100).toFixed(1)}%`;
 
 /** The reading of a mutual relation as a short phrase for a sentence, taken from the tool's own text. */
 const relationMeaning = (r: keyof typeof RELATION_TEXT): string => lower(RELATION_TEXT[r].text.replace(/^.*?Tradition reads this as /, '').replace(/\.$/, ''));
@@ -53,7 +60,23 @@ export function pairPage(m: Digit, b: Digit): RefPage {
   const mutual = mutualText(m, b);
   const careful = carefulNumbers(m, b);
   const differs = careful.numbers.filter((c) => tips.numbers.includes(c.digit)).map((c) => `${c.digit} (${PLANET_OF[c.digit]})`);
-  const examples = exampleDates(m, b, 3);
+  // How each of the other numbers stands with the two planets at once, from the friendship table.
+  const rm = relationsOf(m);
+  const rb = relationsOf(b);
+  const rest = DIGITS.filter((d) => d !== m && d !== b);
+  const planetList = (xs: readonly Digit[]) => (xs.length ? xs.map((d) => `${d} (${PLANET_OF[d]})`).join(', ') : 'none');
+  const friendsOfBoth = rest.filter((d) => rm.friends.includes(d) && rb.friends.includes(d));
+  const enemiesOfBoth = rest.filter((d) => rm.enemies.includes(d) && rb.enemies.includes(d));
+  const splitNumbers = rest.filter((d) => (rm.friends.includes(d) && rb.enemies.includes(d)) || (rb.friends.includes(d) && rm.enemies.includes(d)));
+  const stat = pairStats().byPair.get(pairKey(m, b))!;
+  const total = pairStats().dates;
+  const { from, to } = STATS_RANGES.all;
+  const share = pct(stat.count, total);
+  const standing = `${stat.tied ? 'joint ' : ''}${ordinal(stat.rank)}`;
+  // The same two numbers the other way round, for the line that sets the pair beside its mirror.
+  const mirror = pairStats().byPair.get(pairKey(b, m))!;
+  const firstDate = stat.examples[0]?.date;
+  const lastDate = stat.examples[stat.examples.length - 1]?.date;
   const roots = nameRoots(tips);
   const work = tips.work.map(lower);
   const weekday = mi.day ? `${mi.day}, the day of ${mi.planet}` : `${mi.planet} has no weekday of its own`;
@@ -92,6 +115,11 @@ export function pairPage(m: Digit, b: Digit): RefPage {
           ? `Both numbers are ${m}, so one planet, ${thePlanet(m)}, stands in both places, and a number counts as its own friend in the table.`
           : `${ThePlanet(m)} regards ${thePlanet(b)} as ${regard(rel.aToB)}, and ${thePlanet(b)} regards ${thePlanet(m)} as ${regard(rel.bToA)}, so the table reads Mulank ${m} with Bhagyank ${b} as ${lower(mutual.label)}.` },
         { kind: 'p', text: mutual.text },
+        { kind: 'facts', rows: [
+          { label: `Friends of both ${planets(m)} and ${planets(b)} number`, value: planetList(friendsOfBoth) },
+          { label: `Friend to one, unfriendly to the other`, value: planetList(splitNumbers) },
+          { label: `Unfriendly to both ${thePlanet(m)} and ${thePlanet(b)}`, value: planetList(enemiesOfBoth) },
+        ] },
       ],
     },
     {
@@ -116,7 +144,7 @@ export function pairPage(m: Digit, b: Digit): RefPage {
           { label: PAIR_LABEL.stones, value: tips.stones.join(', ') },
           ...(tips.stonesToSkip.length ? [{ label: PAIR_LABEL.stonesToSkip, value: tips.stonesToSkip.join(', ') }] : []),
         ] },
-        { kind: 'note', text: STONE_NOTE },
+        { kind: 'note', text: GEM_NOTE },
       ],
     },
     {
@@ -129,16 +157,20 @@ export function pairPage(m: Digit, b: Digit): RefPage {
           { label: PAIR_LABEL.business, value: tips.business.join(', ') },
         ] },
         { kind: 'p', text: `${tips.names.length} name totals suit the pair. Added down to one digit they come to ${listOf(roots)}, which makes ${roots.length === 1 ? 'that number' : 'those numbers'} the root${roots.length === 1 ? '' : 's'} to look for in a name counted the Chaldean way.` },
+        { kind: 'note', text: FAVOUR_NOTE },
       ],
     },
     {
       id: 'dates', heading: `Dates of birth with Mulank ${m} and Bhagyank ${b}`, menu: 'Dates of birth',
       blocks: [
-        {
-          kind: 'table', caption: `Dates of birth with Mulank ${m} and Bhagyank ${b}, each worked out with the calculator`, head: ['Date of birth', 'Mulank working', 'Bhagyank working'],
-          rows: examples.map((d: YMD) => [longDate(d), mulankWorking(d.d), bhagyankWorking(d)]),
-        },
-      ],
+        { kind: 'p', text: stat.count
+          ? `Mulank ${m} with Bhagyank ${b} is the pair for ${stat.count.toLocaleString('en-IN')} of the ${total.toLocaleString('en-IN')} dates of birth from 1 January ${from} to 31 December ${to}, ${share} of them. That puts it ${standing} among the 81 pairs for how often it comes up. ${stat.count > 1 && firstDate && lastDate ? `The first of those dates is ${longDate(firstDate)} and the last is ${longDate(lastDate)}, one every ${(total / stat.count).toFixed(1)} days on average. ` : ''}${same ? '' : `The same two numbers the other way round, Mulank ${b} with Bhagyank ${m}, give ${mirror.count.toLocaleString('en-IN')} dates, ${pct(mirror.count, total)}. `}Mulank ${m} with Bhagyank ${b} is ${pct(stat.before2000, pairStats().datesBefore2000)} of the births before 2000 and ${pct(stat.from2000, pairStats().datesFrom2000)} of those from 2000 on.`.trim()
+          : `None of the ${total.toLocaleString('en-IN')} dates of birth from 1 January ${from} to 31 December ${to} gives this pair, so it needs a birth outside those years.` },
+        ...(stat.examples.length ? [
+          { kind: 'table' as const, caption: `Dates of birth with Mulank ${m} and Bhagyank ${b}, for example the earliest, the middle and the latest from ${from} to ${to}, each worked out with the calculator`, head: ['Which', 'Date of birth', 'Mulank working', 'Bhagyank working'],
+            rows: stat.examples.map((e) => [e.which === 'middle' ? 'Middle one' : e.which === 'earliest' ? 'Earliest' : 'Latest', longDate(e.date), mulankWorking(e.date.d), bhagyankWorking(e.date)]) },
+          ] : []),
+      ] as RefBlock[],
     },
     {
       id: 'careful', heading: `Numbers to go carefully with`, menu: 'Go carefully with',
@@ -152,23 +184,18 @@ export function pairPage(m: Digit, b: Digit): RefPage {
     {
       id: 'marriage', heading: `Marriage years for Mulank ${m}`, menu: 'Marriage',
       blocks: [
-        { kind: 'p', text: `${marriageRule(m)} The Bhagyank does not change the list.` },
-        { kind: 'note', text: MARRIAGE_NOTE },
+        { kind: 'p', text: `Marriage years come from the Mulank and the birth month, so Bhagyank ${b} does not change Mulank ${m}’s list. It is set out in full, with a worked year, on the Mulank ${m} page. ${MARRIAGE_NOTE}` },
+        { kind: 'links', items: [{ to: PATHS.mulank(m), label: `Marriage years for Mulank ${m}`, note: 'The list and how a year is checked' }] },
       ],
     },
     {
-      id: 'all-pairs', heading: 'Every pair, 81 in all', menu: 'All pairs',
+      id: 'nearby', heading: `Other pairs with Mulank ${m} or Bhagyank ${b}`, menu: 'Other pairs',
       blocks: [
-        { kind: 'matrix', caption: `Each cell opens one pair. The one you are reading is Mulank ${m} with Bhagyank ${b}.`, rowLabel: 'Mulank', colLabel: 'Bhagyank', href: PATHS.pair, current: [m, b] },
-      ],
-    },
-    {
-      id: 'nearby', heading: `Pairs with Mulank ${m} or Bhagyank ${b}`, menu: 'Nearby pairs',
-      blocks: [
-        { kind: 'links', items: [
-          ...DIGITS.filter((d) => d !== b).map((d): RefLink => ({ to: PATHS.pair(m, d), label: `Mulank ${m} with Bhagyank ${d}`, note: mutualText(m, d).label })),
-          ...DIGITS.filter((d) => d !== m).map((d): RefLink => ({ to: PATHS.pair(d, b), label: `Mulank ${d} with Bhagyank ${b}`, note: mutualText(d, b).label })),
-        ] },
+        { kind: 'p', text: `Mulank ${m} with each Bhagyank:` },
+        { kind: 'links', items: DIGITS.filter((d) => d !== b).map((d): RefLink => ({ to: PATHS.pair(m, d), label: `Mulank ${m} with Bhagyank ${d}`, note: mutualText(m, d).label })) },
+        { kind: 'p', text: `Bhagyank ${b} with each Mulank:` },
+        { kind: 'links', items: DIGITS.filter((d) => d !== m).map((d): RefLink => ({ to: PATHS.pair(d, b), label: `Mulank ${d} with Bhagyank ${b}`, note: mutualText(d, b).label })) },
+        { kind: 'links', items: [{ to: `${PATHS.hub}#pairs`, label: 'All 81 pairs in one chart', note: 'The full Mulank and Bhagyank grid, on the numerology index' }] },
       ],
     },
   ];
@@ -181,7 +208,7 @@ export function pairPage(m: Digit, b: Digit): RefPage {
     h1: `Mulank ${m} and Bhagyank ${b}`,
     eyebrow: 'Numerology · Mulank and Bhagyank',
     sub: `${mi.planet} with ${bi.planet} · ${mutual.label}`,
-    lede: `Mulank ${m} with Bhagyank ${b} is the pair for people born on the ${dayList(m, 'or')} of a month whose full date of birth adds down to ${b}. ${ThePlanet(m)} rules the Mulank, the Driver, and ${thePlanet(b)} the Bhagyank, the Conductor. ${same ? `Mulank ${m} with Bhagyank ${b} is the same number twice.` : `For ${m} and ${b}, tradition reads the two planets as ${lower(mutual.label)}.`} The pair tables favour ${listOf(work.slice(0, 3))} as work and ${listOf(tips.colours.slice(0, 3).map(lower))} as colours.`,
+    lede: `Mulank ${m} (मूलांक) with Bhagyank ${b} (भाग्यांक) is the pair for people born on the ${dayList(m, 'or')} of a month whose full date of birth adds down to ${b}. ${ThePlanet(m)} rules the Mulank and ${thePlanet(b)} the Bhagyank. ${same ? `It is the same number twice.` : `Tradition reads the two planets as ${lower(mutual.label)}.`} The pair tables favour ${listOf(work.slice(0, 3))} as work.`,
     lastReviewed: REVIEWED,
     badge: { text: `${m}·${b}`, fill: badgeOf(m).fill, ink: badgeOf(m).ink },
     glance: [
@@ -191,29 +218,32 @@ export function pairPage(m: Digit, b: Digit): RefPage {
       { label: PAIR_LABEL.numbers, value: tips.numbers.join(', ') },
       { label: PAIR_LABEL.colours, value: tips.colours.join(', ') },
       ...(tips.bestName ? [{ label: 'Best name total', value: String(tips.bestName) }] : [{ label: 'Favourable weekday', value: weekday }]),
+      ...(stat.count ? [{ label: `Dates of birth ${from} to ${to}`, value: `${share}, ${standing} of 81 pairs` }] : []),
     ],
     cta: { to: TOOL.loshu, label: 'Find your own pair', text: `Enter your date of birth to see whether you are Mulank ${m} with Bhagyank ${b}, or which pair you are, with its numbers, dates, colours, stones, work and marriage years.` },
     sections,
     faqHeading: `Mulank ${m} and Bhagyank ${b}: questions people ask`,
     faqs: [
-      { id: `p${m}${b}-mean`, header: `What does Mulank ${m} with Bhagyank ${b} mean?`, body: `Mulank ${m} is ${planets(m)} number, standing for ${lower(mi.keyword)}, and Bhagyank ${b} is ${planets(b)}, standing for ${lower(bi.keyword)}. ${same ? 'Both are the same number, so the planet’s qualities are doubled.' : `The planets are ${lower(mutual.label)}`}, which tradition reads as ${same ? 'a very consistent character' : relationMeaning(rel.mutual)} for Mulank ${m} with Bhagyank ${b}.` },
-      { id: `p${m}${b}-lucky`, header: `What are the lucky numbers for Mulank ${m} and Bhagyank ${b}?`, body: `For Mulank ${m} with Bhagyank ${b}, the pair tables give ${listOf(tips.numbers)} as favourable numbers and the ${capped(tips.dates, 8)} as favourable dates of a month. ${tips.carefulDates.length ? `They ask for care with the ${capped(tips.carefulDates, 6)}, as a preference of the tradition and not a forecast.` : 'They single out no dates to go carefully with, and all of this is a preference of the tradition, not a forecast.'}` },
-      { id: `p${m}${b}-career`, header: `Which career suits Mulank ${m} and Bhagyank ${b}?`, body: `For Mulank ${m} with Bhagyank ${b}, the pair tables name ${capped(work, 8)} as lines of work that suit. That shows what the tradition favours for this pair, and it is not a limit on what anyone can choose to do.` },
-      { id: `p${m}${b}-colour`, header: `Which colours and stones go with Mulank ${m} and Bhagyank ${b}?`, body: `The pair tables give ${listOf(tips.colours.map(lower))} as colours that suit Mulank ${m} with Bhagyank ${b}${tips.carefulColours.length ? `, and ${listOf(tips.carefulColours.map(lower))} to go easy on` : ''}. Its stones are ${capped(tips.stones.map(lower), 5)}; ask a qualified astrologer before wearing any stone.` },
-      { id: `p${m}${b}-name`, header: `Which name numbers suit Mulank ${m} and Bhagyank ${b}?`, body: `For Mulank ${m} with Bhagyank ${b}, the pair tables give the Chaldean name totals ${capped(tips.names, 8)}${tips.bestName ? `, and pick out ${tips.bestName} as the best` : ''}. For a business name the totals are ${capped(tips.business, 6)}, a preference of the tradition and not a promise.` },
-      { id: `p${m}${b}-marriage`, header: `Which years favour marriage for Mulank ${m} and Bhagyank ${b}?`, body: `Mulank ${m} with Bhagyank ${b} takes the same years as every Bhagyank, because the rule uses the Mulank and the birth month: ${lower(marriageRule(m).replace(/^For Mulank \d, /, ''))} This is a lineage teaching, not a classical text, and a favourable year is an opening, not a promise.` },
+      { id: `p${m}${b}-mean`, header: `What does Mulank ${m} with Bhagyank ${b} mean?`, body: `Mulank ${m} is ${planets(m)} number, standing for ${lower(mi.keyword)}, and Bhagyank ${b} is ${planets(b)}, standing for ${lower(bi.keyword)}. ${same ? 'Both are the same number, so the planet’s qualities are doubled.' : `The planets are ${lower(mutual.label)}`}, which tradition reads as ${same ? 'a very consistent character' : relationMeaning(rel.mutual)}.` },
+      { id: `p${m}${b}-lucky`, header: `What are the lucky numbers for Mulank ${m} and Bhagyank ${b}?`, body: `The pair tables give ${listOf(tips.numbers)} as favourable numbers and the ${capped(tips.dates, 8)} as favourable dates of a month. ${tips.carefulDates.length ? `They ask for care with the ${capped(tips.carefulDates, 6)}.` : 'They single out no dates to go carefully with.'}` },
+      { id: `p${m}${b}-career`, header: `Which career suits Mulank ${m} and Bhagyank ${b}?`, body: `The pair tables name ${capped(work, 8)} as lines of work that suit this pair.` },
+      { id: `p${m}${b}-colour`, header: `Which colours and stones go with Mulank ${m} and Bhagyank ${b}?`, body: `The pair tables give ${listOf(tips.colours.map(lower))} as colours that suit${tips.carefulColours.length ? `, and ${listOf(tips.carefulColours.map(lower))} to go easy on` : ''}. Its stones are ${capped(tips.stones.map(lower), 5)}; ask a qualified astrologer before wearing any stone.` },
+      { id: `p${m}${b}-name`, header: `Which name numbers suit Mulank ${m} and Bhagyank ${b}?`, body: `The pair tables give the Chaldean name totals ${capped(tips.names, 8)}${tips.bestName ? `, and pick out ${tips.bestName} as the best` : ''}. For a business name the totals are ${capped(tips.business, 6)}.` },
+      { id: `p${m}${b}-common`, header: `How common is Mulank ${m} with Bhagyank ${b}?`, body: stat.count
+        ? `Mulank ${m} with Bhagyank ${b} is ${share} of the dates of birth from ${from} to ${to}, ${stat.count.toLocaleString('en-IN')} of ${total.toLocaleString('en-IN')}. That is the ${standing} most common of the 81 pairs, and the middle date among them is ${stat.examples.length > 2 ? longDate(stat.examples[1].date) : 'not shown, as there are too few'}.`
+        : `No date of birth from ${from} to ${to} gives it. The pair exists only for births outside those years.` },
     ],
-    source: `${PAIR_INTRO} ${GEM_NOTE} ${MARRIAGE_SOURCE} The planetary friendships follow the Brihat Parashara Hora Shastra for the seven visible planets, and the usual convention for Rahu and Ketu.`,
+    source: `${PAIR_INTRO.slice(0, PAIR_INTRO.indexOf('.') + 1)} ${ATTRIBUTION} The planetary friendships follow the Brihat Parashara Hora Shastra for the seven visible planets, and the usual convention for Rahu and Ketu.`,
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: `Mulank ${m} Bhagyank ${b}`, path: PATHS.pair(m, b) }],
     related: [
-      { to: TOOL.loshu, label: 'Lo Shu Grid Calculator', note: 'Your pair, grid and tips from your date of birth' },
+      { to: TOOL.loshu, label: 'Numerology Calculator', note: 'Your pair, grid and tips from your date of birth' },
       { to: PATHS.mulank(m), label: `Mulank ${m}`, note: `Ruled by ${thePlanet(m)}` },
       { to: PATHS.bhagyank(b), label: `Bhagyank ${b}`, note: `Ruled by ${thePlanet(b)}` },
       ...(m === b ? [] : [{ to: PATHS.pair(b, m), label: `Mulank ${b} with Bhagyank ${m}`, note: 'The same two numbers the other way round' }]),
       { to: PATHS.compatibility, label: 'Number compatibility chart', note: 'How every two numbers stand' },
       { to: '/blog/loshu-grid-explained', label: 'The Lo Shu grid explained', note: 'How the square is built and read' },
     ],
-    about: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
+    about: { name: `Mulank ${m} with Bhagyank ${b} (birth number with destiny number in Indian numerology)` },
   };
 }
 

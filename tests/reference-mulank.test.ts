@@ -48,12 +48,12 @@ describe('every page', () => {
     checkTogether([...all, ...loshuPages]);
   });
 
-  it('the questions name the number and the answers are 30 to 70 words', () => {
+  it('the questions name the number and the answers are 30 to 75 words (15 to 75 on a pair page, where the tables say the rest)', () => {
     for (const p of all) for (const f of p.faqs) {
       const nums = p.path.match(/\d/g)!;
       expect(nums.some((d) => f.header.includes(d)), `${p.path}: "${f.header}"`).toBe(true);
       const w = wordCount([f.body]);
-      expect(w, `${p.path}: ${f.id} is ${w} words`).toBeGreaterThanOrEqual(30);
+      expect(w, `${p.path}: ${f.id} is ${w} words`).toBeGreaterThanOrEqual(p.family === 'numerology-pair' ? 15 : 30);
       expect(w, `${p.path}: ${f.id} is ${w} words`).toBeLessThanOrEqual(75);
     }
     for (const p of mulanks) for (const f of p.faqs) expect(f.header).toMatch(/Mulank \d/);
@@ -122,14 +122,14 @@ describe('dates and relations are the engine’s', () => {
     for (const p of pairs) {
       const [m, b] = p.path.match(/mulank-(\d)-bhagyank-(\d)/)!.slice(1).map(Number);
       const tables = blocksOf(p, 'table');
-      const t = tables.find((x) => x.kind === 'table' && x.head[0] === 'Date of birth');
+      const t = tables.find((x) => x.kind === 'table' && x.head[1] === 'Date of birth');
       expect(t, p.path).toBeDefined();
       if (t?.kind !== 'table') continue;
       for (const row of t.rows) {
-        const r = loShu(dateOf(row[0]), null);
-        expect([r.driver, r.conductor], `${p.path} ${row[0]}`).toEqual([m, b]);
-        expect(row[1]).toBe(mulankWorking(dateOf(row[0]).d));
-        expect(row[2]).toBe(bhagyankWorking(dateOf(row[0])));
+        const r = loShu(dateOf(row[1]), null);
+        expect([r.driver, r.conductor], `${p.path} ${row[1]}`).toEqual([m, b]);
+        expect(row[2]).toBe(mulankWorking(dateOf(row[1]).d));
+        expect(row[3]).toBe(bhagyankWorking(dateOf(row[1])));
       }
     }
   });
@@ -228,11 +228,13 @@ describe('dates and relations are the engine’s', () => {
       expect(facts.get('Business name totals')).toBe(list(tips.business));
       expect(facts.has('Best name total')).toBe(!!tips.bestName);
       if (tips.bestName) expect(facts.get('Best name total')).toContain(String(tips.bestName));
-      // The pair page carries the stone caution and the marriage source note.
+      // The pair page carries the stone caution; the lineage attribution is in its source line, once.
       const notes = p.sections.flatMap((s) => s.blocks).flatMap((x) => (x.kind === 'note' ? [x.text] : []));
       expect(notes.some((t) => /qualified astrologer/.test(t))).toBe(true);
-      expect(notes.some((t) => /lineage teaching/.test(t))).toBe(true);
-      expect(p.sections.find((s) => s.id === 'all-pairs')!.blocks[0]).toMatchObject({ kind: 'matrix', current: [m, b] });
+      expect(p.source).toContain('This method is a lineage teaching passed to VediCosmic’s founder by a spiritual guru, used here exactly as taught; it is not from a classical text.');
+      // No 81-cell grid: two rows of links and one link to the chart on the index.
+      expect(p.sections.some((s) => s.blocks.some((x) => x.kind === 'matrix'))).toBe(false);
+      expect(linksOf(p)).toContain(`${PATHS.hub}#pairs`);
     }
   });
 
@@ -272,7 +274,7 @@ describe('links', () => {
       const [m, b] = p.path.match(/mulank-(\d)-bhagyank-(\d)/)!.slice(1);
       expect(links).toContain(`/numerology/mulank-${m}`);
       expect(links).toContain(`/numerology/bhagyank-${b}`);
-      expect(links).toContain('/tools/loshu-grid');
+      expect(links).toContain('/tools/numerology');
     }
   });
 });

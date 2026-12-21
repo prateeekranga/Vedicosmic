@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "check:links": "node scripts/check-links.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "smoke:chakra": "node scripts/smoke-chakra.mjs",
     "a11y": "node scripts/axe.mjs",
     "verify": "node scripts/verify-prerender.mjs",
     "check:server": "node scripts/check-server.mjs"

@@ -5,6 +5,7 @@ import { NUMBERS } from '@/data/numerology/numbers';
 import { CHECK_LABEL, CHECK_TEXT } from '@/data/numerology/lifeAreaText';
 import { LEVEL_LABEL, LEVEL_TEXT } from '@/data/numerology/mobileText';
 import { compoundReading } from '@/data/numerology/chaldeanCompounds';
+import { NO_COMPOUND } from '@/data/numerology/coreText';
 import { nameSuitsPair, pairTips } from '@/data/numerology/pairTips';
 import {
   MOBILE_INTRO, NAME_INTRO, NAME_NON_LATIN, PERSON_EMPTY, PERSON_LEDE, mobileInPair, mobileSupplies, nameBest, nameInPair, nameNotInPair, nameSupplies,
@@ -82,11 +83,9 @@ export function PersonPanel({ result, name, named, phone, onEdit }: {
                     </p>
                     {tips.bestName && <p className="mt-1">{nameBest(tips.bestName)}</p>}
                   </Row>
-                  {compound && (
-                    <Row label={`Compound ${compound.number}${compound.symbol ? `: ${compound.symbol}` : ''}`}>
-                      <p>{compound.text}</p>
-                    </Row>
-                  )}
+                  <Row label={compound ? `Compound ${compound.number}${compound.symbol ? `: ${compound.symbol}` : ''}` : 'Compound number'}>
+                    <p>{compound ? compound.text : NO_COMPOUND}</p>
+                  </Row>
                 </div>
               )}
             </article>
@@ -113,7 +112,9 @@ export function PersonPanel({ result, name, named, phone, onEdit }: {
                       <p className="flex flex-wrap items-center gap-2">
                         <MiniMeter level={fit.compatibility.level} />
                         <span className="font-medium text-white">{LEVEL_LABEL[fit.compatibility.level]}, level {fit.compatibility.level} of 5</span>
-                        <span className="text-white/65">· Number score {fit.score.total} of 100</span>
+                        {/* The dot is its own piece and only on wider screens: on a phone this part wraps, and a line must not start with a dot. */}
+                        <span aria-hidden="true" className="hidden text-white/65 sm:inline">·</span>
+                        <span className="text-white/65">Number score {fit.score.total} of 100</span>
                       </p>
                       <p className="mt-1">{LEVEL_TEXT[fit.compatibility.level]}</p>
                     </Row>

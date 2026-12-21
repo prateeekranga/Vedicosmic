@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'planetary-hours',
-  lastReviewed: '2026-11-15',
-  lede: 'See which planet rules the present hour where you are, and the full list of the day’s 24 horas with their start times. The hours are counted from your local sunrise, so they are not sixty minutes long and they differ from city to city.',
+  lastReviewed: '2026-12-20',
+  lede: 'See which planet rules the present hour where you are, and the full list of the day’s 24 horas with their start and end times. The hours are counted from your local sunrise, so they are not sixty minutes long and they differ from city to city.',
   toolHeading: 'Today’s horas for your city',
   about: {
     heading: 'What hora means',
     paragraphs: [
-      'A hora is a planetary hour. The time from sunrise to sunset is divided into twelve equal parts and the time from sunset to the next sunrise into twelve more, and each part is given to one of the seven visible grahas: the Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn. The Sanskrit word hora comes from the same Greek word as the English hour.',
+      'A hora (होरा) is a planetary hour. The time from sunrise to sunset is divided into twelve equal parts and the time from sunset to the next sunrise into twelve more, and each part is given to one of the seven visible grahas: the Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn. The Sanskrit word hora comes from the same Greek word as the English hour.',
       'The first hora of a day belongs to the planet the weekday is named after: the Sun on Sunday, the Moon on Monday, Mars on Tuesday. The others follow in a fixed sequence, and that sequence is the reason the weekdays come in the order they do.',
       'Tradition matches an activity to the planet of the hour, such as study in a Mercury hora or a ceremony in a Jupiter hora. The page lists these associations. They are a custom for choosing a time, not a forecast.',
     ],
@@ -18,7 +18,7 @@ const content: ToolContent = {
     steps: [
       { name: 'Choose your place', text: 'Type your town and pick it from the list. The same place is then used by the panchang and the vrat calendar.' },
       { name: 'Read the current hora', text: 'The card at the top names the planet of the hour, when the hour began and ends, and what that planet is traditionally linked with. It updates by itself.' },
-      { name: 'Plan from the lists', text: 'The day horas and the night horas are listed with their start times, so you can find the next hour of a particular planet.' },
+      { name: 'Plan from the lists', text: 'The day horas and the night horas are listed with their start and end times, and the page names the planet that rules the day, so you can find the next hour of a particular planet.' },
     ],
   },
   howToRead: {
@@ -62,12 +62,26 @@ const content: ToolContent = {
   ],
   features: [
     'Current hora for your city',
-    'All 24 planetary hours with start times',
+    'All 24 planetary hours with start and end times',
     'Counted from local sunrise',
     'Traditional uses of each planet’s hour',
   ],
   appCategory: 'LifestyleApplication',
   topic: { name: 'Planetary hours', sameAs: 'https://en.wikipedia.org/wiki/Planetary_hours' },
+  table: {
+    caption: 'Who rules the first hora of the day and of the night',
+    head: ['Weekday', 'First hora after sunrise', 'First hora after sunset'],
+    rows: [
+      ['Sunday', 'Sun', 'Jupiter'],
+      ['Monday', 'Moon', 'Venus'],
+      ['Tuesday', 'Mars', 'Saturn'],
+      ['Wednesday', 'Mercury', 'Sun'],
+      ['Thursday', 'Jupiter', 'Moon'],
+      ['Friday', 'Venus', 'Mars'],
+      ['Saturday', 'Saturn', 'Mercury'],
+    ],
+    note: 'Twelve horas fill the day and twelve the night, so the first hora after sunset is the planet five places further along the order given in the questions below.',
+  },
   aliases: ['Planetary Hours Calculator', 'Hora Today'],
   frame: 'tall',
   keywords: { primary: 'hora calculator', secondary: ['hora today', 'planetary hours', 'shubh hora today', 'hora timings'] },

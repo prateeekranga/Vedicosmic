@@ -1,8 +1,8 @@
-import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID } from '@/config/site';
+import { SITE_URL, SITE_NAME, ORGANIZATION_ID, WEBSITE_ID } from '@/config/site';
 import type { FAQItem } from '@/types/content.types';
 import type { ToolContent, ToolMeta } from '@/types/tool.types';
-import type { BlogPost } from '@/types/blog.types';
-import { getPerson } from '@/content/people';
+import type { BlogPost, BlogSource } from '@/types/blog.types';
+import { getPerson, type Person } from '@/content/people';
 import { getBlogCategory } from '@/data/blogCategories';
 import { estimateWordCount } from '@/lib/blogUtils';
 import { shareImageFor } from '@/lib/seoHead';
@@ -39,14 +39,64 @@ const toolPath = (tool: ToolMeta) => `/tools/${tool.slug}`;
 export const toolPageTitle = (tool: ToolMeta) => tool.seoTitle ?? `${tool.name} · VediCosmic`;
 export const toolPageDescription = (tool: ToolMeta) => tool.metaDescription ?? tool.description;
 
+/** The works a page draws on, as `citation`: the same list the page shows under "Sources and further reading". */
+export function citationOf(sources: readonly BlogSource[] | undefined) {
+  return sources?.length ? {
+    citation: sources.map((s) => ({
+      '@type': 'CreativeWork', name: s.title, ...(s.by ? { creditText: s.by } : {}), ...(s.url ? { url: s.url } : {}),
+    })),
+  } : {};
+}
+
+/**
+ * The publisher in full, so a page's own block says who publishes it without needing the site-wide
+ * block (a consumer reading one script at a time still gets the name and logo).
+ */
+export function publisherNode() {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: SITE_NAME,
+    url: SITE_URL + '/',
+    logo: { '@type': 'ImageObject', url: SITE_URL + '/icon-512.png', width: 512, height: 512 },
+  };
+}
+
+/** Stable @id of a named person, shared by the Organization's founder and every post they wrote. */
+export const personId = (id: string) => `${SITE_URL}/#${id}`;
+
+/**
+ * One description of a person, built only from src/content/people.ts, used for the Organization's
+ * founder and for every post's author so the two can never differ. No sameAs, credentials or image
+ * until the owner supplies them.
+ */
+export function personNode(person: Person) {
+  return {
+    '@type': 'Person',
+    '@id': personId(person.id),
+    name: person.name,
+    jobTitle: person.role,
+    url: `${SITE_URL}/about`,
+    worksFor: { '@id': ORGANIZATION_ID },
+    ...(person.nameNote ? { description: person.nameNote } : {}),
+    ...(person.bio ? { description: person.bio } : {}),
+  };
+}
+
 /** The page itself: what it is about, where it sits in the site and what its main content is. */
 export function webPageSchema(page: {
   path: string; name: string; description: string;
-  type?: 'WebPage' | 'CollectionPage' | 'AboutPage';
+  type?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
   dateModified?: string;
   about?: { name: string; sameAs?: string };
   hasBreadcrumb?: boolean;
   mainEntityId?: string;
+  /** The page is about the site's organization (the home page, the contact page). */
+  aboutOrganization?: boolean;
+  /** Name the publisher in full, as a reference page does; other pages leave it to the site-wide node. */
+  withPublisher?: boolean;
+  /** The works the page lists as its sources. */
+  sources?: readonly BlogSource[];
 }) {
   const url = SITE_URL + page.path;
   return {
@@ -60,6 +110,9 @@ export function webPageSchema(page: {
     ...(page.dateModified ? { dateModified: page.dateModified } : {}),
     isPartOf: { '@id': WEBSITE_ID },
     ...(page.about ? { about: { '@type': 'Thing', name: page.about.name, ...(page.about.sameAs ? { sameAs: page.about.sameAs } : {}) } } : {}),
+    ...(page.aboutOrganization ? { about: { '@id': ORGANIZATION_ID } } : {}),
+    ...(page.withPublisher ? { publisher: publisherNode() } : {}),
+    ...citationOf(page.sources),
     ...(page.hasBreadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
     ...(page.mainEntityId ? { mainEntity: { '@id': page.mainEntityId } } : {}),
     primaryImageOfPage: { '@type': 'ImageObject', url: SITE_URL + shareImageFor(page.path), width: 1200, height: 630 },
@@ -137,7 +190,7 @@ export function toolPageJsonLd(
   return [
     webPageSchema({
       path, name: toolPageTitle(tool), description: toolPageDescription(tool),
-      dateModified: content?.lastReviewed, about: content?.topic, hasBreadcrumb: true,
+      dateModified: content?.lastReviewed, about: content?.topic, hasBreadcrumb: true, sources: content?.sources,
       mainEntityId: live ? `${url}#app` : undefined,
     }),
     // Only working tools are described as applications.
@@ -150,8 +203,8 @@ export function toolPageJsonLd(
   ];
 }
 
-/** Stable @id of a named person, shared by the Organization's founder and every post they wrote. */
-export const personId = (id: string) => `${SITE_URL}/#${id}`;
+/** A date-only value gets the India time zone, which is where the site is built and dated. */
+const withZone = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+05:30` : d);
 
 /** The later of two ISO dates, so dateModified is never earlier than datePublished. */
 export function laterDate(published: string, updated?: string): string {
@@ -173,13 +226,13 @@ export function blogPostingSchema(post: BlogPost) {
     description: post.excerpt,
     // The post's own 1200x630 share card (scripts/generate-og-images.mjs writes it for every post).
     image: SITE_URL + shareImageFor(`/blog/${post.slug}`),
-    datePublished: post.publishedAt,
-    dateModified: laterDate(post.publishedAt, post.updatedAt),
+    datePublished: withZone(post.publishedAt),
+    dateModified: withZone(laterDate(post.publishedAt, post.updatedAt)),
     // An unattributed post is credited to the Organization, not a fabricated Person named after the site.
     author: author
-      ? { '@type': 'Person', '@id': personId(author.id), name: author.name, jobTitle: author.role, ...(author.bio ? { description: author.bio } : {}), url: `${SITE_URL}/about` }
+      ? personNode(author)
       : { '@id': ORGANIZATION_ID },
-    publisher: { '@id': ORGANIZATION_ID },
+    publisher: publisherNode(),
     isPartOf: { '@id': WEBSITE_ID },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
@@ -190,11 +243,7 @@ export function blogPostingSchema(post: BlogPost) {
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '[data-speakable]'] },
     // What the article is about, and the works it draws on: the same list as its "Sources and further reading".
     ...(post.topic ? { about: { '@type': 'Thing', name: post.topic.name, ...(post.topic.sameAs ? { sameAs: post.topic.sameAs } : {}) } } : {}),
-    ...(post.sources?.length ? {
-      citation: post.sources.map((s) => ({
-        '@type': 'CreativeWork', name: s.title, ...(s.by ? { creditText: s.by } : {}), ...(s.url ? { url: s.url } : {}),
-      })),
-    } : {}),
+    ...citationOf(post.sources),
   };
 }
 
@@ -215,8 +264,4 @@ export function collectionPageSchema(
       })),
     },
   };
-}
-
-export function howToSchema(post: BlogPost) {
-  return howToFromSteps(post.howToName ?? post.title, post.excerpt, post.howToSteps ?? []);
 }

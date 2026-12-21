@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { FAQItem } from '@/types/content.types';
+import type { BlogSource } from '@/types/blog.types';
 
 export type ToolCategory = 'numerology' | 'astrology' | 'energy' | 'cosmology';
 
@@ -45,7 +46,7 @@ export type AppCategory =
 export interface ToolContent {
   /** Must equal a ToolMeta.slug. */
   slug: string;
-  /** 'YYYY-MM-DD': the day a person last checked this copy against the tool. */
+  /** 'YYYY-MM-DD': the day this copy was last checked against the tool. Shown on the page as "Page last checked". */
   lastReviewed: string;
   /** 30–50 words shown above the tool. */
   lede: string;
@@ -78,6 +79,17 @@ export interface ToolContent {
   appCategory?: AppCategory;
   /** What the page is about, for structured data. */
   topic?: { name: string; sameAs?: string };
+  /**
+   * A small table of fixed facts, set under the tool as a real table: the seven chakra tones, the
+   * lucky totals for each Mulank. At most 12 rows, each as long as `head`; every cell is plain text
+   * that the tool itself would show for the same input.
+   */
+  table?: { caption: string; head: string[]; rows: string[][]; note?: string };
+  /**
+   * The published works the method or the readings rest on, listed at the foot of the page. Only a
+   * work the copy names, and only an address already checked; left out rather than guessed.
+   */
+  sources?: BlogSource[];
   /** Other truthful names for the tool. */
   aliases?: string[];
   frame?: ToolFrame;

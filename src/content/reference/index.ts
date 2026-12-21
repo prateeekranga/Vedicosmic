@@ -12,7 +12,10 @@ import { PAIR_ENTRIES } from './numerology/pairs';
 import { COMPOUND_ENTRIES } from './numerology/compound';
 import { CHART_ENTRIES } from './numerology/charts';
 import { HUB_ENTRIES } from './numerology/hub';
+import { LINE_ENTRIES } from './numerology/planes';
 import { CALENDAR_ENTRIES } from './calendar/hub';
+import { PANCHANG_ENTRIES } from './panchang/build';
+import { NAKSHATRA_ENTRIES } from './nakshatra/hub';
 
 /** Each family's index first, then its pages in the order the index lists them. */
 export const REFERENCE_ENTRIES: readonly RefEntry[] = [
@@ -23,11 +26,14 @@ export const REFERENCE_ENTRIES: readonly RefEntry[] = [
   ...LOSHU_NUMBER_ENTRIES,
   ...COMPOUND_ENTRIES,
   ...CHART_ENTRIES,
+  ...LINE_ENTRIES,
   ...CALENDAR_ENTRIES,
+  ...PANCHANG_ENTRIES,
+  ...NAKSHATRA_ENTRIES,
 ];
 
 /** The index page of each family: the second step of every trail. */
-export const REFERENCE_HUBS: readonly string[] = ['/numerology', '/calendar'];
+export const REFERENCE_HUBS: readonly string[] = ['/numerology', '/calendar', '/panchang', '/nakshatra'];
 
 const BY_PATH = new Map(REFERENCE_ENTRIES.map((e) => [e.path, e]));
 const NINE = [1, 2, 3, 4, 5, 6, 7, 8, 9];

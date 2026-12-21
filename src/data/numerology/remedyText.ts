@@ -16,7 +16,7 @@ export interface MissingRemedy {
   offering: string;
   /** Colours to wear in everyday clothes. */
   wear: string;
-  /** Five practical things to buy or swap in, always in this order: a watch, a pen, a bottle or cup, a wallet or bag, a phone cover. */
+  /** Five practical things to use or swap in, always in this order: a watch, a pen, a bottle or cup, a wallet or bag, a phone cover. */
   items: readonly [string, string, string, string, string];
   /** A picture for the phone and the laptop. */
   wallpaper: string;

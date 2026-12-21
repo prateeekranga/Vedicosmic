@@ -13,6 +13,7 @@ import { BlogPostCard } from '@/components/blog/BlogPostCard';
 import { CategoryEmblem } from '@/components/blog/CategoryEmblem';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import type { BlogPostMeta } from '@/types/blog.types';
 import { enter } from '@/lib/hydration';
@@ -93,6 +94,12 @@ function BlogList({ categoryId }: { categoryId?: string }) {
   const author = getPerson(authorId ?? undefined);
 
   const category = categoryId ? getBlogCategory(categoryId) : undefined;
+  // One trail for the page and for its BreadcrumbList, so the two cannot differ.
+  const crumbs: Crumb[] = [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    ...(categoryId && category ? [{ name: category.label, path: `/blog/category/${categoryId}` }] : []),
+  ];
 
   const { posts: allPosts, loading: postsLoading } = useAllBlogPosts();
   const listed = useMemo(
@@ -109,11 +116,7 @@ function BlogList({ categoryId }: { categoryId?: string }) {
           description: category.description,
           ready: !postsLoading,
           jsonLd: [
-            breadcrumbList([
-              { name: 'Home', path: '/' },
-              { name: 'Blog', path: '/blog' },
-              { name: category.label, path: `/blog/category/${categoryId}` },
-            ], `${SITE_URL}/blog/category/${categoryId}#breadcrumb`),
+            breadcrumbList(crumbs, `${SITE_URL}/blog/category/${categoryId}#breadcrumb`),
             collectionPageSchema(
               { path: `/blog/category/${categoryId}`, name: `${category.label} Articles`, description: category.description },
               listed,
@@ -127,7 +130,7 @@ function BlogList({ categoryId }: { categoryId?: string }) {
           description: 'In-depth guides on numerology, Vedic astrology, energy healing, cosmology, rituals, and meditation — free to read, grounded in tradition.',
           ready: !postsLoading,
           jsonLd: [
-            breadcrumbList([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }], `${SITE_URL}/blog#breadcrumb`),
+            breadcrumbList(crumbs, `${SITE_URL}/blog#breadcrumb`),
             collectionPageSchema(
               {
                 path: '/blog', name: 'Blog: Vedic Astrology, Numerology & Practice',
@@ -162,16 +165,22 @@ function BlogList({ categoryId }: { categoryId?: string }) {
   const spotlight = showSpotlight ? filtered[0] : undefined;
   const gridPosts = spotlight ? filtered.slice(1) : filtered;
 
-  // Counts reflect the author filter (if any) but not the search box, so they read as a
-  // stable overview of "how many articles live in each category" while typing.
+  // Counts reflect the author filter (if any) but neither the search box nor the category being viewed:
+  // they read as a stable overview of "how many articles live in each category". (Counting from the
+  // category's own list gave 0 for every other tab and the category's size for "All Posts".)
+  const authorPosts = useMemo(
+    () => (authorId ? allPosts.filter((p) => p.authorId === authorId) : allPosts),
+    [allPosts, authorId],
+  );
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const p of byAuthor) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+    for (const p of authorPosts) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
     return counts;
-  }, [byAuthor]);
+  }, [authorPosts]);
 
   return (
-    <div className="container-vc py-16 sm:py-24">
+    <div className="container-vc pb-16 pt-20 sm:pb-24">
+      <Breadcrumbs items={crumbs} className="mb-8 sm:mb-10" />
       <SectionHeading
         as="h1"
         eyebrow="The Blog"
@@ -214,7 +223,7 @@ function BlogList({ categoryId }: { categoryId?: string }) {
       <div className="mt-8 sm:mt-10 flex flex-wrap justify-center gap-2">
         {BLOG_CATEGORIES.map((c) => {
           const active = c.id === 'all' ? !categoryId : categoryId === c.id;
-          const count = c.id === 'all' ? byAuthor.length : categoryCounts.get(c.id) ?? 0;
+          const count = c.id === 'all' ? authorPosts.length : categoryCounts.get(c.id) ?? 0;
           return (
             <Link key={c.id} to={c.id === 'all' ? '/blog' : `/blog/category/${c.id}`} aria-current={active ? 'page' : undefined}
               className={`relative inline-flex items-center gap-1.5 rounded-full border px-5 py-2 text-sm transition-all ${
@@ -228,7 +237,8 @@ function BlogList({ categoryId }: { categoryId?: string }) {
        })}
       </div>
 
-      <h2 className="sr-only">{category ? `${category.label} articles` : 'All articles'}</h2>
+      {/* Not the h1 again ("Numerology articles"): this is the list's own label. */}
+      <h2 className="sr-only">{category ? 'In this category' : 'All articles'}</h2>
 
       {spotlight && (
         <div className="mt-12 sm:mt-16">

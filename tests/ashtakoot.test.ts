@@ -473,7 +473,8 @@ describe('content file', () => {
     const total = words([c.lede, ...c.about.paragraphs, ...c.howToUse.steps.flatMap((s) => [s.name, s.text]), ...c.howToRead.items.flatMap((i) => [i.term, i.text]),
       ...c.method.paragraphs, c.method.example ?? '', ...(c.method.limits ?? []), ...c.faq.items.flatMap((f) => [f.header, f.body])].join(' '));
     expect(total).toBeGreaterThanOrEqual(700);
-    expect(total).toBeLessThanOrEqual(1100);
+    // 1,200 since 20 Dec 2026, when the page gained the line on names and the question on matching by name alone.
+    expect(total).toBeLessThanOrEqual(1200);
     expect(c.faq.items.length).toBeGreaterThanOrEqual(5);
     expect(c.faq.items.length).toBeLessThanOrEqual(7);
     for (const f of c.faq.items) {
@@ -481,7 +482,7 @@ describe('content file', () => {
       expect(words(f.body), f.id).toBeGreaterThanOrEqual(40);
       expect(words(f.body), f.id).toBeLessThanOrEqual(90);
     }
-    expect(c.lastReviewed).toBe('2026-12-06');
+    expect(c.lastReviewed).toBe('2026-12-20');
     expect(c.relatedTools.length).toBeGreaterThanOrEqual(3);
     for (const r of c.relatedTools) { expect(words(r.why)).toBeGreaterThanOrEqual(8); expect(words(r.why)).toBeLessThanOrEqual(16); }
   });

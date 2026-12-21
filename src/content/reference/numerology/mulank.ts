@@ -1,6 +1,6 @@
 /**
  * Reference pages for each Mulank, the number of the day of the month a person was born on, read
- * through its planet. Everything comes from the data and the engine the Lo Shu calculator itself
+ * through its planet. Everything comes from the data and the engine the Numerology Calculator itself
  * uses (the table of numbers, the planetary friendships, the pair tables, the life-area texts and
  * the Vivah Mulank rule), so a page and the tool never disagree.
  */
@@ -212,7 +212,7 @@ export function mulankPage(n: Digit): RefPage {
     h1: `Mulank ${n}: ${planets(n)} number, born on the ${dayList(n, 'or')}`,
     eyebrow: 'Numerology · Mulank',
     sub: `${info.planet} · ${info.keyword}`,
-    lede: `Mulank ${n} belongs to people born on the ${dayList(n, 'or')} of any month. It is also called the Driver, psychic or birth number, and ${thePlanet(n)} rules it. ${info.strength}`,
+    lede: `Mulank ${n} (मूलांक) belongs to people born on the ${dayList(n, 'or')} of any month. It is also called the Driver, psychic or birth number, and ${thePlanet(n)} rules it. ${info.strength}`,
     lastReviewed: REVIEWED,
     badge: badgeOf(n),
     glance: [
@@ -238,14 +238,14 @@ export function mulankPage(n: Digit): RefPage {
     source: `The planet, colours, stone and mantra come from the site’s table of the nine numbers. ${FRIENDSHIP_NOTE} The work lines are from the pair tables of ${LINEAGE}. Marriage years are ${LINEAGE}, used as taught.`,
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: `Mulank ${n}`, path: PATHS.mulank(n) }],
     related: [
-      { to: TOOL.loshu, label: 'Lo Shu Grid Calculator', note: 'Your Mulank, Bhagyank and grid from your date of birth' },
+      { to: TOOL.loshu, label: 'Numerology Calculator', note: 'Your Mulank, Bhagyank and grid from your date of birth' },
       { to: PATHS.bhagyank(n), label: `Bhagyank ${n}`, note: 'The same number from the whole date' },
       { to: PATHS.pair(n, n), label: `Mulank ${n} with Bhagyank ${n}`, note: 'The same number twice' },
       { to: PATHS.missing(n), label: `Missing number ${n}`, note: 'What it means when the grid lacks it' },
       { to: PATHS.compatibility, label: 'Number compatibility chart', note: 'Every number’s friends in one table' },
       { to: '/blog/loshu-grid-explained', label: 'The Lo Shu grid explained', note: 'How the square is built and read' },
     ],
-    about: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
+    about: { name: `Mulank ${n} (birth number in Indian numerology)` },
   };
 }
 

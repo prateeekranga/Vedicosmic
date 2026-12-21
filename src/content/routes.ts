@@ -5,7 +5,7 @@
  */
 import {
   Telescope, Smartphone, Flower2, Repeat, Hexagon, Activity, Clock, Gem, Layers, Grid3x3,
-  Calculator, Wand2, Orbit, Eye, Sparkles, Home, Flame, Wind, SlidersHorizontal, Sun, Star, Shield,
+  Calculator, Wand2, Orbit, Eye, Home, Flame, Wind, SlidersHorizontal, Sun, Star, Shield,
   CalendarDays, LayoutDashboard, BellRing, Heart, AudioLines,
 } from 'lucide-react';
 import type { ToolMeta } from '@/types/tool.types';
@@ -16,34 +16,44 @@ export interface StaticRoute {
   seoLabel: string;
   /** False keeps the page out of the sitemap and adds a noindex robots tag. */
   indexable: boolean;
+  /**
+   * YYYY-MM-DD: the day the page's content last really changed, for the sitemap. Never the build day.
+   * Left out on the pages that list dated things (/tools, /blog): src/entry-server.tsx takes the
+   * newest date among what they list.
+   */
+  lastmod?: string;
 }
 
 /** The static (non-parameterized) public routes. Excludes the admin route and the 404 catch-all. */
 export const STATIC_ROUTES: StaticRoute[] = [
-  { path: '/', seoLabel: 'Home', indexable: true },
+  // lastmod: set by hand to the day each page's content last changed (see StaticRoute.lastmod). Edit it
+  // when you change the page; /courses is noindex and has none. A policy page prints its own "Last updated"
+  // day, and its lastmod must be that same day (tests/machine-files.test.ts holds the two together).
+  { path: '/', seoLabel: 'Home', indexable: true, lastmod: '2026-12-20' },
   { path: '/tools', seoLabel: 'Tools', indexable: true },
   { path: '/courses', seoLabel: 'Courses', indexable: false },
-  { path: '/about', seoLabel: 'About', indexable: true },
-  { path: '/how-we-calculate', seoLabel: 'How we calculate', indexable: true },
-  { path: '/contact', seoLabel: 'Contact', indexable: true },
+  { path: '/about', seoLabel: 'About', indexable: true, lastmod: '2026-12-20' },
+  { path: '/how-we-calculate', seoLabel: 'How we calculate', indexable: true, lastmod: '2026-12-20' },
+  { path: '/contact', seoLabel: 'Contact', indexable: true, lastmod: '2026-12-20' },
   { path: '/blog', seoLabel: 'Blog', indexable: true },
-  { path: '/privacy-policy', seoLabel: 'Privacy Policy', indexable: true },
-  { path: '/terms', seoLabel: 'Terms of Service', indexable: true },
-  { path: '/refund-policy', seoLabel: 'Refund Policy', indexable: true },
-  { path: '/disclaimer', seoLabel: 'Disclaimer', indexable: true },
+  { path: '/privacy-policy', seoLabel: 'Privacy Policy', indexable: true, lastmod: '2026-12-20' },
+  { path: '/terms', seoLabel: 'Terms of Service', indexable: true, lastmod: '2026-10-23' },
+  { path: '/refund-policy', seoLabel: 'Refund Policy', indexable: true, lastmod: '2026-10-23' },
+  { path: '/disclaimer', seoLabel: 'Disclaimer', indexable: true, lastmod: '2026-10-23' },
+  { path: '/editorial-policy', seoLabel: 'Editorial policy', indexable: true, lastmod: '2026-12-20' },
   // /legal goes live only once the owner's entity and grievance-officer details exist.
-  ...(LEGAL ? [{ path: '/legal', seoLabel: 'Legal & grievance officer', indexable: true }] : []),
+  ...(LEGAL ? [{ path: '/legal', seoLabel: 'Legal & grievance officer', indexable: true, lastmod: '2026-10-23' }] : []),
 ];
 
 export const TOOLS: ToolMeta[] = [
   {
     id: 'numerology', slug: 'numerology', name: 'Numerology Calculator',
-    h1: 'Numerology Calculator by Name and Date of Birth',
-    subtitle: 'Western core numbers, Mulank, Bhagyank and the Lo Shu grid in one report',
-    seoTitle: 'Numerology Calculator by Name and Date of Birth (Free)',
-    description: 'Free numerology calculator: enter your name and date of birth for your Life Path, Expression, Soul Urge, Personality, Birthday and Maturity numbers, your karmic numbers, your Mulank, Bhagyank and Kua with the Lo Shu grid, and your Chaldean name number, with every step of the working shown.',
-    metaDescription: 'Enter your name and date of birth to get your Life Path, Expression, Soul Urge and Personality numbers, with Mulank, Bhagyank, Kua and a Lo Shu grid.',
-    category: 'numerology', accent: 'gold', Icon: Sparkles,
+    h1: 'Numerology Calculator with Lo Shu Grid',
+    subtitle: 'Mulank, Bhagyank, Kua, Life Path and name numbers, with your Lo Shu grid',
+    seoTitle: 'Numerology Calculator & Lo Shu Grid by Date of Birth (Free)',
+    description: 'Free numerology calculator with a Lo Shu grid: enter your date of birth, and a name and mobile number if you like, for your Mulank, Bhagyank and Kua, your Life Path and name numbers, the missing and repeated numbers with remedies, marriage years and the years ahead, with every step of the working shown.',
+    metaDescription: 'Free numerology calculator with a Lo Shu grid: Mulank, Bhagyank, Kua, Life Path and name numbers, missing numbers and remedies, with the working shown.',
+    category: 'numerology', accent: 'gold', Icon: Grid3x3,
     isNew: true,
     status: 'live', indexable: true,
   },
@@ -51,20 +61,10 @@ export const TOOLS: ToolMeta[] = [
     id: 'mobile-numerology', slug: 'mobile-numerology', name: 'Mobile Number Numerology',
     h1: 'Mobile Number Numerology Calculator',
     subtitle: 'The root, compatibility level and digit pairs of a phone number',
-    seoTitle: 'Mobile Number Numerology Calculator (with Date of Birth)',
+    seoTitle: 'Lucky Mobile Number Calculator by Date of Birth (Free)',
     description: 'Free mobile number numerology calculator: find the root number of a phone number, get its compatibility level with your date of birth, see which digits repeat, and read every two-digit combination, Raj yog included, against the traditional chart.',
-    metaDescription: 'Check the numerology of a mobile number: its root, its compatibility level with your date of birth, and a reading for every two-digit combination. Free.',
+    metaDescription: 'Free lucky mobile number calculator: a number’s root, its fit with your Mulank and Bhagyank, and a reading of each digit pair. Tradition, not prediction.',
     category: 'numerology', accent: 'cyan', Icon: Smartphone,
-    status: 'live', indexable: true,
-  },
-  {
-    id: 'loshu-grid', slug: 'loshu-grid', name: 'Lo Shu Grid Calculator',
-    subtitle: 'Your date of birth in the 3×3 square, with Mulank, Bhagyank and Kua',
-    seoTitle: 'Lo Shu Grid Calculator by Date of Birth: Missing Numbers',
-    description: 'Free Lo Shu grid calculator: place your date of birth in the 3×3 square with your Driver (Mulank), Conductor (Bhagyank) and Kua number, then read the missing numbers and remedies, career, relationship and health readings, the dasha years ahead, with the working shown.',
-    metaDescription: 'Make your Lo Shu grid from your date of birth: missing numbers and remedies, career, relationship and health readings, plus Mulank, Bhagyank and Kua. Free.',
-    category: 'numerology', accent: 'gold', Icon: Grid3x3,
-    isNew: true,
     status: 'live', indexable: true,
   },
   {
@@ -123,9 +123,9 @@ export const TOOLS: ToolMeta[] = [
     id: 'chakra-assessment', slug: 'chakra-assessment', name: 'Chakra Test',
     h1: 'Chakra Test: 21 Questions',
     subtitle: 'A 21-point energy-field assessment',
-    seoTitle: 'Chakra Test: Free 21-Question Chakra Balance Quiz',
+    seoTitle: 'Chakra Test: Which Chakra Is Blocked? Free 21-Question Quiz',
     description: 'Free chakra test: answer 21 reflective questions to map the balance of your seven chakras on an animated radar chart, revealing which energy centres may need attention.',
-    metaDescription: 'Take a free chakra test: 21 questions show which of your 7 chakras feel open or blocked, on a radar chart. A reflection, not a diagnosis.',
+    metaDescription: 'Free chakra test: 21 questions and a radar chart show which of your seven chakras read as blocked, partly open or balanced. A reflection, not a diagnosis.',
     category: 'energy', accent: 'violet', Icon: Flower2,
     isNew: true,
     status: 'live', indexable: true,
@@ -134,9 +134,9 @@ export const TOOLS: ToolMeta[] = [
     id: 'mantra-timer', slug: 'mantra-timer', name: 'Japa Counter',
     h1: 'Online Japa Counter (108-Bead Mala)',
     subtitle: 'Count your mala & keep a daily streak',
-    seoTitle: 'Japa Counter Online: 108-Bead Digital Mala Counter',
+    seoTitle: 'Japa Counter Online: Naam Jap & 108 Mala Counter (Free)',
     description: 'Free 108-bead japa mala counter: chant along with eight sacred mantras, track every round with a satisfying tap, and keep a personal daily streak — no physical mala required.',
-    metaDescription: 'A free online japa counter and digital mala: count mantra repetitions in rounds of 108, choose from eight mantras and keep a streak on your device.',
+    metaDescription: 'Free online japa counter: tap to count a mala of 27, 54, 108 or 1008, pick a mantra or type your own naam, and keep a daily streak on your device.',
     category: 'energy', accent: 'gold', Icon: Repeat,
     status: 'live', indexable: true,
   },
@@ -234,11 +234,11 @@ export const TOOLS: ToolMeta[] = [
   },
   {
     id: 'chakra-frequency-player', slug: 'chakra-frequency-player', name: 'Chakra Frequency Player',
-    h1: 'Chakra Frequencies: Seven Tones, Solfeggio Hz and Sleep Timer',
+    h1: '7 Chakra Frequencies in Hz: Solfeggio Tone Player',
     subtitle: 'Solfeggio & chakra tones, binaural beats and a sleep timer',
-    seoTitle: 'Chakra Frequencies: 7 Chakra Hz, Solfeggio and Binaural',
+    seoTitle: '7 Chakra Frequencies in Hz: Free Solfeggio Player',
     description: 'Free chakra frequency and sleep meditation player: choose from seven chakra tones and classic Solfeggio frequencies, layer in binaural or isochronic beats, and drift off with a crossfading sleep timer — every tone is synthesised live in your browser with the Web Audio API, not a recording.',
-    metaDescription: 'Play the 7 chakra frequencies in Hz (396 to 963), plus 528 Hz, binaural beats, isochronic tones and a sleep timer. For relaxation.',
+    metaDescription: 'Play the 7 chakra frequencies in Hz: 396, 417, 528, 639, 741, 852, 963. Binaural and isochronic options and a sleep timer, for relaxation.',
     category: 'energy', accent: 'cyan', Icon: AudioLines,
     isNew: true,
     status: 'live', indexable: true,
@@ -258,8 +258,8 @@ export const TOOLS: ToolMeta[] = [
     h1: 'Nakshatra Finder (Birth Star Calculator)',
     subtitle: 'Find your birth star among 27 lunar mansions',
     seoTitle: 'Nakshatra Finder by Date of Birth: Janma Nakshatra & Pada',
-    description: 'Free Nakshatra calculator: explore an interactive sky-wheel of all 27 lunar mansions, or enter your birth date and time to instantly find your janma nakshatra (birth star) and pada, with its ruling deity, symbol and nature.',
-    metaDescription: 'Find your janma nakshatra and pada from your date, time and place of birth, then explore all 27 nakshatras with their deities, symbols and nature.',
+    description: 'Free Nakshatra calculator: enter your birth date, time and place to find your janma nakshatra (birth star) and pada, with its ruling deity, symbol and nature. No birth time? It shows the stars the Moon crossed that day. Or explore a sky-wheel of all 27 lunar mansions.',
+    metaDescription: 'Find your janma nakshatra and pada from your date, time and place of birth, or the day’s stars if the time is unknown. All 27 nakshatras explained.',
     category: 'astrology', accent: 'cyan', Icon: Star, isNew: true,
     status: 'live', indexable: true,
   },
@@ -329,8 +329,8 @@ export const FEATURED_TOOLS: { slug: string; label: string }[] = [
   { slug: 'panchang', label: 'Panchang and Rahu Kaal today' },
   { slug: 'nakshatra', label: 'Nakshatra finder' },
   { slug: 'planetary-hours', label: 'Hora calculator' },
-  { slug: 'numerology', label: 'Numerology calculator' },
-  { slug: 'loshu-grid', label: 'Lo Shu grid' },
+  { slug: 'numerology', label: 'Numerology and Lo Shu grid' },
+  { slug: 'kundali-matching', label: 'Kundali matching' },
 ];
 
 /** Single source of truth for a tool's accent → icon chip colour, shared by the Tools

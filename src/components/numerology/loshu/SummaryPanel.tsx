@@ -1,8 +1,10 @@
 import { Briefcase, CalendarClock, CheckCircle2, Compass, Heart, HeartPulse, Plus, Repeat, Sparkles, Wallet } from 'lucide-react';
-import type { AreaId, AreaSupport, DashaNow, LoShuResult, MoneyReading, ReadingSummary, RemedyPriority } from '@/engine/numerology';
+import type { AreaId, AreaSupport, CoreNumber, DashaNow, LoShuResult, MoneyReading, ReadingSummary, RemedyPriority, WesternProfile } from '@/engine/numerology';
 import { AREA_IDS, regardOf, sevensCaution } from '@/engine/numerology';
 import { MONEY_COUNT, MONEY_STATE_TEXT, MONEY_TEXT, SEVENS_SHORT, marriageSummary } from '@/data/numerology/extrasText';
 import { NUMBERS } from '@/data/numerology/numbers';
+import { WESTERN_HEADING, WESTERN_LINK, WESTERN_NO_NAME, lifePathNote } from '@/data/numerology/coreText';
+import { coreLabel } from '@/lib/numerologyReport';
 import { RELATION_TEXT, SAME_NUMBER_TEXT } from '@/data/numerology/loshuText';
 import {
   AREA_TEXT, GRID_WHAT, KUA_NOTE, START_HEADING, START_LEDE, START_NONE, SUMMARY_HEADING, SUMMARY_LABEL, SUMMARY_LEDE, WORDS_LINK,
@@ -14,7 +16,7 @@ import { CountDots, DigitChip, PanelSection } from './bits';
 
 const ICON = { career: Briefcase, relationships: Heart, health: HeartPulse } as const;
 
-export type TabId = 'summary' | 'grid' | 'areas' | 'years' | 'marriage' | 'remedies' | 'person' | 'lucky' | 'more';
+export type TabId = 'summary' | 'core' | 'grid' | 'areas' | 'years' | 'marriage' | 'remedies' | 'person' | 'lucky' | 'more';
 
 interface Props {
   result: LoShuResult;
@@ -23,6 +25,9 @@ interface Props {
   money: MoneyReading;
   summary: ReadingSummary;
   priorities: RemedyPriority[];
+  /** The Western numbers: Life Path always, the name numbers when a name was given. */
+  western: WesternProfile;
+  hasName: boolean;
   /** The next years that favour marriage by the Vivah Mulank. */
   marriage: number[];
   /** Opens a tab, and scrolls to a part of it when an anchor is given. */
@@ -45,12 +50,53 @@ function CoreNumber({ label, value, note, planet, extra = false }: { label: stri
   );
 }
 
+/** A Western number as a small chip and its name, four to a row. */
+function WesternChip({ label, n }: { label: string; n: CoreNumber | null }) {
+  const info = n ? NUMBERS[n.root as keyof typeof NUMBERS] : null;
+  return (
+    <li className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2">
+      <span className={`grid h-9 min-w-9 flex-none place-items-center rounded-md px-1 text-sm font-bold ${info ? '' : 'border border-dashed border-white/30 text-white/60'}`}
+        style={info ? { background: info.colour.fill, color: info.colour.ink } : undefined}>{n ? coreLabel(n) : '–'}</span>
+      <span className="text-xs font-medium leading-tight text-white sm:text-sm">{label}</span>
+    </li>
+  );
+}
+
+/**
+ * The Western headline numbers, said once: the Life Path always, and Expression, Soul Urge and Personality when a name
+ * was given (otherwise one line inviting a name), with the way into the Core numbers tab.
+ */
+function WesternStrip({ western: w, bhagyank, hasName, onGo }: { western: WesternProfile; bhagyank: number; hasName: boolean; onGo: Props['onGo'] }) {
+  return (
+    <div className="mt-4 border-t border-white/10 pt-3" data-testid="summary-western">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <h4 className="text-sm font-medium text-white">{WESTERN_HEADING}</h4>
+        <button type="button" onClick={() => onGo('core')}
+          className="text-xs text-brand-cyan-soft underline underline-offset-2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright">
+          {WESTERN_LINK}
+        </button>
+      </div>
+      <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <WesternChip label="Life Path" n={w.lifePath} />
+        {hasName && (
+          <>
+            <WesternChip label="Expression" n={w.expression} />
+            <WesternChip label="Soul Urge" n={w.soulUrge} />
+            <WesternChip label="Personality" n={w.personality} />
+          </>
+        )}
+      </ul>
+      <p className="mt-2 text-xs leading-relaxed text-white/65">{lifePathNote(w.lifePath, bhagyank)}{hasName ? '' : ` ${WESTERN_NO_NAME}`}</p>
+    </div>
+  );
+}
+
 /**
  * The first screen after the button: the core numbers in one row, the grid, a few plain facts about
  * what is strong, what is missing and where the year stands, the three life areas as a count of key
  * numbers present, and where to start. Everything else in the report is one tap away.
  */
-export function SummaryPanel({ result, now, support, money, summary, priorities, marriage, onGo }: Props) {
+export function SummaryPanel({ result, now, support, money, summary, priorities, western, hasName, marriage, onGo }: Props) {
   const day = result.date.d;
   const dayNote = day < 10 ? `Born on day ${day}` : `Day ${day}: ${day}/${result.driver}`;
   const relation = result.driver === result.conductor
@@ -87,6 +133,7 @@ export function SummaryPanel({ result, now, support, money, summary, priorities,
               : <CoreNumber label="Kua · feng shui" value={null} planet="Needs a gender" note="Add one under Edit details" extra />}
           </div>
           <p className="mt-2 text-xs text-white/65">{relation}.</p>
+          <WesternStrip western={western} bhagyank={result.conductor} hasName={hasName} onGo={onGo} />
         </div>
 
         <div className="order-3 rounded-2xl border border-gold-soft/25 bg-gold-bright/[0.05] p-4 sm:p-5 lg:col-start-2 lg:row-start-2">

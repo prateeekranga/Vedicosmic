@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
+import { REDIRECTS } from '@/content/redirects';
 import { HUB_LINKS } from '@/content/hubLinks';
 import { Button } from '@/components/ui/Button';
 import { SriYantra } from '@/components/effects/SriYantra';
@@ -7,11 +8,15 @@ import { useSEO } from '@/hooks/useSEO';
 import { enter } from '@/lib/hydration';
 
 export default function NotFound() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   useSEO({
     key: '404', path: pathname, title: 'Page not found · VediCosmic',
     description: 'The page you are looking for could not be found.', noindex: true,
   });
+  // An address that moved (src/content/redirects.ts), reached by a link inside the app: the server
+  // sends the same 301 to a fresh request. Keep ?query and #hash, shared result links end in #dob=...
+  const moved = REDIRECTS.find((r) => r.from === pathname.replace(/\/+$/, ''));
+  if (moved) return <Navigate to={{ pathname: moved.to, search, hash }} replace />;
   return (
     <div className="container-vc flex min-h-[80vh] flex-col items-center justify-center py-20 text-center">
       <motion.div

@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'yantra',
-  lastReviewed: '2026-12-06',
+  lastReviewed: '2026-12-20',
   lede: 'Choose one of fourteen sacred geometries, starting with the Sri Yantra, and watch it draw itself line by line. Beside each figure you get its counts, ratios and symmetries, and a separate note on what the figure means in the tradition that uses it.',
   toolHeading: 'Draw a yantra',
   about: {
     heading: 'What a yantra is',
     paragraphs: [
-      'A yantra is a geometric diagram, built from triangles, circles and lotus petals round a central point, that Indian traditions use as a focus for worship and meditation. The Sanskrit word means an instrument or device. Each yantra is tied to a deity or a principle and has a prescribed form.',
+      'A yantra (यंत्र) is a geometric diagram, built from triangles, circles and lotus petals round a central point, that Indian traditions use as a focus for worship and meditation. The Sanskrit word means an instrument or device. Each yantra is tied to a deity or a principle and has a prescribed form.',
       'The Sri Yantra, the form this page begins with, has nine interlocking triangles round a central point called the bindu. Four triangles point upwards and are read as Shiva, and five point downwards and are read as Shakti. Where they cross they make 43 smaller triangles. Two rings of lotus petals, a circle and a square frame with four gates enclose them.',
       'The other figures are sacred geometry in a wider sense. The Shatkona and the Ashtakona belong to the Indian tradition. Most of the rest are modern esoteric names for older patterns, or plain mathematics such as the golden spiral. The page does not claim a yantra tradition for them.',
     ],

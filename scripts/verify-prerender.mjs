@@ -272,6 +272,20 @@ for (const p of [...toolPages, ...hubPages]) {
   }
 }
 
+// On every other page too: a BreadcrumbList is only written where the same trail is on the page to be seen.
+{
+  const checked = new Set([...toolPages, ...hubPages].map((p) => p.path));
+  for (const [route, html] of htmlByPath) {
+    if (checked.has(route)) continue;
+    const crumbs = jsonLdOf(html).find((o) => o['@type'] === 'BreadcrumbList')?.itemListElement?.map((i) => i.name);
+    if (!crumbs) continue;
+    const nav = mainOf(html).match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/)?.[0];
+    if (!nav) { fail(route, 'has a BreadcrumbList but shows no breadcrumb trail'); continue; }
+    const shown = [...nav.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, li]) => visible(li).replace(/\s*\/\s*$/, ''));
+    if (shown.join(' > ') !== crumbs.join(' > ')) fail(route, `breadcrumb shows "${shown.join(' > ')}" but the markup says "${crumbs.join(' > ')}"`);
+  }
+}
+
 for (const p of toolPages) {
   const html = htmlByPath.get(p.path);
   const slug = p.path.split('/').pop();
@@ -348,7 +362,7 @@ for (const p of refPages) {
   if (from.size < MIN_REFERENCE_INBOUND) fail(p.path, `linked from the content of only ${from.size} page(s) (needs ${MIN_REFERENCE_INBOUND})`);
 }
 // A family is only as findable as its index: each one must be linked from outside the family.
-for (const hub of ['/numerology', '/calendar']) {
+for (const hub of ['/numerology', '/calendar', '/panchang', '/nakshatra']) {
   if (!refPages.some((p) => p.path === hub)) continue;
   const outside = [...(inbound.get(hub) ?? [])].filter((f) => f !== hub && !f.startsWith(`${hub}/`));
   if (outside.length < 3) fail(hub, `linked from only ${outside.length} page(s) outside its own family (needs 3)`);

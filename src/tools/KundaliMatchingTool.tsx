@@ -212,6 +212,7 @@ export default function KundaliMatchingTool() {
           <div className="mb-4 flex justify-center">
             <Button variant="ghost" size="sm" onClick={swap}><ArrowLeftRight className="mr-2 h-4 w-4" /> Swap groom and bride</Button>
           </div>
+          <p className="mb-6 text-center text-xs text-white/60">Names are optional labels for the report. They do not change the score.</p>
           <div className="grid gap-8 sm:grid-cols-2">
             <PartnerForm id="km-groom" label="Groom" p={groom} setP={setGroom} showMissing={tried} />
             <PartnerForm id="km-bride" label="Bride" p={bride} setP={setBride} showMissing={tried} />

@@ -7,9 +7,8 @@ type ToolLoader = () => Promise<{ default: ComponentType }>;
  * only the tool it shows. Metadata lives in `src/content/routes.ts`.
  */
 export const TOOL_LOADERS: Record<string, ToolLoader> = {
-  numerology: () => import('@/tools/BlueprintTool'),
+  numerology: () => import('@/tools/NumerologyTool'),
   'mobile-numerology': () => import('@/tools/MobileNumerologyTool'),
-  'loshu-grid': () => import('@/tools/LoshuGridTool'),
   chaldean: () => import('@/tools/ChaldeanTool'),
   'life-path': () => import('@/tools/LifePathTool'),
   astrology: () => import('@/tools/AstrologyTool'),

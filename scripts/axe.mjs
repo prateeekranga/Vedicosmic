@@ -10,7 +10,7 @@ import { chromium } from 'playwright-core';
 const BASE = (process.argv[2] ?? 'http://localhost:4173').replace(/\/$/, '');
 const OUT = process.argv[3]; // optional: write the full report as JSON here
 const FAIL_ON = new Set(['critical']);
-const PAGES = ['/', '/tools', '/tools/category/numerology', '/tools/loshu-grid', '/tools/life-path', '/tools/numerology', '/tools/mobile-numerology', '/tools/sadhana', '/tools/nakshatra', '/tools/planetary-hours', '/tools/astrology',
+const PAGES = ['/', '/tools', '/tools/category/numerology', '/tools/life-path', '/tools/numerology', '/tools/numerology?view=date', '/tools/mobile-numerology', '/tools/sadhana', '/tools/nakshatra', '/tools/planetary-hours', '/tools/astrology',
   '/tools/panchang', '/tools/vrat-calendar', '/blog/best-time-to-meditate-morning-vs-evening',
   // An article with tables (one scrolls sideways) and a sources list.
   '/blog/pradosh-vrat-guide', '/about', '/contact',
@@ -22,23 +22,27 @@ const PAGES = ['/', '/tools', '/tools/category/numerology', '/tools/loshu-grid',
   // Reference pages: one of each kind.
   '/numerology', '/numerology/mulank-5', '/numerology/bhagyank-7', '/numerology/mulank-4-bhagyank-8', '/numerology/missing-number-5', '/numerology/repeated-number-1',
   '/numerology/name-number-23', '/numerology/chaldean-compound-numbers', '/numerology/number-compatibility-chart', '/numerology/mobile-number-pair-chart',
-  '/numerology/personal-year-2027', '/numerology/kua-number', '/calendar', '/calendar/ekadashi-2027', '/calendar/january-2027'];
+  '/numerology/personal-year-2027', '/numerology/kua-number', '/calendar', '/calendar/ekadashi-2027', '/calendar/january-2027',
+  // Added in December 2026: the grid-lines page, the nakshatra family, the city panchang family and the editorial policy.
+  '/numerology/lo-shu-grid-planes', '/nakshatra', '/nakshatra/pushya', '/panchang', '/panchang/delhi', '/editorial-policy'];
 
 // Pages whose results only appear after input: fill the form so the results are checked too.
 const PREPARE = {
-  '/tools/loshu-grid': async (page) => {
-    await page.selectOption('select[aria-label="Day"]', '15');
-    await page.selectOption('select[aria-label="Month"]', '8');
-    await page.selectOption('select[aria-label="Year"]', '1990');
-    await page.selectOption('#loshu-gender', 'female');
-    await page.getByRole('button', { name: 'Make my grid' }).click();
-    await page.waitForSelector('#tool table', { timeout: 10000 });
-  },
+  // The Numerology Calculator: a full report (name, gender and mobile number) and a date-only one. Every tab of each is opened and checked below.
   '/tools/numerology': async (page) => {
-    await page.fill('#blueprint-name', 'Asha Rao');
+    await page.fill('#loshu-name', 'Asha Rao');
+    await page.fill('#loshu-mobile', '98171 45678');
     await page.selectOption('select[aria-label="Day"]', '14');
     await page.selectOption('select[aria-label="Month"]', '6');
     await page.selectOption('select[aria-label="Year"]', '1985');
+    await page.selectOption('#loshu-gender', 'male');
+    await page.getByRole('button', { name: 'Show my numbers' }).click();
+    await page.waitForSelector('#tool table', { timeout: 10000 });
+  },
+  '/tools/numerology?view=date': async (page) => {
+    await page.selectOption('select[aria-label="Day"]', '15');
+    await page.selectOption('select[aria-label="Month"]', '8');
+    await page.selectOption('select[aria-label="Year"]', '1990');
     await page.getByRole('button', { name: 'Show my numbers' }).click();
     await page.waitForSelector('#tool table', { timeout: 10000 });
   },
@@ -70,6 +74,9 @@ const PREPARE = {
     await page.waitForTimeout(1000);
   },
 };
+/** Pages whose report is in tabs: each tab is opened and checked on its own, at phone width and at laptop width. */
+const TABBED = new Set(['/tools/numerology', '/tools/numerology?view=date']);
+const WIDTHS = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const axeSource = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -84,14 +91,27 @@ const context = await browser.newContext({ viewport: { width: 390, height: 844 }
 const page = await context.newPage();
 const report = [];
 
-for (const path of PAGES) {
-  await page.goto(BASE + path, { waitUntil: 'networkidle' });
-  await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
-  await page.waitForTimeout(1500);
-  if (PREPARE[path]) await PREPARE[path](page);
-  await page.addScriptTag({ content: axeSource });
+const run = async (label) => {
+  if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSource });
   const { violations } = await page.evaluate((tags) => window.axe.run(document, { runOnly: { type: 'tag', values: tags } }), TAGS);
-  report.push({ path, violations: violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })) });
+  report.push({ path: label, violations: violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, sample: v.nodes[0]?.target.join(' ') })) });
+};
+
+for (const path of PAGES) {
+  for (const size of TABBED.has(path) ? WIDTHS : WIDTHS.slice(0, 1)) {
+    await page.setViewportSize(size);
+    await page.goto(BASE + path, { waitUntil: 'networkidle' });
+    await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+    if (PREPARE[path]) await PREPARE[path](page);
+    if (!TABBED.has(path)) { await run(path); continue; }
+    const names = (await page.getByRole('tab').allInnerTexts()).map((t) => t.trim());
+    for (const name of names) {
+      await page.getByRole('tab', { name, exact: true }).click();
+      await page.waitForTimeout(300);
+      await run(`${path} · ${name} · ${size.width}px`);
+    }
+  }
 }
 await browser.close();
 

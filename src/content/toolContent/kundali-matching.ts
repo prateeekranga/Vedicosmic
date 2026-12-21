@@ -2,13 +2,13 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'kundali-matching',
-  lastReviewed: '2026-12-06',
+  lastReviewed: '2026-12-20',
   lede: 'Match two Moon charts by the classical 36-point Ashtakoota method. Enter each person’s date, time and place of birth, or choose the Moon sign and birth star directly. You get the score out of 36, all eight kootas with their working, and the doshas with the exceptions the tradition lists.',
   toolHeading: 'Match two Moon charts',
   about: {
     heading: 'What kundali matching is',
     paragraphs: [
-      'Kundali matching, also called kundli milan or gun milan, compares the birth charts of two people who may marry. The Ashtakoota method used across North India reads only the Moon in each chart: its sign, called the rashi, and its nakshatra, the birth star. Eight factors, the kootas, are scored and added to a total out of 36.',
+      'Kundali matching compares the birth charts of two people who may marry. It goes by several names: kundli milan (कुंडली मिलान), gun or guna milan, meaning matching of points, and Ashtakoot or Ashtakoota, meaning eight factors. The method used across North India reads only the Moon in each chart: its sign, called the rashi, and its nakshatra, the birth star. Eight factors, the kootas, are scored and added to a total out of 36.',
       'The kootas carry one to eight points each, in this order: Varna 1, Vashya 2, Tara 3, Yoni 4, Graha Maitri 5, Gana 6, Bhakoot 7 and Nadi 8.',
       'A score of 18 is the benchmark almost every publisher quotes. It is a custom, not a scripture. This page shows the number and the working, and leaves the reading to you and your astrologer.',
     ],
@@ -16,7 +16,7 @@ const content: ToolContent = {
   howToUse: {
     heading: 'How to match two charts',
     steps: [
-      { name: 'Enter the groom', text: 'Give the date, time and place of birth. If you do not know the time, tick the box, or choose the Moon sign and birth star from an existing kundli.' },
+      { name: 'Enter the groom', text: 'Give the date, time and place of birth. If you do not know the time, tick the box, or choose the Moon sign and birth star from an existing kundli. A name is optional and only labels the report: the match is made from the Moon at birth.' },
       { name: 'Enter the bride', text: 'Do the same for the second person. The tradition counts Varna and Gana from the groom and the bride, so put each in the right box, or press the swap button.' },
       { name: 'Match the charts', text: 'The page works out each Moon, then scores the eight kootas.' },
       { name: 'Read the working', text: 'Open any koota to see what it compares, the two values, and how the points were reached.' },
@@ -55,6 +55,7 @@ const content: ToolContent = {
       { id: 'km-no-time', header: 'Can I match kundlis without a birth time?', body: 'Partly. The Moon moves through a star in about a day, so a date alone often fixes the sign and star, and often does not. This page checks whether the Moon changes sign or star on that date and warns you when it does. If you know the Moon sign and star from an old kundli, choose them directly.' },
       { id: 'km-bhakoot', header: 'What is Bhakoot dosha and which exceptions are listed?', body: 'Bhakoot compares the two Moon signs. If they stand 2 and 12, 5 and 9, or 6 and 8 apart, the koota scores 0 of 7. Texts list exceptions, mainly signs that share a lord or whose lords are friends. Some texts accept only mutual friends for the 6 and 8 pairing.' },
       { id: 'km-different-scores', header: 'Why do two kundli milan sites give different scores?', body: 'Because the published tables differ. Vashya has a few cells that vary, Gana is printed with the groom or the bride on the rows, Graha Maitri has two point scales, and some sites add points back when a dosha has an exception. Check which tables a site uses before comparing totals.' },
+      { id: 'km-name', header: 'Can I match kundali by name only?', body: 'Not on this page. The names you type are optional and only label the report. The match is made from each Moon’s sign and birth star, which come from the date, time and place of birth or from a sign and star you choose. Some sites guess a star from the first letter of a name; this page does not.' },
       { id: 'km-low-score', header: 'Does a low guna score mean a marriage will not work?', body: 'No. The score counts eight traditional factors from the Moon alone and says nothing about how two people will get on. Many families read a low total beside the rest of both charts. Treat it as a point to discuss with an astrologer, not a verdict.' },
     ],
   },
@@ -72,8 +73,19 @@ const content: ToolContent = {
     'Moon positions calculated on your device',
   ],
   appCategory: 'LifestyleApplication',
-  topic: { name: 'Kundli matching', sameAs: 'https://en.wikipedia.org/wiki/Hindu_astrology' },
-  aliases: ['Kundli Milan', 'Gun Milan', 'Ashtakoot Milan', '36 Guna Matching'],
+  table: {
+    caption: 'How this page labels a score out of 36',
+    head: ['Score', 'Label shown'],
+    rows: [
+      ['17.5 or less', 'Below the traditional 18-point mark'],
+      ['18 to 24.5', 'At or above the traditional 18-point mark'],
+      ['25 to 32.5', 'Well above the 18-point mark'],
+      ['33 to 36', 'In the highest band'],
+    ],
+    note: 'Scores move in steps of half a point. The labels describe the number only; 18 is the benchmark most publishers quote, and they differ on the higher bands.',
+  },
+  topic: { name: 'Kundli matching', sameAs: 'https://en.wikipedia.org/wiki/Astrological_compatibility' },
+  aliases: ['Kundli Milan', 'Kundali Milan', 'Gun Milan', 'Guna Milan', 'Ashtakoot Milan', 'Ashtakoota Matching', '36 Guna Matching'],
   frame: 'tall',
   keywords: {
     primary: 'kundali matching',

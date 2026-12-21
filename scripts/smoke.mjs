@@ -32,7 +32,7 @@ const context = await browser.newContext({ viewport: { width: 390, height: 844 }
 const page = await context.newPage();
 
 // 1. One H1 and no skipped heading levels on key pages.
-for (const path of ['/', '/tools', '/tools/category/numerology', '/tools/loshu-grid', '/courses', '/contact', '/about', '/how-we-calculate', '/tools/astrology', '/tools/nakshatra',
+for (const path of ['/', '/tools', '/tools/category/numerology', '/tools/numerology', '/courses', '/contact', '/about', '/how-we-calculate', '/tools/astrology', '/tools/nakshatra',
   '/blog/best-time-to-meditate-morning-vs-evening', '/privacy-policy']) {
   await open(page, path);
   const { h1, skips } = await headingReport(page);
@@ -42,7 +42,7 @@ for (const path of ['/', '/tools', '/tools/category/numerology', '/tools/loshu-g
 
 // 2. Pages load without console warnings or errors: no hydration mismatches (React errors 418,
 //    422, 423, 425) on the pre-rendered HTML, and no old animation warnings.
-for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrology', '/tools/loshu-grid', '/blog', '/blog/best-time-to-meditate-morning-vs-evening', '/about']) {
+for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrology', '/tools/numerology', '/blog', '/blog/best-time-to-meditate-morning-vs-evening', '/about']) {
   const messages = [];
   const p2 = await context.newPage();
   p2.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') messages.push(`${m.type()}: ${m.text()}`); });
@@ -51,6 +51,27 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   await p2.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } });
   await p2.waitForTimeout(1000);
   check(`${path}: no console warnings or errors`, messages.length === 0, messages.slice(0, 3).join(' | '));
+  await p2.close();
+}
+
+// 2a. A visitor who has switched the background music on. The saved choice must not change the page as it is first
+//     drawn: it once did (another speaker icon in the header), and React then threw the pre-rendered page away and
+//     drew it again on every page load (errors 418 and 423). The choice is shown once the page is live.
+{
+  const p2 = await context.newPage();
+  const errors = [];
+  p2.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)); });
+  p2.on('pageerror', (e) => errors.push(`pageerror: ${e.message.slice(0, 160)}`));
+  await open(p2, '/about');
+  await p2.evaluate(() => localStorage.setItem('vc.music', 'on'));
+  for (const path of ['/tools/nakshatra', '/', '/blog']) {
+    errors.length = 0;
+    await open(p2, path);
+    const shownOn = await p2.getByRole('button', { name: 'Mute background music' }).count();
+    check(`${path} with background music saved as on: no page error, and the header shows the choice`, errors.length === 0 && shownOn > 0,
+      `${errors.slice(0, 3).join(' | ')} button: ${shownOn}`);
+  }
+  await p2.evaluate(() => localStorage.removeItem('vc.music'));
   await p2.close();
 }
 
@@ -69,22 +90,22 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   check('/tools/not-a-tool: the address is not rewritten', new URL(page.url()).pathname === '/tools/not-a-tool', page.url());
 }
 
-// 2d. Lo Shu report: hand-worked case K1 (15 August 1990, female: grid 1 x2, 5, 6 x2, 8 x2, 9 x2; 2, 3, 4 and 7 missing; Driver 6,
+// 2d. Numerology report, the Lo Shu parts (the old Lo Shu Grid Calculator, now part of /tools/numerology): hand-worked case K1 (15 August 1990, female: grid 1 x2, 5, 6 x2, 8 x2, 9 x2; 2, 3, 4 and 7 missing; Driver 6,
 //     Conductor 6, Kua 8). An impossible date is refused, no request carries the date of birth, and every tab says what it should.
 {
-  await open(page, '/tools/loshu-grid');
+  await open(page, '/tools/numerology');
   await page.waitForSelector('select[aria-label="Day"]', { timeout: 15000 });
   const requests = [];
   page.on('request', (r) => requests.push({ url: r.url(), body: r.postData() ?? '' }));
   await page.selectOption('select[aria-label="Day"]', '31');
   await page.selectOption('select[aria-label="Month"]', '2');
   await page.selectOption('select[aria-label="Year"]', '1990');
-  check('loshu-grid: 31 February is refused', await page.getByRole('button', { name: 'Make my grid' }).isDisabled()
+  check('numerology-grid: 31 February is refused', await page.getByRole('button', { name: 'Show my numbers' }).isDisabled()
     && /has only 28 days/.test(await page.evaluate(() => document.body.innerText)));
   await page.selectOption('select[aria-label="Day"]', '15');
   await page.selectOption('select[aria-label="Month"]', '8');
   await page.selectOption('#loshu-gender', 'female');
-  await page.getByRole('button', { name: 'Make my grid' }).click();
+  await page.getByRole('button', { name: 'Show my numbers' }).click();
   await page.waitForSelector('[data-testid="loshu-summary"]', { timeout: 10000 });
   const tool = page.locator('#tool');
   const panel = (id) => page.locator(`#loshu-panel-${id}`);
@@ -101,7 +122,7 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   });
   check('loshu-report: print and save sit above the tabs, and details can be edited', order.printBeforeTabs && order.editButton, JSON.stringify(order));
   const tabNames = (await page.getByRole('tab').allInnerTexts()).map((t) => t.trim());
-  check('loshu-report: nine tabs, in the order a reading is explained', tabNames.join(' | ') === 'Summary | Grid reading | Career, money, love, health | Years ahead | Marriage years | Remedies | Name and mobile | Numbers and dates | Reference', tabNames.join(' | '));
+  check('loshu-report: ten tabs, in the order a reading is explained', tabNames.join(' | ') === 'Summary | Core numbers | Lo Shu grid | Career, money, love, health | Years ahead | Marriage years | Remedies | Name and mobile | Numbers and dates | Reference', tabNames.join(' | '));
 
   // --- Summary
   const summary = page.locator('[data-testid="loshu-summary"]');
@@ -114,7 +135,7 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   check('loshu-summary: an arrow is drawn for each complete line and no other', arrows.join(',') === 'practical,will', arrows.join(','));
   const named = await summary.locator('[data-testid="loshu-lines"]').innerText();
   check('loshu-summary: the complete lines are named under the grid, without a list of what is not formed', /Will plane/.test(named) && /Practical plane/.test(named) && !/is not formed/.test(named), named);
-  const legend = await summary.locator('table').first().locator('xpath=ancestor::div[contains(@class,"max-w-[380px]")]/following-sibling::p').last().innerText().catch(() => '');
+  const legend = await summary.locator('table').first().locator('xpath=ancestor::div[contains(@class,"max-w-[380px]")]/following-sibling::p').last().innerText({ timeout: 1500 }).catch(() => '');
   const summaryText = await summary.innerText();
   check('loshu-summary: a number that repeats is written as many times as it appears, and the legend says so with a real example',
     /A number is written as often as it appears: “11” means 1 appears twice/.test(summaryText) && !/(^|\s)×\d/.test(summaryText), legend);
@@ -140,6 +161,11 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
     layers.textBg === 'rgba(0, 0, 0, 0)' && layers.svgZ < layers.textZ, JSON.stringify(layers));
   const glance = await summary.innerText();
   check('loshu-summary: the core numbers are shown at once', /Mulank · Driver/.test(glance) && /Bhagyank · Conductor/.test(glance) && /Kua/.test(glance));
+  // The Western headline, said once and compactly: no name was given, so Life Path 6 (8 + 6 + 1 = 15, then 6) and one line inviting a name.
+  const western = await summary.locator('[data-testid="summary-western"]').innerText();
+  check('loshu-summary: the Western line has the Life Path and, with no name, one line inviting one; Bhagyank and Life Path are said to be one digit',
+    /Life Path/.test(western) && /^6$/m.test(western) && /The same digit as your Bhagyank/.test(western) && /Add a name under Edit details for Expression, Soul Urge and Personality/.test(western) && !/^(Expression|Soul Urge|Personality)$/m.test(western), western);
+  check('loshu-summary: the Western line is the only mention of the Life Path and name numbers on the Summary', (glance.match(/Life Path/g) ?? []).length === 1 && (glance.match(/Expression/g) ?? []).length === 1);
   check('loshu-summary: at a glance, in plain words: what is strong, held often, missing, the areas, the year',
     /Practical plane \(getting things done\) and Will plane \(strong willpower\)/.test(glance) && /1 \(Sun, twice\), 6 \(Venus, twice\), 8 \(Saturn, twice\) and 9 \(Mars, twice\)/.test(glance)
     && /2 \(feeling and intuition\), 3 \(learning and expression\), 4 \(order and method\) and 7 \(inquiry and detachment\)/.test(glance)
@@ -149,21 +175,28 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   check('loshu-summary: where to start names the yog a missing number would complete', /Completes the Silver Raj Yog \(2-5-8\)/.test(glance) && /Completes the Golden Raj Yog \(4-5-6\)/.test(glance));
   check('loshu-summary: says once that it is tradition and not prediction, and that nothing leaves the device', /not a prediction or advice/.test(glance) && /nothing is sent anywhere/.test(glance));
 
+  // --- Core numbers, from a date alone: Life Path, Birthday, the personal year and a prompt
+  await showTab('Core numbers');
+  const coreDate = await page.locator('#loshu-panel-core').innerText();
+  check('loshu-core: from a date alone it has Life Path 6 and Birthday 6 (15 gives 1 + 5), the personal year and a prompt to add a name',
+    /^Life Path$/m.test(coreDate) && /^Birthday$/m.test(coreDate) && !/^Expression$/m.test(coreDate) && /Your personal year/i.test(coreDate) && /Add a name/.test(coreDate), coreDate.slice(0, 200));
+  check('loshu-core: no Chaldean name number and no dasha periods repeated here', !/Chaldean/.test(coreDate) && !/Maha Dasha/.test(coreDate));
+
   // --- Your grid
-  await showTab('Grid reading');
+  await showTab('Lo Shu grid');
   const gridTab = await panel('grid').innerText();
-  check('loshu-grid: the full grid says what is not formed, and how close it is', /Golden Raj Yog \(4-5-6\) is not formed/.test(await panel('grid').locator('[data-testid="loshu-lines"]').innerText()));
-  check('loshu-grid: the eight lines are one table, with prose for complete lines and lines one number short',
+  check('numerology-grid: the full grid says what is not formed, and how close it is', /Golden Raj Yog \(4-5-6\) is not formed/.test(await panel('grid').locator('[data-testid="loshu-lines"]').innerText()));
+  check('numerology-grid: the eight lines are one table, with prose for complete lines and lines one number short',
     (await panel('grid').locator('[data-testid="loshu-lines-table"] tbody tr').count()) === 8 && /Complete/.test(gridTab) && /One number short: \d completes it/.test(gridTab));
   const numberRows = await panel('grid').locator('[data-testid="loshu-numbers"] li').allInnerTexts();
-  check('loshu-grid: number by number lists all nine in order 1 to 9, repeated and missing together', numberRows.length === 9 && numberRows.every((t, i) => t.trim().startsWith(String(i + 1))) && /A missing 2 is read as/.test(gridTab), numberRows.map((t) => t.slice(0, 6)).join('|'));
-  check('loshu-grid: the planet is named but the planet’s keyword is not set beside a reading from the grid', !/Identity and will|Patience and structure/.test(await panel('grid').locator('[data-testid="loshu-numbers"]').innerText())
+  check('numerology-grid: number by number lists all nine in order 1 to 9, repeated and missing together', numberRows.length === 9 && numberRows.every((t, i) => t.trim().startsWith(String(i + 1))) && /A missing 2 is read as/.test(gridTab), numberRows.map((t) => t.slice(0, 6)).join('|'));
+  check('numerology-grid: the planet is named but the planet’s keyword is not set beside a reading from the grid', !/Identity and will|Patience and structure/.test(await panel('grid').locator('[data-testid="loshu-numbers"]').innerText())
     && /ruler in Indian numerology/.test(await panel('grid').locator('[data-testid="loshu-numbers"]').innerText()));
   await page.getByText('With current dasha', { exact: true }).click();
   await page.waitForTimeout(400);
   const periodArrows = await panel('grid').locator('[data-testid="loshu-arrows"] [data-line]').evaluateAll((els) => els.map((e) => e.getAttribute('data-line')));
-  check('loshu-grid: the dasha view keeps the birth arrows and may add more', periodArrows.includes('will') && periodArrows.includes('practical'), periodArrows.join(','));
-  check('loshu-grid: the dasha view marks the added numbers', /M and A mark a number added/.test(await panel('grid').innerText()));
+  check('numerology-grid: the dasha view keeps the birth arrows and may add more', periodArrows.includes('will') && periodArrows.includes('practical'), periodArrows.join(','));
+  check('numerology-grid: the dasha view marks the added numbers', /M and A mark a number added/.test(await panel('grid').innerText()));
 
   // --- Career, money, love, health
   await showTab('Career, money, love, health');
@@ -285,16 +318,17 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   check('loshu-more: missing numbers are given their Lo Shu directions, and it says this is not Vastu Shastra',
     /South-West \(2\), East \(3\), South-East \(4\), West \(7\)/.test(directions) && /not the planet-direction scheme of Vastu Shastra/.test(directions), directions.slice(0, 200));
   check('loshu-more: the Kua directions carry their plain English names', /Sheng Qi · success/i.test(more) && /Fu Wei · stability/i.test(more));
-  check('loshu-more: nine words are explained, and the words come first', (await page.locator('[data-testid="loshu-glossary"] dt').count()) === 9
+  check('loshu-more: eleven words are explained (two Western, nine from the grid), and the words come first', (await page.locator('[data-testid="loshu-glossary"] dt').count()) === 11
     && await panel('more').evaluate((el) => { const g = el.querySelector('[data-testid="loshu-glossary"]'); const d = el.querySelector('[data-testid="loshu-directions"]'); return !!(g && d && (g.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING)); }));
   check('loshu-more: names the directions to go gently with (Kua 8 is the west group)', /Directions to go gently with: North, South, East and South-East/.test(more));
   check('loshu-more: method line names the numerology engine', /Engine: VediCosmic numerology \d/.test(more));
-  check('loshu-more: points to the name, Chaldean, mobile and Life Path tools', (await panel('more').getByRole('link', { name: /Numerology Calculator|Chaldean|Mobile Number|Life Path/ }).count()) >= 4);
+  check('loshu-more: points to the Chaldean, mobile and Life Path tools, and not back to this page', (await panel('more').getByRole('link', { name: /Chaldean|Mobile Number|Life Path/ }).count()) === 3
+    && (await panel('more').getByRole('link', { name: /Numerology Calculator/ }).count()) === 0);
 
   // --- keyboard and layout
   await page.getByRole('tab', { name: 'Summary' }).focus();
   await page.keyboard.press('ArrowRight');
-  check('loshu-report: the arrow key moves between tabs', (await page.getByRole('tab', { name: 'Grid reading' }).getAttribute('aria-selected')) === 'true');
+  check('loshu-report: the arrow key moves between tabs', (await page.getByRole('tab', { name: 'Core numbers' }).getAttribute('aria-selected')) === 'true');
   await page.keyboard.press('End');
   check('loshu-report: End jumps to the last tab', (await page.getByRole('tab', { name: 'Reference' }).getAttribute('aria-selected')) === 'true');
   check('loshu-report: the tab bar stays in view while a tab is read', await page.getByRole('tablist').locator('xpath=ancestor::div[contains(@class,"sticky")]').first().evaluate((e) => getComputedStyle(e).position === 'sticky'));
@@ -306,7 +340,7 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   check('loshu-report: no tab scrolls sideways at phone width', widest <= 1, `${widest}px over`);
   const allowed = (url) => url.startsWith(BASE) || /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url);
   const leaks = requests.filter((r) => !allowed(r.url) || /1990|08-15|15-08/.test(r.url + r.body));
-  check('loshu-grid: no request carries the date of birth', leaks.length === 0, leaks.map((r) => r.url).join(', '));
+  check('numerology-grid: no request carries the date of birth', leaks.length === 0, leaks.map((r) => r.url).join(', '));
   check('loshu-report: the page is far shorter than before (the whole report is at most 10 phone screens on a tab)',
     (await page.evaluate(() => Math.max(...[...document.querySelectorAll('[role="tabpanel"]:not([hidden])')].map((p) => p.getBoundingClientRect().height)))) < 8440);
   await showTab('Summary');
@@ -356,13 +390,13 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   const full = await pdfPages();
   // 12 pages on A4 since marriage years were added and remedies print as labelled rows (every page checked to carry
   // content, 18 November 2026). More than 13 would mean a section is spilling onto an empty page.
-  check('print: the full Lo Shu report has no blank pages', full >= 6 && full <= 13, `${full} pages`);
+  check('print: the full numerology report has no blank pages (11 pages from a date alone, 14 with a name and mobile number: 21 December 2026)', full >= 6 && full <= 15, `${full} pages`);
   await page.emulateMedia({ media: 'screen' });
 
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
   const title = await page.title();
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
-  check('print: the PDF is named after the report and the person', title === 'Lo Shu Grid Report - Smoke Test - VediCosmic', title);
+  check('print: the PDF is named after the report and the person', title === 'Numerology Report - Smoke Test - VediCosmic', title);
   check('print: the page title comes back after printing', !/Smoke Test/.test(await page.title()));
 
   // --- a number held often (1 January 2011: four 1s): the card is open, says it is worth balancing, and carries the Sun's customs
@@ -371,7 +405,7 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   await page.selectOption('select[aria-label="Day"]', '1');
   await page.selectOption('select[aria-label="Month"]', '1');
   await page.selectOption('select[aria-label="Year"]', '2011');
-  await page.getByRole('button', { name: 'Make my grid' }).click();
+  await page.getByRole('button', { name: 'Show my numbers' }).click();
   await page.waitForSelector('[data-testid="loshu-summary"]', { timeout: 10000 });
   await page.getByRole('tab', { name: 'Remedies' }).click();
   const often = page.locator('[data-testid="repeat-1"]');
@@ -385,26 +419,140 @@ for (const path of ['/', '/tools', '/tools/category/astrology', '/tools/astrolog
   check('loshu-summary: four 1s are written 1111, in a smaller size so that they fit the cell', runs.some((t) => /^1{4,}$/.test(t)), runs.join('|'));
 }
 
-// 2e. Numerology Calculator: a birthday with 4, 5 and 6 (14 June 1985) shows the Golden Raj Yog
-//     with its arrow on the grid.
+// 2e. Numerology Calculator, the Western side of the merged tool. A birthday with 4, 5 and 6 (14 June 1985, Asha Rao) shows the Golden
+//     Raj Yog with its arrow on the grid and every name number on the Core numbers tab; John Smith is the hand-checked name (Expression 8,
+//     Soul Urge 6); a name in another script is refused and never gives a partial number; a "#dob=" link opens the report.
 {
   await open(page, '/tools/numerology');
-  await page.waitForSelector('#blueprint-name', { timeout: 15000 });
-  await page.fill('#blueprint-name', 'Asha Rao');
-  await page.selectOption('select[aria-label="Day"]', '14');
-  await page.selectOption('select[aria-label="Month"]', '6');
-  await page.selectOption('select[aria-label="Year"]', '1985');
+  await page.waitForSelector('#loshu-name', { timeout: 15000 });
+  const showTab = async (name) => { await page.getByRole('tab', { name, exact: true }).click(); await page.waitForTimeout(150); };
+  const fillDate = async (d, m, y) => {
+    await page.selectOption('select[aria-label="Day"]', String(d));
+    await page.selectOption('select[aria-label="Month"]', String(m));
+    await page.selectOption('select[aria-label="Year"]', String(y));
+  };
+  const card = (label) => page.locator('#loshu-panel-core h4', { hasText: new RegExp(`^${label}`) }).locator('xpath=ancestor::div[contains(@class,"rounded-xl")][1]');
+  check('numerology: the form says a name is optional and the button reads "Show my numbers"', (await page.locator('label[for="loshu-name"]').innerText()).includes('optional')
+    && await page.getByRole('button', { name: 'Show my numbers' }).isVisible());
+  // "Try an example": one click gives the report for 15 August 1990, saves nothing, and Start again clears it; the grid tab links each missing and repeated number to its reference page.
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  await page.waitForSelector('[data-testid="loshu-summary"]', { timeout: 10000 });
+  check('numerology: Try an example shows the 15 August 1990 report, marked as a sample, and saves nothing',
+    /Born 15 August 1990 · Sample date, not saved/.test(await page.locator('[data-testid="loshu-subject"]').innerText()) && (await page.evaluate(() => localStorage.getItem('vc:device:v1'))) === null);
+  await showTab('Lo Shu grid');
+  const refLinks = await page.locator('[data-testid="loshu-numbers"] a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  check('numerology: each missing and repeated number links to its reference page (15 Aug 1990: missing 2, 3, 4, 7; repeated 1, 6, 8, 9)',
+    ['/numerology/missing-number-2', '/numerology/missing-number-7', '/numerology/repeated-number-1', '/numerology/repeated-number-9'].every((h) => refLinks.includes(h)) && !refLinks.includes('/numerology/repeated-number-5'), refLinks.join(','));
+  await page.getByRole('button', { name: /Start again/ }).click();
+  await page.waitForSelector('#loshu-name', { timeout: 10000 });
+  await page.fill('#loshu-name', 'Asha Rao');
+  await fillDate(14, 6, 1985);
   await page.getByRole('button', { name: 'Show my numbers' }).click();
-  await page.waitForSelector('#tool table', { timeout: 10000 });
-  const arrows = await page.locator('[data-testid="loshu-arrows"] [data-line]').evaluateAll((els) => els.map((e) => e.getAttribute('data-line')));
-  const text = await page.locator('#tool').innerText();
+  await page.waitForSelector('[data-testid="loshu-summary"]', { timeout: 10000 });
+  check('numerology: the report is headed "Your numerology report"', (await page.getByRole('heading', { name: 'Your numerology report', exact: true }).count()) === 1);
+  const arrows = await page.locator('#loshu-panel-summary [data-testid="loshu-arrows"] [data-line]').evaluateAll((els) => els.map((e) => e.getAttribute('data-line')));
   check('numerology: the completed Golden Raj Yog has an arrow on the grid', arrows.includes('golden'), arrows.join(','));
-  check('numerology: the completed Golden Raj Yog is named and read', /Golden Raj Yog \(4-5-6\)\./.test(text) && /The 4-5-6 diagonal is complete/.test(text));
+  const strong = await page.locator('#loshu-panel-summary').innerText();
+  check('numerology: the Summary says the Western headline numbers once, with a name: Life Path, Expression, Soul Urge, Personality',
+    ['Life Path', 'Expression', 'Soul Urge', 'Personality'].every((l) => new RegExp(`^${l}$`, 'm').test(strong)) && !/Add a name under Edit details/.test(strong), strong.slice(0, 200));
+  await showTab('Lo Shu grid');
+  const gridText = await page.locator('#loshu-panel-grid').innerText();
+  check('numerology: the completed Golden Raj Yog is named and read on the Lo Shu grid tab', /Golden Raj Yog/.test(gridText) && /The 4-5-6 diagonal is complete/.test(gridText));
+  await showTab('Core numbers');
   // ASHA RAO: four of seven letters carry 1; initials A + R = 10, so Balance 1; planes 4 mental, 3 emotional.
   const more = await page.locator('[data-testid="numerology-more"]').innerText();
-  check('numerology: further name numbers are shown', /Hidden Passion/i.test(more) && /4 of your 7 letters carry it/.test(more) && /Balance 1:/.test(more) && /Subconscious Self/i.test(more) && /Rational Thought/i.test(more));
+  check('numerology: further name numbers are on the Core numbers tab', /Hidden Passion/i.test(more) && /4 of your 7 letters carry it/.test(more) && /Balance 1:/.test(more) && /Subconscious Self/i.test(more) && /Rational Thought/i.test(more));
   check('numerology: special letters and planes of expression are shown', /Cornerstone/i.test(more) && /Capstone/i.test(more) && /First Vowel/i.test(more) && /4 letters, strongest/.test(more));
-  check('numerology: the running dasha is shown', /Maha Dasha/i.test(await page.locator('[data-testid="numerology-dasha"]').innerText()));
+  const core = await page.locator('#loshu-panel-core').innerText();
+  check('numerology: the six core numbers, the karmic numbers and the personal year are on the Core numbers tab',
+    ['Life Path', 'Expression', 'Soul Urge', 'Personality', 'Birthday', 'Maturity'].every((l) => new RegExp(`^${l}`, 'm').test(core)) && /Karmic numbers/i.test(core) && /Your personal year/i.test(core), core.slice(0, 200));
+  // The Chaldean name number and the dasha are not repeated: the first is on Name and mobile, the second on Years ahead.
+  check('numerology: the name number (Chaldean) and the dasha periods are on their own tabs, not on Core numbers', !/Name number \(Chaldean\)/.test(core) && !/Maha Dasha/.test(core)
+    && (await page.locator('[data-testid="person-name"]').count()) === 1);
+  await showTab('Years ahead');
+  check('numerology: the running dasha is on Years ahead', /Maha Dasha/i.test(await page.locator('[data-testid="loshu-dasha"]').innerText()));
+  await showTab('Reference');
+  // The working is in a closed fold, so the text is read from the page, not from what is drawn.
+  const reference = await page.locator('#loshu-panel-more').evaluate((e) => e.textContent);
+  check('numerology: Reference lists the Western steps and names the three systems',
+    /Life Path \(month, day and year\)/.test(reference) && /Expression \(every letter, word by word\)/.test(reference) && /Balance \(initials\)/.test(reference)
+    && /Pythagorean letter values/.test(reference) && /Indian Lo Shu method/.test(reference) && /Cheiro’s Chaldean values/.test(reference), reference.slice(-300));
+  check('numerology: Reference does not send the visitor back to this same page', (await page.locator('#loshu-panel-more').getByRole('link', { name: /Numerology Calculator/ }).count()) === 0);
+
+  // John Smith, a name worked out by hand: J1 O6 H8 N5 = 20, S1 M4 I9 T2 H8 = 24, 2 + 6 = 8; vowels O + I = 15, 1 + 5 = 6.
+  await page.getByRole('button', { name: /Start again/ }).click();
+  await page.waitForSelector('#loshu-name', { timeout: 10000 });
+  await page.fill('#loshu-name', 'John Smith');
+  await fillDate(15, 8, 1990);
+  await page.getByRole('button', { name: 'Show my numbers' }).click();
+  await page.waitForSelector('[data-testid="loshu-summary"]', { timeout: 10000 });
+  await showTab('Core numbers');
+  check('numerology: John Smith has Expression 8 and Soul Urge 6', /^8\s+Expression/.test(await card('Expression').innerText()) && /^6\s+Soul Urge/.test(await card('Soul Urge').innerText()));
+  // Cards side by side share their rows: the titles of the three in a row sit at one height, and so do their readings.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForTimeout(200);
+  const rowTops = await page.evaluate(() => [...document.querySelectorAll('#loshu-panel-core h4')].slice(0, 3).map((h) => {
+    const cardEl = h.closest('div[style*="subgrid"]');
+    return cardEl ? [...cardEl.children].map((c) => Math.round(c.getBoundingClientRect().top)) : [];
+  }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  check('numerology: core number cards in a row share their rows (title, note and reading line up)', rowTops.length === 3 && rowTops.every((r) => r.length === 3 && r.every((t, i) => Math.abs(t - rowTops[0][i]) <= 1)), JSON.stringify(rowTops));
+
+  // Without a name: the date-based numbers, the personal year and a plain prompt; nothing read from a name.
+  await page.getByRole('button', { name: /Edit details/ }).click();
+  await page.fill('#loshu-name', '');
+  await page.getByRole('button', { name: 'Show my numbers' }).click();
+  await page.waitForSelector('[data-testid="loshu-summary"]', { timeout: 10000 });
+  const westernSummary = await page.locator('[data-testid="summary-western"]').innerText();
+  check('numerology: without a name the Summary has the Life Path and one line inviting a name, and a way into Core numbers',
+    /Life Path/.test(westernSummary) && !/Expression|Soul Urge|Personality/.test(westernSummary.replace(/Add a name under Edit details for Expression, Soul Urge and Personality\./, ''))
+    && /Add a name under Edit details/.test(westernSummary) && (await page.locator('[data-testid="summary-western"]').getByRole('button', { name: 'All core numbers' }).count()) === 1, westernSummary);
+  await page.locator('[data-testid="summary-western"]').getByRole('button', { name: 'All core numbers' }).click();
+  check('numerology: the link opens the Core numbers tab', (await page.getByRole('tab', { name: 'Core numbers', exact: true }).getAttribute('aria-selected')) === 'true');
+  const bare = await page.locator('#loshu-panel-core').innerText();
+  check('numerology: date only: Life Path, Birthday, the personal year and a prompt to add a name; no Expression card, no letters',
+    /^Life Path$/m.test(bare) && /^Birthday$/m.test(bare) && /Your personal year/i.test(bare) && !/^Expression$/m.test(bare) && (await page.locator('[data-testid="core-add-name"]').count()) === 1
+    && (await page.locator('[data-testid="numerology-more"]').count()) === 0 && /Add a name/.test(bare), bare.slice(0, 240));
+  await showTab('Name and mobile');
+  check('numerology: date only: the Name and mobile tab offers to add them', /Add your name, your mobile number or both under Edit details/.test(await page.locator('#loshu-panel-person').innerText()));
+
+  // A name in another script, or half in one, is refused and no number is made from the rest; clearing it brings the report.
+  await page.getByRole('button', { name: /Edit details/ }).click();
+  for (const [typed, expected, label] of [
+    ['प्रतीक', /defined for the English alphabet/, 'a name in another script'],
+    ['Prateek प्रतीक', /defined for the English alphabet/, 'a name half in another script'],
+    ['1234', /letters A to Z/, 'a name with no letters'],
+  ]) {
+    await page.fill('#loshu-name', typed);
+    await page.getByRole('button', { name: 'Show my numbers' }).click();
+    await page.waitForTimeout(200);
+    const error = await page.locator('#loshu-name-error').innerText().catch(() => '');
+    check(`numerology: ${label} is refused with a message and no report`, expected.test(error) && /leave the name empty/i.test(error) && (await page.locator('#loshu-name').getAttribute('aria-invalid')) === 'true'
+      && (await page.locator('[role="tablist"]').count()) === 0, error);
+  }
+  await page.fill('#loshu-name', '');
+  await page.getByRole('button', { name: 'Show my numbers' }).click();
+  await page.waitForSelector('[data-testid="loshu-summary"]', { timeout: 10000 });
+  check('numerology: clearing the name gives the date-based report', (await page.getByRole('tab').count()) === 10);
+
+  // Save keeps one line for both systems; the link carries the date and gender only.
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: 'Save on this device' }).click().catch(() => {});
+  await page.waitForTimeout(400);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('vc:device:v1') ?? '{}').savedReadings?.[0] ?? null);
+  check('numerology: Save keeps one summary line: Life Path, Mulank, Bhagyank, missing numbers', saved?.toolId === 'numerology' && saved.toolName === 'Numerology Calculator'
+    && /^Life Path \d+ · Mulank \d \(\w+\) · Bhagyank \d \(\w+\)/.test(saved.summary) && /Missing:/.test(saved.summary) && !/1990|Asha|John|Smith/.test(saved.summary), JSON.stringify(saved));
+
+  // A link with "#dob=" opens the report, as the old Lo Shu link did, and the address bar is cleaned.
+  {
+    const link = await context.newPage();
+    await link.goto(`${BASE}/tools/numerology#dob=1990-08-15&g=f`, { waitUntil: 'networkidle' });
+    await link.waitForSelector('[data-testid="loshu-summary"]', { timeout: 15000 });
+    check('numerology: a #dob= link opens the report with its date and gender', /Born 15 August 1990 · Female/.test(await link.locator('[data-testid="loshu-subject"]').innerText())
+      && (await link.getByRole('tab').count()) === 10 && !link.url().includes('#'), link.url());
+    await link.close();
+  }
+  await page.evaluate(() => localStorage.removeItem('vc:device:v1'));
 }
 
 // 2f. Mobile number with a date of birth: a compatibility level, a reading for every pair, the
@@ -578,12 +726,169 @@ for (const path of ['/', '/about', '/tools', '/contact', '/courses', '/blog/nume
   check('/how-we-calculate: lists the reference charts', /Reference charts we pass/.test(await page.evaluate(() => document.body.innerText)));
 }
 
-// 8. Reference pages (numbers, charts, the 2027 calendar): each arrives complete, a move inside the app
+// 7b. December 2026 additions. A city link opens the Panchang on that city without saving it; a chosen city is
+//     remembered on the next visit; today's page has the "Running now" line; the Nakshatra Finder answers without a
+//     birth time; the Kundli example is a marked sample that saves nothing; the Japa counter counts a typed name
+//     to a chosen round.
+{
+  await open(page, '/tools/panchang?city=mumbai&date=2026-11-15');
+  await page.evaluate(() => localStorage.removeItem('vc:place:v1'));
+  await page.waitForSelector('[data-testid="panchang-limbs"]', { timeout: 15000 }).catch(() => {});
+  const cityField = await page.inputValue('#panchang-place').catch(() => '');
+  const savedByLink = await page.evaluate(() => localStorage.getItem('vc:place:v1'));
+  check('/tools/panchang?city=mumbai: opens on Mumbai and saves nothing', /^Mumbai/.test(cityField) && savedByLink === null, `${cityField} | saved ${savedByLink}`);
+  check('/tools/panchang: no "Running now" line on another date', (await page.locator('[data-testid="panchang-now"]').count()) === 0);
+  const horaHref = await page.locator('a[href*="planetary-hours?"]').first().getAttribute('href').catch(() => '');
+  check('/tools/panchang?city=mumbai: the Hora link keeps the city and the date', horaHref === '/tools/planetary-hours?city=mumbai&date=2026-11-15', String(horaHref));
+
+  await page.fill('#panchang-place', 'Rohtak');
+  await page.waitForSelector('#panchang-place-opt-0', { timeout: 10000 }).catch(() => {});
+  await page.locator('#panchang-place-opt-0').click().catch(() => {});
+  await page.waitForTimeout(500);
+  check('/tools/panchang: choosing a place drops the city from the address and keeps the date', !/city=/.test(page.url()) && /date=2026-11-15/.test(page.url()), page.url());
+  await open(page, '/tools/panchang');
+  await page.waitForSelector('[data-testid="panchang-limbs"]', { timeout: 15000 }).catch(() => {});
+  const remembered = await page.inputValue('#panchang-place').catch(() => '');
+  check('/tools/panchang: the chosen city is remembered on the next visit', /^Rohtak, Haryana/.test(remembered), remembered);
+  const nowLine = await page.locator('[data-testid="panchang-now"]').innerText().catch(() => '');
+  check('/tools/panchang: today has a "Running now" line naming the Choghadiya and Rahu Kaal', /^Running now: \w+ Choghadiya/.test(nowLine) && /Rahu Kaal/.test(nowLine), nowLine.slice(0, 160));
+  await page.evaluate(() => localStorage.removeItem('vc:place:v1'));
+
+  // The Hora page opened from a city's panchang shows that city, as a view: nothing is saved.
+  await open(page, '/tools/planetary-hours?city=mumbai&date=2026-11-15');
+  await page.waitForSelector('text=Day horas', { timeout: 15000 }).catch(() => {});
+  const horaText = await page.evaluate(() => document.body.innerText);
+  const horaPlace = await page.inputValue('#ph-place').catch(() => '');
+  const horaSaved = await page.evaluate(() => localStorage.getItem('vc:place:v1'));
+  check('/tools/planetary-hours?city=mumbai: opens on Mumbai for the date asked and saves nothing',
+    /^Mumbai/.test(horaPlace) && /Hora day of Sunday, 15 November/i.test(horaText) && /Times are local to Mumbai/.test(horaText) && horaSaved === null, `${horaPlace} | saved ${horaSaved}`);
+  const horaBack = await page.locator('[data-testid="hora-other-day"] a').getAttribute('href').catch(() => '');
+  check('/tools/planetary-hours?city=mumbai: the link back to today keeps the city', horaBack === '/tools/planetary-hours?city=mumbai', String(horaBack));
+
+  await open(page, '/tools/nakshatra');
+  await page.getByLabel('I don’t know the time').check();
+  await page.selectOption('select[aria-label="Day"]', '1');
+  await page.selectOption('select[aria-label="Month"]', '3');
+  await page.selectOption('select[aria-label="Year"]', '2024');
+  await page.getByRole('button', { name: /Find my star/ }).click();
+  await page.waitForTimeout(700);
+  const dayStars = await page.locator('#tool').innerText().catch(() => '');
+  check('/tools/nakshatra: a date with no time lists that day’s stars and when the Moon changed',
+    /two nakshatras/.test(dayStars) && /Swati[\s\S]*for a birth before 12:48[\s\S]*Vishakha[\s\S]*for a birth from 12:48/.test(dayStars) && /Indian Standard Time/.test(dayStars),
+    dayStars.replace(/\s+/g, ' ').slice(0, 200));
+  check('/tools/nakshatra: the result links to the star’s page', (await page.locator('#tool a[href="/nakshatra/swati"]').count()) > 0);
+
+  await open(page, '/tools/astrology');
+  const deviceBefore = await page.evaluate(() => localStorage.getItem('vc:device:v1'));
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  await page.waitForSelector('text=Sample chart, not saved', { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  const sample = await page.locator('#tool').innerText().catch(() => '');
+  const deviceAfter = await page.evaluate(() => localStorage.getItem('vc:device:v1'));
+  check('/tools/astrology: Try an example casts the New Delhi, 15 August 1947 chart as a marked sample and saves nothing',
+    /Sample chart, not saved: New Delhi, 15 August 1947, midnight/.test(sample) && /Vrishabha/.test(sample) && /Pushya/.test(sample) && !/Save this chart/.test(sample) && deviceAfter === deviceBefore,
+    sample.replace(/\s+/g, ' ').slice(0, 200));
+  await page.getByRole('button', { name: 'Clear the example' }).click();
+  await page.waitForTimeout(500);
+  check('/tools/astrology: clearing the example empties the form', (await page.inputValue('#ast-place').catch(() => 'x')) === '' && await page.getByRole('button', { name: 'Try an example' }).isVisible());
+
+  await open(page, '/tools/mantra-timer');
+  await page.evaluate(() => localStorage.removeItem('vc.japa.v1'));
+  await open(page, '/tools/mantra-timer');
+  await page.getByRole('button', { name: 'Own mantra or name' }).click();
+  await page.fill('#japa-own', 'Ram');
+  await page.getByRole('button', { name: '27', exact: true }).click();
+  await page.getByRole('button', { name: 'Count', exact: true }).click();
+  await page.waitForTimeout(400);
+  const japa = await page.locator('#tool').innerText().catch(() => '');
+  const japaSaved = await page.evaluate(() => localStorage.getItem('vc.japa.v1')) ?? '';
+  check('/tools/mantra-timer: counts a typed name towards a round of 27 and keeps it on the device',
+    /of 27/.test(japa) && /Own: Ram/.test(japa) && /"own":"Ram"/.test(japaSaved) && /"target":27/.test(japaSaved) && /"own":\{"count":1/.test(japaSaved), japaSaved.slice(0, 160));
+  await page.evaluate(() => localStorage.removeItem('vc.japa.v1'));
+}
+
+// 7c. After the December 2026 review. The own-mantra field is in view where it is chosen and the counter names what is counted;
+//     a table wider than a phone says that it scrolls; the blog shows its trail; a long policy page lists its sections on a phone.
+{
+  await open(page, '/tools/mantra-timer');
+  await page.evaluate(() => localStorage.removeItem('vc.japa.v1'));
+  await open(page, '/tools/mantra-timer');
+  await page.getByRole('button', { name: 'Own mantra or name' }).click();
+  await page.waitForTimeout(300);
+  const own = await page.evaluate(() => {
+    const field = document.getElementById('japa-own');
+    const name = document.querySelector('[data-testid="japa-name"]');
+    return { focused: !!field && document.activeElement === field, above: !!field && !!name && field.getBoundingClientRect().bottom <= name.getBoundingClientRect().top };
+  });
+  check('/tools/mantra-timer: choosing "Own" puts the cursor in its field, and the field is above the counter', own.focused && own.above, JSON.stringify(own));
+  await page.fill('#japa-own', 'Radha');
+  const counted = await page.locator('[data-testid="japa-name"]').innerText().catch(() => '');
+  check('/tools/mantra-timer: the counter names what is being counted', counted === 'Radha', counted);
+  await page.getByRole('button', { name: 'Gayatri Mantra' }).click().catch(() => {});
+  await page.waitForTimeout(200);
+  check('/tools/mantra-timer: a listed mantra hides the own field and keeps its own card', (await page.locator('#japa-own').count()) === 0 && (await page.locator('#tool .font-sacred').count()) === 1);
+  await page.evaluate(() => localStorage.removeItem('vc.japa.v1'));
+
+  await open(page, '/calendar/april-2027');
+  const widthNow = () => page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('main [role="region"]')].filter((b) => b.querySelector('table'));
+    const wide = boxes.filter((b) => b.scrollWidth > b.clientWidth + 8);
+    return { wide: wide.length, cues: document.querySelectorAll('[data-testid="table-more"]').length, firstHasCue: !!wide[0]?.parentElement?.querySelector('[data-testid="table-more"]') };
+  });
+  const before = await widthNow();
+  await page.evaluate(() => {
+    const box = [...document.querySelectorAll('main [role="region"]')].find((b) => b.scrollWidth > b.clientWidth + 8);
+    if (box) { box.setAttribute('data-vc-scrolled', '1'); box.scrollLeft = box.scrollWidth; }
+  });
+  await page.waitForTimeout(400);
+  const stillCued = await page.evaluate(() => !!document.querySelector('[data-vc-scrolled]')?.parentElement?.querySelector('[data-testid="table-more"]'));
+  check('/calendar/april-2027 on a phone: a table wider than the screen says that it scrolls, until its last column is in view',
+    before.wide > 0 && before.cues === before.wide && before.firstHasCue && !stillCued, JSON.stringify({ before, stillCued }));
+  check('/calendar/april-2027 on a phone: the page itself does not scroll sideways', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(500);
+  const onWide = await widthNow();
+  check('/calendar/april-2027 on a wide screen: the tables fit, so nothing says to scroll', onWide.wide === 0 && onWide.cues === 0, JSON.stringify(onWide));
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  const trail = async () => (await page.locator('main nav[aria-label="Breadcrumb"] li').allInnerTexts()).map((t) => t.replace(/\s*\/\s*$/, '').trim()).join(' > ');
+  await open(page, '/blog');
+  check('/blog: shows its trail', (await trail()) === 'Home > Blog', await trail());
+  await open(page, '/blog/category/numerology');
+  check('/blog/category/numerology: shows its trail', /^Home > Blog > Numerology/.test(await trail()), await trail());
+  await open(page, '/about');
+  check('/about: no trail on the page and none in its data',
+    (await page.locator('main nav[aria-label="Breadcrumb"]').count()) === 0 && !(await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].some((s) => /"BreadcrumbList"/.test(s.textContent ?? '')))));
+
+  await open(page, '/how-we-calculate');
+  const fold = page.locator('[data-testid="page-contents"]');
+  const foldShown = await fold.isVisible().catch(() => false);
+  await fold.locator('summary').click().catch(() => {});
+  const foldLinks = await fold.locator('a').count();
+  const sectionCount = await page.locator('main h2').count();
+  await fold.locator('a').nth(5).click().catch(() => {});
+  await page.waitForTimeout(1200);
+  const landed = await page.evaluate(() => {
+    const heading = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    return heading ? Math.round(heading.getBoundingClientRect().top) : -1;
+  });
+  check('/how-we-calculate on a phone: a folded list of its sections, and a link in it goes to that section',
+    foldShown && foldLinks === sectionCount && foldLinks >= 5 && landed > 40 && landed < 200, JSON.stringify({ foldShown, foldLinks, sectionCount, landed }));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForTimeout(300);
+  check('/how-we-calculate on a wide screen: the side menu is used and the folded list is hidden', !(await fold.isVisible().catch(() => false)));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/refund-policy');
+  check('/refund-policy: a short page has no list of sections', (await page.locator('[data-testid="page-contents"]').count()) === 0);
+}
+
+// 8. Reference pages (numbers, charts, the 2027 calendar, the nakshatras, the city panchang): each arrives complete, a move inside the app
 //    loads the page's saved data, and an address with no page behind it is a missing page.
 {
   const refPaths = ['/numerology', '/numerology/mulank-5', '/numerology/bhagyank-7', '/numerology/mulank-4-bhagyank-8', '/numerology/missing-number-5',
     '/numerology/repeated-number-1', '/numerology/name-number-23', '/numerology/chaldean-compound-numbers', '/numerology/number-compatibility-chart',
-    '/numerology/mobile-number-pair-chart', '/numerology/personal-year-2027', '/numerology/kua-number', '/calendar', '/calendar/ekadashi-2027', '/calendar/january-2027'];
+    '/numerology/mobile-number-pair-chart', '/numerology/personal-year-2027', '/numerology/kua-number', '/calendar', '/calendar/ekadashi-2027', '/calendar/january-2027',
+    '/numerology/lo-shu-grid-planes', '/nakshatra', '/nakshatra/pushya', '/nakshatra/purva-phalguni', '/panchang', '/panchang/delhi'];
   for (const path of refPaths) {
     const messages = [];
     const p = await context.newPage();
@@ -633,7 +938,7 @@ for (const path of ['/', '/about', '/tools', '/contact', '/courses', '/blog/nume
   const about = await p.evaluate(() => document.querySelector('#about')?.textContent ?? '');
   check('/tools/nakshatra: its written copy is on the page', about.length > 300, `${about.length} characters`);
   check('/tools/nakshatra: fetches its own copy file', scripts.some((f) => /^nakshatra-[\w-]+\.js$/.test(f)), scripts.join(', ').slice(0, 300));
-  const others = scripts.filter((f) => /^(loshu-grid|kundali-matching|mobile-numerology|planetary-hours|vrat-calendar|mantra-timer|chakra-assessment|puja-aarti|planet-mandala|life-path|chakra-frequency-player)-/.test(f));
+  const others = scripts.filter((f) => /^(numerology|kundali-matching|mobile-numerology|planetary-hours|vrat-calendar|mantra-timer|chakra-assessment|puja-aarti|planet-mandala|life-path|chakra-frequency-player)-/.test(f));
   check('/tools/nakshatra: no other tool’s copy is downloaded', others.length === 0, others.join(', '));
   const next = await p.locator('#related-tools a[href^="/tools/"]').first().getAttribute('href');
   const before = await p.locator('#about h2').innerText();

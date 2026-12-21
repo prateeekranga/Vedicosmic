@@ -11,6 +11,9 @@ import { getToolFaqs } from '@/data/toolFaqs';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
+import { DataTable } from '@/components/ui/DataTable';
+import { BlogSources } from '@/components/blog/BlogSources';
+import { DateTag } from '@/components/blog/DateTag';
 import { Accordion } from '@/components/ui/Accordion';
 import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs';
 import { ComingSoon } from '@/components/ui/ComingSoon';
@@ -19,7 +22,7 @@ import { OnThisPage, type OnThisPageItem } from '@/components/ui/OnThisPage';
 import { ShareBar } from '@/components/ShareBar';
 import { ShareResultProvider, useShareText } from '@/contexts/ShareContext';
 import { useSound } from '@/contexts/SoundContext';
-import { useChakraPlayer } from '@/hooks/useChakraPlayer';
+import { usePauseChakraIfPlaying } from '@/hooks/useChakraPlayer';
 import { useSEO } from '@/hooks/useSEO';
 import { useToolContent } from '@/lib/toolContentSource';
 import { SITE_URL } from '@/config/site';
@@ -81,7 +84,8 @@ export default function ToolPage() {
 
 function ToolPageInner({ tool }: { tool: ToolMeta }) {
   const { enterTool, exitTool } = useSound();
-  const { pauseIfPlaying } = useChakraPlayer();
+  // Only the pause action: reading the whole player here would re-render every tool page on each change of its volume or state.
+  const pauseIfPlaying = usePauseChakraIfPlaying();
   // In the browser this waits for the tool's own copy file; the page's HTML is already on screen.
   const content = useToolContent(tool.slug);
   const crumbs = toolCrumbs(tool);
@@ -193,7 +197,7 @@ function ToolBody({ tool, content, faqs }: { tool: ToolMeta; content: ToolConten
   return (
     <>
       <motion.header initial={enter({ opacity: 0, y: 16 })} animate={{ opacity: 1, y: 0 }}
-        className="mb-10 flex flex-wrap items-start justify-between gap-4">
+        className="mb-6 flex flex-wrap items-start justify-between gap-4 sm:mb-10">
         <div className="max-w-4xl">
           <div className="mb-3 flex items-center gap-3">
             <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${TOOL_ACCENT_BG[tool.accent]}`}>
@@ -203,7 +207,8 @@ function ToolBody({ tool, content, faqs }: { tool: ToolMeta; content: ToolConten
           </div>
           <h1 className="font-display text-h1 text-white">{heading}</h1>
           {content ? (
-            <p className={`mt-3 max-w-3xl ${PROSE}`}>{content.lede}</p>
+            // On a phone the opening paragraph is set a size smaller, so the tool itself starts higher up the first screen.
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/70 sm:text-body sm:leading-relaxed">{content.lede}</p>
           ) : (
             <>
               <p className="mt-2 text-body text-white/60">{tool.subtitle}</p>
@@ -247,6 +252,8 @@ function ToolBody({ tool, content, faqs }: { tool: ToolMeta; content: ToolConten
                 <h2 className={H2}>{content.about.heading}</h2>
                 <div className="mt-4 space-y-4">
                   {content.about.paragraphs.map((p) => <p key={p} className={PROSE}>{p}</p>)}
+                  {content.table && <DataTable caption={content.table.caption} head={content.table.head} rows={content.table.rows} />}
+                  {content.table?.note && <p className="text-sm leading-relaxed text-white/60">{content.table.note}</p>}
                 </div>
               </section>
 
@@ -294,8 +301,10 @@ function ToolBody({ tool, content, faqs }: { tool: ToolMeta; content: ToolConten
                   <p className="text-sm text-white/60">
                     <Link to={`/how-we-calculate${content.method.anchor ? `#${content.method.anchor}` : ''}`}
                       className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">How we calculate</Link>
-                    {' '}· Page reviewed {formatLongDate(content.lastReviewed)}
+                    {' '}· <Link to="/editorial-policy#dates" className="underline-offset-2 hover:text-white hover:underline">Page last checked</Link>{' '}
+                    <DateTag iso={content.lastReviewed}>{formatLongDate(content.lastReviewed)}</DateTag>
                   </p>
+                  {content.sources && content.sources.length > 0 && <BlogSources sources={content.sources} compact />}
                 </div>
               </section>
             </>

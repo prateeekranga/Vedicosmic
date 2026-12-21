@@ -183,7 +183,7 @@ export default {
     { type: 'internal-link', postSlug: 'loshu-grid-explained', label: 'How the Lo Shu grid is built and read' },
     {
       type: 'cta-tool',
-      toolSlug: 'loshu-grid',
+      toolSlug: 'numerology',
       label: 'Build your Lo Shu grid with Mulank and Bhagyank',
     },
     { type: 'heading', level: 2, text: 'How do Mulank and Bhagyank connect to mobile numbers?' },
@@ -262,7 +262,7 @@ export default {
       label: 'Find your Mulank and Bhagyank with the numerology calculator',
     },
   ],
-  relatedToolSlugs: ['numerology', 'loshu-grid'],
+  relatedToolSlugs: ['numerology'],
   faqs: [
     {
       id: 'mulank-bhagyank-numerology-faq-1',

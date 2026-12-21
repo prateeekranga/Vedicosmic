@@ -5,11 +5,11 @@
  */
 import {
   AREA_IDS, AREA_KEYS, DIGITS, LINE_NAME, LOSHU_LINES, NUMBER_DIRECTION, PURPOSE_WORDS, RELATION_POINTS, VIVAH_MATCH, carefulNumbers, dashaGrid,
-  favourableDates, formatYMD, lifeAreaSteps, lifeAreas, mahaDashas, marriageListStart, marriageSteps, marriageYears, moneyReading, mulankMaha,
+  favourableDates, formatYMD, lifeAreas, mahaDashas, marriageListStart, marriageYears, moneyReading, mulankMaha,
   regardOf, relationTone, relationsOf, remedyPriorities, repeatedForRemedy, sevensCaution,
   yearOutlook, type CarefulTier, type CalcStep, type ChaldeanResult, type CoreNumber, type DashaNow, type Digit, type GridAnalysis,
   type LineId, type LoShuResult, type MobileResult, type NameReading, type NumerologyProfile, type PairRelation, type PersonalCycles,
-  type Pinnacle, type YMD,
+  type Pinnacle, type WesternProfile, type YMD,
 } from '@/engine/numerology';
 import { NUMEROLOGY_ENGINE } from '@/engine/numerology/version';
 import { toISODate } from '@/engine/numerology/core';
@@ -50,7 +50,11 @@ import {
   REMEDY_INTRO, ROOTS_INTRO, ROOT_FIT_TEXT, SAME_ROOT_TEXT, SCORE_BAND_TEXT, SCORE_NOTE, SCORE_PART_LABEL, TONE_LABEL, cautionText,
 } from '@/data/numerology/mobileText';
 import { IMPACT_LABEL, IMPACT_NOTE, RAJ_YOG_NOTE, YOGA_LABEL, YOGA_NOTE, YOGA_PLANETS, pairReading } from '@/data/numerology/mobilePairText';
-import { coreLabel, coreWorking } from '@/lib/numerologyReport';
+import { coreLabel, coreWorking, reportSteps } from '@/lib/numerologyReport';
+import {
+  CORE_ADD_NAME, CORE_HEADING, CORE_LEDE, CORE_LEDE_NO_NAME, CORE_NO_FIRST_VOWEL, KARMIC_HEADING, METHOD_SHORT, NAME_MORE_HEADING, NO_COMPOUND, PLANES_HEADING,
+  lifePathAlternative,
+} from '@/data/numerology/coreText';
 import type { PrintBlock, PrintCard, PrintGrid, PrintReportData, PrintSection, PrintTile } from './types';
 
 const SITE = 'vedicosmic.com';
@@ -254,11 +258,13 @@ function personSection(r: LoShuResult, x: LoShuPrintExtras): PrintSection | null
   if (x.named) {
     const ch = x.named.chaldean;
     const inPair = nameSuitsPair(tips, ch.compound);
+    const reading = ch.compoundKey ? compoundReading(ch.compoundKey) : null;
     cards.push({
       chip: String(ch.compound), digit: ch.root, title: `Name number ${ch.compound}/${ch.root}`, meta: `${x.name} · ${planet(ch.root)}`,
       badge: CHECK_LABEL[x.named.fit], highlight: inPair,
       text: `${CHECK_TEXT[x.named.fit]}${x.named.suppliesMissing ? ` ${nameSupplies(ch.root)}` : ''}`,
       extra: `${inPair ? nameInPair(ch.compound, r.driver, r.conductor) : nameNotInPair(ch.compound, tips.names)}${tips.bestName ? ` ${nameBest(tips.bestName)}` : ''} ${NAME_INTRO}`,
+      rows: [{ label: reading ? `Compound ${reading.number}${reading.symbol ? `: ${reading.symbol}` : ''}` : 'Compound', value: reading ? reading.text : NO_COMPOUND }],
     });
   } else if (x.name) {
     cards.push({ title: 'Name', meta: x.name, text: NAME_NON_LATIN });
@@ -275,7 +281,8 @@ function personSection(r: LoShuResult, x: LoShuPrintExtras): PrintSection | null
         : undefined,
     });
   }
-  return { id: 'person', title: 'Name and mobile number', intro: PERSON_LEDE, blocks: [{ kind: 'cards', cards, columns: cards.length > 1 ? 2 : 1 }] };
+  const letters: PrintBlock[] = x.named ? [{ kind: 'letters', words: x.named.chaldean.words.map((w) => ({ word: w.word, letters: w.letters, total: String(w.total) })) }] : [];
+  return { id: 'person', title: 'Name and mobile number', intro: PERSON_LEDE, blocks: [{ kind: 'cards', cards, columns: cards.length > 1 ? 2 : 1 }, ...letters] };
 }
 
 function directionsSection(r: LoShuResult): PrintSection {
@@ -482,15 +489,106 @@ function carefulSection(r: LoShuResult): PrintSection {
 
 const working = (steps: CalcStep[]): PrintSection => ({ id: 'working', title: 'How this was calculated', appendix: true, blocks: [{ kind: 'steps', steps }] });
 
-/** Lo Shu Grid Calculator. */
-export function loShuPrint(
-  r: LoShuResult, now: DashaNow | null, today: YMD, extras: LoShuPrintExtras = { name: null, named: null, mobile: null },
-): PrintReportData {
+/** Core numbers (Western): all six with a name, the two that come from the date alone without one. */
+function coreSection(w: WesternProfile, hasName: boolean): PrintSection {
+  const core: [string, keyof typeof CORE_ROLE, CoreNumber | null][] = [
+    ['Life Path', 'lifePath', w.lifePath], ['Expression', 'expression', w.expression], ['Soul Urge', 'soulUrge', w.soulUrge],
+    ['Personality', 'personality', w.personality], ['Birthday', 'birthday', w.birthday], ['Maturity', 'maturity', w.maturity],
+  ];
+  const cards: PrintCard[] = core.filter(([, , n]) => n).map(([label, role, n]) => ({
+    chip: coreLabel(n!), digit: n!.root as Digit, title: `${label} ${coreLabel(n!)}`, meta: CORE_ROLE[role],
+    text: label === 'Life Path' ? LIFE_PATH_TEXT[n!.value] : `Read as ${NUMBER_TRAIT[n!.value]}.`, highlight: label === 'Life Path',
+    extra: label === 'Life Path' && w.lifePath.alternative ? lifePathAlternative(w.lifePath.alternative.value, w.lifePath.root) : undefined,
+  }));
+  return {
+    id: 'core', title: CORE_HEADING, intro: hasName ? CORE_LEDE : CORE_LEDE_NO_NAME,
+    blocks: [{ kind: 'cards', cards }, ...(hasName ? [] : [{ kind: 'text' as const, tone: 'muted' as const, text: CORE_ADD_NAME }])],
+  };
+}
+
+function karmicSection(w: WesternProfile): PrintSection | null {
+  if (!w.karmicDebts.length && !w.karmicLessons.length) return null;
+  return {
+    id: 'karmic', title: KARMIC_HEADING,
+    blocks: [{
+      kind: 'cards', cards: [
+        ...w.karmicDebts.map((k) => ({ chip: String(k.debt), title: `Karmic debt ${k.debt}`, meta: `Behind the ${k.from}`, text: KARMIC_DEBT_TEXT[k.debt] })),
+        ...w.karmicLessons.map((d) => ({ chip: String(d), digit: d, title: `Karmic lesson ${d}`, meta: planet(d), text: KARMIC_LESSON_TEXT[d] })),
+      ],
+    }],
+  };
+}
+
+/** Hidden Passion, Subconscious Self, Balance, Rational Thought, the three letters and the planes: all read from a name. */
+function nameMoreSection(w: WesternProfile): PrintSection | null {
+  if (!w.hiddenPassion && !w.balance && !w.specialLetters && !w.planes) return null;
+  const cards: PrintCard[] = [
+    ...(w.hiddenPassion ? w.hiddenPassion.numbers.map((d) => ({ chip: String(d), digit: d, title: 'Hidden Passion', meta: EXTRA_ROLE.hiddenPassion, text: HIDDEN_PASSION_TEXT[d] })) : []),
+    ...(w.subconsciousSelf ? [{ chip: String(w.subconsciousSelf), digit: w.subconsciousSelf as Digit, title: 'Subconscious Self', meta: EXTRA_ROLE.subconsciousSelf, text: subconsciousReading(w.subconsciousSelf) }] : []),
+    ...(w.balance ? [{ chip: String(w.balance.value), digit: w.balance.value, title: 'Balance', meta: EXTRA_ROLE.balance, text: BALANCE_TEXT[w.balance.value] }] : []),
+    ...(w.rationalThought ? [{ chip: coreLabel(w.rationalThought), digit: w.rationalThought.root as Digit, title: 'Rational Thought', meta: EXTRA_ROLE.rationalThought, text: rationalThoughtReading(w.rationalThought.value) }] : []),
+  ];
+  const letters: PrintCard[] = w.specialLetters ? [
+    { chip: w.specialLetters.cornerstone, title: 'Cornerstone', meta: EXTRA_ROLE.cornerstone, text: letterReading(w.specialLetters.cornerstone) },
+    { chip: w.specialLetters.capstone, title: 'Capstone', meta: EXTRA_ROLE.capstone, text: letterReading(w.specialLetters.capstone) },
+    w.specialLetters.firstVowel
+      ? { chip: w.specialLetters.firstVowel, title: 'First Vowel', meta: EXTRA_ROLE.firstVowel, text: letterReading(w.specialLetters.firstVowel) }
+      : { chip: '–', title: 'First Vowel', meta: EXTRA_ROLE.firstVowel, text: CORE_NO_FIRST_VOWEL },
+  ] : [];
+  const planes = w.planes;
+  return {
+    id: 'name', title: NAME_MORE_HEADING,
+    blocks: [
+      { kind: 'cards', cards },
+      ...(letters.length ? [{ kind: 'cards' as const, cards: letters, columns: 3 as const }] : []),
+      ...(planes ? [
+        { kind: 'text' as const, tone: 'lead' as const, text: PLANES_HEADING },
+        {
+          kind: 'bars' as const,
+          bars: (['physical', 'mental', 'emotional', 'intuitive'] as const).map((k) => ({
+            label: PLANE_TEXT[k].name, sub: PLANE_TEXT[k].letters, value: planes.counts[k] / Math.max(...Object.values(planes.counts), 1),
+            display: `${planes.counts[k]} ${planes.counts[k] === 1 ? 'letter' : 'letters'}${planes.strongest.includes(k) && planes.counts[k] > 0 ? ', strongest' : ''}`,
+          })),
+        },
+        { kind: 'text' as const, text: planes.strongest.map((k) => `${PLANE_TEXT[k].name}. ${PLANE_TEXT[k].text}`).join(' ') },
+      ] : []),
+    ],
+  };
+}
+
+function yearSection(cycles: PersonalCycles, today: YMD): PrintSection {
+  return {
+    id: 'year', title: `Personal year ${today.y}`,
+    blocks: [{ kind: 'cards', columns: 1, cards: [{ chip: String(cycles.year), digit: cycles.year, title: `Personal year ${cycles.year} · ${CYCLE_TEXT[cycles.year].keyword}`, text: CYCLE_TEXT[cycles.year].year }] }],
+  };
+}
+
+export interface NumerologyPrintInput {
+  profile: NumerologyProfile;
+  now: DashaNow | null;
+  today: YMD;
+  cycles: PersonalCycles;
+  /** The Chaldean name reading beside the grid; null when no name was given. */
+  named: NameReading | null;
+  mobile: MobileResult | null;
+}
+
+/**
+ * Numerology Calculator: the Western numbers, the Lo Shu grid and everything read from it, the name number and the
+ * mobile number, in one report. Sections that need a name are absent when none was given.
+ */
+export function numerologyPrint(p: NumerologyPrintInput): PrintReportData {
+  const r = p.profile.loShu;
+  const w = p.profile.western;
+  const { now, today } = p;
+  const name = p.profile.name?.raw.trim() || null;
+  const extras: LoShuPrintExtras = { name, named: p.named, mobile: p.mobile };
   const complete = completeIn(r.full);
   const person = personSection(r, extras);
   const money = moneyReading(r);
   const wed = marriageYears(r.date, marriageListStart(r.date, today.y)).filter((y) => y.match).map((y) => y.year);
-  const fit = extras.mobile?.withBirth ?? null;
+  const fit = p.mobile?.withBirth ?? null;
+  const repeats = repeatsSection(r);
   const sections: PrintSection[] = [
     {
       id: 'grid', title: 'Your Lo Shu grid', summary: true,
@@ -508,29 +606,31 @@ export function loShuPrint(
         ],
       }],
     },
+    coreSection(w, !!name),
+    ...(karmicSection(w) ? [karmicSection(w)!] : []),
+    ...(nameMoreSection(w) ? [nameMoreSection(w)!] : []),
+    yearSection(p.cycles, today),
     linesSection(r.full),
     numbersSection(r.full),
     areasSection(r),
     ...(now ? [dashaSection(r, now), outlookSection(r, now)] : []),
     marriageSection(r, today),
     remediesSection(r),
-    ...(repeatsSection(r) ? [repeatsSection(r)!] : []),
+    ...(repeats ? [repeats] : []),
     ...(person ? [person] : []),
     luckySection(r),
     carefulSection(r),
     directionsSection(r),
-    working([
-      ...r.steps, ...(now?.steps ?? []), ...lifeAreaSteps(r, now),
-      ...marriageSteps(r.date, marriageYears(r.date, marriageListStart(r.date, today.y), 1)[0]), ...(extras.named?.chaldean.steps ?? []),
-    ]),
+    working(reportSteps({ profile: p.profile, now, today, named: p.named })),
   ];
   return {
-    toolSlug: 'loshu-grid', title: 'Lo Shu Grid Report',
-    subject: extras.name ? { label: 'Name', value: extras.name } : { label: 'Date of birth', value: formatYMD(r.date) },
-    // The name number and the mobile fit go in the line under the name, so the glance stays two rows and the summary one page.
+    toolSlug: 'numerology', title: 'Numerology Report',
+    subject: name ? { label: 'Name', value: name } : { label: 'Date of birth', value: formatYMD(r.date) },
+    // The Western numbers, the name number and the mobile fit go in the line under the name, so the glance stays two rows and the summary one page.
     details: [
-      ...(extras.name ? [`Born ${formatYMD(r.date)}`] : []), ...(r.gender ? [cap(r.gender)] : []),
-      ...(extras.named ? [`Name number ${extras.named.chaldean.compound}/${extras.named.chaldean.root} (${CHECK_LABEL[extras.named.fit].toLowerCase()})`] : []),
+      ...(name ? [`Born ${formatYMD(r.date)}`] : []), ...(r.gender ? [cap(r.gender)] : []),
+      `Life Path ${coreLabel(w.lifePath)}${w.expression ? `, Expression ${coreLabel(w.expression)}` : ''}`,
+      ...(p.named ? [`Name number ${p.named.chaldean.compound}/${p.named.chaldean.root} (${CHECK_LABEL[p.named.fit].toLowerCase()})`] : []),
       ...(fit ? [`Mobile fit ${fit.compatibility.level} of 5, score ${fit.score.total} of 100`] : []),
     ],
     glance: [
@@ -544,9 +644,9 @@ export function loShuPrint(
       { label: 'Money (5 and 6)', value: `${money.present} of 2`, caption: money.missing.length ? `To build: ${money.missing.join(', ')}` : 'Both present' },
     ],
     sections,
-    link: `${SITE}/tools/loshu-grid`,
-    qr: { url: buildResultLink('loshu-grid', { dob: toISODate(r.date), gender: r.gender }), reopens: true },
-    method: `Date digits with the Driver, Conductor and Kua added to the grid; zeros have no cell. Dasha periods start with the Driver and turn on the birthday. ${ENGINE}.`,
+    link: `${SITE}/tools/numerology`,
+    qr: { url: buildResultLink('numerology', { dob: toISODate(r.date), gender: r.gender }), reopens: true },
+    method: `${METHOD_SHORT} ${ENGINE}.`,
     preparedOn: formatYMD(today),
     disclaimer: DISCLAIMER,
   };
@@ -631,150 +731,6 @@ export function lifePathPrint(p: {
     link: `${SITE}/tools/life-path`,
     qr: { url: buildResultLink('life-path', { dob: toISODate(p.date), gender: null }), reopens: true },
     method: `Life Path by the component method: month, day and year are each added down first, keeping 11, 22 and 33. ${ENGINE}.`,
-    preparedOn: formatYMD(p.today),
-    disclaimer: DISCLAIMER,
-  };
-}
-
-/** Numerology Calculator: the Western numbers, the name numbers, the Indian grid and the Chaldean name number. */
-export function numerologyPrint(p: {
-  displayName: string; profile: NumerologyProfile; cycles: PersonalCycles; now: DashaNow | null; today: YMD; steps: CalcStep[];
-}): PrintReportData {
-  const w = p.profile.western;
-  const g = p.profile.loShu;
-  const ch = p.profile.chaldean;
-  const core: [string, keyof typeof CORE_ROLE, CoreNumber | null][] = [
-    ['Life Path', 'lifePath', w.lifePath], ['Expression', 'expression', w.expression], ['Soul Urge', 'soulUrge', w.soulUrge],
-    ['Personality', 'personality', w.personality], ['Birthday', 'birthday', w.birthday], ['Maturity', 'maturity', w.maturity],
-  ];
-  const coreCards: PrintCard[] = core.filter(([, , n]) => n).map(([label, role, n]) => ({
-    chip: coreLabel(n!), digit: n!.root as Digit, title: `${label} ${coreLabel(n!)}`, meta: CORE_ROLE[role],
-    text: label === 'Life Path' ? LIFE_PATH_TEXT[n!.value] : `Read as ${NUMBER_TRAIT[n!.value]}.`, highlight: label === 'Life Path',
-  }));
-  const glanceCore: PrintTile[] = core.slice(0, 4).filter(([, , n]) => n).map(([label, , n]) => tile(label, n!.root as Digit, NUMBERS[n!.root as Digit].archetype, coreLabel(n!)));
-
-  const sections: PrintSection[] = [
-    {
-      id: 'core', title: 'Core numbers (Western)', summary: true,
-      intro: 'The Pythagorean system reads six numbers from a date of birth and a name. Master numbers 11, 22 and 33 are kept and written with their digit, for example 11/2.',
-      blocks: [{ kind: 'cards', cards: coreCards }],
-    },
-  ];
-  if (w.karmicDebts.length || w.karmicLessons.length) {
-    sections.push({
-      id: 'karmic', title: 'Karmic numbers',
-      blocks: [{
-        kind: 'cards', cards: [
-          ...w.karmicDebts.map((k) => ({ chip: String(k.debt), title: `Karmic debt ${k.debt}`, meta: `Behind the ${k.from}`, text: KARMIC_DEBT_TEXT[k.debt] })),
-          ...w.karmicLessons.map((d) => ({ chip: String(d), digit: d, title: `Karmic lesson ${d}`, meta: planet(d), text: KARMIC_LESSON_TEXT[d] })),
-        ],
-      }],
-    });
-  }
-  if (w.hiddenPassion || w.balance || w.specialLetters || w.planes) {
-    const cards: PrintCard[] = [
-      ...(w.hiddenPassion ? w.hiddenPassion.numbers.map((d) => ({ chip: String(d), digit: d, title: 'Hidden Passion', meta: EXTRA_ROLE.hiddenPassion, text: HIDDEN_PASSION_TEXT[d] })) : []),
-      ...(w.subconsciousSelf ? [{ chip: String(w.subconsciousSelf), digit: w.subconsciousSelf as Digit, title: 'Subconscious Self', meta: EXTRA_ROLE.subconsciousSelf, text: subconsciousReading(w.subconsciousSelf) }] : []),
-      ...(w.balance ? [{ chip: String(w.balance.value), digit: w.balance.value, title: 'Balance', meta: EXTRA_ROLE.balance, text: BALANCE_TEXT[w.balance.value] }] : []),
-      ...(w.rationalThought ? [{ chip: coreLabel(w.rationalThought), digit: w.rationalThought.root as Digit, title: 'Rational Thought', meta: EXTRA_ROLE.rationalThought, text: rationalThoughtReading(w.rationalThought.value) }] : []),
-    ];
-    const letters: PrintCard[] = w.specialLetters ? [
-      { chip: w.specialLetters.cornerstone, title: 'Cornerstone', meta: EXTRA_ROLE.cornerstone, text: letterReading(w.specialLetters.cornerstone) },
-      { chip: w.specialLetters.capstone, title: 'Capstone', meta: EXTRA_ROLE.capstone, text: letterReading(w.specialLetters.capstone) },
-      w.specialLetters.firstVowel
-        ? { chip: w.specialLetters.firstVowel, title: 'First Vowel', meta: EXTRA_ROLE.firstVowel, text: letterReading(w.specialLetters.firstVowel) }
-        : { chip: '–', title: 'First Vowel', meta: EXTRA_ROLE.firstVowel, text: 'The first name has none of A, E, I, O, U, so it has no First Vowel.' },
-    ] : [];
-    const planes = w.planes;
-    sections.push({
-      id: 'name', title: 'More from your name',
-      blocks: [
-        { kind: 'cards', cards },
-        ...(letters.length ? [{ kind: 'cards' as const, cards: letters, columns: 3 as const }] : []),
-        ...(planes ? [
-          { kind: 'text' as const, tone: 'lead' as const, text: 'Planes of Expression' },
-          {
-            kind: 'bars' as const,
-            bars: (['physical', 'mental', 'emotional', 'intuitive'] as const).map((k) => ({
-              label: PLANE_TEXT[k].name, sub: PLANE_TEXT[k].letters, value: planes.counts[k] / Math.max(...Object.values(planes.counts), 1),
-              display: `${planes.counts[k]} ${planes.counts[k] === 1 ? 'letter' : 'letters'}${planes.strongest.includes(k) && planes.counts[k] > 0 ? ', strongest' : ''}`,
-            })),
-          },
-          { kind: 'text' as const, text: planes.strongest.map((k) => `${PLANE_TEXT[k].name}. ${PLANE_TEXT[k].text}`).join(' ') },
-        ] : []),
-      ],
-    });
-  }
-  sections.push({
-    id: 'grid', title: 'Indian numbers and Lo Shu grid',
-    blocks: [{
-      kind: 'grid', grid: printGrid(g),
-      aside: [
-        {
-          kind: 'cards', columns: 1, cards: [
-            { chip: String(g.driver), digit: g.driver, title: `Mulank · Driver ${g.driver}`, meta: `${planet(g.driver)} · from the day you were born`, text: NUMBERS[g.driver].strength },
-            { chip: String(g.conductor), digit: g.conductor, title: `Bhagyank · Conductor ${g.conductor}`, meta: `${planet(g.conductor)} · from the whole date`, text: NUMBERS[g.conductor].growthEdge },
-            ...(g.kua ? [{ chip: String(g.kua.mansion), digit: g.kua.mansion, title: `Kua ${g.kua.mansion}`, meta: 'Eight Mansions', text: KUA_TEXT[g.kua.mansion] }] : []),
-          ],
-        },
-        {
-          kind: 'text',
-          text: completeIn(g.full).length
-            ? `Complete lines: ${list(completeIn(g.full).map(lineName))}. ${g.full.missing.length ? `Missing: ${g.full.missing.join(', ')}.` : 'No number is missing.'}`
-            : `No line of three is complete yet. ${g.full.missing.length ? `Missing: ${g.full.missing.join(', ')}.` : ''}`,
-        },
-      ],
-    }],
-  });
-  if (p.now) {
-    sections.push({
-      id: 'dasha', title: 'Dasha periods now',
-      blocks: [{
-        kind: 'cards', columns: 3, cards: [
-          { chip: String(p.now.maha.number), digit: p.now.maha.number, title: `Maha Dasha · ${planet(p.now.maha.number)}`, meta: `Age ${p.now.maha.fromAge} to ${p.now.maha.toAge}`, text: DASHA_TEXT[p.now.maha.number] },
-          { chip: String(p.now.antar.number), digit: p.now.antar.number, title: `Antar Dasha · ${planet(p.now.antar.number)}`, meta: `Until ${formatYMD(p.now.antar.until)}`, text: DASHA_TEXT[p.now.antar.number], highlight: true },
-          { chip: String(p.now.pratyantar.number), digit: p.now.pratyantar.number, title: `Pratyantar Dasha · ${planet(p.now.pratyantar.number)}`, meta: `Until ${formatYMD(p.now.pratyantar.until)}`, text: DASHA_TEXT[p.now.pratyantar.number] },
-        ],
-      }],
-    });
-  }
-  if (ch) {
-    const reading = ch.compoundKey ? compoundReading(ch.compoundKey) : null;
-    sections.push({
-      id: 'chaldean', title: 'Name number (Chaldean)',
-      blocks: [
-        { kind: 'letters', words: ch.words.map((x) => ({ word: x.word, letters: x.letters, total: String(x.total) })) },
-        {
-          kind: 'cards', columns: 1, cards: [{
-            chip: String(ch.root), digit: ch.root, title: `Compound ${ch.compound} · root ${ch.root} (${planet(ch.root)})`,
-            meta: reading?.symbol ? `Cheiro: ${reading.symbol}` : 'Cheiro’s Chaldean values',
-            text: reading ? reading.text : 'The name adds to a single digit, so it has a root number but no compound number.',
-          }],
-        },
-      ],
-    });
-  }
-  sections.push(
-    {
-      id: 'year', title: `Personal year ${p.today.y}`,
-      blocks: [{ kind: 'cards', columns: 1, cards: [{ chip: String(p.cycles.year), digit: p.cycles.year, title: `Personal year ${p.cycles.year} · ${CYCLE_TEXT[p.cycles.year].keyword}`, text: CYCLE_TEXT[p.cycles.year].year }] }],
-    },
-    working(p.steps),
-  );
-
-  return {
-    toolSlug: 'numerology', title: 'Numerology Report',
-    subject: { label: 'Name', value: p.displayName },
-    details: [`Born ${formatYMD(g.date)}`, ...(g.gender ? [cap(g.gender)] : [])],
-    glance: [
-      ...glanceCore,
-      tile('Mulank · Driver', g.driver, planet(g.driver)),
-      tile('Bhagyank · Conductor', g.conductor, planet(g.conductor)),
-    ],
-    sections,
-    link: `${SITE}/tools/numerology`,
-    qr: toolQr('numerology'),
-    method: `Western numbers use Pythagorean letter values and the component method; the grid, Mulank, Bhagyank and dasha follow the Indian Lo Shu method; the name number uses Cheiro’s Chaldean values. ${ENGINE}.`,
     preparedOn: formatYMD(p.today),
     disclaimer: DISCLAIMER,
   };

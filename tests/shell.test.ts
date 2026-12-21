@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { validPlace } from '@/hooks/usePreferredPlace';
+import { DEFAULT_PLACE, placeFromResult } from '@/lib/places';
+import type { PlaceResult } from '@/engine/places';
 import { isUsableDob } from '@/lib/resultLink';
 import { todayKey } from '@/lib/format';
 import { importWithRetry, isChunkError, lazyRetry } from '@/lib/lazyRetry';
@@ -7,12 +9,22 @@ import { DEVICE_STORE_KEY, NOT_VISITOR_DATA, OTHER_SAVED, clearOtherSaved, other
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const good = { name: 'Delhi', lat: 28.6, lon: 77.2, zone: 'Asia/Kolkata', offsetMinutes: null };
+const good = { label: 'Delhi, Delhi, India', lat: 28.6, lon: 77.2, zone: 'Asia/Kolkata', offsetMinutes: null };
 
 describe('validPlace', () => {
-  it('accepts a sane place', () => expect(validPlace(good)).toBe(good));
+  it('accepts a sane place', () => expect(validPlace(good)).toEqual(good));
+  // The shape must be the one a chosen place is saved with, or the city is forgotten on the next visit.
+  it('accepts exactly what choosing a place saves', () => {
+    const saved = JSON.parse(JSON.stringify({ ...placeFromResult({ name: 'Rohtak', state: 'Haryana', country: 'India', lat: 28.8955, lon: 76.6066, zone: 'Asia/Kolkata' } as PlaceResult), offsetMinutes: null }));
+    expect(validPlace(saved)).toEqual({ label: 'Rohtak, Haryana, India', lat: 28.8955, lon: 76.6066, zone: 'Asia/Kolkata', offsetMinutes: null });
+    expect(validPlace({ ...DEFAULT_PLACE })).toEqual({ ...DEFAULT_PLACE, offsetMinutes: null });
+  });
+  it('passes on only the checked fields', () => {
+    expect(validPlace({ ...good, offsetMinutes: 330, extra: '<b>x</b>' })).toEqual(good);
+  });
   it.each([
-    ['null', null], ['string', 'x'], ['no name', { ...good, name: 5 }],
+    ['null', null], ['string', 'x'], ['no label', { ...good, label: 5 }], ['empty label', { ...good, label: '  ' }],
+    ['a name but no label', { name: 'Delhi', lat: 28.6, lon: 77.2, zone: 'Asia/Kolkata' }],
     ['NaN lat', { ...good, lat: NaN }], ['lat 91', { ...good, lat: 91 }], ['lon -181', { ...good, lon: -181 }],
     ['string lat', { ...good, lat: '28' }], ['bad zone', { ...good, zone: 'Mars/Base' }], ['zone number', { ...good, zone: 3 }],
     ['Infinity lon', { ...good, lon: Infinity }],

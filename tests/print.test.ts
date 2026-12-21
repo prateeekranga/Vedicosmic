@@ -7,30 +7,37 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
-  analyseMobile, birthdayNumber, chaldeanName, dashaOn, expression, lifePath, loShu, nameReading, normalizeName, personalCycles,
+  analyseMobile, birthdayNumber, chaldeanName, compareYMD, dashaOn, expression, lifePath, loShu, nameReading, normalizeName, personalCycles,
   pinnacles, profile, type Gender, type YMD,
 } from '@/engine/numerology';
 import {
-  chaldeanPrint, groupedNumber, lifePathPrint, loShuPrint, mobilePrint, numerologyPrint,
+  chaldeanPrint, groupedNumber, lifePathPrint, mobilePrint, numerologyPrint,
 } from '@/lib/print/numerologyPrint';
 import { DEFAULT_PRINT_OPTIONS, cssString, pageCss, pdfTitle, type PrintOptions } from '@/lib/print/printSettings';
 import type { PrintBlock, PrintReportData } from '@/lib/print/types';
 import { PrintDocumentBody } from '@/components/print/PrintDocument';
 import { qrPath } from '@/components/print/PrintGraphics';
 import { SITE_URL } from '@/config/site';
+import { coreLabel } from '@/lib/numerologyReport';
 import { encode } from 'uqr';
 import { claimHits } from './helpers/claims';
 
 const today: YMD = { y: 2026, m: 11, d: 15 };
 const ymd = (y: number, m: number, d: number): YMD => ({ y, m, d });
 
-const loShuReport = (date: YMD, gender: Gender | null) => loShuPrint(loShu(date, gender), dashaOn(date, today), today);
+/** The merged report as the tool builds it: a date of birth, and optionally a gender, a name and a mobile number. */
+const numerologyReport = (date: YMD, gender: Gender | null, more: { name?: string; mobile?: string } = {}, on: YMD = today) => {
+  const prof = profile({ date, gender, name: more.name });
+  return numerologyPrint({
+    profile: prof, now: compareYMD(on, date) >= 0 ? dashaOn(date, on) : null, today: on, cycles: personalCycles(date, on),
+    named: more.name ? nameReading(more.name, prof.loShu) : null,
+    mobile: more.mobile ? analyseMobile(more.mobile, { date, gender, name: more.name }) : null,
+  });
+};
+const loShuReport = (date: YMD, gender: Gender | null) => numerologyReport(date, gender);
 const lifePathReport = (date: YMD) => lifePathPrint({
   date, today, lifePath: lifePath(date), birthday: birthdayNumber(date), grid: loShu(date, null),
   pinnacles: pinnacles(date), cycles: personalCycles(date, today), steps: [],
-});
-const numerologyReport = (name: string, date: YMD, gender: Gender | null) => numerologyPrint({
-  displayName: name, profile: profile({ date, gender, name }), cycles: personalCycles(date, today), now: dashaOn(date, today), today, steps: [],
 });
 const chaldeanReport = (entry: string, secondEntry = '') => chaldeanPrint({
   entry, result: chaldeanName(entry)!, second: secondEntry ? chaldeanName(secondEntry) : null, secondEntry,
@@ -60,7 +67,7 @@ function strings(value: unknown, out: string[] = []): string[] {
 const glance = (r: PrintReportData) => Object.fromEntries(r.glance.map((t) => [t.label, t.value]));
 const ids = (r: PrintReportData) => r.sections.map((s) => s.id);
 
-describe('Lo Shu report', () => {
+describe('Numerology report: the Lo Shu parts', () => {
   // 14 June 1985, male: Driver 5, Conductor 7, Kua 6; 2 and 3 missing; on 15 November 2026 the
   // Maha Dasha is 4 and the Antar Dasha 2 (see tests/numerology-depth.test.ts for the method).
   const report = loShuReport(ymd(1985, 6, 14), 'male');
@@ -70,7 +77,7 @@ describe('Lo Shu report', () => {
       'Driver · Mulank': '5', 'Conductor · Bhagyank': '7', 'Kua number': '6', 'Missing numbers': '2, 3', 'Complete lines': '3', 'Antar Dasha now': '2',
     });
     // The foundation (lines, number by number) comes before what is built on it (areas, periods, remedies).
-    expect(ids(report)).toEqual(['grid', 'lines', 'numbers', 'areas', 'dasha', 'outlook', 'marriage', 'remedies', 'repeats', 'favourable', 'careful', 'directions', 'working']);
+    expect(ids(report)).toEqual(['grid', 'core', 'karmic', 'year', 'lines', 'numbers', 'areas', 'dasha', 'outlook', 'marriage', 'remedies', 'repeats', 'favourable', 'careful', 'directions', 'working']);
     expect(report.sections.filter((s) => s.summary).map((s) => s.id)).toEqual(['grid']);
     expect(report.subject).toEqual({ label: 'Date of birth', value: '14 June 1985' });
   });
@@ -137,7 +144,8 @@ describe('Lo Shu report', () => {
     const r = loShuReport(ymd(1985, 6, 14), null);
     expect(glance(r)['Kua number']).toBe('–');
     expect(r.sections.find((s) => s.id === 'directions')!.title).toBe('Lo Shu directions');
-    expect(r.details).toEqual([]);
+    // Only the Life Path, from the date alone: no name, no gender.
+    expect(r.details).toEqual([`Life Path ${coreLabel(lifePath(ymd(1985, 6, 14)))}`]);
   });
 
   it('adds the marriage years, money, and the name and mobile number when given', () => {
@@ -149,14 +157,12 @@ describe('Lo Shu report', () => {
     expect(table.rows[0].highlight).toBe(true);
     expect(glance(report)['Next marriage year']).toBe('2026');
     expect(strings(report.sections.find((s) => s.id === 'areas')!).join(' ')).toContain('Money');
-    const named = loShu(ymd(1985, 6, 14), 'male');
-    const r = loShuPrint(named, dashaOn(ymd(1985, 6, 14), today), today, {
-      name: 'Asha Rao', named: nameReading('Asha Rao', named), mobile: analyseMobile('98765 43210', { date: named.date, gender: named.gender }),
-    });
+    const r = numerologyReport(ymd(1985, 6, 14), 'male', { name: 'Asha Rao', mobile: '98765 43210' });
     expect(r.subject).toEqual({ label: 'Name', value: 'Asha Rao' });
     expect(r.details.slice(0, 2)).toEqual(['Born 14 June 1985', 'Male']);
-    expect(r.details[2]).toMatch(/^Name number \d+\/\d \(/);
-    expect(r.details[3]).toMatch(/^Mobile fit [1-5] of 5, score \d+ of 100$/);
+    expect(r.details[2]).toMatch(/^Life Path \d+, Expression \d+$/);
+    expect(r.details[3]).toMatch(/^Name number \d+\/\d \(/);
+    expect(r.details[4]).toMatch(/^Mobile fit [1-5] of 5, score \d+ of 100$/);
     expect(r.glance.length).toBeLessThanOrEqual(8);
     expect(ids(r)).toContain('person');
     expect(ids(report)).not.toContain('person');
@@ -166,20 +172,83 @@ describe('Lo Shu report', () => {
 
   it('has no dasha section for a date of birth after the day it is printed', () => {
     const date = ymd(2026, 12, 1);
-    expect(ids(loShuPrint(loShu(date, null), null, today))).not.toContain('dasha');
+    expect(ids(numerologyReport(date, null))).not.toContain('dasha');
+  });
+});
+
+describe('Numerology report: the Western parts', () => {
+  const date = ymd(1990, 8, 15);
+  const full = numerologyReport(date, 'female', { name: 'Asha Rao', mobile: '98171 45678' });
+  const dateOnly = numerologyReport(date, null);
+
+  it('adds core numbers, karmic numbers, what the name gives and the personal year to the Lo Shu sections, in tab order', () => {
+    expect(full.title).toBe('Numerology Report');
+    expect(full.toolSlug).toBe('numerology');
+    expect(ids(full)).toEqual(['grid', 'core', 'karmic', 'name', 'year', 'lines', 'numbers', 'areas', 'dasha', 'outlook', 'marriage', 'remedies', 'repeats', 'person', 'favourable', 'careful', 'directions', 'working']);
+    // Each is a section of its own, so the print dialog can leave it out.
+    expect(full.sections.find((s) => s.id === 'core')!.title).toBe('Core numbers (Western)');
+    expect(full.sections.find((s) => s.id === 'name')!.title).toBe('More from your name');
+    expect(full.sections.find((s) => s.id === 'year')!.title).toBe('Personal year 2026');
+  });
+
+  it('carries every Western number with a name: six core numbers, planes of expression and the letter cards', () => {
+    const w = profile({ date, gender: 'female', name: 'Asha Rao' }).western;
+    const core = full.sections.find((s) => s.id === 'core')!.blocks[0];
+    if (core.kind !== 'cards') throw new Error('no cards');
+    expect(core.cards.map((c) => c.title)).toEqual(['Life Path 6', 'Expression 9', 'Soul Urge 9', 'Personality 9', 'Birthday 6', 'Maturity 6'].map((t, i) => {
+      const n = [w.lifePath, w.expression, w.soulUrge, w.personality, w.birthday, w.maturity][i]!;
+      return `${t.split(' ').slice(0, -1).join(' ')} ${coreLabel(n)}`;
+    }));
+    const name = full.sections.find((s) => s.id === 'name')!;
+    expect(name.blocks.some((b) => b.kind === 'bars')).toBe(true);
+    const letterTitles = name.blocks.flatMap((b) => (b.kind === 'cards' ? b.cards.map((c) => c.title) : []));
+    for (const t of ['Hidden Passion', 'Subconscious Self', 'Balance', 'Rational Thought', 'Cornerstone', 'Capstone']) expect(letterTitles).toContain(t);
+  });
+
+  it('keeps the one-page summary to the grid, and says the Western headline numbers in the line under the name', () => {
+    expect(full.sections.filter((s) => s.summary).map((s) => s.id)).toEqual(['grid']);
+    expect(full.glance.length).toBeLessThanOrEqual(8);
+    expect(full.details).toEqual(['Born 15 August 1990', 'Female', 'Life Path 6, Expression 9', expect.stringMatching(/^Name number /), expect.stringMatching(/^Mobile fit /)]);
+  });
+
+  it('without a name has no name-based sections, only the date-based core numbers and a prompt', () => {
+    expect(ids(dateOnly)).not.toContain('name');
+    expect(ids(dateOnly)).not.toContain('person');
+    expect(ids(dateOnly)).toContain('core');
+    const core = dateOnly.sections.find((s) => s.id === 'core')!;
+    const cards = core.blocks.flatMap((b) => (b.kind === 'cards' ? b.cards.map((c) => c.title) : []));
+    expect(cards).toEqual(['Life Path 6', 'Birthday 6']);
+    expect(strings(core).join(' ')).toContain('once a name is added');
+    expect(dateOnly.subject).toEqual({ label: 'Date of birth', value: '15 August 1990' });
+  });
+
+  it('puts the Chaldean letters and reading in the name and mobile section, not in a section of their own', () => {
+    expect(ids(full)).not.toContain('chaldean');
+    const person = full.sections.find((s) => s.id === 'person')!;
+    expect(person.blocks.some((b) => b.kind === 'letters')).toBe(true);
+    const card = person.blocks.flatMap((b) => (b.kind === 'cards' ? b.cards : [])).find((c) => c.title.startsWith('Name number'))!;
+    expect(card.rows?.[0].label).toMatch(/^Compound/);
+  });
+
+  it('lists the Western steps beside the others in the working', () => {
+    const working = full.sections.find((s) => s.id === 'working')!.blocks[0];
+    if (working.kind !== 'steps') throw new Error('no steps');
+    const keys = working.steps.map((x) => x.key);
+    for (const k of ['lp', 'ex', 'su', 'pe', 'ma', 'rt', 'ba']) expect(keys).toContain(k);
+    expect(new Set(keys).size).toBe(keys.length);
+    const none = dateOnly.sections.find((s) => s.id === 'working')!.blocks[0];
+    if (none.kind !== 'steps') throw new Error('no steps');
+    expect(none.steps.map((x) => x.key)).toContain('lp');
+    expect(none.steps.map((x) => x.key)).not.toContain('ex');
+  });
+
+  it('keeps to the tradition’s wording', () => {
+    expect(claimHits(strings(full))).toEqual([]);
+    expect(claimHits(strings(dateOnly))).toEqual([]);
   });
 });
 
 describe('the other reports', () => {
-  it('Numerology Report: Western, name, Indian and Chaldean numbers for one person', () => {
-    const r = numerologyReport('Asha Rao', ymd(1990, 8, 15), 'female');
-    expect(glance(r)).toEqual({
-      'Life Path': '6', Expression: '9', 'Soul Urge': '9', Personality: '9', 'Mulank · Driver': '6', 'Bhagyank · Conductor': '6',
-    });
-    expect(ids(r)).toEqual(['core', 'karmic', 'name', 'grid', 'dasha', 'chaldean', 'year', 'working']);
-    expect(r.subject).toEqual({ label: 'Name', value: 'Asha Rao' });
-    expect(r.details).toEqual(['Born 15 August 1990', 'Female']);
-  });
 
   it('Life Path Report: master numbers written 11/2 and the pinnacle in force marked', () => {
     const r = lifePathReport(ymd(1987, 11, 29));
@@ -193,12 +262,15 @@ describe('the other reports', () => {
   });
 
   it('Chaldean Name Report: compound, root and a second spelling side by side', () => {
-    const r = chaldeanReport('Narendra Modi');
-    expect(glance(r)).toMatchObject({ 'Root number': '5', 'Compound number': '41', 'Expression (Western)': '8' });
+    const r = chaldeanReport('Meera');
+    // The numbers come from the engine (Meera is the Chaldean tool's own worked example: compound 17, root 8).
+    const meera = chaldeanName('Meera')!;
+    expect([meera.compound, meera.root]).toEqual([17, 8]);
+    expect(glance(r)).toMatchObject({ 'Root number': String(meera.root), 'Compound number': String(meera.compound), 'Expression (Western)': String(expression(normalizeName('Meera'))!.value) });
     expect(ids(r)).toEqual(['number', 'letters', 'working']);
-    const two = chaldeanReport('Narendra Modi', 'Narendra Damodardas Modi');
+    const two = chaldeanReport('Meera', 'Meera Devi');
     expect(ids(two)).toContain('compare');
-    expect(two.details).toEqual(['Compared with: Narendra Damodardas Modi']);
+    expect(two.details).toEqual(['Compared with: Meera Devi']);
   });
 
   it('Mobile Number Report: root, level, a column per digit and a row per pair', () => {
@@ -249,7 +321,7 @@ describe('every report', () => {
     }
   }
   for (const name of ['Asha Rao', 'Prateek Kumar', 'Mohandas Karamchand Gandhi', 'Glynn', 'Lakshmi Narayanan']) {
-    reports.push(numerologyReport(name, ymd(1990, 8, 15), 'female'), chaldeanReport(name, 'Rahul Sharma'));
+    reports.push(numerologyReport(ymd(1990, 8, 15), 'female', { name }), chaldeanReport(name, 'Rahul Sharma'));
   }
   for (const n of ['9876543210', '98171 45678', '+91 70000 11111', '9417026530', '8888888888']) {
     reports.push(mobilePrint(analyseMobile(n, { date: ymd(1985, 6, 14) })!, ymd(1985, 6, 14), today));
@@ -277,8 +349,8 @@ describe('print settings', () => {
   const options = (patch: Partial<PrintOptions>): PrintOptions => ({ ...DEFAULT_PRINT_OPTIONS, ...patch });
 
   it('names the PDF after the report and the person', () => {
-    expect(pdfTitle(report, options({}))).toBe('Lo Shu Grid Report - 14 June 1985 - VediCosmic');
-    expect(pdfTitle(report, options({ preparedFor: '  Rohan / "Ro" Mehta: ' }))).toBe('Lo Shu Grid Report - Rohan Ro Mehta - VediCosmic');
+    expect(pdfTitle(report, options({}))).toBe('Numerology Report - 14 June 1985 - VediCosmic');
+    expect(pdfTitle(report, options({ preparedFor: '  Rohan / "Ro" Mehta: ' }))).toBe('Numerology Report - Rohan Ro Mehta - VediCosmic');
     // A phone number is not put in a file name unless a name is given.
     const mobile = mobilePrint(analyseMobile('9876543210')!, null, today);
     expect(pdfTitle(mobile, options({}))).toBe('Mobile Number Report - VediCosmic');
@@ -291,7 +363,7 @@ describe('print settings', () => {
     const css = pageCss(report, options({ preparedFor: 'Rohan "R" Mehta' }));
     expect(css).toContain('size: A4 portrait');
     expect(css).toContain('counter(page)');
-    expect(css).toContain('Lo Shu Grid Report · Rohan \\"R\\" Mehta');
+    expect(css).toContain('Numerology Report · Rohan \\"R\\" Mehta');
     expect(pageCss(report, options({ paper: 'letter' }))).toContain('size: letter portrait');
     // With a cover the first page carries no footer.
     const emptyFooter = '@bottom-left { content: ""; } @bottom-right { content: ""; }';
@@ -350,13 +422,17 @@ describe('the printed document', () => {
 
 describe('the QR code', () => {
   it('reopens a Lo Shu or Life Path result from the date of birth, after the "#"', () => {
-    expect(loShuReport(ymd(1985, 6, 14), 'male').qr).toEqual({ url: `${SITE_URL}/tools/loshu-grid#dob=1985-06-14&g=m`, reopens: true });
-    expect(loShuReport(ymd(1990, 8, 15), null).qr.url).toBe(`${SITE_URL}/tools/loshu-grid#dob=1990-08-15`);
+    expect(loShuReport(ymd(1985, 6, 14), 'male').qr).toEqual({ url: `${SITE_URL}/tools/numerology#dob=1985-06-14&g=m`, reopens: true });
+    expect(loShuReport(ymd(1990, 8, 15), null).qr.url).toBe(`${SITE_URL}/tools/numerology#dob=1990-08-15`);
     expect(lifePathReport(ymd(1992, 1, 28)).qr).toEqual({ url: `${SITE_URL}/tools/life-path#dob=1992-01-28`, reopens: true });
   });
 
   it('never carries a name or a phone number', () => {
-    const named = [numerologyReport('Asha Rao', ymd(1990, 8, 15), 'female'), chaldeanReport('Asha Rao')];
+    // The merged report reopens from the date of birth and gender alone, even when it was made with a name and a mobile number.
+    const merged = numerologyReport(ymd(1990, 8, 15), 'female', { name: 'Asha Rao', mobile: '98171 45678' });
+    expect(merged.qr).toEqual({ url: `${SITE_URL}/tools/numerology#dob=1990-08-15&g=f`, reopens: true });
+    expect(merged.qr.url).not.toMatch(/Asha|Rao|98171|45678/);
+    const named = [chaldeanReport('Asha Rao')];
     const phone = mobilePrint(analyseMobile('98171 45678', { date: ymd(1985, 6, 14) })!, ymd(1985, 6, 14), today);
     for (const r of [...named, phone]) {
       expect(r.qr.reopens, r.title).toBe(false);
@@ -365,7 +441,7 @@ describe('the QR code', () => {
   });
 
   it('draws every dark square of the code exactly once', () => {
-    const url = `${SITE_URL}/tools/loshu-grid#dob=1985-06-14&g=m`;
+    const url = `${SITE_URL}/tools/numerology#dob=1985-06-14&g=m`;
     const { size, data } = encode(url, { ecc: 'M', border: 0 });
     const { size: drawn, d } = qrPath(url);
     expect(drawn).toBe(size);

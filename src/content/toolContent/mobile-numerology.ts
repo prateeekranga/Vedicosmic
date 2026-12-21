@@ -2,14 +2,14 @@ import type { ToolContent } from '@/types/tool.types';
 
 const content: ToolContent = {
   slug: 'mobile-numerology',
-  lastReviewed: '2026-11-15',
-  lede: 'Enter a mobile number and your date of birth to get a Number score out of 100, the compatibility level with your Mulank and Bhagyank, a reading for every two-digit combination, the last four digits, your Lo Shu grid with the number added, and help choosing a better number.',
+  lastReviewed: '2026-12-20',
+  lede: 'Enter a phone number to get its root, a digit from 1 to 9 with a planet, and its fit with the Mulank and Bhagyank from your date of birth. It also reads each digit pair and the last four digits, and scores the number out of 100.',
   toolHeading: 'Read a mobile number',
   about: {
     heading: 'What mobile number numerology looks at',
     paragraphs: [
       'A phone number is a string of digits, and numerology reads any string of digits the same way: it adds them down to a single root number and links that root to a planet. Mobile number numerology, popular in India, also looks inside the number, at digits that repeat, at pairs of digits standing side by side, and at the last four digits, which many teachers weigh most.',
-      'No number is lucky for everybody. The tradition’s actual claim is narrower: a number suits a person when its planet is a friend of the planets behind that person’s own birth numbers, when its pairs are mostly favourable, and when it fills gaps in their Lo Shu grid. This page makes each of those checks with one published table of planetary friendships and one combination chart, and adds them into a score you can follow line by line.',
+      'No number is lucky for everybody. Here “lucky” is only the tradition’s word for a total it reads as friendly to your Mulank (मूलांक), the number from your day of birth; the table below lists those totals for each Mulank. The tradition’s fuller claim is that a number suits a person when its planet is a friend of the planets behind the Mulank and the Bhagyank (भाग्यांक), the number from the whole date, when its pairs are mostly favourable, and when it fills gaps in their Lo Shu grid. This page makes each of those checks with one published table of planetary friendships and one combination chart, and adds them into a score you can follow line by line.',
     ],
   },
   howToUse: {
@@ -58,12 +58,12 @@ const content: ToolContent = {
       { id: 'mob-match', header: 'Should the mobile number total match my Mulank or my Bhagyank?', body: 'Teachers differ. Many give the Mulank more weight for a personal phone and the Bhagyank more for a business phone, so the page lets you choose, or count the two equally. Each comparison also has its own card.' },
       { id: 'mob-ending', header: 'Do the last four digits of a mobile number matter?', body: 'Many teachers say they matter most, so the page gives them their own part of the score and weighs the last pairs three times as much as the first. Zero adds nothing to a total and has no planet; a final zero or a long run of zeros is counted against a number.' },
       { id: 'mob-rajyog', header: 'What are Raj yog and the other yogas in a mobile number?', body: 'In the combination chart, 1 and 7 side by side are a Raj yog, linked with recognition, and teachers add that the number should not also contain an 8. Other pairs carry the names astrology gives the same two planets, such as Gajakesari for 2 and 3 or Vish for 2 and 8.' },
-      { id: 'mob-lucky', header: 'Which mobile number is lucky for me?', body: 'Tradition says a number suits you when its root is a friend of your Mulank and Bhagyank. Add your date of birth and the page rates every root from 1 to 9 for you, lists what to look for in a new number, and scores up to five numbers side by side.' },
+      { id: 'mob-lucky', header: 'Which mobile number is lucky for me by date of birth?', body: 'Tradition says a number suits you when its root is a friend of your Mulank and Bhagyank. The table lists the totals read as friendly to each Mulank. Add your date of birth and the page rates every root from 1 to 9 for you, lists what to look for in a new number, and scores up to five numbers side by side.' },
       { id: 'mob-remedy', header: 'What if my mobile number does not suit me?', body: 'Tradition suggests small customs: a phone cover or wallpaper in your Mulank’s colours, the mantra of the number’s planet, and a favourable date to start a new number. They are customs, not promises; a number you are happy with is a good one to keep.' },
     ],
   },
   relatedTools: [
-    { slug: 'loshu-grid', why: 'Find the numbers missing from your grid before choosing a phone number.' },
+    { slug: 'numerology', why: 'Find the numbers missing from your Lo Shu grid before choosing a phone number.' },
     { slug: 'life-path', why: 'Get your Mulank and Bhagyank with their friendly numbers.' },
     { slug: 'chaldean', why: 'Read a name through the same nine planets.' },
   ],
@@ -76,10 +76,30 @@ const content: ToolContent = {
     'Traditional remedies; the number stays on your device',
   ],
   appCategory: 'LifestyleApplication',
+  table: {
+    caption: 'Totals the tradition reads as friendly to each Mulank',
+    head: ['Your Mulank', 'Its planet', 'Totals read as friendly'],
+    rows: [
+      ['1', 'Sun', '1, 2, 3, 5, 9'],
+      ['2', 'Moon', '1, 2, 3, 9'],
+      ['3', 'Jupiter', '1, 2, 3, 9'],
+      ['4', 'Rahu', '4, 5, 6, 8'],
+      ['5', 'Mercury', '1, 4, 5, 6, 8'],
+      ['6', 'Venus', '4, 5, 6, 7, 8'],
+      ['7', 'Ketu', '6, 7, 8, 9'],
+      ['8', 'Saturn', '4, 5, 6, 7, 8'],
+      ['9', 'Mars', '1, 2, 3, 7, 9'],
+    ],
+    note: 'A total is the phone number’s digits added down to one digit. Totals are friendly when neither planet counts the other unfriendly and at least one counts it a friend. Rahu and Ketu have no row in the Brihat Parashara Hora Shastra, so 4 and 7 follow the usual teachers’ convention. The calculator above also weighs your Bhagyank.',
+  },
+  sources: [
+    { title: 'Brihat Parashara Hora Shastra, volume 1', by: 'Translated by R. Santhanam, Ranjan Publications', note: 'The natural friendships of the seven visible planets, the table behind every comparison on this page.', url: 'https://archive.org/stream/BPHSEnglish/BPHS%20-%201%20RSanthanam_djvu.txt' },
+    { title: 'Cheiros Book Of Numbers', by: 'Cheiro (Count Louis Hamon), Herbert Jenkins, London; a scan on the Internet Archive from the Digital Library of India collection', note: 'The readings of the compound numbers from 10 to 52, which the page restates in plain words.', url: 'https://archive.org/stream/in.ernet.dli.2015.70770/2015.70770.Cheiros-Book-Of-Numbers_djvu.txt' },
+  ],
   topic: { name: 'Numerology', sameAs: 'https://en.wikipedia.org/wiki/Numerology' },
-  aliases: ['Mobile Numerology Calculator', 'Phone Number Numerology Calculator'],
+  aliases: ['Lucky Mobile Number Calculator', 'Mobile Numerology Calculator', 'Phone Number Numerology Calculator', 'Mobile Number Numerology by Date of Birth'],
   frame: 'standard',
-  keywords: { primary: 'mobile number numerology', secondary: ['mobile number numerology calculator', 'lucky mobile number', 'phone number numerology', 'mobile number by date of birth'] },
+  keywords: { primary: 'lucky mobile number calculator', secondary: ['mobile number numerology', 'lucky mobile number by date of birth', 'phone number numerology', 'mobile number total for my mulank', 'mobile number ka total'] },
 };
 
 export default content;

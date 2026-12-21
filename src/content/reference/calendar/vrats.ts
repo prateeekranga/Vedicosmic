@@ -7,7 +7,7 @@ import type { VratKind } from '@/engine/vrat';
 import type { RefBlock, RefEntry, RefLink, RefPage, RefSection } from '@/types/reference.types';
 import {
   BLOG, CAL_PATHS, HOME_CRUMB, HUB_CRUMB, MONTH_NAMES, NOTE_FLAG, PLACE, PLACE_NAME, REVIEWED, SOURCE, TOOL, YEAR,
-  clock, countWord, dayMonth, listOf, longDate, momentLabel, monthOf, shortDate, weekdayName, yearData, type VratRow,
+  clock, countWord, dayMonth, listOf, longDate, momentLabel, monthOf, shortDate, weekdayName, withDeva, yearData, type VratRow,
 } from './common';
 
 type Kind = VratKind;
@@ -185,7 +185,7 @@ function tableOf(spec: Spec, rows: VratRow[]): RefBlock {
       head = ['Date', 'Lunar month', begin, end];
       cells = (r) => [mark(r), lunarCell(r), momentLabel(r.tithi.begins), momentLabel(r.tithi.ends)];
   }
-  const names = spec.kind === 'ekadashi' ? ' Each Ekadashi carries the name of its lunar month and fortnight.' : spec.kind === 'pradosh' ? '' : ` Every date is a ${spec.name}${spec.kind === 'purnima' ? ' (Shukla paksha)' : spec.kind === 'amavasya' ? ' (Krishna paksha)' : spec.kind === 'chaturthi' ? ' (Krishna paksha)' : ' (Shukla paksha)'}.`;
+  const names = spec.kind === 'ekadashi' ? ' Each Ekadashi carries the name of its lunar month and fortnight.' : spec.kind === 'pradosh' ? '' : ` Every date is ${/^[AEIOU]/.test(spec.name) ? 'an' : 'a'} ${spec.name}${spec.kind === 'purnima' ? ' (Shukla paksha)' : spec.kind === 'amavasya' ? ' (Krishna paksha)' : spec.kind === 'chaturthi' ? ' (Krishna paksha)' : ' (Shukla paksha)'}.`;
   return {
     kind: 'table',
     caption: `${spec.name} dates in ${YEAR} for ${PLACE_NAME}, with the times the tithi begins and ends in IST.${names}`,
@@ -219,7 +219,7 @@ function buildPage(kind: Kind): RefPage {
   const paksha = kind === 'ekadashi' || kind === 'pradosh' ? `, ${shukla} in the bright fortnight and ${krishna} in the dark` : '';
   const nextFew = rows.slice(1, 4).map((r) => dayMonth(r.vrat.date));
   const firstName = kind === 'ekadashi' || kind === 'purnima' ? `${first.title} on ` : '';
-  const lede = `There are ${n} ${spec.name} dates in ${YEAR} for ${PLACE_NAME}${paksha}. The first is ${firstName}${longDate(first.vrat.date).replace(` ${YEAR}`, '')}, followed by ${listOf(nextFew)}; the last is ${dayMonth(last.vrat.date)}. In this list ${spec.ruleShort}; calendars that follow another rule or another city can differ by a day.`;
+  const lede = `There are ${n} ${withDeva(spec.name)} dates in ${YEAR} for ${PLACE_NAME}${paksha}. The first is ${firstName}${longDate(first.vrat.date).replace(` ${YEAR}`, '')}, followed by ${listOf(nextFew)}; the last is ${dayMonth(last.vrat.date)}. In this list ${spec.ruleShort}; calendars that follow another rule or another city can differ by a day.`;
 
   const dateSection: RefSection = {
     id: 'dates',

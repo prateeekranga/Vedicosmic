@@ -12,7 +12,9 @@ export function EditorialDisclaimer() {
       <p>
         This article is educational and reflective, grounded in traditional Vedic teaching — it is not medical,
         psychological, legal or financial advice. Read our full{' '}
-        <Link to="/disclaimer" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">Disclaimer</Link>.
+        <Link to="/disclaimer" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">Disclaimer</Link>,
+        and how articles are sourced, checked and corrected in our{' '}
+        <Link to="/editorial-policy" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">Editorial policy</Link>.
       </p>
     </div>
   );

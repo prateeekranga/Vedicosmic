@@ -22,6 +22,10 @@ export function BlogHero({ category, heroImage, title }: { category: BlogCategor
           alt={title}
           loading="eager"
           decoding="async"
+          // The largest paint on the page. React 18 does not know `fetchPriority`, so the HTML spelling is
+          // passed. No width/height: the frame above has a fixed height and the image fills it (object-cover),
+          // so nothing shifts, and the photos' own sizes differ.
+          {...{ fetchpriority: 'high' }}
           className="absolute inset-0 h-full w-full object-cover"
           initial={{ scale: 1 }}
           animate={reduced ? undefined : { scale: 1.08 }}

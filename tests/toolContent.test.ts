@@ -18,7 +18,10 @@ import { getToolFaqs } from '@/data/toolFaqs';
 import { biorhythm } from '@/lib/format';
 import { calendarDaysAlive } from '@/tools/BiorhythmTool';
 import { DIRS, ROOMS } from '@/tools/VastuTool';
-import { PRESET_FREQUENCIES } from '@/lib/chakraPlayerEngine';
+import {
+  DEFAULT_OPTIONS as CHAKRA_DEFAULTS, DEFAULT_VOLUME as CHAKRA_VOLUME, ISOCHRONIC_DEPTH, PRESET_FREQUENCIES,
+  PRESET_XFADE_SEC, RECORD_MAX_SECONDS, SLEEP_CHOICES, SLEEP_FADEOUT_SEC,
+} from '@/lib/chakraPlayerCore';
 import { CHAKRAS, chakraScores, chakraStatus } from '@/data/chakras';
 import { MANTRAS } from '@/data/mantras';
 import { YANTRAS } from '@/data/yantras';
@@ -246,16 +249,16 @@ describe('worked examples still match the calculators', () => {
   const example = (slug: string) => getToolContent(slug)!.method.example!;
   const faq = (slug: string, id: string) => getToolContent(slug)!.faq.items.find((f) => f.id === id)!.body;
 
-  it('Lo Shu grid: 15 August 1990, female', () => {
+  it('Numerology Calculator, the Lo Shu part: 15 August 1990, female', () => {
     const r = loShu({ y: 1990, m: 8, d: 15 }, 'female');
-    const text = example('loshu-grid');
+    const text = example('numerology');
     expect(text).toContain(`The Driver is ${r.driver} and the Conductor is ${r.conductor}`);
     expect(text).toContain(`read as Kua ${r.kua!.mansion}`);
     expect(r.kua!.raw).toBe(5);
     expect(text).toContain(`${r.full.missing.slice(0, -1).join(', ')} and ${r.full.missing[r.full.missing.length - 1]} are missing`);
     expect([r.full.counts[1], r.full.counts[5], r.full.counts[6], r.full.counts[8], r.full.counts[9]]).toEqual([2, 1, 2, 2, 2]);
     const other = loShu({ y: 1990, m: 11, d: 23 }, null);
-    expect(faq('loshu-grid', 'loshu-driver')).toContain(`Driver ${other.driver} (2 + 3) and Conductor ${other.conductor}`);
+    expect(faq('numerology', 'num-driver')).toContain(`Driver ${other.driver} (2 + 3) and Conductor ${other.conductor}`);
   });
 
   it('Life Path: 23 November 1990 and 15 August 1990', () => {
@@ -270,9 +273,11 @@ describe('worked examples still match the calculators', () => {
     expect(example('numerology')).toContain(`so the Soul Urge is ${soulUrge(name)!.value}`);
   });
 
-  it('Chaldean: Narendra Modi', () => {
-    const r = chaldeanName('Narendra Modi')!;
-    expect(example('chaldean')).toContain(`${r.words[0].total} + ${r.words[1].total} = ${r.compound}`);
+  it('Chaldean: Meera, an ordinary given name from the example-names list', () => {
+    const r = chaldeanName('Meera')!;
+    expect(r.compound).toBe(17);
+    expect(r.root).toBe(8);
+    expect(example('chaldean')).toContain(`The compound number is 4 + 5 + 5 + 2 + 1 = ${r.compound}`);
     expect(example('chaldean')).toContain(`gives the root ${r.root}`);
   });
 
@@ -321,12 +326,12 @@ describe('worked examples still match the calculators', () => {
     expect(Math.min(...ids.map((id) => PRESET_FREQUENCIES[id]))).toBe(396);
     expect(Math.max(...ids.map((id) => PRESET_FREQUENCIES[id]))).toBe(963);
     expect(allText('chakra-frequency-player')).toContain('174 Hz');
-    const engine = fs.readFileSync('src/lib/chakraPlayerEngine.ts', 'utf8');
-    expect(engine).toContain('binauralOn: false, beatHz: 6, isochronicOn: false, pulseHz: 5');
-    expect(engine).toContain('SLEEP_FADEOUT_SEC = 6');
-    expect(engine).toContain('masterGain.gain.value = 0.7');
-    expect(text).toContain('defaults to 6 Hz');
-    expect(text).toContain('5 Hz by default');
+    // The defaults, the volume and the timings the copy states are the ones the player uses.
+    expect(CHAKRA_DEFAULTS).toEqual({ binauralOn: false, beatHz: 6, isochronicOn: false, pulseHz: 5 });
+    expect(text).toContain(`defaults to ${CHAKRA_DEFAULTS.beatHz} Hz`);
+    expect(text).toContain(`${CHAKRA_DEFAULTS.pulseHz} Hz by default`);
+    expect(allText('chakra-frequency-player')).toContain(`starts at ${Math.round(CHAKRA_VOLUME * 100)} per cent`);
+    expect(allText('chakra-frequency-player')).toContain(`fades out over ${['zero', 'one', 'two', 'three', 'four', 'five', 'six'][SLEEP_FADEOUT_SEC]} seconds`);
   });
 
   it('Kundalini: the tones and the time at each centre', () => {
@@ -505,13 +510,15 @@ describe('worked examples still match the calculators', () => {
     expect(allText('urdhva')).toContain('120 most recent sealed dates');
     expect(urdhva).toContain('slice(-120)');
     // Chakra player: crossfade, sleep fade, pulse depth, record cap
-    const engine = fs.readFileSync('src/lib/chakraPlayerEngine.ts', 'utf8');
-    expect(engine).toContain('PRESET_XFADE_SEC = 1.8');
-    expect(engine).toContain('ISOCHRONIC_DEPTH = 0.8');
-    expect(1 - 0.8 / 2 - 0.8 / 2).toBeCloseTo(0.2);           // "about a fifth" of full volume
-    expect(engine).toContain('startRecording(maxSeconds = 600)');
-    const player = fs.readFileSync('src/contexts/ChakraPlayerContext.tsx', 'utf8');
-    expect(player).toContain('SleepMinutes = 15 | 30 | 45 | 60 | null');
+    const chakraCopy = allText('chakra-frequency-player');
+    expect(PRESET_XFADE_SEC).toBeLessThan(2);                  // "under two seconds"
+    expect(chakraCopy).toContain('under two seconds');
+    expect(1 - ISOCHRONIC_DEPTH).toBeCloseTo(0.2);             // "about a fifth" of full volume
+    expect(chakraCopy).toContain('about a fifth');
+    expect(RECORD_MAX_SECONDS).toBe(600);
+    expect(chakraCopy).toContain('ten minutes');
+    expect([...SLEEP_CHOICES]).toEqual([15, 30, 45, 60]);
+    expect(chakraCopy).toContain('Choose 15, 30, 45 or 60 minutes');
     // Sound bath: the intervals and pitches quoted for each layer
     const bath = source('SoundBathTool.tsx');
     for (const frag of ['window.setInterval(pluck, 950)', '[130.81, 196.0, 261.63, 130.81]', '[98, 130.81, 147]', '6500 + Math.random() * 6500', '2600 + Math.random() * 5200', '[55, 55.7]', 'ctx.currentTime + 2.5']) expect(bath, frag).toContain(frag);

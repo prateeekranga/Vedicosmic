@@ -1,11 +1,12 @@
-// Writes dist/feed.xml: an RSS 2.0 feed of the 30 newest articles (static posts plus database
+// Writes dist/feed.xml: an RSS 2.0 feed of every published article (static posts plus database
 // posts, merged the same way scripts/generate-seo-files.mjs does). Runs in `postbuild` straight
 // after generate-seo-files. The builder is a pure function so it can be tested without a build.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 
-export const FEED_LIMIT = 30;
+/** No cap: a reader or aggregator gets the whole archive. Pass `limit` to buildFeedXml to cut it. */
+export const FEED_LIMIT = Infinity;
 
 /** XML 1.0 cannot carry control characters other than tab, line feed and carriage return, even escaped. */
 const xmlChars = (s) => Array.from(s).filter((ch) => {
@@ -86,7 +87,7 @@ async function main() {
   const distDir = path.join(root, 'dist');
   await fs.mkdir(distDir, { recursive: true });
   await fs.writeFile(path.join(distDir, 'feed.xml'), xml);
-  console.log(`[feed] wrote feed.xml (${Math.min(posts.length, FEED_LIMIT)} of ${posts.length} posts) to dist/`);
+  console.log(`[feed] wrote feed.xml (${posts.length} posts) to dist/`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

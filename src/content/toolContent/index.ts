@@ -7,7 +7,6 @@ import type { ToolContent } from '@/types/tool.types';
 import astrology from './astrology';
 import chaldean from './chaldean';
 import lifePath from './life-path';
-import loshuGrid from './loshu-grid';
 import mobileNumerology from './mobile-numerology';
 import nakshatra from './nakshatra';
 import numerology from './numerology';
@@ -33,7 +32,7 @@ import biorhythm from './biorhythm';
 import kundaliMatching from './kundali-matching';
 
 const CONTENT: ToolContent[] = [
-  numerology, mobileNumerology, loshuGrid, chaldean, lifePath,
+  numerology, mobileNumerology, chaldean, lifePath,
   astrology, panchang, nakshatra, planetaryHours, vratCalendar, sadhana,
   tratak, pranayama, kundalini, mantraTimer, urdhva, soundbath, chakraFrequencyPlayer, chakraAssessment, pujaAarti, tarot, planetMandala, crystals, yantra, vastu, biorhythm, kundaliMatching,
 ];

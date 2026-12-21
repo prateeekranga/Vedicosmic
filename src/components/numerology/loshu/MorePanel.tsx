@@ -6,13 +6,13 @@ import {
 import { NUMERO_VASTU_NOTE } from '@/data/numerology/dashaText';
 import { GENTLE_DIRECTIONS, GENTLE_LABEL, GLOSSARY, GLOSSARY_INTRO, PANEL_TEXT, SOURCES_INTRO, SOURCE_OWN, SOURCE_TRADITION } from '@/data/numerology/lifeAreaText';
 import { SOURCE_LINEAGE, SOURCE_LINEAGE_INTRO } from '@/data/numerology/extrasText';
+import { METHOD_LINE, WESTERN_GLOSSARY } from '@/data/numerology/coreText';
 import { HowCalculated, NumerologyMethodLine } from '@/components/numerology/HowCalculated';
 import { Fold, PanelSection } from './bits';
 
 const directionOf = (d: Digit) => (NUMBER_DIRECTION[d] === 'centre' ? 'Centre' : DIRECTION_NAME[NUMBER_DIRECTION[d] as keyof typeof DIRECTION_NAME]);
 
 const GO_FURTHER = [
-  { to: '/tools/numerology', label: 'Numerology Calculator', why: 'add your name for the Western core numbers' },
   { to: '/tools/chaldean', label: 'Chaldean Name Number', why: 'what your name adds up to in the Chaldean system' },
   { to: '/tools/mobile-numerology', label: 'Mobile Number Numerology', why: 'how a phone number sits beside your date of birth' },
   { to: '/tools/life-path', label: 'Life Path Number', why: 'the Life Path, personal year and pinnacles from the same date' },
@@ -25,7 +25,7 @@ export function MorePanel({ result, steps }: { result: LoShuResult; steps: CalcS
     <div className="space-y-10">
       <PanelSection title="Words used on this page" lede={GLOSSARY_INTRO} id="loshu-glossary">
         <dl className="grid gap-3 md:grid-cols-2" data-testid="loshu-glossary">
-          {GLOSSARY.map((g) => (
+          {[...WESTERN_GLOSSARY, ...GLOSSARY].map((g) => (
             <div key={g.term} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
               <dt className="font-medium text-white">{g.term}</dt>
               <dd className="mt-1 text-sm leading-relaxed text-white/75">{g.text}</dd>
@@ -91,12 +91,12 @@ export function MorePanel({ result, steps }: { result: LoShuResult; steps: CalcS
               </div>
             </div>
           </Fold>
-          <NumerologyMethodLine method="Date digits with the Driver, Conductor and Kua added to the grid; zeros have no cell. Dasha periods start with the Driver and turn on the birthday. Marriage years: the year plus the Mulank Maha, added down to the Vivah Mulank." />
+          <NumerologyMethodLine method={METHOD_LINE} />
         </div>
       </PanelSection>
 
       <PanelSection title="Go further">
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-3">
           {GO_FURTHER.map((g) => (
             <li key={g.to}>
               <Link to={g.to} className="block h-full rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-gold-soft/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright">

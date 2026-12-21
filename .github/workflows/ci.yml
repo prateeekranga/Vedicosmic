@@ -57,6 +57,12 @@ jobs:
           cat serve.log; exit 1
       - name: Smoke test
         run: npm run smoke -- http://localhost:4173
+      - name: Chakra player smoke test (reports only until it has passed on this runner)
+        # Drives the player's sound engine in a headless browser. It passes on a desktop machine; a runner has no
+        # sound card, so until it has been seen to pass here it must not block the nightly publish. Once it has
+        # passed a few times, remove the next line to make it a required check.
+        continue-on-error: true
+        run: npm run smoke:chakra -- http://localhost:4173
       - name: Accessibility (axe)
         run: npm run a11y -- http://localhost:4173 axe-report.json
       - name: Lighthouse CI (mobile; budgets warn until Phase 8)

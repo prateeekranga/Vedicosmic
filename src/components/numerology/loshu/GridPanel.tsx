@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { DIGITS, LOSHU_LINES, type DashaGrid, type DashaNow, type Digit, type LineId, type LineStatus, type LoShuResult } from '@/engine/numerology';
 import { NUMBERS } from '@/data/numerology/numbers';
 import {
@@ -125,6 +126,14 @@ export function GridPanel({ result, now, period }: { result: LoShuResult; now: D
                 <div className="text-sm leading-relaxed text-white/75">
                   <p className="font-medium text-white">{NUMBERS[d].planet}</p>
                   <p className="mt-0.5">{count === 0 ? MISSING_TEXT[d].meaning : repeatReading(d, count)}</p>
+                  {count !== 1 && (
+                    <p className="mt-1">
+                      <Link to={count === 0 ? `/numerology/missing-number-${d}` : `/numerology/repeated-number-${d}`}
+                        className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">
+                        {count === 0 ? `More on a missing ${d}` : `More on a repeated ${d}`}
+                      </Link>
+                    </p>
+                  )}
                 </div>
               </li>
             );

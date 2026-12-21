@@ -72,8 +72,10 @@ async function main() {
   const live = TOOLS.filter((t) => t.status === 'live');
 
   const motionFiles = git(['grep', '-l', "from 'framer-motion'", '--', 'src']).split('\n').filter(Boolean);
-  const indexHtml = await fs.readFile(path.join(root, 'index.html'), 'utf8');
-  const fontFamilies = [...new Set([...indexHtml.matchAll(/family=([A-Za-z+]+)/g)].map((m) => m[1].replace(/\+/g, ' ')))];
+  // The fonts are self-hosted: each family is an @font-face rule in the global stylesheet.
+  // (The "… Fallback" families are size-matched system fonts shown while a file loads, not files of ours.)
+  const globalsCss = await fs.readFile(path.join(root, 'src/styles/globals.css'), 'utf8');
+  const fontFamilies = [...new Set([...globalsCss.matchAll(/font-family:\s*['"]([^'"]+)['"]/g)].map((m) => m[1]))].filter((f) => !f.includes('Fallback'));
   const publicImages = (await listFiles('public')).filter((f) => /\.(png|svg|jpe?g|webp|ico)$/i.test(f));
   const assetImages = (await listFiles('src/assets')).filter((f) => /\.(png|svg|jpe?g|webp)$/i.test(f));
   const contentImages = BLOG_POSTS.flatMap((p) => p.content.filter((b) => b.type === 'image').map((b) => ({ post: p.slug, src: b.src })));
@@ -109,7 +111,7 @@ async function main() {
   lines.push('');
 
   lines.push('## Fonts', '');
-  lines.push('Loaded from Google Fonts (`index.html`), not self-hosted. Licence: SIL Open Font License for all families listed.', '');
+  lines.push('Self-hosted from `public/fonts/` (`src/styles/globals.css`); nothing is loaded from a font service. Licence: SIL Open Font License for all families listed.', '');
   for (const f of fontFamilies) lines.push(`- ${f}`);
   lines.push('');
 

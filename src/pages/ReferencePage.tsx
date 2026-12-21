@@ -1,9 +1,12 @@
-import { useMemo } from 'react';
+import { startTransition, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Accordion } from '@/components/ui/Accordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
+import { DataTable } from '@/components/ui/DataTable';
+import { BlogSources } from '@/components/blog/BlogSources';
+import { DateTag } from '@/components/blog/DateTag';
 import { OnThisPage, type OnThisPageItem } from '@/components/ui/OnThisPage';
 import { useSEO } from '@/hooks/useSEO';
 import { breadcrumbList, faqPageSchema, webPageSchema } from '@/lib/schema';
@@ -11,6 +14,7 @@ import { formatLongDate } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { SITE_URL } from '@/config/site';
 import { REF_DATA_ID, useRefPage } from '@/lib/refData';
+import { pageDayIsOver } from '@/lib/pageDay';
 import type { PlainBlock, PlainMatrix, PlainRefPage, RefLink } from '@/types/reference.types';
 import NotFound from '@/pages/NotFound';
 
@@ -25,10 +29,6 @@ const TEXT_LINK = 'text-brand-cyan-soft underline underline-offset-2 hover:text-
 const NINE = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 /** The Lo Shu square as it is drawn everywhere (tests/reference.test.ts holds it to the engine's layout). */
 export const SQUARE_LAYOUT: readonly number[] = [4, 9, 2, 3, 5, 7, 8, 1, 6];
-
-/** A wide table keeps its columns readable and scrolls sideways inside its own box on a phone. */
-const TABLE_MIN: Record<number, string> = { 4: 'min-w-[30rem]', 5: 'min-w-[36rem]', 6: 'min-w-[42rem]', 7: 'min-w-[48rem]' };
-const tableMin = (columns: number): string => (columns <= 3 ? '' : TABLE_MIN[Math.min(columns, 7)]);
 
 /**
  * The summary tiles under the heading, laid out so no row is left with one tile on its own.
@@ -53,6 +53,7 @@ export function referenceJsonLd(page: PlainRefPage): object[] {
       ...webPageSchema({
         path: page.path, name: page.title, description: page.description, type: isHub ? 'CollectionPage' : 'WebPage',
         dateModified: page.lastReviewed, about: page.about, hasBreadcrumb: true,
+        withPublisher: true, sources: page.sources,
       }),
       primaryImageOfPage: { '@type': 'ImageObject', url: SITE_URL + page.image, width: 1200, height: 630 },
     },
@@ -168,39 +169,8 @@ function Block({ block }: { block: PlainBlock }) {
           ))}
         </dl>
       );
-    case 'table': {
-      const wide = block.head.length > 3;
-      return (
-        <div className="overflow-x-auto rounded-xl border border-white/10" {...(wide ? { tabIndex: 0, role: 'region', 'aria-label': block.caption } : {})}>
-          <table className={cn('w-full border-collapse text-left text-sm', tableMin(block.head.length))}>
-            <caption className="border-b border-white/10 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-white/55">{block.caption}</caption>
-            <thead>
-              <tr>
-                {block.head.map((h) => (
-                  <th key={h} scope="col" className="border-b border-white/10 px-4 py-2.5 text-xs font-semibold text-gold-pale">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/8">
-              {block.rows.map((row, r) => {
-                const to = block.links?.[r];
-                return (
-                  <tr key={r}>
-                    {row.map((cell, c) => (c === 0
-                      ? (
-                        <th key={c} scope="row" className="px-4 py-2.5 align-top font-medium text-white/90">
-                          {to ? <Link to={to} className={TEXT_LINK}>{cell}</Link> : cell}
-                        </th>
-                      )
-                      : <td key={c} className="px-4 py-2.5 align-top leading-relaxed text-white/70">{cell}</td>))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      );
-    }
+    case 'table':
+      return <DataTable caption={block.caption} head={block.head} rows={block.rows} links={block.links} />;
     case 'links':
       return <LinkGrid items={block.items} />;
     case 'square': {
@@ -237,6 +207,15 @@ function ReferenceBody({ page }: { page: PlainRefPage }) {
 
   // The page's own data travels in its HTML, so the browser shows it without loading how it was built.
   const data = useMemo(() => JSON.stringify(page), [page]);
+  // A page worked out for one day says so when that day is over. Looked at after the page has loaded, so the
+  // saved HTML never carries the notice. Only a dated page whose day has passed re-renders, and it does so in a
+  // transition, which React may put off while the rest of the page is still starting up.
+  const [dayOver, setDayOver] = useState(false);
+  const dated = page.dated;
+  useEffect(() => {
+    const over = dated !== undefined && pageDayIsOver(dated, Date.now());
+    startTransition(() => setDayOver(over));
+  }, [dated]);
   const menu: OnThisPageItem[] = [
     ...page.sections.map((s) => ({ id: s.id, label: s.menu ?? s.heading })),
     ...(page.faqs.length ? [{ id: 'faq', label: 'Questions' }] : []),
@@ -256,8 +235,19 @@ function ReferenceBody({ page }: { page: PlainRefPage }) {
           <h1 className="font-display text-h1 text-white">{page.h1}</h1>
         </div>
         <p className={`mt-4 max-w-3xl ${PROSE}`}>{page.lede}</p>
-        <p className="mt-3 text-xs uppercase tracking-wide text-white/55">Reviewed {formatLongDate(page.lastReviewed)}</p>
+        <p className="mt-3 text-xs uppercase tracking-wide text-white/55">
+          {/* What the date means is explained once, in the editorial policy. */}
+          <Link to="/editorial-policy#dates" className="underline-offset-2 hover:text-white hover:underline">Last checked</Link>{' '}
+          <DateTag iso={page.lastReviewed}>{formatLongDate(page.lastReviewed)}</DateTag>
+        </p>
       </header>
+
+      {dayOver && page.dated && (
+        <aside role="status" className="mb-6 rounded-2xl border border-gold-soft/25 bg-gold-bright/[0.04] p-4 text-sm leading-relaxed text-white/75">
+          This page was worked out for {formatLongDate(page.dated.date)}, which is not today.{' '}
+          <Link to={page.dated.to} className={TEXT_LINK}>{page.dated.label}</Link>
+        </aside>
+      )}
 
       {page.glance && page.glance.length > 0 && (
         <dl className={`grid grid-cols-2 gap-3 ${glanceGrid(page.glance.length)}`}>
@@ -318,6 +308,7 @@ function ReferenceBody({ page }: { page: PlainRefPage }) {
             <p className="mt-3 text-sm text-white/60">
               <Link to="/how-we-calculate" className={TEXT_LINK}>How we calculate</Link>
             </p>
+            {page.sources && page.sources.length > 0 && <BlogSources sources={page.sources} compact className="mt-5" />}
           </section>
         </div>
 

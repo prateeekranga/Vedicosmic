@@ -145,6 +145,29 @@ export default function LifePathTool() {
                 </p>
               )}
             </Card>
+            {/* Life Path and Bhagyank are one digit, so the Bhagyank pages are the reading pages for every Life Path. */}
+            <nav aria-label="Read about each number" className="mt-4">
+              <p className="mb-2 text-sm text-white/65">
+                Read about each number. In India the Life Path digit is the Bhagyank, so these are the Bhagyank pages.
+                {lp.value > 9 && ` Your Life Path ${lp.value} reduces to ${result.grid.conductor}, so it is read on the page for ${result.grid.conductor}.`}
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {([1, 2, 3, 4, 5, 6, 7, 8, 9] as const).map((n) => {
+                  const mine = n === result.grid.conductor;
+                  return (
+                    <li key={n}>
+                      {/* The name a screen reader hears is the text on show with "Number" before it, so the two never disagree. */}
+                      <Link to={`/numerology/bhagyank-${n}`} aria-current={mine ? 'true' : undefined}
+                        className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border px-3 text-sm transition-colors ${
+                          mine ? 'border-gold-soft/60 bg-gold-bright/10 text-gold-pale' : 'border-white/15 text-white/75 hover:border-white/35 hover:text-white'
+                        }`}>
+                        <span className="sr-only">Number </span>{n}{mine && <span className="ml-1.5 text-xs">{' '}yours</span>}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
           </section>
 
           <section>
@@ -162,7 +185,7 @@ export default function LifePathTool() {
             </div>
             <p className="mt-3 text-sm text-white/65">
               To see these numbers placed in the square, with missing and repeated numbers, open the{' '}
-              <Link to="/tools/loshu-grid" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">Lo Shu Grid Calculator</Link>.
+              <Link to="/tools/numerology" className="text-brand-cyan-soft underline underline-offset-2 hover:text-white">Numerology Calculator</Link>.
             </p>
           </section>
 

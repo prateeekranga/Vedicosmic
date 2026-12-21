@@ -144,6 +144,17 @@ function DashaTable({ periods, zone }: { periods: DashaPeriod[]; zone: string })
   );
 }
 
+/**
+ * The chart the page copy works through: the moment of Indian independence (reference charts L09 and G1 in
+ * tests/golden), a public moment, never a person's birth details. Wording matches the Numerology Calculator's example.
+ */
+const EXAMPLE_BUTTON = 'Try an example';
+const EXAMPLE_NOTE = 'Sample chart, not saved';
+const EXAMPLE = {
+  date: '1947-08-15', time: '00:00',
+  place: { label: 'New Delhi, Delhi, India', lat: 28.6139, lon: 77.209, zone: 'Asia/Kolkata' } as ChosenPlace,
+};
+
 export default function AstrologyTool() {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
@@ -151,21 +162,31 @@ export default function AstrologyTool() {
   const [place, setPlace] = useState<ChosenPlace | null>(null);
   const [useLater, setUseLater] = useState(false);
   const [cast, setCast] = useState<Cast | null>(null);
+  // True while the chart on show is the fixed sample: it is marked as one and cannot be saved.
+  const [sample, setSample] = useState(false);
   const { saveReading } = useDeviceStore();
   const { notify } = useToast();
 
   const ready = !!date && !!place && (timeUnknown || !!time);
 
-  const compute = (later: boolean) => {
-    if (!date || !place) return;
-    const t = timeUnknown ? UNKNOWN_TIME : time;
-    const resolved = birthInstant(date, t, place, later);
+  const compute = (later: boolean, v = { date, place, timeUnknown, time }) => {
+    if (!v.date || !v.place) return;
+    const t = v.timeUnknown ? UNKNOWN_TIME : v.time;
+    const resolved = birthInstant(v.date, t, v.place, later);
     if (!Number.isFinite(resolved.utcMs)) return;
-    const chart = castChart({ utcMs: resolved.utcMs, lat: place.lat, lon: place.lon, timeUnknown });
-    setCast({ chart, resolved, timeUnknown, place, time: t, date });
+    const chart = castChart({ utcMs: resolved.utcMs, lat: v.place.lat, lon: v.place.lon, timeUnknown: v.timeUnknown });
+    setCast({ chart, resolved, timeUnknown: v.timeUnknown, place: v.place, time: t, date: v.date });
   };
 
+  const tryExample = () => {
+    setDate(EXAMPLE.date); setTime(EXAMPLE.time); setTimeUnknown(false); setPlace(EXAMPLE.place); setUseLater(false);
+    compute(false, { date: EXAMPLE.date, place: EXAMPLE.place, timeUnknown: false, time: EXAMPLE.time });
+    setSample(true);
+  };
+  const clearAll = () => { setDate(''); setTime(''); setTimeUnknown(false); setPlace(null); setUseLater(false); setCast(null); setSample(false); };
+
   const calculate = () => {
+    setSample(false);
     setUseLater(false);
     compute(false);
     trackEvent('chart_created', { tool: 'astrology' });
@@ -181,7 +202,7 @@ export default function AstrologyTool() {
   }, [cast]);
 
   const save = () => {
-    if (!cast) return;
+    if (!cast || sample) return;
     const { chart } = cast;
     const moon = chart.grahas[1], sun = chart.grahas[0];
     const parts = [
@@ -214,15 +235,24 @@ export default function AstrologyTool() {
           </div>
           <PlaceSearch id="ast-place" label="Place of birth" value={place} onChange={setPlace} allowOffsetOverride className="sm:col-span-2" />
         </div>
-        <Button className="mt-6" onClick={calculate} disabled={!ready}>
-          <Telescope className="h-4 w-4" /> Cast my chart
-        </Button>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Button onClick={calculate} disabled={!ready}>
+            <Telescope className="h-4 w-4" /> Cast my chart
+          </Button>
+          {!cast && <Button variant="outline" className="min-h-[44px]" onClick={tryExample}>{EXAMPLE_BUTTON}</Button>}
+        </div>
       </Card>
 
       <AnimatePresence mode="wait">
         {cast && chart && moon && sun && (
           <motion.div key={chart.utcMs} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="space-y-8">
+            {sample && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-soft/30 bg-gold-bright/5 px-4 py-2 text-sm text-gold-pale" role="status">
+                <span>{EXAMPLE_NOTE}: New Delhi, 15 August 1947, midnight</span>
+                <Button variant="ghost" size="sm" className="min-h-[44px]" onClick={clearAll}>Clear the example</Button>
+              </div>
+            )}
             <div className="grid gap-8 lg:grid-cols-2">
               <Card className="p-6">
                 <h3 className="eyebrow mb-2 block text-center">Rashi chakra</h3>
@@ -318,9 +348,11 @@ export default function AstrologyTool() {
             {dasha && <DashaTable periods={dasha.periods} zone={cast.place.zone} />}
 
             <MethodLine kind="chart" />
-            <div className="flex justify-center">
-              <SaveOnDeviceButton label="Save this chart" onSave={save} />
-            </div>
+            {!sample && (
+              <div className="flex justify-center">
+                <SaveOnDeviceButton label="Save this chart" onSave={save} />
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

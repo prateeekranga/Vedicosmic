@@ -84,13 +84,25 @@ function newestReview(category: string): string | undefined {
   return dates[dates.length - 1];
 }
 
+/** The newest of some YYYY-MM-DD dates, or undefined if there are none. */
+function newestOf(dates: (string | undefined)[]): string | undefined {
+  return dates.filter((d): d is string => !!d).map((d) => d.slice(0, 10)).sort().pop();
+}
+const postDate = (p: { updatedAt?: string; publishedAt: string }) => p.updatedAt ?? p.publishedAt;
+
 /**
  * Every URL the static build writes, in sitemap groups, with the label its share card carries. A post
  * scheduled after `today` (src/lib/blogSchedule.ts) has no page, so it is in no sitemap either.
  */
 export function routesToRender(today: string = BUILD_TODAY) {
+  const published = publishedOnly(BLOG_POSTS, today);
   return {
-    pages: STATIC_ROUTES.map((r) => ({ path: r.path, indexable: r.indexable, eyebrow: PAGE_EYEBROW[r.path] ?? 'VediCosmic' })),
+    // A page's date is the day its content last changed (StaticRoute.lastmod). /tools and /blog list dated
+    // things, so theirs is the newest date among those: the daily rebuild never bumps any of them.
+    pages: STATIC_ROUTES.map((r) => ({
+      path: r.path, indexable: r.indexable, eyebrow: PAGE_EYEBROW[r.path] ?? 'VediCosmic',
+      lastmod: r.lastmod ?? (r.path === '/tools' ? newestOf(TOOLS.map((t) => getToolContent(t.slug)?.lastReviewed)) : r.path === '/blog' ? newestOf(published.map(postDate)) : undefined),
+    })),
     tools: [
       // A tool's date is the day its page copy was last reviewed, so the daily rebuild never bumps it.
       ...TOOLS.map((t) => ({
@@ -102,10 +114,13 @@ export function routesToRender(today: string = BUILD_TODAY) {
       })),
     ],
     blog: [
-      ...publishedOnly(BLOG_POSTS, today).map((p) => ({
-        path: `/blog/${p.slug}`, indexable: true, lastmod: p.updatedAt ?? p.publishedAt, eyebrow: `Article · ${blogCategory(p.category)}`,
+      ...published.map((p) => ({
+        path: `/blog/${p.slug}`, indexable: true, lastmod: postDate(p), eyebrow: `Article · ${blogCategory(p.category)}`,
       })),
-      ...BLOG_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({ path: `/blog/category/${c.id}`, indexable: true, eyebrow: 'Articles' })),
+      ...BLOG_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
+        path: `/blog/category/${c.id}`, indexable: true, eyebrow: 'Articles',
+        lastmod: newestOf(published.filter((p) => p.category === c.id).map(postDate)),
+      })),
     ],
     // Reference pages: their date is the day the family's data was last checked, so the daily rebuild never bumps it.
     reference: REFERENCE_ENTRIES.map((e) => {

@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { useDeviceStore } from '@/contexts/DeviceStoreContext';
 import { otherSaved } from '@/lib/deviceKeys';
+import { savedReadingTool } from '@/lib/numerologyReport';
 
 // A date-only string ("2026-11-14") is a calendar day, not an instant: format it in UTC so it never
 // slides to the previous or next day. A real timestamp is shown in the visitor's own time zone.
@@ -49,7 +50,10 @@ export function SavedOnDevice() {
         <>
           <h3 className="mt-5 text-sm font-medium text-white/80">Readings</h3>
           <ul className="mt-2 space-y-2">
-            {data.savedReadings.map((r) => (
+            {data.savedReadings.map((saved) => {
+              // A Lo Shu Grid reading saved before that tool joined the Numerology Calculator is shown under the Numerology Calculator.
+              const r = { ...saved, toolName: savedReadingTool(saved).toolName };
+              return (
               <li key={r.id} className="flex items-start justify-between gap-3 rounded-xl bg-cosmic-light/30 p-3">
                 <div className="min-w-0">
                   <p className="text-sm text-white">{r.toolName} <span className="text-white/60">· {fmtDate(r.date)}</span></p>
@@ -60,7 +64,8 @@ export function SavedOnDevice() {
                   <Trash2 className="h-4 w-4" />
                 </button>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </>
       )}

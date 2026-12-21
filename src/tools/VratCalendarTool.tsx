@@ -86,6 +86,25 @@ export default function VratCalendarTool() {
 
   return (
     <div className="space-y-8">
+      <Card className="p-6">
+        <PlaceSearch id="vrat-place" label="Dates for" value={place} onChange={setPlace} className="max-w-xl" />
+      </Card>
+
+      {/* the answer most visitors came for sits straight under the place field, ahead of the moon */}
+      {next && (
+        <Card aria-live="polite" className="flex flex-wrap items-center gap-5 p-6">
+          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-3xl" style={{ background: `${KIND_COLOR[next.kind]}1e`, boxShadow: `0 0 24px -6px ${KIND_COLOR[next.kind]}` }}>
+            {KIND_ICON[next.kind]}
+          </div>
+          <div className="min-w-0 flex-1">
+            <span className="eyebrow">Next observance</span>
+            <p className="font-heading text-h4 text-white">{next.title}</p>
+            <p className="text-sm text-white/55">{formatIsoDate(next.date, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          </div>
+          <Badge tone="gold">{relative(daysBetween(today, next.date))}</Badge>
+        </Card>
+      )}
+
       {/* the sky right now */}
       <Card className="overflow-hidden p-0">
         <div className="grid items-center gap-6 p-6 sm:grid-cols-[auto,1fr] sm:p-8"
@@ -108,25 +127,6 @@ export default function VratCalendarTool() {
           </div>
         </div>
       </Card>
-
-      <Card className="p-6">
-        <PlaceSearch id="vrat-place" label="Dates for" value={place} onChange={setPlace} className="max-w-xl" />
-      </Card>
-
-      {/* next big one */}
-      {next && (
-        <Card className="flex flex-wrap items-center gap-5 p-6">
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-3xl" style={{ background: `${KIND_COLOR[next.kind]}1e`, boxShadow: `0 0 24px -6px ${KIND_COLOR[next.kind]}` }}>
-            {KIND_ICON[next.kind]}
-          </div>
-          <div className="min-w-0 flex-1">
-            <span className="eyebrow">Next observance</span>
-            <p className="font-heading text-h4 text-white">{next.title}</p>
-            <p className="text-sm text-white/55">{formatIsoDate(next.date, { weekday: 'long', day: 'numeric', month: 'long' })} · {relative(daysBetween(today, next.date))}</p>
-          </div>
-          <Badge tone="gold">{relative(daysBetween(today, next.date))}</Badge>
-        </Card>
-      )}
 
       {/* list */}
       <div>

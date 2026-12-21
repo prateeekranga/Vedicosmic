@@ -171,7 +171,7 @@ export function mobilePairChartPage(): RefPage {
       { to: PATHS.compoundChart, label: 'Chaldean compound numbers', note: 'A number’s total is read as a compound too' },
       { to: '/blog/mobile-number-numerology', label: 'Mobile number numerology', note: 'How the method works' },
     ],
-    about: { name: 'Numerology' },
+    about: { name: 'Mobile number numerology: digit pairs' },
   };
 }
 
@@ -291,15 +291,15 @@ export function compatibilityChartPage(): RefPage {
       { id: 'nc-verdict', header: 'Does an unfriendly pair of numbers mean two people cannot get on?', body: `No. ${COMPAT_NOTE}` },
       { id: 'nc-source', header: 'Where does the friendship table of numbers come from?', body: 'For the seven visible planets it is the natural friendship of the Brihat Parashara Hora Shastra. Rahu and Ketu are not in that list, so it follows the convention most teachers use. Schools differ, so a change of school means changing this one table.' },
     ],
-    source: 'Natural planetary friendship (naisargika maitri) after the Brihat Parashara Hora Shastra, with Rahu and Ketu placed by the convention most teachers use. The wording for each pairing is the one the Lo Shu Grid Calculator shows.',
+    source: 'Natural planetary friendship (naisargika maitri) after the Brihat Parashara Hora Shastra, with Rahu and Ketu placed by the convention most teachers use. The wording for each pairing is the one the Numerology Calculator shows.',
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: 'Number compatibility chart', path: PATHS.compatibility }],
     related: [
-      { to: TOOL.loshu, label: 'Lo Shu Grid Calculator', note: 'Your Mulank, Bhagyank and friendly numbers' },
+      { to: TOOL.loshu, label: 'Numerology Calculator', note: 'Your Mulank, Bhagyank and friendly numbers' },
       { to: PATHS.pair(4, 8), label: 'Mulank 4 with Bhagyank 8', note: 'One of the 81 pairs' },
       { to: PATHS.mobilePairs, label: 'Mobile number pair chart', note: 'A separate chart of digit pairs' },
       { to: '/blog/numerology-compatibility-life-path', label: 'Numerology compatibility', note: 'How life path numbers are compared' },
     ],
-    about: { name: 'Numerology' },
+    about: { name: 'Number compatibility in Indian numerology: friendly and unfriendly planets of the numbers 1 to 9' },
   };
 }
 
@@ -408,7 +408,7 @@ export function personalYear2027Page(): RefPage {
       { to: PATHS.kua, label: 'Kua number', note: 'Another number worked from the year' },
       { to: '/blog/life-path-number-guide-2026', label: 'Life path number guide', note: 'How the Western numbers are worked out' },
     ],
-    about: { name: 'Numerology' },
+    about: { name: `Personal year ${PERSONAL_YEAR} in numerology (a number worked from the birth month and day)` },
   };
 }
 
@@ -445,7 +445,7 @@ export function kuaNumberPage(): RefPage {
     {
       id: 'rule', heading: 'How the Kua number is worked out', menu: 'The rule',
       blocks: [
-        { kind: 'p', text: 'The Kua number comes from the year of birth and the gender, and it is used in the Eight Mansions school of feng shui. The Lo Shu Grid Calculator works it out like this.' },
+        { kind: 'p', text: 'The Kua number comes from the year of birth and the gender, and it is used in the Eight Mansions school of feng shui. The Numerology Calculator works it out like this.' },
         { kind: 'list', ordered: true, items: [
           'Take the calendar year of birth, for example 1990.',
           `Add its digits down to one digit: 1 + 9 + 9 + 0 = ${reduceSteps(digitSum(1990))}.`,
@@ -482,7 +482,7 @@ export function kuaNumberPage(): RefPage {
     {
       id: 'directions', heading: 'The four favourable directions of each Kua', menu: 'Directions',
       blocks: [
-        { kind: 'p', text: 'Eight Mansions gives each Kua four favourable directions. The Lo Shu calculator lists them with what each is traditionally used for.' },
+        { kind: 'p', text: 'Eight Mansions gives each Kua four favourable directions. The Numerology Calculator lists them with what each is traditionally used for.' },
         {
           kind: 'table', caption: 'Favourable directions for each Kua number',
           head: ['Kua', ...KUA_ORDER.map((k) => `${KUA_DIRECTION_TEXT[k].name}, ${KUA_DIRECTION_TEXT[k].english}`)],
@@ -498,11 +498,11 @@ export function kuaNumberPage(): RefPage {
       id: 'boundary', heading: 'The year boundary for January and early February births', menu: 'Year boundary',
       blocks: [
         { kind: 'p', text: 'This site follows the calendar-year rule, the method widely taught in India alongside the Lo Shu grid: the year is the year printed on the birth date. Feng shui teachers who count the Chinese solar year start the year on 4 February, so for a birth before 4 February they use the year before.' },
-        { kind: 'p', text: `The two can differ for every birth from 1 January to 3 February. A man born on 20 January 1990 has Kua ${early.mansion} by the calendar year and Kua ${earlyAlt.mansion} by the solar year, which uses ${earlyAlt.year}. To read a Kua the solar-year way, take the previous year’s row in the chart above. The Lo Shu Grid Calculator tells you when a birth date is one of these.` },
+        { kind: 'p', text: `The two can differ for every birth from 1 January to 3 February. A man born on 20 January 1990 has Kua ${early.mansion} by the calendar year and Kua ${earlyAlt.mansion} by the solar year, which uses ${earlyAlt.year}. To read a Kua the solar-year way, take the previous year’s row in the chart above. The Numerology Calculator tells you when a birth date is one of these.` },
       ],
     },
     {
-      id: 'loshu', heading: 'How the Lo Shu grid calculator uses the Kua number', menu: 'In the Lo Shu grid',
+      id: 'loshu', heading: 'How the Numerology Calculator uses the Kua number', menu: 'In the Lo Shu grid',
       blocks: [
         { kind: 'p', text: 'When a gender is given, the calculator writes the Kua number into the Lo Shu grid as an extra number, beside the Mulank and Bhagyank. A Kua of 5 is written as 2 or 8, the number it is read as. So a number missing from the digits of a date can be supplied by the Kua.' },
         { kind: 'p', text: 'The report also shows the Kua’s trigram and element, its reading and its four favourable directions. The missing and repeated number pages count only the date digits with the Mulank and Bhagyank, because a Kua needs a gender as well as a year.' },
@@ -537,16 +537,16 @@ export function kuaNumberPage(): RefPage {
       { id: 'kua-feb', header: 'Does the Kua number use the Chinese new year?', body: `Not on this site. It uses the calendar year, the method widely taught in India with the Lo Shu grid. Teachers who count the Chinese solar year, which starts on 4 February, use the year before for births from 1 January to 3 February, and may get a different Kua.` },
       { id: 'kua-2000', header: 'Is the Kua rule different for people born after 2000?', body: 'No. The digit-sum rule works for every year. It gives the same result as the separate last-two-digit rules that books quote for births before and after 2000, so one method covers both.' },
     ],
-    source: 'The rule is the one the Lo Shu Grid Calculator uses: the digits of the calendar year of birth added down, then 11 minus that digit for a man or 4 plus it for a woman. The directions are the four favourable directions of the Eight Mansions school of feng shui.',
+    source: 'The rule is the one the Numerology Calculator uses: the digits of the calendar year of birth added down, then 11 minus that digit for a man or 4 plus it for a woman. The directions are the four favourable directions of the Eight Mansions school of feng shui.',
     crumbs: [HOME_CRUMB, HUB_CRUMB, { name: 'Kua number', path: PATHS.kua }],
     related: [
-      { to: TOOL.loshu, label: 'Lo Shu Grid Calculator', note: 'Your Kua, directions and grid' },
+      { to: TOOL.loshu, label: 'Numerology Calculator', note: 'Your Kua, directions and grid' },
       { to: PATHS.missing(5), label: 'Missing number 5', note: 'A grid number the Kua can supply' },
       { to: PATHS.personalYear, label: `Personal year ${PERSONAL_YEAR}`, note: 'Another number worked from the year' },
       { to: '/blog/loshu-grid-explained', label: 'The Lo Shu grid explained', note: 'How the square is built and read' },
       { to: '/blog/vastu-shastra-basics', label: 'Vastu shastra basics', note: 'Directions in the home' },
     ],
-    about: { name: 'Eight Mansions feng shui' },
+    about: { name: 'Kua number (Eight Mansions feng shui)' },
   };
 }
 

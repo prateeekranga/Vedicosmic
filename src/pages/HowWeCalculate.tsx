@@ -6,12 +6,27 @@ import vectors from '../../tests/golden/vectors.json';
 import { LUNAR_MONTH_REFERENCE_CASES, NUMEROLOGY_REFERENCE_CASES, PANCHANG_REFERENCE_DAYS } from '@/content/referenceChecks';
 import { METHOD_SECTIONS } from '@/content/methodSections';
 import { NUMEROLOGY_ENGINE } from '@/engine/numerology/version';
-import { webPageSchema } from '@/lib/schema';
-import { jsonForScript } from '@/lib/seoHead';
+import { DateTag } from '@/components/blog/DateTag';
+import { LINEAGE } from '@/data/numerology/extrasText';
+import { VIVAH_MATCH } from '@/engine/numerology';
 
 const link = 'text-brand-cyan-soft underline underline-offset-2 hover:text-white';
 const th = 'py-1.5 pr-3 text-left text-xs font-medium uppercase tracking-wide text-white/60';
 const td = 'py-1.5 pr-3 text-white/70';
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso: string) => `${Number(iso.slice(8, 10))} ${MONTH_NAMES[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+/** Real changes to a method, newest first, each read from the commit that made it (git log). */
+const METHOD_CHANGES: [iso: string, text: string][] = [
+  ['2026-12-20', 'This page now describes the 81 pair tables, marriage years, the money reading, name totals and the tables Kundali Matching uses.'],
+  ['2026-11-18', 'Numerology engine 1.5.0: marriage years by the Vivah Mulank, the money reading, care for several 7s, the 81 pair tables, and a name and mobile number set beside the date of birth.'],
+  ['2026-11-17', 'Numerology engine 1.4.0: career, relationships and health read from a count of five key numbers each, and years ahead from the friendship table, with the points kept in a fold.'],
+  ['2026-11-15', 'Panchang: moonrise and moonset, and the lunar month, with its amanta and purnimanta names and adhika months. Both are checked against NASA JPL DE421.'],
+  ['2026-11-15', 'Numerology engine 1.1.0 to 1.3.0: the mobile number’s compatibility level and Number score out of 100, the dasha periods, Numero Vastu and more name numbers.'],
+  ['2026-11-14', 'One numerology engine for every page, tested against hand-worked cases and every date from 1900 to 2099.'],
+  ['2026-10-23', 'The calculation engine (planet positions, Lagna, panchang, vrat dates, dasha) replaced the earlier code, birth times are read in the birth place’s own time zone, and this page was first published.'],
+];
 
 const sections: LegalSection[] = [
   {
@@ -187,7 +202,7 @@ const sections: LegalSection[] = [
         <p>
           Other teachers fill the grid from the date digits alone, write the Driver every time, use only the last two
           digits of the year, or leave the Kua out. Feng shui teachers who count the Chinese solar year use the previous
-          year for births before 4 February; the Lo Shu page tells you when that would change your Kua. Each of these is
+          year for births before 4 February; the Numerology Calculator tells you when that would change your Kua. Each of these is
           one setting in our code, so a rule can be changed and re-tested in one place.
         </p>
         <p>
@@ -275,6 +290,48 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    heading: 'Pair tables, marriage years, money and Kundali Matching',
+    id: 'numerology-tables', tools: METHOD_SECTIONS['numerology-tables'],
+    body: (
+      <>
+        <p>
+          Some readings in the Numerology Calculator are not worked out from a rule we derived. They are tables taught in{' '}
+          {LINEAGE}, and we use them exactly as taught: they are not from a classical text. Our tests fix each table so it
+          cannot drift, but, as the numerology section above says, there is nothing independent to check a reading
+          against. They describe what a tradition associates with a number. They do not predict.
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Pair tables: one for each of the 81 pairings of a Mulank with a Bhagyank. Each lists the numbers, dates of the month, colours, stones and lines of work the tradition favours, the dates, colours and stones to go carefully with, and the name totals that suit the pair and a business name. They are the source’s lists written out as data. Its long readings are left out, and so are its passages on health conditions, because the site does not name them. The few slips in the source (a mistyped date, a colour listed as both lucky and careful) are corrected, and each correction is noted beside the table in our code.</li>
+          <li>Name totals: the name is totalled with the Chaldean letter values above. The compound total, not the root, is looked up in the pair’s list of name totals, and the pair’s best total is marked where the source picks one.</li>
+          <li>Marriage years, by the Vivah Mulank: the Mulank plus the month of birth (1 for January to 12 for December), added down to one digit, is the Mulank Maha. A year plus the Mulank Maha, added down to one digit, is that year’s Vivah Mulank. A year favours marriage when its Vivah Mulank is in the Mulank’s row below. The list of years starts at the current year, or at the year of the 18th birthday if that is later, and shows twelve. A favourable year is read as an opening, not a promise.</li>
+          <li>Money: read through 5, the number of Mercury (trade, earning and the flow of money), and 6, the number of Venus (comfort, saving and what money buys). The page says whether the grid holds both, one or neither, notes a 5 or a 6 held three times or more, and notes when the Golden Raj Yog 4-5-6 is complete.</li>
+        </ul>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Vivah Mulank table">
+          <table className="w-full min-w-[20rem] text-sm">
+            <caption className="sr-only">Vivah Mulanks of the years that favour marriage, for each Mulank</caption>
+            <thead><tr><th scope="col" className={th}>Mulank</th><th scope="col" className={th}>Years whose Vivah Mulank is</th></tr></thead>
+            <tbody>
+              {([1, 2, 3, 4, 5, 6, 7, 8, 9] as const).map((m) => (
+                <tr key={m} className="border-t border-white/8">
+                  <th scope="row" className={`${td} font-normal`}>{m}</th>
+                  <td className={td}>{VIVAH_MATCH[m].join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Kundali Matching uses none of the tables above. It reads only the Moon in each chart, its sign and its birth star,
+          by the Ashtakoota method as North-Indian panchang publishers print it: eight factors scored out of 1 (Varna), 2
+          (Vashya), 3 (Tara), 4 (Yoni), 5 (Graha Maitri), 6 (Gana), 7 (Bhakoot) and 8 (Nadi), a total out of 36. The tables
+          for each factor were checked on 6 December 2026 against several published tables, and where publishers
+          disagree the choice is named beside the table in our code. Our tests pin them, and the 18-point mark is the one
+          almost every publisher quotes. The labels on higher totals describe the number only.
+        </p>
+      </>
+    ),
+  },
+  {
     heading: 'How we check the results',
     id: 'checks',
     body: (
@@ -352,31 +409,31 @@ const sections: LegalSection[] = [
       </ul>
     ),
   },
+  {
+    heading: 'Changes to our methods',
+    id: 'changes',
+    body: (
+      <ul className="space-y-1.5">
+        {METHOD_CHANGES.map(([iso, text]) => (
+          <li key={iso + text.slice(0, 12)}><DateTag iso={iso}>{longDate(iso)}</DateTag>: {text}</li>
+        ))}
+      </ul>
+    ),
+  },
 ];
 
 const TITLE = 'How We Calculate Charts, Panchang & Numerology · VediCosmic';
 const INTRO = 'The engine, the conventions and the checks behind every chart, panchang, timing and numerology result on VediCosmic, and the limits you should know about.';
-/** The same day as `updated` below, as an ISO date for the structured data. */
-const UPDATED_ISO = '2026-11-14';
-
-/** WebPage structured data with the page's real last-updated date. */
-export const HOW_WE_CALCULATE_JSON_LD = webPageSchema({
-  path: '/how-we-calculate', name: TITLE, description: INTRO, dateModified: UPDATED_ISO,
-});
-
+/** The layout writes this page's WebPage data, with dateModified read from `updated`. */
 export default function HowWeCalculate() {
   return (
-    <>
-      {/* The layout owns the page's head tags, so this page's structured data is written in the body (valid there too). */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(HOW_WE_CALCULATE_JSON_LD) }} />
-      <LegalLayout
-        eyebrow="Method"
-        title="How we calculate"
-        seoTitle={TITLE}
-        updated="14 November 2026"
-        intro={INTRO}
-        sections={sections}
-      />
-    </>
+    <LegalLayout
+      eyebrow="Method"
+      title="How we calculate"
+      seoTitle={TITLE}
+      updated="20 December 2026"
+      intro={INTRO}
+      sections={sections}
+    />
   );
 }

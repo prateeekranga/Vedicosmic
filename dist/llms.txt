@@ -1,150 +1,196 @@
 # VediCosmic
 
-> Free Vedic tools: today’s tithi and nakshatra, your birth star, planetary hours, numerology and a 17-minute daily sādhana. Calculated in your browser. No ads.
-
-VediCosmic is a free Vedic astrology, panchang, numerology and practice website. Every tool runs its calculations in the visitor's browser.
+> Free Vedic tools: today’s tithi and nakshatra, your birth star, planetary hours, numerology and a 17-minute daily sādhana. Calculated in your browser. No ads. Each calculation method is explained on the site.
 
 ## Tools
 
-### [Numerology Calculators](https://vedicosmic.com/tools/category/numerology)
-
-- [Numerology Calculator](https://vedicosmic.com/tools/numerology): Enter your name and date of birth to get your Life Path, Expression, Soul Urge and Personality numbers, with Mulank, Bhagyank, Kua and a Lo Shu grid.
-- [Mobile Number Numerology](https://vedicosmic.com/tools/mobile-numerology): Check the numerology of a mobile number: its root, its compatibility level with your date of birth, and a reading for every two-digit combination. Free.
-- [Lo Shu Grid Calculator](https://vedicosmic.com/tools/loshu-grid): Make your Lo Shu grid from your date of birth: missing numbers and remedies, career, relationship and health readings, plus Mulank, Bhagyank and Kua. Free.
+- [All tools](https://vedicosmic.com/tools): Kundli, nakshatra, Rahu Kaal, hora, numerology and Lo Shu grid calculators, plus breathing and meditation tools. Free, no sign-up, calculated in your browser.
+- [Numerology Calculator](https://vedicosmic.com/tools/numerology): Free numerology calculator with a Lo Shu grid: Mulank, Bhagyank, Kua, Life Path and name numbers, missing numbers and remedies, with the working shown.
+- [Mobile Number Numerology](https://vedicosmic.com/tools/mobile-numerology): Free lucky mobile number calculator: a number’s root, its fit with your Mulank and Bhagyank, and a reading of each digit pair. Tradition, not prediction.
 - [Chaldean Numerology Calculator](https://vedicosmic.com/tools/chaldean): Type a name or a business name to get its Chaldean compound and root numbers, the ruling planet and a letter-by-letter working. Free, in your browser.
 - [Life Path Number Calculator](https://vedicosmic.com/tools/life-path): Work out your Life Path number from your date of birth, with Mulank, Bhagyank, lucky numbers and colours, and your personal day, month and year.
-
-### [Vedic Astrology Calculators](https://vedicosmic.com/tools/category/astrology)
-
 - [Kundli (Vedic Birth Chart)](https://vedicosmic.com/tools/astrology): Make a free kundli from your date, time and place of birth: Lagna, Moon sign, nine grahas with nakshatra and pada, houses and Vimshottari dasha.
 - [Hora Calculator](https://vedicosmic.com/tools/planetary-hours): See the hora running now and the planetary hours of the day and night for your city, counted from sunrise, with what each planet traditionally favours.
 - [Navagraha Mandala](https://vedicosmic.com/tools/planet-mandala): The nine Navagraha with Sanskrit names, weekdays and traditional meanings, on a mandala you can spin. Illustrative, not live planetary positions.
-- [Panchang & Choghadiya](https://vedicosmic.com/tools/panchang): Today’s panchang for your city: tithi, nakshatra, yoga and karana with end times, sunrise and moonrise, Rahu Kaal, Abhijit muhurat and Choghadiya.
-- [Nakshatra Finder](https://vedicosmic.com/tools/nakshatra): Find your janma nakshatra and pada from your date, time and place of birth, then explore all 27 nakshatras with their deities, symbols and nature.
-- [Kundali Matching](https://vedicosmic.com/tools/kundali-matching): Free kundli milan by date of birth: score two Moon charts out of 36 across the eight kootas, with working, doshas and listed exceptions.
-
-### [Practice Tools: Breath, Mantra and Meditation](https://vedicosmic.com/tools/category/energy)
-
-- [Chakra Test](https://vedicosmic.com/tools/chakra-assessment): Take a free chakra test: 21 questions show which of your 7 chakras feel open or blocked, on a radar chart. A reflection, not a diagnosis.
-- [Japa Counter](https://vedicosmic.com/tools/mantra-timer): A free online japa counter and digital mala: count mantra repetitions in rounds of 108, choose from eight mantras and keep a streak on your device.
+- [Chakra Test](https://vedicosmic.com/tools/chakra-assessment): Free chakra test: 21 questions and a radar chart show which of your seven chakras read as blocked, partly open or balanced. A reflection, not a diagnosis.
+- [Japa Counter](https://vedicosmic.com/tools/mantra-timer): Free online japa counter: tap to count a mala of 27, 54, 108 or 1008, pick a mantra or type your own naam, and keep a daily streak on your device.
 - [Trataka Meditation](https://vedicosmic.com/tools/tratak): Practise trataka meditation online with a candle flame, bindu, Om or Sri Yantra, a 1 to 15 minute timer and optional spoken guidance in English or Hindi.
 - [Crystal Guide](https://vedicosmic.com/tools/crystals): Crystal guide: twelve stones by intention, from calm to protection, with chakra and cleansing notes. Traditional associations. Your kit stays on your device.
 - [Daily Contemplation Card](https://vedicosmic.com/tools/tarot): Draw today’s card of the day from 22 original contemplation cards, reflect on its question and journal privately. Not a prediction.
+- [Sacred Geometry Lab](https://vedicosmic.com/tools/yantra): Watch the Sri Yantra and thirteen other sacred geometries draw themselves, with counts, ratios, symmetries and each figure’s traditional meaning.
+- [Biorhythm Calculator](https://vedicosmic.com/tools/biorhythm): Biorhythm calculator: chart your 23-day physical, 28-day emotional and 33-day intellectual cycles from your birth date. A popular theory, not proven science.
 - [Vastu Directions](https://vedicosmic.com/tools/vastu): Vastu directions for the kitchen, bedroom, pooja room and main door, with the element and guardian of all eight directions. A traditional design code.
 - [Kundalini Meditation](https://vedicosmic.com/tools/kundalini): A gentle guided kundalini meditation: an animated seven-chakra journey with bija mantras, or a guided video with a breath guide. Stop if uncomfortable.
 - [Pranayama Timer](https://vedicosmic.com/tools/pranayama): A pranayama timer with a pacing orb for box breathing, 4-7-8, nadi shodhana, bhastrika and belly breath. Voice cues in English or Hindi. Stop if dizzy.
 - [Sound Bath Mixer](https://vedicosmic.com/tools/soundbath): Free online sound bath mixer: blend tanpura, singing bowls, Om, rain, chimes and earth hum on six sliders. Made live in your browser.
-- [Chakra Frequency Player](https://vedicosmic.com/tools/chakra-frequency-player): Play the 7 chakra frequencies in Hz (396 to 963), plus 528 Hz, binaural beats, isochronic tones and a sleep timer. For relaxation.
+- [Chakra Frequency Player](https://vedicosmic.com/tools/chakra-frequency-player): Play the 7 chakra frequencies in Hz: 396, 417, 528, 639, 741, 852, 963. Binaural and isochronic options and a sleep timer, for relaxation.
+- [Panchang & Choghadiya](https://vedicosmic.com/tools/panchang): Today’s panchang for your city: tithi, nakshatra, yoga and karana with end times, sunrise and moonrise, Rahu Kaal, Abhijit muhurat and Choghadiya.
+- [Nakshatra Finder](https://vedicosmic.com/tools/nakshatra): Find your janma nakshatra and pada from your date, time and place of birth, or the day’s stars if the time is unknown. All 27 nakshatras explained.
+- [Kundali Matching](https://vedicosmic.com/tools/kundali-matching): Free kundli milan by date of birth: score two Moon charts out of 36 across the eight kootas, with working, doshas and listed exceptions.
 - [Urdhva Shakti](https://vedicosmic.com/tools/urdhva): A private urge control companion for quitting porn: a 2.5 minute urge SOS with guided breath, a day count and a vow, all kept on your device.
 - [Daily Sādhana](https://vedicosmic.com/tools/sadhana): Start your daily sadhana: today’s tithi, nakshatra and moon phase, a three-step practice flow, and a streak kept on your device. Free, no sign-up.
+- [Ekadashi & Vrat Calendar](https://vedicosmic.com/tools/vrat-calendar): When is the next Ekadashi? See Ekadashi, Purnima, Amavasya, Pradosh and Sankashti Chaturthi dates for your city over the next 45 days. Free.
 - [Virtual Puja & Aarti](https://vedicosmic.com/tools/puja-aarti): Do a virtual puja online: pick one of seven deities, ring the bell, offer flowers or begin an aarti with its opening verse and mantra.
 
-### [Calendar and Cosmology Tools](https://vedicosmic.com/tools/category/cosmology)
+## Tool categories
 
-- [Sacred Geometry Lab](https://vedicosmic.com/tools/yantra): Watch the Sri Yantra and thirteen other sacred geometries draw themselves, with counts, ratios, symmetries and each figure’s traditional meaning.
-- [Biorhythm Calculator](https://vedicosmic.com/tools/biorhythm): Biorhythm calculator: chart your 23-day physical, 28-day emotional and 33-day intellectual cycles from your birth date. A popular theory, not proven science.
-- [Ekadashi & Vrat Calendar](https://vedicosmic.com/tools/vrat-calendar): When is the next Ekadashi? See Ekadashi, Purnima, Amavasya, Pradosh and Sankashti Chaturthi dates for your city over the next 45 days. Free.
+- [Numerology Calculators](https://vedicosmic.com/tools/category/numerology): Four free numerology calculators: the Numerology Calculator with Lo Shu grid, Life Path, Chaldean name numbers and mobile number numerology.
+- [Vedic Astrology Calculators](https://vedicosmic.com/tools/category/astrology): Free Jyotish tools: cast a kundli with Lagna and dasha, find your janma nakshatra, and see Rahu Kaal, Abhijit muhurat and hora timings for your city.
+- [Practice Tools: Breath, Mantra and Meditation](https://vedicosmic.com/tools/category/energy): Free practice tools: a pranayama timer, 108-bead japa counter, Trataka, chakra test, sound bath, virtual puja and a daily sadhana page. No sign-up.
+- [Calendar and Cosmology Tools](https://vedicosmic.com/tools/category/cosmology): Upcoming Ekadashi, Purnima and Pradosh dates for your city, fourteen yantras drawn step by step, and a biorhythm chart from your date of birth. Free.
 
-Methods and reference checks: https://vedicosmic.com/how-we-calculate
+## Reference and charts
 
-## Reference
+- [Numerology Numbers: Mulank, Bhagyank, Lo Shu Grid and Names](https://vedicosmic.com/numerology): Reference pages for Mulank, Bhagyank, the Lo Shu grid, missing and repeated numbers, Chaldean name numbers, the Kua number and Personal Year 2027.
+- [Chaldean Compound Numbers 10 to 52 and Their Meanings](https://vedicosmic.com/numerology/chaldean-compound-numbers): Cheiro’s Chaldean compound numbers 10 to 52 with the root, planet and reading of each, the letter values, a worked name and what to do above 52.
+- [Mobile Number Numerology Pair Chart for Every Digit Pair](https://vedicosmic.com/numerology/mobile-number-pair-chart): Every digit pair from 00 to 99 in mobile number numerology, with its class, any named yoga and the reading the tool gives, and how a number is split into pairs.
+- [Number Compatibility Chart: Friendly and Unfriendly Numbers](https://vedicosmic.com/numerology/number-compatibility-chart): The 9 by 9 chart of friendly, neutral and unfriendly numbers in Indian numerology, from the planets of 1 to 9, and what each pairing means.
+- [Your Personal Year Number in 2027, 1 to 9](https://vedicosmic.com/numerology/personal-year-2027): Find your numerology personal year for 2027 from your birth month and day in one table, with the theme of each personal year from 1 to 9 and a worked example.
+- [Kua Number by Year of Birth for Men and Women](https://vedicosmic.com/numerology/kua-number): Find your Kua number from your year of birth for a man or a woman, 1950 to 2030, with the rule, what each Kua means and its four favourable directions.
+- [The Six Planes of the Lo Shu Grid](https://vedicosmic.com/numerology/lo-shu-grid-planes): The six planes of the Lo Shu grid, three rows and three columns: what each is read as when complete, partly drawn or empty, and how often a date completes it.
+- [Raj Yogs of the Lo Shu Grid: Golden and Silver Diagonals](https://vedicosmic.com/numerology/lo-shu-grid-raj-yogs): The two Raj Yogs of the Lo Shu grid, the golden 4-5-6 and the silver 2-5-8 diagonals: what each means, which missing numbers complete it and how common each is.
+- [Hindu calendar 2027: vrat dates and tithi tables](https://vedicosmic.com/calendar): Hindu calendar 2027 for New Delhi: Ekadashi, Purnima, Amavasya, Pradosh, Sankashti Chaturthi and Durga Ashtami dates, and a tithi table for each month.
+- [Ekadashi 2027: dates, names and tithi timings](https://vedicosmic.com/calendar/ekadashi-2027): All 25 Ekadashi dates in 2027 for New Delhi, from 3 January to 23 December, each with its name, lunar month and tithi times (IST).
+- [Purnima 2027: dates, names and tithi timings](https://vedicosmic.com/calendar/purnima-2027): All 12 Purnima dates in 2027 for New Delhi, from 22 January to 13 December, each with its name and tithi times (IST).
+- [Amavasya 2027: dates and tithi timings](https://vedicosmic.com/calendar/amavasya-2027): All 13 Amavasya dates in 2027 for New Delhi, from 7 January to 27 December, with lunar month and tithi times (IST).
+- [Pradosh 2027: dates and tithi timings](https://vedicosmic.com/calendar/pradosh-vrat-2027): All 25 Pradosh dates in 2027 for New Delhi, from 5 January to 25 December, with weekday names and tithi times (IST).
+- [Sankashti Chaturthi 2027: dates and tithi timings](https://vedicosmic.com/calendar/sankashti-chaturthi-2027): All 12 Sankashti Chaturthi dates in 2027 for New Delhi, from 25 January to 16 December, with moonrise and tithi times (IST).
+- [Durga Ashtami 2027: dates and tithi timings](https://vedicosmic.com/calendar/durga-ashtami-2027): All 12 Durga Ashtami dates in 2027 for New Delhi, from 16 January to 6 December, with lunar month and tithi times (IST).
+- [Panchang by city: Monday, 21 December 2026](https://vedicosmic.com/panchang): Today’s sunrise, sunset and Rahu Kaal in 24 Indian cities side by side, each linked to its full panchang with tithi, nakshatra and Choghadiya.
+- [The 27 nakshatras: names, lords, deities and degrees](https://vedicosmic.com/nakshatra): All 27 nakshatras in order, with the name in Devanagari, degrees of the zodiac, ruling planet, deity and symbol, and how padas, gana, yoni and nadi work.
+- [Ashwini nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/ashwini): Ashwini nakshatra (अश्विनी): 0°00′ to 13°20′ Aries. Lord Ketu, deity Ashvini Kumaras, symbol horse’s head, its four padas and the Moon’s dates in 2027.
+- [Bharani nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/bharani): Bharani nakshatra (भरणी): 13°20′ to 26°40′ Aries. Lord Venus, deity Yama, symbol yoni, its four padas and the Moon’s dates in 2027.
+- [Krittika nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/krittika): Krittika nakshatra (कृत्तिका): 26°40′ Aries to 10°00′ Taurus. Lord Sun, deity Agni, symbol razor and flame, its four padas and the Moon’s dates in 2027.
+- [Rohini nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/rohini): Rohini nakshatra (रोहिणी): 10°00′ to 23°20′ Taurus. Lord Moon, deity Prajapati, symbol ox cart, its four padas and the Moon’s dates in 2027.
+- [Mrigashira nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/mrigashira): Mrigashira nakshatra (मृगशिरा): 23°20′ Taurus to 6°40′ Gemini. Lord Mars, deity Soma, symbol deer’s head, its four padas and the Moon’s dates in 2027.
+- [Ardra nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/ardra): Ardra nakshatra (आर्द्रा): 6°40′ to 20°00′ Gemini. Lord Rahu, deity Rudra, symbol teardrop, its four padas and the Moon’s dates in 2027.
+- [Punarvasu nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/punarvasu): Punarvasu nakshatra (पुनर्वसु): 20°00′ Gemini to 3°20′ Cancer. Lord Jupiter, deity Aditi, symbol quiver of arrows, its four padas and the Moon’s dates in 2027.
+- [Pushya nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/pushya): Pushya nakshatra (पुष्य): 3°20′ to 16°40′ Cancer. Lord Saturn, deity Brihaspati, symbol cow’s udder and lotus, its four padas and the Moon’s dates in 2027.
+- [Ashlesha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/ashlesha): Ashlesha nakshatra (आश्लेषा): 16°40′ to 30°00′ Cancer. Lord Mercury, deity The Nagas, symbol coiled serpent, its four padas and the Moon’s dates in 2027.
+- [Magha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/magha): Magha nakshatra (मघा): 0°00′ to 13°20′ Leo. Lord Ketu, deity The Pitris, symbol royal throne, its four padas and the Moon’s dates in 2027.
+- [Purva Phalguni nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/purva-phalguni): Purva Phalguni nakshatra (पूर्व फाल्गुनी): 13°20′ to 26°40′ Leo. Lord Venus, deity Bhaga, symbol hammock, its four padas and the Moon’s dates in 2027.
+- [Uttara Phalguni nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/uttara-phalguni): Uttara Phalguni nakshatra (उत्तर फाल्गुनी): 26°40′ Leo to 10°00′ Virgo. Lord Sun, deity Aryaman, symbol bed posts, its four padas and the Moon’s dates in 2027.
+- [Hasta nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/hasta): Hasta nakshatra (हस्त): 10°00′ to 23°20′ Virgo. Lord Moon, deity Savitar, symbol open hand, its four padas and the Moon’s dates in 2027.
+- [Chitra nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/chitra): Chitra nakshatra (चित्रा): 23°20′ Virgo to 6°40′ Libra. Lord Mars, deity Vishvakarma, symbol shining pearl, its four padas and the Moon’s dates in 2027.
+- [Swati nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/swati): Swati nakshatra (स्वाति): 6°40′ to 20°00′ Libra. Lord Rahu, deity Vayu, symbol shoot in the wind, its four padas and the Moon’s dates in 2027.
+- [Vishakha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/vishakha): Vishakha nakshatra (विशाखा): 20°00′ Libra to 3°20′ Scorpio. Lord Jupiter, deity Indra-Agni, symbol triumphal arch, its four padas and the Moon’s dates in 2027.
+- [Anuradha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/anuradha): Anuradha nakshatra (अनुराधा): 3°20′ to 16°40′ Scorpio. Lord Saturn, deity Mitra, symbol lotus, its four padas and the Moon’s dates in 2027.
+- [Jyeshtha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/jyeshtha): Jyeshtha nakshatra (ज्येष्ठा): 16°40′ to 30°00′ Scorpio. Lord Mercury, deity Indra, symbol earring and umbrella, its four padas and the Moon’s dates in 2027.
+- [Mula nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/mula): Mula nakshatra (मूल): 0°00′ to 13°20′ Sagittarius. Lord Ketu, deity Nirriti, symbol bundle of roots, its four padas and the Moon’s dates in 2027.
+- [Purva Ashadha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/purva-ashadha): Purva Ashadha nakshatra (पूर्वाषाढ़ा): 13°20′ to 26°40′ Sagittarius. Lord Venus, deity Apas, symbol winnowing fan, its four padas and the Moon’s dates in 2027.
+- [Uttara Ashadha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/uttara-ashadha): Uttara Ashadha nakshatra (उत्तराषाढ़ा): 26°40′ Sagittarius to 10°00′ Capricorn. Lord Sun, deity The Vishvadevas, its four padas and the Moon’s dates in 2027.
+- [Shravana nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/shravana): Shravana nakshatra (श्रवण): 10°00′ to 23°20′ Capricorn. Lord Moon, deity Vishnu, symbol ear and three steps, its four padas and the Moon’s dates in 2027.
+- [Dhanishta nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/dhanishta): Dhanishta nakshatra (धनिष्ठा): 23°20′ Capricorn to 6°40′ Aquarius. Lord Mars, deity The Eight Vasus, symbol drum, its four padas and the Moon’s dates in 2027.
+- [Shatabhisha nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/shatabhisha): Shatabhisha nakshatra (शतभिषा): 6°40′ to 20°00′ Aquarius. Lord Rahu, deity Varuna, symbol empty circle, its four padas and the Moon’s dates in 2027.
+- [Purva Bhadrapada nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/purva-bhadrapada): Purva Bhadrapada nakshatra (पूर्व भाद्रपद): 20°00′ Aquarius to 3°20′ Pisces. Lord Jupiter, deity Aja Ekapada, its four padas and the Moon’s dates in 2027.
+- [Uttara Bhadrapada nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/uttara-bhadrapada): Uttara Bhadrapada nakshatra (उत्तर भाद्रपद): 3°20′ to 16°40′ Pisces. Lord Saturn, deity Ahirbudhnya, its four padas and the Moon’s dates in 2027.
+- [Revati nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/revati): Revati nakshatra (रेवती): 16°40′ to 30°00′ Pisces. Lord Mercury, deity Pushan, symbol fish and drum, its four padas and the Moon’s dates in 2027.
 
-Fixed reference pages built from the same data and engines as the tools.
+## How the site works
 
-- [Numerology Numbers: Mulank, Bhagyank, Lo Shu Grid and Names](https://vedicosmic.com/numerology)
-- [Chaldean Compound Numbers 10 to 52 and Their Meanings](https://vedicosmic.com/numerology/chaldean-compound-numbers)
-- [Mobile Number Numerology Pair Chart for Every Digit Pair](https://vedicosmic.com/numerology/mobile-number-pair-chart)
-- [Number Compatibility Chart: Friendly and Unfriendly Numbers](https://vedicosmic.com/numerology/number-compatibility-chart)
-- [Your Personal Year Number in 2027, 1 to 9](https://vedicosmic.com/numerology/personal-year-2027)
-- [Kua Number by Year of Birth for Men and Women](https://vedicosmic.com/numerology/kua-number)
-- [Hindu calendar 2027: vrat dates and tithi tables](https://vedicosmic.com/calendar)
-- [Ekadashi 2027: dates, names and tithi timings](https://vedicosmic.com/calendar/ekadashi-2027)
-- [Purnima 2027: dates, names and tithi timings](https://vedicosmic.com/calendar/purnima-2027)
-- [Amavasya 2027: dates and tithi timings](https://vedicosmic.com/calendar/amavasya-2027)
-- [Pradosh 2027: dates and tithi timings](https://vedicosmic.com/calendar/pradosh-vrat-2027)
-- [Sankashti Chaturthi 2027: dates and tithi timings](https://vedicosmic.com/calendar/sankashti-chaturthi-2027)
-- [Durga Ashtami 2027: dates and tithi timings](https://vedicosmic.com/calendar/durga-ashtami-2027)
-- [Hindu calendar January 2027](https://vedicosmic.com/calendar/january-2027)
-- [Hindu calendar February 2027](https://vedicosmic.com/calendar/february-2027)
-- [Hindu calendar March 2027](https://vedicosmic.com/calendar/march-2027)
-- [Hindu calendar April 2027](https://vedicosmic.com/calendar/april-2027)
-- [Hindu calendar May 2027](https://vedicosmic.com/calendar/may-2027)
-- [Hindu calendar June 2027](https://vedicosmic.com/calendar/june-2027)
-- [Hindu calendar July 2027](https://vedicosmic.com/calendar/july-2027)
-- [Hindu calendar August 2027](https://vedicosmic.com/calendar/august-2027)
-- [Hindu calendar September 2027](https://vedicosmic.com/calendar/september-2027)
-- [Hindu calendar October 2027](https://vedicosmic.com/calendar/october-2027)
-- [Hindu calendar November 2027](https://vedicosmic.com/calendar/november-2027)
-- [Hindu calendar December 2027](https://vedicosmic.com/calendar/december-2027)
+- [How we calculate](https://vedicosmic.com/how-we-calculate): The engine, the conventions and the checks behind every chart, panchang, timing and numerology result on VediCosmic, and the limits you should know about.
+- [Editorial policy](https://vedicosmic.com/editorial-policy): How the pages on VediCosmic are sourced and checked, what their dates mean, and how to report a mistake.
+- [About VediCosmic](https://vedicosmic.com/about): Who runs VediCosmic, what it is for, and how its free Vedic astrology, panchang and practice tools work.
+- [Disclaimer](https://vedicosmic.com/disclaimer): VediCosmic offers traditional tools for reflection and practice. Here is what they are, and what they are not.
 
-One page per number (160 pages): https://vedicosmic.com/numerology/mulank-1 to mulank-9, /numerology/bhagyank-1 to bhagyank-9, /numerology/mulank-M-bhagyank-B for every pair of 1 to 9, /numerology/missing-number-1 to 9, /numerology/repeated-number-1 to 9, /numerology/name-number-10 to 52.
+## Articles: Numerology
 
-## Blog
-
+- [Name Numerology: Expression, Soul Urge and Personality Numbers, Pythagorean and Chaldean](https://vedicosmic.com/blog/name-numerology-expression-number): How a name becomes a number: Expression, Soul Urge and Personality in the Pythagorean system, the Chaldean compound, and one name worked both ways.
+- [Personal Year Number 2027: How to Calculate It, Plus Personal Month and Day](https://vedicosmic.com/blog/personal-year-number-2027): Work out your personal year number for 2027, then your personal month and day, with the nine-year cycle and worked examples from our calculator.
+- [How to Calculate a Master Number in Numerology (Step-by-Step)](https://vedicosmic.com/blog/how-to-calculate-master-number): How to spot Master Numbers 11, 22 and 33 in numerology, what each one stands for, and the most common mistake that erases them from a reading.
+- [Chaldean Numerology Explained: Letter Chart, Compound and Root Numbers](https://vedicosmic.com/blog/chaldean-numerology-explained): Discover Chaldean numerology's ancient roots, its sound-based letter chart with no 9, and how to calculate a compound number from any name.
+- [Mobile Number Numerology: Does Your Phone Number's Vibration Matter?](https://vedicosmic.com/blog/mobile-number-numerology): Learn how mobile number numerology reduces your phone number to a root number, what repeating digits mean, and how to read it against your Life Path.
 - [Life Path Number: How to Calculate It and What Each Number Means](https://vedicosmic.com/blog/life-path-number-guide-2026): Learn to calculate your Life Path number by hand from your birth date, what numbers 1-9 mean, and why Master Numbers 11, 22 and 33 stay whole.
 - [Lo Shu Grid Explained: Reading Your Birth-Date Magic Square](https://vedicosmic.com/blog/loshu-grid-explained): Learn to plot your birth date into the ancient Lo Shu Grid, decode its nine planetary numbers, and read the classic arrows of strength and weakness.
 - [Numerology Compatibility: How Life Path Numbers Affect Relationships](https://vedicosmic.com/blog/numerology-compatibility-life-path): How numerologists compare two Life Path numbers to describe relationship dynamics — and why the reading stays one reflective lens, never a verdict.
-- [Vedic vs Western Astrology: Why Your Moon Sign Might Be Different](https://vedicosmic.com/blog/vedic-vs-western-astrology): Why your Vedic Moon sign differs from your Western Sun sign — the real astronomical difference between the tropical and sidereal zodiacs, explained.
+
+## Articles: Astrology
+
+- [Lagna (Ascendant) in Vedic Astrology: Meaning and Why Birth Time Matters](https://vedicosmic.com/blog/lagna-ascendant-vedic-astrology): The Lagna is the sign rising at birth. Why birth time and place matter, how fast it changes through a day, and how it differs from Moon and Sun signs.
+- [Shani Sade Sati Explained: Phases, Dates, Dhaiya and Remedies](https://vedicosmic.com/blog/sade-sati-explained): What Shani Sade Sati is: Saturn’s 7.5 years over the Moon sign and its neighbours, the three phases, Dhaiya, and real Saturn dates for every sign.
+- [12 Houses in Vedic Astrology: Bhavas, Meanings and Groups](https://vedicosmic.com/blog/12-houses-in-vedic-astrology): The 12 houses in Vedic astrology: what a bhava is, how whole sign houses are counted from the Lagna, what each house means, and a worked chart.
+- [Guna Milan Explained: The 36 Points of Ashtakoot Milan](https://vedicosmic.com/blog/guna-milan-ashtakoot-explained): Guna milan scores two birth Moons out of 36. See the eight kootas, a worked example, and what we found by scoring all 11,664 pairs of birth-star padas.
+- [Manglik Dosha Explained: Meaning, Houses and Cancellation](https://vedicosmic.com/blog/manglik-dosha-explained): Manglik dosha means Mars in certain houses of a birth chart. See which houses count, how to check yours, and how common it is across 50,000 charts.
+- [Vimshottari Dasha Explained: Mahadasha Order, Years and Balance](https://vedicosmic.com/blog/vimshottari-dasha-explained): How the vimshottari dasha works: the 120-year cycle, the mahadasha order and years, and how the balance of dasha is found from the Moon, with a worked chart.
 - [Nakshatras Explained: The 27 Lunar Mansions of Vedic Astrology](https://vedicosmic.com/blog/nakshatras-explained-27-lunar-mansions): What is your Nakshatra, or birth star? A clear guide to the 27 lunar mansions of Vedic astrology, their ruling deities, and what a Pada quarter is.
-- [The 7 Chakras: A Beginner's Guide to Your Body's Energy Centres](https://vedicosmic.com/blog/seven-chakras-beginners-guide): The 7 chakras in one line each, then a calm guide to their element and meaning, and what blocked or balanced traditionally means, Root to Crown.
-- [Panchang 101: Tithi, Nakshatra, Yoga & Karana Explained](https://vedicosmic.com/blog/panchang-101-tithi-nakshatra): A clear guide to the Hindu Panchang and its five limbs — Tithi, Vara, Nakshatra, Yoga, and Karana — and why they still guide Muhurta and Vrat dates.
-- [How to Start a Daily Spiritual Practice (Sadhana) That Actually Sticks](https://vedicosmic.com/blog/start-daily-spiritual-practice-sadhana): Sadhana means a disciplined daily spiritual practice. Learn why consistency beats intensity, and five realistic ways to make yours actually stick.
-- [Ekadashi Fasting Guide: Dates, Rules & the Spiritual Meaning of Vrat](https://vedicosmic.com/blog/ekadashi-fasting-guide): What Ekadashi is, why it falls twice a month, and how the traditional fasting vrat works — including who should check with a doctor first.
-- [Pranayama for Beginners: 5 Breathing Techniques to Calm Your Mind](https://vedicosmic.com/blog/pranayama-for-beginners): A practical beginner's guide to pranayama, the yogic art of breath control: five techniques, from calming Bhramari to energising Kapalabhati, with safe steps.
-- [Mobile Number Numerology: Does Your Phone Number's Vibration Matter?](https://vedicosmic.com/blog/mobile-number-numerology): Learn how mobile number numerology reduces your phone number to a root number, what repeating digits mean, and how to read it against your Life Path.
-- [Chaldean Numerology Explained: Letter Chart, Compound and Root Numbers](https://vedicosmic.com/blog/chaldean-numerology-explained): Discover Chaldean numerology's ancient roots, its sound-based letter chart with no 9, and how to calculate a compound number from any name.
-- [The Navagraha: Meet the Nine Planets of Vedic Astrology](https://vedicosmic.com/blog/navagraha-nine-planets-guide): Meet the Navagraha — the nine grahas of Vedic astrology, including shadow planets Rahu and Ketu — and how they shape Dashas and planetary hours.
-- [Daily Card Contemplation: A Simple Reflection Ritual for Beginners](https://vedicosmic.com/blog/daily-card-contemplation-ritual): A daily contemplation card isn’t fortune-telling — it’s a simple reflective mirror. Learn a five-minute ritual for noticing what’s really on your mind.
-- [What Is a Yantra? Sacred Geometry and the Math Behind the Sri Yantra](https://vedicosmic.com/blog/what-is-a-yantra-sacred-geometry): What a yantra actually is, how the Sri Yantra's nine triangles are built, and the geometry — and golden ratio claims — behind sacred diagrams.
-- [What Are Biorhythms? Your Physical, Emotional & Intellectual Cycles](https://vedicosmic.com/blog/what-are-biorhythms-explained): A clear, honest look at biorhythm theory's physical, emotional and intellectual cycles — its origins, its appeal, and why science has not confirmed it works.
-- [Vastu Shastra Basics: The Best Direction for Every Room in Your Home](https://vedicosmic.com/blog/vastu-shastra-basics): A practical introduction to Vastu Shastra — the eight-direction framework, the five elements, and which direction traditionally suits every room in your home.
-- [Ūrdhvaretas & Brahmacharya: The Yogic View of Sexual Energy and Willpower](https://vedicosmic.com/blog/urdhvaretas-brahmacharya-yogic-view): A compassionate look at Brahmacharya and ūrdhvaretas — the yogic view of sexual energy — and how these ideas can gently support urge control.
-- [The 7 Chakras Chart: Colours, Symbols, Mantras & Meanings](https://vedicosmic.com/blog/seven-chakras-chart-colors-symbols-mantras): One reference chart for the 7 chakras: Sanskrit name, place in the body, element, colour, seed mantra, symbol and the mudras sometimes paired with them.
-- [How to Calculate a Master Number in Numerology (Step-by-Step)](https://vedicosmic.com/blog/how-to-calculate-master-number): How to spot Master Numbers 11, 22 and 33 in numerology, what each one stands for, and the most common mistake that erases them from a reading.
-- [Chakra Blockages: Signs and Traditional Practices for Each of the 7](https://vedicosmic.com/blog/all-7-chakras-functions-blockages-healing): Walk through all 7 chakras with their function, common signs of blockage, and one traditional practice for each, Root through Crown.
-- [What Is a Chakra? Meaning, Origin & How the System Developed](https://vedicosmic.com/blog/what-is-a-chakra-meaning-origin): What does "chakra" actually mean, where does the concept come from, and how did the seven-chakra system as we know it develop over time?
-- [The Chakras and the Subtle Body: How Prana Flows Through You](https://vedicosmic.com/blog/chakras-subtle-body-prana-flow): How do the chakras relate to prana, the nadis and kundalini energy? A look at the chakras as part of the wider subtle-body system.
-- [A Simple Daily Practice to Balance All 7 Chakras](https://vedicosmic.com/blog/7-chakras-daily-balancing-practice): A daily chakra routine in three sizes (two, ten and twenty minutes), with a step for each of the 7 centres and the site's own timers and sound tools.
-- [What Are Chakras Used For? Benefits, Myths & Misconceptions](https://vedicosmic.com/blog/what-are-chakras-used-for-benefits-myths): What are chakras actually used for, what benefits do people report, and which common claims about chakras are myths rather than facts?
-- [Vedic Chakras: How the Chakra System Connects to Jyotish and the Navagraha](https://vedicosmic.com/blog/vedic-chakras-jyotish-navagraha-connection): How does the chakra system show up in Vedic astrology? A look at how Jyotish practitioners connect the 7 chakras to the Navagraha, the nine planets.
-- [Navagraha Remedies: Mantras, Gemstones & Rituals for the 9 Planets](https://vedicosmic.com/blog/navagraha-remedies-mantras-gemstones-rituals): Traditional Navagraha remedies for each of the 9 planets — mantras, gemstones, colours and simple rituals used to pacify a difficult graha.
-- [How to Calculate Your Biorhythm Cycles: A Step-by-Step Guide](https://vedicosmic.com/blog/how-to-calculate-biorhythm-cycles): A step-by-step guide to calculating your physical, emotional and intellectual biorhythm cycles by hand, from your date of birth.
-- [Biorhythm Compatibility: Comparing Cycles Between Two People](https://vedicosmic.com/blog/biorhythm-compatibility-between-two-people): Can biorhythm cycles be compared between two people? A look at biorhythm compatibility theory, how it's calculated, and what science actually says.
+- [Vedic vs Western Astrology: Why Your Moon Sign Might Be Different](https://vedicosmic.com/blog/vedic-vs-western-astrology): Why your Vedic Moon sign differs from your Western Sun sign — the real astronomical difference between the tropical and sidereal zodiacs, explained.
+
+## Articles: Energy & Practice
+
 - [Chakra Meditation for Beginners: A Guided Script for All 7 Centres](https://vedicosmic.com/blog/chakra-meditation-guided-script-seven-centers): A full, read-along chakra meditation script that guides you through all 7 energy centres, root to crown, in about 15 minutes.
 - [How to Meditate on Your Chakras: Visualisation Techniques for Each Centre](https://vedicosmic.com/blog/chakra-visualization-meditation-techniques): Specific visualisation techniques for meditating on each of the 7 chakras — colour, light, breath and simple imagery you can actually picture.
-- [Best Time to Meditate: Morning vs Evening Practice](https://vedicosmic.com/blog/best-time-to-meditate-morning-vs-evening): Is there really a best time to meditate? A clear, honest comparison of morning vs evening practice, plus what Vedic tradition adds to the question.
-- [Chakra Sound Healing: Do Solfeggio Frequencies Really Work?](https://vedicosmic.com/blog/chakra-sound-healing-solfeggio-frequencies): Solfeggio frequencies are marketed as chakra-tuning sound healing tools. Here is what they actually are, their real history, and what science says.
 - [Walking Meditation and the Root Chakra: Grounding Practices Beyond Sitting](https://vedicosmic.com/blog/walking-meditation-root-chakra-grounding): Sitting still isn't the only way to meditate. A guide to walking meditation as a Root chakra grounding practice — technique, benefits and safety.
-- [Rahu Kaal Explained: Timings, Calculation and What to Avoid](https://vedicosmic.com/blog/rahu-kaal-explained): Rahu Kaal is one eighth of the daytime, chosen by the weekday. See the weekday table, a worked calculation for New Delhi and why websites disagree.
-- [Guna Milan Explained: The 36 Points of Ashtakoot Milan](https://vedicosmic.com/blog/guna-milan-ashtakoot-explained): Guna milan scores two birth Moons out of 36. See the eight kootas, a worked example, and what we found by scoring all 11,664 pairs of birth-star padas.
+- [Vedic Chakras: How the Chakra System Connects to Jyotish and the Navagraha](https://vedicosmic.com/blog/vedic-chakras-jyotish-navagraha-connection): How does the chakra system show up in Vedic astrology? A look at how Jyotish practitioners connect the 7 chakras to the Navagraha, the nine planets.
+- [A Simple Daily Practice to Balance All 7 Chakras](https://vedicosmic.com/blog/7-chakras-daily-balancing-practice): A daily chakra routine in three sizes (two, ten and twenty minutes), with a step for each of the 7 centres and the site's own timers and sound tools.
+- [Chakra Blockages: Signs and Traditional Practices for Each of the 7](https://vedicosmic.com/blog/all-7-chakras-functions-blockages-healing): Walk through all 7 chakras with their function, common signs of blockage, and one traditional practice for each, Root through Crown.
+- [The Chakras and the Subtle Body: How Prana Flows Through You](https://vedicosmic.com/blog/chakras-subtle-body-prana-flow): How do the chakras relate to prana, the nadis and kundalini energy? A look at the chakras as part of the wider subtle-body system.
+- [The 7 Chakras Chart: Colours, Symbols, Mantras & Meanings](https://vedicosmic.com/blog/seven-chakras-chart-colors-symbols-mantras): One reference chart for the 7 chakras: Sanskrit name, place in the body, element, colour, seed mantra, symbol and the mudras sometimes paired with them.
+- [What Are Chakras Used For? Benefits, Myths & Misconceptions](https://vedicosmic.com/blog/what-are-chakras-used-for-benefits-myths): What are chakras actually used for, what benefits do people report, and which common claims about chakras are myths rather than facts?
+- [What Is a Chakra? Meaning, Origin & How the System Developed](https://vedicosmic.com/blog/what-is-a-chakra-meaning-origin): What does "chakra" actually mean, where does the concept come from, and how did the seven-chakra system as we know it develop over time?
+- [Vastu Shastra Basics: The Best Direction for Every Room in Your Home](https://vedicosmic.com/blog/vastu-shastra-basics): A practical introduction to Vastu Shastra — the eight-direction framework, the five elements, and which direction traditionally suits every room in your home.
+- [What Is a Yantra? Sacred Geometry and the Math Behind the Sri Yantra](https://vedicosmic.com/blog/what-is-a-yantra-sacred-geometry): What a yantra actually is, how the Sri Yantra's nine triangles are built, and the geometry — and golden ratio claims — behind sacred diagrams.
+- [The 7 Chakras: A Beginner's Guide to Your Body's Energy Centres](https://vedicosmic.com/blog/seven-chakras-beginners-guide): The 7 chakras in one line each, then a calm guide to their element and meaning, and what blocked or balanced traditionally means, Root to Crown.
+
+## Articles: Cosmology
+
+- [Hora Explained: Planetary Hours, the Chaldean Order and the Weekday Names](https://vedicosmic.com/blog/hora-planetary-hours-explained): Hora divides day and night into 24 unequal planetary hours in the Chaldean order. See why the weekdays follow it, with a worked table for New Delhi.
+- [Yoga and Karana in the Panchang: The Two Lesser-Known Limbs](https://vedicosmic.com/blog/yoga-and-karana-in-panchang): How the 27 nitya yogas and 11 karanas of the panchang are calculated, what Vishti (Bhadra) is, and a worked example for New Delhi on 20 December 2026.
 - [Choghadiya Explained: Table, Meaning and How It Is Calculated](https://vedicosmic.com/blog/choghadiya-explained): Choghadiya divides the day and the night into eight parts and names each one Amrit, Shubh, Labh, Char, Udveg, Kaal or Rog. See the rule and a full table.
-- [Brahma Muhurta: Time, Meaning and What to Do in It](https://vedicosmic.com/blog/brahma-muhurta-time-and-meaning): Brahma muhurta is the 48 minutes that begin 96 minutes before sunrise. See city times for 2027, what the texts say and how to wake for it without losing sleep.
-- [Vimshottari Dasha Explained: Mahadasha Order, Years and Balance](https://vedicosmic.com/blog/vimshottari-dasha-explained): How the vimshottari dasha works: the 120-year cycle, the mahadasha order and years, and how the balance of dasha is found from the Moon, with a worked chart.
-- [12 Houses in Vedic Astrology: Bhavas, Meanings and Groups](https://vedicosmic.com/blog/12-houses-in-vedic-astrology): The 12 houses in Vedic astrology: what a bhava is, how whole sign houses are counted from the Lagna, what each house means, and a worked chart.
-- [Manglik Dosha Explained: Meaning, Houses and Cancellation](https://vedicosmic.com/blog/manglik-dosha-explained): Manglik dosha means Mars in certain houses of a birth chart. See which houses count, how to check yours, and how common it is across 50,000 charts.
 - [Hindu Calendar Months: Names, Amanta and Purnimanta, Adhik Maas](https://vedicosmic.com/blog/hindu-calendar-months-amanta-purnimanta): The 12 Hindu calendar months from Chaitra to Phalguna, amanta and purnimanta counts, adhik maas, and the months of 2027 for New Delhi, calculated date by date.
+- [Rahu Kaal Explained: Timings, Calculation and What to Avoid](https://vedicosmic.com/blog/rahu-kaal-explained): Rahu Kaal is one eighth of the daytime, chosen by the weekday. See the weekday table, a worked calculation for New Delhi and why websites disagree.
+- [Biorhythm Compatibility: Comparing Cycles Between Two People](https://vedicosmic.com/blog/biorhythm-compatibility-between-two-people): Can biorhythm cycles be compared between two people? A look at biorhythm compatibility theory, how it's calculated, and what science actually says.
+- [How to Calculate Your Biorhythm Cycles: A Step-by-Step Guide](https://vedicosmic.com/blog/how-to-calculate-biorhythm-cycles): A step-by-step guide to calculating your physical, emotional and intellectual biorhythm cycles by hand, from your date of birth.
+- [Navagraha Remedies: Mantras, Gemstones & Rituals for the 9 Planets](https://vedicosmic.com/blog/navagraha-remedies-mantras-gemstones-rituals): Traditional Navagraha remedies for each of the 9 planets — mantras, gemstones, colours and simple rituals used to pacify a difficult graha.
+- [The Navagraha: Meet the Nine Planets of Vedic Astrology](https://vedicosmic.com/blog/navagraha-nine-planets-guide): Meet the Navagraha — the nine grahas of Vedic astrology, including shadow planets Rahu and Ketu — and how they shape Dashas and planetary hours.
+- [What Are Biorhythms? Your Physical, Emotional & Intellectual Cycles](https://vedicosmic.com/blog/what-are-biorhythms-explained): A clear, honest look at biorhythm theory's physical, emotional and intellectual cycles — its origins, its appeal, and why science has not confirmed it works.
+- [Panchang 101: Tithi, Nakshatra, Yoga & Karana Explained](https://vedicosmic.com/blog/panchang-101-tithi-nakshatra): A clear guide to the Hindu Panchang and its five limbs — Tithi, Vara, Nakshatra, Yoga, and Karana — and why they still guide Muhurta and Vrat dates.
+
+## Articles: Spiritual Living
+
+- [Brahma Muhurta: Time, Meaning and What to Do in It](https://vedicosmic.com/blog/brahma-muhurta-time-and-meaning): Brahma muhurta is the 48 minutes that begin 96 minutes before sunrise. See city times for 2027, what the texts say and how to wake for it without losing sleep.
+- [Daily Card Contemplation: A Simple Reflection Ritual for Beginners](https://vedicosmic.com/blog/daily-card-contemplation-ritual): A daily contemplation card isn’t fortune-telling — it’s a simple reflective mirror. Learn a five-minute ritual for noticing what’s really on your mind.
+- [Ūrdhvaretas & Brahmacharya: The Yogic View of Sexual Energy and Willpower](https://vedicosmic.com/blog/urdhvaretas-brahmacharya-yogic-view): A compassionate look at Brahmacharya and ūrdhvaretas — the yogic view of sexual energy — and how these ideas can gently support urge control.
+- [How to Start a Daily Spiritual Practice (Sadhana) That Actually Sticks](https://vedicosmic.com/blog/start-daily-spiritual-practice-sadhana): Sadhana means a disciplined daily spiritual practice. Learn why consistency beats intensity, and five realistic ways to make yours actually stick.
+
+## Articles: Rituals & Festivals
+
+- [Amavasya and Purnima: New Moon and Full Moon Days, Dates for 2027 and Observances](https://vedicosmic.com/blog/amavasya-purnima-guide): Amavasya and Purnima are the new moon and full moon tithis. See how their dates are fixed, the 2027 list for New Delhi and the named days among them.
 - [Pradosh Vrat: Pradosh Kaal, Date Rules and How It Is Kept](https://vedicosmic.com/blog/pradosh-vrat-guide): What the pradosh vrat is, how pradosh kaal fixes its date, why two calendars can differ by a day, and what Som, Bhaum and Shani Pradosh mean.
 - [Sankashti Chaturthi: Moonrise Time, Date Rule and Angarki Chaturthi](https://vedicosmic.com/blog/sankashti-chaturthi-guide): What Sankashti Chaturthi is, why the Moon decides its date, how moonrise differs by city, and when Angarki Chaturthi and Sakat Chauth fall in 2027.
-- [Shani Sade Sati Explained: Phases, Dates, Dhaiya and Remedies](https://vedicosmic.com/blog/sade-sati-explained): What Shani Sade Sati is: Saturn’s 7.5 years over the Moon sign and its neighbours, the three phases, Dhaiya, and real Saturn dates for every sign.
-- [Lagna (Ascendant) in Vedic Astrology: Meaning and Why Birth Time Matters](https://vedicosmic.com/blog/lagna-ascendant-vedic-astrology): The Lagna is the sign rising at birth. Why birth time and place matter, how fast it changes through a day, and how it differs from Moon and Sun signs.
-- [Hora Explained: Planetary Hours, the Chaldean Order and the Weekday Names](https://vedicosmic.com/blog/hora-planetary-hours-explained): Hora divides day and night into 24 unequal planetary hours in the Chaldean order. See why the weekdays follow it, with a worked table for New Delhi.
-- [Amavasya and Purnima: New Moon and Full Moon Days, Dates for 2027 and Observances](https://vedicosmic.com/blog/amavasya-purnima-guide): Amavasya and Purnima are the new moon and full moon tithis. See how their dates are fixed, the 2027 list for New Delhi and the named days among them.
-- [Trataka: Candle Gazing Meditation, Method, Timings and Cautions](https://vedicosmic.com/blog/trataka-candle-gazing-meditation): Trataka is steady gazing at one point, taught in the Hatha Yoga Pradipika. See the method, sensible durations, eye cautions and what research shows.
+- [Ekadashi Fasting Guide: Dates, Rules & the Spiritual Meaning of Vrat](https://vedicosmic.com/blog/ekadashi-fasting-guide): What Ekadashi is, why it falls twice a month, and how the traditional fasting vrat works — including who should check with a doctor first.
+
+## Articles: Meditation & Yoga
+
 - [Japa with a Mala: Why 108, How to Count and How Long a Round Takes](https://vedicosmic.com/blog/japa-mala-108-mantra-counting): Why a mala has 108 beads, how to hold it and turn at the sumeru, how long a round takes at your pace, and eight common mantras to count.
-- [Name Numerology: Expression, Soul Urge and Personality Numbers, Pythagorean and Chaldean](https://vedicosmic.com/blog/name-numerology-expression-number): How a name becomes a number: Expression, Soul Urge and Personality in the Pythagorean system, the Chaldean compound, and one name worked both ways.
-- [Personal Year Number 2027: How to Calculate It, Plus Personal Month and Day](https://vedicosmic.com/blog/personal-year-number-2027): Work out your personal year number for 2027, then your personal month and day, with the nine-year cycle and worked examples from our calculator.
-- [Yoga and Karana in the Panchang: The Two Lesser-Known Limbs](https://vedicosmic.com/blog/yoga-and-karana-in-panchang): How the 27 nitya yogas and 11 karanas of the panchang are calculated, what Vishti (Bhadra) is, and a worked example for New Delhi on 20 December 2026.
 - [Kundalini Awakening: What the Texts Say and How to Practise Safely](https://vedicosmic.com/blog/kundalini-awakening-safety-guide): What the Hatha Yoga Pradipika says about kundalini, what researchers have found about difficult meditation experiences, and a cautious way to practise.
+- [Trataka: Candle Gazing Meditation, Method, Timings and Cautions](https://vedicosmic.com/blog/trataka-candle-gazing-meditation): Trataka is steady gazing at one point, taught in the Hatha Yoga Pradipika. See the method, sensible durations, eye cautions and what research shows.
+- [Best Time to Meditate: Morning vs Evening Practice](https://vedicosmic.com/blog/best-time-to-meditate-morning-vs-evening): Is there really a best time to meditate? A clear, honest comparison of morning vs evening practice, plus what Vedic tradition adds to the question.
+- [Chakra Sound Healing: Do Solfeggio Frequencies Really Work?](https://vedicosmic.com/blog/chakra-sound-healing-solfeggio-frequencies): Solfeggio frequencies are marketed as chakra-tuning sound healing tools. Here is what they actually are, their real history, and what science says.
+- [Pranayama for Beginners: 5 Breathing Techniques to Calm Your Mind](https://vedicosmic.com/blog/pranayama-for-beginners): A practical beginner's guide to pranayama, the yogic art of breath control: five techniques, from calming Bhramari to energising Kapalabhati, with safe steps.
 
-## Pages
+## Optional
 
-- [Home](https://vedicosmic.com/)
-- [Tools](https://vedicosmic.com/tools)
-- [About](https://vedicosmic.com/about)
-- [How we calculate](https://vedicosmic.com/how-we-calculate)
-- [Contact](https://vedicosmic.com/contact)
-- [Blog](https://vedicosmic.com/blog)
-- [Privacy Policy](https://vedicosmic.com/privacy-policy)
-- [Terms of Service](https://vedicosmic.com/terms)
-- [Refund Policy](https://vedicosmic.com/refund-policy)
-- [Disclaimer](https://vedicosmic.com/disclaimer)
+- [Free Vedic tools for daily practice](https://vedicosmic.com/): Free Vedic tools: today’s tithi and nakshatra, your birth star, planetary hours, numerology and a 17-minute daily sādhana. Calculated in your browser. No ads.
+- [Contact](https://vedicosmic.com/contact): Questions, corrections or feedback about VediCosmic’s tools and articles: write to hello@vedicosmic.com.
+- [Guides for the inner journey](https://vedicosmic.com/blog): In-depth guides on numerology, Vedic astrology, energy healing, cosmology, rituals, and meditation — free to read, grounded in tradition.
+- [Privacy Policy](https://vedicosmic.com/privacy-policy): What VediCosmic collects, what stays on your device, and which outside services your browser talks to — in plain language.
+- [Terms & Conditions](https://vedicosmic.com/terms): These terms cover your use of VediCosmic’s free tools and articles. By using the site, you agree to them.
+- [Refund Policy](https://vedicosmic.com/refund-policy): VediCosmic sells nothing at present: every tool and article is free, so there is nothing to refund.
+- [Numerology articles](https://vedicosmic.com/blog/category/numerology): Life Path numbers, the Lo Shu grid, Chaldean numerology and how the numbers in your name and birth date shape your story.
+- [Astrology articles](https://vedicosmic.com/blog/category/astrology): Vedic (Jyotish) birth charts, Moon signs, Nakshatras and how sidereal astrology differs from the Western zodiac.
+- [Energy & Practice articles](https://vedicosmic.com/blog/category/energy): Chakras, crystals and the subtle-body practices used to sense and rebalance your energy.
+- [Cosmology articles](https://vedicosmic.com/blog/category/cosmology): The Hindu lunisolar calendar, Panchang, planetary hours and the cosmic rhythms behind Vedic timing.
+- [Spiritual Living articles](https://vedicosmic.com/blog/category/spiritual-living): Building a sustainable daily sadhana and bringing Vedic wisdom into ordinary, modern life.
+- [Rituals & Festivals articles](https://vedicosmic.com/blog/category/rituals-festivals): Vrat, Ekadashi, puja and the meaning behind the rituals and festivals of the Vedic calendar.
+- [Meditation & Yoga articles](https://vedicosmic.com/blog/category/meditation-yoga): Pranayama, sound baths and meditation techniques for calming the mind and steadying the breath.
+- [Numerology · Mulank: all 9 pages](https://vedicosmic.com/numerology/mulank-1): from /numerology/mulank-1 to /numerology/mulank-9; the first is "Mulank 1: the Sun’s number, born on the 1st, 10th, 19th or 28th"
+- [Numerology · Bhagyank: all 9 pages](https://vedicosmic.com/numerology/bhagyank-1): from /numerology/bhagyank-1 to /numerology/bhagyank-9; the first is "Bhagyank 1: the Sun’s number from the whole date"
+- [Numerology · Mulank and Bhagyank: all 81 pages](https://vedicosmic.com/numerology/mulank-1-bhagyank-1): from /numerology/mulank-1-bhagyank-1 to /numerology/mulank-9-bhagyank-9; the first is "Mulank 1 and Bhagyank 1"
+- [Lo Shu grid · Missing numbers: all 9 pages](https://vedicosmic.com/numerology/missing-number-1): from /numerology/missing-number-1 to /numerology/missing-number-9; the first is "Missing Number 1 in the Lo Shu Grid"
+- [Lo Shu grid · Repeated numbers: all 9 pages](https://vedicosmic.com/numerology/repeated-number-1): from /numerology/repeated-number-1 to /numerology/repeated-number-9; the first is "Number 1 Repeated in the Lo Shu Grid"
+- [Chaldean numerology · Name numbers: all 43 pages](https://vedicosmic.com/numerology/name-number-10): from /numerology/name-number-10 to /numerology/name-number-52; the first is "Name Number 10 in Chaldean Numerology"
+- [Hindu calendar 2027: all 12 pages](https://vedicosmic.com/calendar/january-2027): from /calendar/january-2027 to /calendar/december-2027; the first is "Hindu calendar January 2027"
+- [Panchang today · Delhi: all 24 pages](https://vedicosmic.com/panchang/delhi): from /panchang/delhi to /panchang/guwahati; the first is "Delhi panchang today: Monday, 21 December 2026"
+- [Sitemap](https://vedicosmic.com/sitemap.xml): Every indexable page, in four sitemaps.
+- [RSS feed](https://vedicosmic.com/feed.xml): Every published article.
+- [Full page list](https://vedicosmic.com/llms-full.txt): Every indexable page with its title and description.

@@ -56,7 +56,7 @@
 - [Pradosh 2027: dates and tithi timings](https://vedicosmic.com/calendar/pradosh-vrat-2027): All 25 Pradosh dates in 2027 for New Delhi, from 5 January to 25 December, with weekday names and tithi times (IST).
 - [Sankashti Chaturthi 2027: dates and tithi timings](https://vedicosmic.com/calendar/sankashti-chaturthi-2027): All 12 Sankashti Chaturthi dates in 2027 for New Delhi, from 25 January to 16 December, with moonrise and tithi times (IST).
 - [Durga Ashtami 2027: dates and tithi timings](https://vedicosmic.com/calendar/durga-ashtami-2027): All 12 Durga Ashtami dates in 2027 for New Delhi, from 16 January to 6 December, with lunar month and tithi times (IST).
-- [Panchang by city: Tuesday, 22 December 2026](https://vedicosmic.com/panchang): Today’s sunrise, sunset and Rahu Kaal in 24 Indian cities side by side, each linked to its full panchang with tithi, nakshatra and Choghadiya.
+- [Panchang by city: Wednesday, 23 December 2026](https://vedicosmic.com/panchang): Today’s sunrise, sunset and Rahu Kaal in 24 Indian cities side by side, each linked to its full panchang with tithi, nakshatra and Choghadiya.
 - [The 27 nakshatras: names, lords, deities and degrees](https://vedicosmic.com/nakshatra): All 27 nakshatras in order, with the name in Devanagari, degrees of the zodiac, ruling planet, deity and symbol, and how padas, gana, yoni and nadi work.
 - [Ashwini nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/ashwini): Ashwini nakshatra (अश्विनी): 0°00′ to 13°20′ Aries. Lord Ketu, deity Ashvini Kumaras, symbol horse’s head, its four padas and the Moon’s dates in 2027.
 - [Bharani nakshatra: lord, deity, padas and 2027 dates](https://vedicosmic.com/nakshatra/bharani): Bharani nakshatra (भरणी): 13°20′ to 26°40′ Aries. Lord Venus, deity Yama, symbol yoni, its four padas and the Moon’s dates in 2027.
@@ -191,7 +191,7 @@
 - [Lo Shu grid · Repeated numbers: all 9 pages](https://vedicosmic.com/numerology/repeated-number-1): from /numerology/repeated-number-1 to /numerology/repeated-number-9; the first is "Number 1 Repeated in the Lo Shu Grid"
 - [Chaldean numerology · Name numbers: all 43 pages](https://vedicosmic.com/numerology/name-number-10): from /numerology/name-number-10 to /numerology/name-number-52; the first is "Name Number 10 in Chaldean Numerology"
 - [Hindu calendar 2027: all 12 pages](https://vedicosmic.com/calendar/january-2027): from /calendar/january-2027 to /calendar/december-2027; the first is "Hindu calendar January 2027"
-- [Panchang today · Delhi: all 24 pages](https://vedicosmic.com/panchang/delhi): from /panchang/delhi to /panchang/guwahati; the first is "Delhi panchang today: Tuesday, 22 December 2026"
+- [Panchang today · Delhi: all 24 pages](https://vedicosmic.com/panchang/delhi): from /panchang/delhi to /panchang/guwahati; the first is "Delhi panchang today: Wednesday, 23 December 2026"
 - [Sitemap](https://vedicosmic.com/sitemap.xml): Every indexable page, in four sitemaps.
 - [RSS feed](https://vedicosmic.com/feed.xml): Every published article.
 - [Full page list](https://vedicosmic.com/llms-full.txt): Every indexable page with its title and description.

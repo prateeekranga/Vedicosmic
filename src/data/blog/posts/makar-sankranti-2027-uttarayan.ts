@@ -175,6 +175,7 @@ export default {
       type: 'paragraph',
       text: 'We found no classical verse in the pages we opened that fixes the punya kaal rule for a night-time sankranti; the sources we read cite named works, and we report their claims as theirs. The Prokerala page also gave inconsistent figures for the 2027 moment within itself (it gives 9:06 pm on 14 January in two places and 2:45 am on 15 January in another), so we used it only for the punya kaal readings. (Its 9:06 pm matches what our engine gives if nutation is left in, see above.) For a family observance, a local priest or almanac decides.',
     },
+    { type: 'internal-link', postSlug: 'hindu-festivals-2027-dates', label: 'Hindu festival dates for 2027, with the rule behind each day' },
     { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: 'The five limbs of the panchang explained' },
   ],
   relatedToolSlugs: ['panchang'],

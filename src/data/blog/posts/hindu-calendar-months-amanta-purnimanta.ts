@@ -4,12 +4,13 @@ export default {
   id: 'hindu-calendar-months-amanta-purnimanta',
   slug: 'hindu-calendar-months-amanta-purnimanta',
   title: 'Hindu Calendar Months: Names, Amanta and Purnimanta, Adhik Maas',
-  seoTitle: 'Hindu Calendar Months: Names, Amanta and Purnimanta',
+  seoTitle: 'Hindu Calendar Months 2027: Amanta and Purnimanta Names',
   excerpt: 'The 12 Hindu calendar months from Chaitra to Phalguna, amanta and purnimanta counts, adhik maas, and the months of 2027 for New Delhi, calculated date by date.',
   category: 'cosmology',
   tags: ['hindu calendar months', 'hindu months names', 'amanta and purnimanta', 'adhik maas', 'purushottam maas', 'lunar month', 'vikram samvat', 'panchang'],
   authorId: 'parikshiva',
   publishedAt: '2026-12-08',
+  updatedAt: '2026-12-22',
   keyTakeaways: [
     'The Hindu calendar has 12 lunar months, from Chaitra to Phalguna, each named for the sidereal sign the Sun enters during it: Chaitra for Mesha, Vaishakha for Vrishabha, and so on.',
     'The amanta count ends a month at the new moon and the purnimanta count at the full moon, so the two names differ only in the dark fortnight. Diwali on 29 October 2027 is Ashwin Amavasya in one and Kartika Amavasya in the other.',
@@ -189,6 +190,7 @@ export default {
       type: 'paragraph',
       text: '**Shaka** counts from 78 CE, so the common era year minus 78 gives the Shaka year after the new year. The Shalivahana Shaka calendar of the Deccan begins on Chaitra Shukla Pratipada. In New Delhi that day in 2027 is 7 April, which opens Vikram Samvat 2084 in the Chaitra reckoning and Shaka 1949.',
     },
+    { type: 'internal-link', postSlug: 'hindu-new-year-2027-ugadi-gudi-padwa', label: 'Hindu New Year 2027: Ugadi, Gudi Padwa and Vikram Samvat 2084' },
     {
       type: 'paragraph',
       text: 'The Indian national calendar, adopted in 1957 after a Calendar Reform Committee set up in 1952, counts in the Shaka era. It is a solar calendar, with Chaitra beginning on 22 March (21 March in leap years). The Positional Astronomy Centre has published it in the Rashtriya Panchang since Shaka 1879 (1957 to 1958). Its use is largely limited to government offices.',

@@ -164,6 +164,7 @@ export default {
       type: 'paragraph',
       text: 'Other festivals sit on a Purnima, such as Holi in Phalguna and Raksha Bandhan in Shravana. The article on Purnima names these and many more. They follow rules of their own and are not listed in our tables.',
     },
+    { type: 'internal-link', postSlug: 'hindu-festivals-2027-dates', label: 'Hindu festival dates for 2027, including Holi and Raksha Bandhan' },
     { type: 'internal-link', postSlug: 'hindu-calendar-months-amanta-purnimanta', label: 'Amanta and purnimanta: how the Hindu months are counted' },
     { type: 'heading', level: 2, text: 'What do people do on Amavasya and Purnima?' },
     {

@@ -89,6 +89,7 @@ export default {
       type: 'paragraph',
       text: 'The Panchang also governs the second major reason people consult it daily: knowing exactly when a fast (Vrat) or festival falls. Observances like Ekadashi, Purnima, Amavasya, Sankashti Chaturthi, and countless regional festivals are all defined by a specific Tithi, not a fixed date on the solar calendar — which is exactly why festival dates shift each year relative to the Gregorian calendar, and why a dedicated Vrat calendar, calculated from the same Panchang mathematics, is the most reliable way to know when to observe them.',
     },
+    { type: 'internal-link', postSlug: 'hindu-festivals-2027-dates', label: 'Hindu festival dates for 2027 and the rule behind each day' },
     { type: 'internal-page', path: '/calendar/january-2027', label: 'The Hindu calendar for January 2027', description: 'See the tithi, nakshatra and vrat dates of every day of January 2027 in one table.' },
     { type: 'internal-link', postSlug: 'ekadashi-fasting-guide', label: "How the tithi decides the Ekadashi fast" },
     {

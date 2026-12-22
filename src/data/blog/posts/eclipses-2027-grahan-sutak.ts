@@ -90,6 +90,7 @@ export default {
       text: 'The astronomical picture lines up with the story in an interesting way. Rahu and Ketu are the north and south lunar nodes, the two opposite points where the Moon’s path crosses the Sun’s apparent path. An eclipse can only happen when the Sun and Moon are close to one of them. The nodes move slowly backwards, completing a circuit in about 18 years. Jyotish treats them as shadow grahas without a body, and our guide to the nine grahas covers what they signify.',
     },
     { type: 'internal-link', postSlug: 'navagraha-nine-planets-guide', label: 'The nine grahas, including Rahu and Ketu' },
+    { type: 'internal-link', postSlug: 'planet-transits-2027-gochar', label: 'Planet transits in 2027: Saturn, Jupiter, Rahu and Ketu' },
     { type: 'heading', level: 2, text: 'Where are the Sun, Moon, Rahu and Ketu at each eclipse?' },
     {
       type: 'paragraph',

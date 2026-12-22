@@ -108,7 +108,7 @@
 ## Articles: Astrology
 
 - [Lagna (Ascendant) in Vedic Astrology: Meaning and Why Birth Time Matters](https://vedicosmic.com/blog/lagna-ascendant-vedic-astrology): The Lagna is the sign rising at birth. Why birth time and place matter, how fast it changes through a day, and how it differs from Moon and Sun signs.
-- [Shani Sade Sati Explained: Phases, Dates, Dhaiya and Remedies](https://vedicosmic.com/blog/sade-sati-explained): What Shani Sade Sati is: Saturn’s 7.5 years over the Moon sign and its neighbours, the three phases, Dhaiya, and real Saturn dates for every sign.
+- [Shani Sade Sati Explained: Phases, Dates, Dhaiya and Remedies](https://vedicosmic.com/blog/sade-sati-explained): Sade Sati in 2027: who has it, Saturn’s three phases, Dhaiya and the real sign-change dates of Saturn for every Moon sign, worked out by our own engine.
 - [12 Houses in Vedic Astrology: Bhavas, Meanings and Groups](https://vedicosmic.com/blog/12-houses-in-vedic-astrology): The 12 houses in Vedic astrology: what a bhava is, how whole sign houses are counted from the Lagna, what each house means, and a worked chart.
 - [Guna Milan Explained: The 36 Points of Ashtakoot Milan](https://vedicosmic.com/blog/guna-milan-ashtakoot-explained): Guna milan scores two birth Moons out of 36. See the eight kootas, a worked example, and what we found by scoring all 11,664 pairs of birth-star padas.
 - [Manglik Dosha Explained: Meaning, Houses and Cancellation](https://vedicosmic.com/blog/manglik-dosha-explained): Manglik dosha means Mars in certain houses of a birth chart. See which houses count, how to check yours, and how common it is across 50,000 charts.

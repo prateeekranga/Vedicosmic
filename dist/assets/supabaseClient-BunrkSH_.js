@@ -1,0 +1,1 @@
+import{c as o}from"./supabase-nh7q_NRp.js";import{S as r,e as t}from"./blogApi-DD1n55JZ.js";import"./vendor-Czzfvp5N.js";import"./index-CIXRvXEk.js";import"./react-core-BCvt4tDc.js";import"./router-CsYOCZuJ.js";import"./motion-U6aInDPG.js";import"./icons-DnhsSDsa.js";const c=o(t,r);export{c as supabase};

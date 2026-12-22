@@ -70,4 +70,10 @@ export const POST_SLUGS: readonly string[] = [
   'vastu-main-entrance-direction',
   'tarot-major-arcana-meanings',
   'sound-bath-what-to-expect',
+  'hindu-festivals-2027-dates',
+  'planet-transits-2027-gochar',
+  'maha-shivaratri-2027-nishita-kaal',
+  'retrograde-planets-2027-vakri',
+  'hindu-new-year-2027-ugadi-gudi-padwa',
+  'holi-2027-holika-dahan-bhadra',
 ];

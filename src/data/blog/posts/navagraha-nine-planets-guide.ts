@@ -70,6 +70,7 @@ export default {
     },
     { type: 'internal-link', postSlug: 'rahu-kaal-explained', label: 'Rahu Kaal, the daily period named after Rahu' },
     { type: 'internal-link', postSlug: 'eclipses-2027-grahan-sutak', label: 'The eclipses of 2027 and sutak' },
+    { type: 'internal-link', postSlug: 'planet-transits-2027-gochar', label: 'Planet transits in 2027: Saturn, Jupiter, Rahu and Ketu' },
     { type: 'heading', level: 2, text: 'How the Navagraha Shape Timing: Planetary Hours and Dashas' },
     {
       type: 'paragraph',
@@ -87,6 +88,7 @@ export default {
       type: 'paragraph',
       text: 'Nine grahas, seven of them visible in the night sky and two of them pure geometry, form the working vocabulary of an entire astrological tradition — the vocabulary used to read a birth chart, name the days of the week, and time the unfolding of a life through Dasha. Learning the Navagraha individually is the first real step toward reading a Vedic chart as more than a diagram; it\'s the difference between seeing nine dots on a wheel and seeing nine distinct characters, each with a role to play.',
     },
+    { type: 'internal-link', postSlug: 'retrograde-planets-2027-vakri', label: 'Retrograde planets in 2027: Mercury, Mars, Jupiter and Saturn' },
   ],
   relatedToolSlugs: ['planet-mandala'],
   faqs: [

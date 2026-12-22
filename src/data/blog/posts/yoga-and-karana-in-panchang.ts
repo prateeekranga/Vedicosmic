@@ -157,6 +157,7 @@ export default {
       title: 'Guidance about beginnings, not a prediction',
       text: 'We found no classical verse in the pages we opened that states the Bhadra rule, and no study of it. Treat it as a long-standing almanac custom about choosing another time for new beginnings when you have the choice. Work already under way, routine tasks and fixed appointments are not what it is about.',
     },
+    { type: 'internal-link', postSlug: 'holi-2027-holika-dahan-bhadra', label: 'Holika Dahan 2027 and how Bhadra decides the evening' },
     { type: 'heading', level: 2, text: 'Worked example: New Delhi on Sunday 20 December 2026' },
     {
       type: 'paragraph',

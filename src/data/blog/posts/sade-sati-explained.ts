@@ -4,17 +4,18 @@ export default {
   id: 'sade-sati-explained',
   slug: 'sade-sati-explained',
   title: 'Shani Sade Sati Explained: Phases, Dates, Dhaiya and Remedies',
-  seoTitle: 'Sade Sati Explained: Phases, Dates, Dhaiya, Remedies',
-  excerpt: 'What Shani Sade Sati is: Saturn’s 7.5 years over the Moon sign and its neighbours, the three phases, Dhaiya, and real Saturn dates for every sign.',
+  seoTitle: 'Sade Sati 2027: Phases, Dates, Dhaiya and Remedies',
+  excerpt: 'Sade Sati in 2027: who has it, Saturn’s three phases, Dhaiya and the real sign-change dates of Saturn for every Moon sign, worked out by our own engine.',
   category: 'astrology',
   tags: ['sade sati', 'shani', 'saturn transit', 'dhaiya', 'kantaka shani', 'moon sign', 'gochara', 'shani remedies'],
   authorId: 'parikshiva',
   publishedAt: '2026-12-19',
+  updatedAt: '2026-12-22',
   keyTakeaways: [
     'Sade Sati is the time when Saturn passes through the sign before the natal Moon sign, the Moon sign itself and the sign after it. Saturn spends about two and a half years in a sign, so the three signs add up to about seven and a half years.',
     'The three phases are named by where Saturn stands from the Moon: the 12th (rising), the 1st (peak) and the 2nd (setting). The tradition reads them differently, but no source we opened says what will happen to any one person.',
     'Saturn goes backwards for several months every year, so it can cross a sign boundary three times. By our engine Saturn entered Pisces on 29 March 2025 and left it for good on 23 February 2028, so a Sade Sati can span more than 8 years from first entry to final exit.',
-    'From 19 December 2026 Saturn is in Pisces, so Sade Sati is running for people whose Moon is in Aquarius, Pisces or Aries (sidereal, Lahiri).',
+    'In 2027 Saturn is in Pisces until 3 June, in Aries until 20 October and in Pisces again after that. So Sade Sati runs for Moon signs Aquarius, Pisces and Aries at the start and the end of the year, and for Pisces, Aries and Taurus between 3 June and 20 October (sidereal, Lahiri).',
     'Dhaiya is Saturn in the 4th or 8th sign from the Moon, about two and a half years each. Authorities differ on what Kantaka Shani means: the 4th alone, or the 4th, 8th and 10th.',
   ],
   content: [
@@ -105,8 +106,9 @@ export default {
     },
     {
       type: 'paragraph',
-      text: 'At the time of writing, 19 December 2026, Saturn is in Pisces and has been since 29 March 2025. It stays there until its entry into Aries on 3 June 2027, then turns back into Pisces on 20 October 2027 and does not leave for good until 23 February 2028. A source that quotes only the first crossing, in June 2027, leaves out the return to Pisces; the full picture includes it.',
+      text: 'Saturn entered Pisces on 29 March 2025 and stays there until its entry into Aries on 3 June 2027. It then turns back into Pisces on 20 October 2027 and does not leave for good until 23 February 2028. A source that quotes only the first crossing, in June 2027, leaves out the return to Pisces; the full picture includes it.',
     },
+    { type: 'internal-link', postSlug: 'planet-transits-2027-gochar', label: 'Saturn and Jupiter sign changes in 2027, with exact times' },
     { type: 'heading', level: 2, text: 'Who has Sade Sati, and when? A table for every Moon sign' },
     {
       type: 'paragraph',
@@ -245,8 +247,8 @@ export default {
     },
     {
       id: 'sade-sati-explained-faq-3',
-      header: 'Who is under Sade Sati in 2026?',
-      body: 'Saturn is in Pisces (sidereal, Lahiri) from 29 March 2025 until 3 June 2027, and returns to it on 20 October 2027 until 23 February 2028. So on 19 December 2026 people with the Moon in Aquarius (setting phase), Pisces (peak phase) and Aries (rising phase) are in Sade Sati.',
+      header: 'Who is under Sade Sati in 2027?',
+      body: 'Saturn (sidereal, Lahiri) is in Pisces until 3 June 2027, in Aries from 3 June to 20 October, and in Pisces again from 20 October until 23 February 2028. Until 3 June people with the Moon in Aquarius (setting phase), Pisces (peak phase) and Aries (rising phase) are in Sade Sati. From 3 June to 20 October the three are Pisces (setting), Aries (peak) and Taurus (rising). From 20 October the first three apply again. Dhaiya, Saturn in the 4th or 8th sign from the Moon, falls on Sagittarius and Leo while Saturn is in Pisces, and on Capricorn and Virgo while it is in Aries.',
     },
     {
       id: 'sade-sati-explained-faq-4',

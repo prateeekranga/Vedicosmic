@@ -38,6 +38,8 @@ export const TOOL_GUIDES: Record<string, string[]> = {
     'lagna-ascendant-vedic-astrology',
     'navamsa-d9-chart-explained',
     'eclipses-2027-grahan-sutak',
+    'planet-transits-2027-gochar',
+    'retrograde-planets-2027-vakri',
   ],
   nakshatra: [
     'nakshatras-explained-27-lunar-mansions',
@@ -45,6 +47,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
     'vimshottari-dasha-explained',
     'sade-sati-explained',
     'lagna-ascendant-vedic-astrology',
+    'planet-transits-2027-gochar',
   ],
   'chakra-assessment': [
     'seven-chakras-beginners-guide',
@@ -97,6 +100,10 @@ export const TOOL_GUIDES: Record<string, string[]> = {
     'eclipses-2027-grahan-sutak',
     'makar-sankranti-2027-uttarayan',
     'muhurta-choosing-auspicious-time',
+    'hindu-festivals-2027-dates',
+    'maha-shivaratri-2027-nishita-kaal',
+    'hindu-new-year-2027-ugadi-gudi-padwa',
+    'holi-2027-holika-dahan-bhadra',
   ],
   'vrat-calendar': [
     'panchang-101-tithi-nakshatra',
@@ -105,6 +112,10 @@ export const TOOL_GUIDES: Record<string, string[]> = {
     'pradosh-vrat-guide',
     'sankashti-chaturthi-guide',
     'amavasya-purnima-guide',
+    'hindu-festivals-2027-dates',
+    'maha-shivaratri-2027-nishita-kaal',
+    'hindu-new-year-2027-ugadi-gudi-padwa',
+    'holi-2027-holika-dahan-bhadra',
   ],
   'planetary-hours': [
     'panchang-101-tithi-nakshatra',
@@ -131,6 +142,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
     'brahma-muhurta-time-and-meaning',
     'japa-mala-108-mantra-counting',
     'bija-mantras-for-chakras',
+    'maha-shivaratri-2027-nishita-kaal',
   ],
   'puja-aarti': [
     'ekadashi-fasting-guide',

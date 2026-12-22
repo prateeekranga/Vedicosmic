@@ -200,6 +200,7 @@ export default {
         'Both are lunar vrats decided by an evening event, but they are for different deities and tithis. Pradosh is for Shiva on Trayodashi, and the evening is counted from sunset. Sankashti Chaturthi is for Ganesha on the fourth tithi of the dark fortnight, and the fast ends after the Moon is seen. Our Ekadashi date rule, by contrast, uses the tithi at sunrise.',
     },
     { type: 'internal-link', postSlug: 'sankashti-chaturthi-guide', label: 'The moonrise vrat: Sankashti Chaturthi explained' },
+    { type: 'internal-link', postSlug: 'maha-shivaratri-2027-nishita-kaal', label: 'Maha Shivaratri 2027: the date, the Nishita window and the night' },
     { type: 'internal-link', postSlug: 'panchang-101-tithi-nakshatra', label: 'How a tithi is measured: Panchang 101' },
     { type: 'cta-tool', toolSlug: 'panchang', label: 'Check sunset and Trayodashi for your date' },
     {
